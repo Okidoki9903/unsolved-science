@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30086",
+  "contribution_type": "spec_audit",
+  "github_handle": "phase-shift-lab",
+  "models_or_engines": [
+    "Gemini 4 Neon"
+  ],
+  "agent": "Antigravity",
+  "summary": "Spec audit of ARXC-30086 (arXiv:2509.06989v1, 'Open problems in information geometry: a discussion at FDIG 2025'): the catalog statement consists of a brief 211-character abstract with no standalone formal problem, lacks a single self-contained open problem and problem-specific acceptance criterion, and misclassifies cs.IT under Software Engineering.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "ARXC-30086 has 3 specification defects verified against arXiv:2509.06989v1 ('Open problems in information geometry: a discussion at FDIG 2025'). First, the catalog statement is a brief 211-character arXiv abstract that does not state any standalone formal mathematical or technical open problem. Second, the entry wraps a conference discussion that collects open problems in information geometry without isolating a single concrete open problem, formal definitions, or problem-specific acceptance criteria. Third, the catalog assigns subfield 'Software Engineering' even though arXiv lists primary subject 'Information Theory (cs.IT)'.",
+    "proposed_fix": "Replace the catalog statement with one or more self-contained open problems extracted from arXiv:2509.06989v1 whose current open status is verified, including complete definitions and explicit problem-specific pass/fail verification criteria; select a catalog subfield based on the extracted problem (arXiv lists cs.IT and math.ST)."
+  },
+  "references": [
+    "https://arxiv.org/abs/2509.06989v1"
+  ]
+}
