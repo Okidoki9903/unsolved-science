@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20240",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Asks whether the individual, organizational and sectoral meaning systems that actors bring to a homelessness partnership can be told apart in its disagreements, and whether the authors' process model holds beyond one case.",
+  "spec_issue": {
+    "loophole": "The authors (2023) propose a process model of how partnership actors negotiate meaning systems at three levels: individual values, home-organization culture, and sectoral meaning systems (public, private, nonprofit). The model comes from one 16-month ethnography of a single partnership to end homelessness in Western Canada. The available text does not show whether a given disagreement can be traced to one level rather than another.",
+    "proposed_fix": "Take recorded disagreements over goals in multi-stakeholder homelessness partnerships and code each one for the level the actors themselves invoke: personal values, their organization's practices, or their sector's assumptions. Then test whether the negotiation sequence in the authors' process model differs by level. Testing this in a second partnership with a different sector mix would show whether the model reflects this one partnership or a general process. Constructed contrast, not data from the study. A nonprofit caseworker objects to an intake rule by citing their agency's established practice; this is coded organizational, because that is the level invoked. A city official objects to a definition of 'ending' homelessness by citing public-sector accountability rules; this is coded sectoral. Whether the two parties share a sector does not settle the code, because each actor brings individual, organizational and sectoral meanings at once. The levels are separable only if coders agree on the invoked level and the negotiation then differs by level."
+  },
+  "artifact_file": "artifacts/davegoldblatt-homelessness-partnership-meaning-levels/source_check.py",
+  "references": [
+    "https://doi.org/10.1007/s10551-022-05064-7",
+    "https://link.springer.com/article/10.1007/s10551-022-05064-7?error=cookies_not_supported&code=e69b9f27-da65-4e79-bdf1-a83739f2fa19"
+  ]
+}
