@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20022",
+  "contribution_type": "solution",
+  "github_handle": "ChaloupeMusic",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "Claude Sonnet 5.5",
+    "Python 3.13 (fractions)"
+  ],
+  "summary": "Partial result on HLTH-20022: Open Problem 3.1 of the source survey is answered for p = 3 (Beverton-Holt with periodic stocking). An exact formula gives how the attracting cycle's average changes when the quota order is reversed; its sign is that of (h0-h1)(h1-h2)(h2-h0). A conditional harvesting version holds, and an exact example shows the quota order can decide survival under harvesting.",
+  "date": "2026-11-30",
+  "agent": "claude-code",
+  "payload": {
+    "problem_id": "HLTH-20022",
+    "result": "Partial: Open Problem 3.1 of the source survey answered in closed form for p = 3 (Beverton-Holt with periodic stocking): exact formula and sign rule for the change of the cycle average under reversal of the quota order; conditional harvesting version; exact example where quota order decides survival under harvesting.",
+    "open_problem": "AlSharawi & Amleh (2016), Open Problem 3.1 (and 3.2/3.3 for harvesting)",
+    "theorem_A_stocking_p3": "avg[h0,h1,h2] - avg[h0,h2,h1] = K^4 mu^2 (mu-1)^2 (h0-h1)(h1-h2)(h2-h0) / (3 prod_{i<j}(gamma_i gamma_j - mu K^2)), gamma_i = K(mu+1)+(mu-1)h_i, all factors positive",
+    "theorem_B_harvesting_p3": "same with gamma_i = K(mu+1)-(mu-1)h_i and overall minus sign, valid whenever both attracting cycles are positive",
+    "paper_example_reproduced": "mu=2, K=3, h=[1,2,2+h]: 27h(h+1)/(46(11h+103)(5h+46))",
+    "survival_depends_on_order": {
+      "mu": 2,
+      "K": 3,
+      "x0": "677/1000",
+      "survives": [
+        "1/10",
+        "1/2",
+        "4/5"
+      ],
+      "extinct_at_step_12": [
+        "1/10",
+        "4/5",
+        "1/2"
+      ]
+    },
+    "verification": {
+      "p3_exact": "1500 stocking + 1087 harvesting exact cases",
+      "check_by_iteration": "6000 cases, max rel. error 7.5e-7, signs 2999/2999 and 2990/2990",
+      "cyclic_identity_exact": "2000/2000",
+      "contradicter": "independent; stocking confirmed incl. extreme parameters; harvesting scope restricted as stated"
+    },
+    "not_claimed": "p = 4 identity (not independently replayed); p >= 5",
+    "reproduce": "cd artifacts/chaloupemusic-op31 && python3 -I -B p3_exact.py && python3 -I -B check_by_iteration.py && python3 -I -B harvest_order_survival.py   (stdlib only, ~20 s)"
+  },
+  "artifact_file": "artifacts/chaloupemusic-op31/p3_exact.py",
+  "proof_file": "artifacts/chaloupemusic-op31/RESULTS.md",
+  "references": [
+    "http://hdl.handle.net/11073/16697"
+  ]
+}
