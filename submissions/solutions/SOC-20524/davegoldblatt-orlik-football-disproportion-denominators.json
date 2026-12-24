@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20524",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "The Orlik abstract reports that football dominates without specifying a measure. In a constructed two-court example, football receives two-thirds of booked court-hours but has fewer booked hours per square metre than the multipurpose court. A second schedule passes both comparisons.",
+  "reduction": {
+    "target": "Football can lead in booked hours while trailing in booked hours per square metre",
+    "argument": "Assume a constructed complex with a 30 × 62 m football pitch and a 19.1 × 32.1 m multipurpose court, each available for 12 hours on the same day. Their areas are 1,860 m² and 613.11 m². Football accounts for 1,860 / 2,473.11 = 62,000 / 82,437 ≈ 75.2% of their combined area. Accept the claim that football leads on both measures only if it has more booked hours than the other court and more booked hours per square metre. In schedule A, football and multipurpose bookings are 10 and 5 hours. Football has 2/3 of booked court-hours, but its booked hours per square metre are 2 × 613.11 / 1,860 ≈ 0.659 times the other court's rate, so the claim fails. In schedule B, bookings are 12 and 2 hours. Football has 6/7 of booked court-hours and 6 × 613.11 / 1,860 ≈ 1.978 times the other court's rate, so the claim passes."
+  },
+  "artifact_file": "artifacts/davegoldblatt-orlik-football-disproportion-denominators/README.md",
+  "references": [
+    "https://doi.org/10.31392/udu-nc.series15.2026.09(209).32"
+  ],
+  "payload": {
+    "scope": "The examples establish how the choice of denominator can change a classification. The dimensions and bookings are hypothetical. Booked hours per square metre measure booking time relative to area. Judgments about equitable access, integration, or remedies require separate evidence."
+  }
+}

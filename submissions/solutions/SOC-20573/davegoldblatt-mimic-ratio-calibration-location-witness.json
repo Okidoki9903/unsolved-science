@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20573",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "If a MIMIC specification identifies index changes while leaving the level origin free, one-year ratio calibration can turn the same fitted change into different growth estimates. In a constructed example, an unchanged comparison series ranks below one estimate and above the other.",
+  "reduction": {
+    "target": "One-year ratio calibration can change a growth ranking when the index origin is free",
+    "argument": "In a constructed two-period specification, suppose the index scale is fixed and the observed indicators and fitted equations depend on the index only through I₁ − I₀. The level paths (2, 3) and (3, 4) both have a change of 1 and yield the same fit in this setup. Calibrate each path using Sₜ = S₀ × Iₜ / I₀ with S₀ = 20% of GDP. The first gives S₁ = 30%, or 50% relative growth. The second gives S₁ = 80/3% ≈ 26.7%, or 33⅓% relative growth. Now compare both with a constructed series for the same quantity and periods, moving from 20% to 28% of GDP, or 40% relative growth. Accept the claim that the calibrated estimate grew faster than the comparison series under the first path and reject it under the second. Both paths have the same fitted change and benchmark year value."
+  },
+  "artifact_file": "artifacts/davegoldblatt-mimic-ratio-calibration-location-witness/README.md",
+  "references": [
+    "https://doi.org/10.1515/openec-2017-0001"
+  ],
+  "payload": {
+    "scope": "This is an analytical counterexample with constructed values. Its application requires evidence that the published specification leaves the index origin free and uses the stated ratio rule. No country estimates were recomputed."
+  }
+}

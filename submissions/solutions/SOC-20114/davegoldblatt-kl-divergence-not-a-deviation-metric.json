@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20114",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "In a constructed binary quality-control example, the target and both candidate processes have positive probability for each outcome. Scoring actual against target favors one candidate. Reversing the KL arguments favors the other. The zero-defect limit also reveals divergence in the actual-to-target direction.",
+  "reduction": {
+    "target": "KL argument order can reverse which manufacturing process is closest to target",
+    "argument": "Use a constructed example with outcomes {conforming, defective}. Write P_p = (1−p, p) for the process with defect probability p. The target is P_0.20, and the two candidates are P_0.05 and P_0.40. All three distributions have full support and lie on the same regular Bernoulli manifold. For this comparison, approve the candidate with the uniquely smaller deviation score.\n\n- **Actual-to-target KL.** D_KL(P_0.05 ∥ P_0.20) ≈ 0.09394 and D_KL(P_0.40 ∥ P_0.20) ≈ 0.10465. Approve the 5% candidate.\n- **Target-to-actual KL.** D_KL(P_0.20 ∥ P_0.05) ≈ 0.13978 and D_KL(P_0.20 ∥ P_0.40) ≈ 0.09152. Approve the 40% candidate.\n\nA metric would give the same score after swapping the arguments. Here the swap reverses the approval decision. As the target defect probability tends to zero through positive values, actual-to-target KL diverges for every fixed positive defect probability. If the model admits the zero-defect boundary as a target, the forward score is infinite and the reverse score is −ln(1−p) for 0<p<1."
+  },
+  "artifact_file": "artifacts/davegoldblatt-kl-divergence-not-a-deviation-metric/README.md",
+  "references": [
+    "https://doi.org/10.5281/zenodo.17792999",
+    "https://zenodo.org/records/17793000/files/Ismail%20A.%20Mageed%E2%80%99s%20Phenomenal%20Septem%20-Part%20Fifteen-%20The%20Phenomenal%20Impact%20on%20Industrial%20Engineering,%20and%20Manufacturing%20Engineeri.pdf"
+  ],
+  "payload": {
+    "scope": "The example establishes that argument order affects selection even on a regular shared manifold. A monitoring procedure that uses KL as a directed score has to specify that order. The zero-defect calculation concerns the boundary of the Bernoulli model."
+  }
+}
