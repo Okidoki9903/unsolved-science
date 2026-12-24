@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20636",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "On the same sample and instrument, anesthesiologists rank below resuscitators when burnout means high scores on all three MBI subscales (15% versus 17.5%), but above them when it means a high score on some subscale (82% versus 66.25%). A card that says only 'burnout prevalence' is therefore not scoreable; if the percentages are conventionally rounded, they also pin the resuscitator group size to a multiple of 80, although no group sizes are reported.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The abstract gives two prevalence series from one MBI administration. In the three staff groups they differ by a factor of about 4 to 6 (82/15 is about 5.5, 66.25/17.5 about 3.8, 59.4/9.9 = 6.0), controls go from 0% to 14%, and the two series order the two physician groups oppositely. Group denominators are not stated, so neither series can be recomputed or given an interval from the abstract as written. The suicide-ideation statement ('almost half') is the complement of 56.59%, i.e. 43.41%, and has no control-group counterpart, so it does not support a staff-versus-control contrast.",
+    "proposed_fix": "The card must name the MBI case definition (high on all three subscales, or high on at least one, with the subscale cut-offs) and report counts with group denominators. Accept a between-group ranking or 'highest-risk group' claim only if it holds under both definitions, or if it is explicitly labelled definition-specific with an interval for the difference. Accept a healthcare-versus-control claim on suicidal thoughts only if the same item is reported for the 50 controls."
+  },
+  "artifact_file": "artifacts/davegoldblatt-mbi-burnout-ranking-of-anesthesiologists-versus-resuscitat/audit.md",
+  "references": [
+    "https://doi.org/10.23934/2223-9022-2019-8-3-266-273"
+  ]
+}
