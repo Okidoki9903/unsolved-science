@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10267",
+  "contribution_type": "spec_audit",
+  "github_handle": "k-sandhu",
+  "models_or_engines": [
+    "Codex CLI (gpt-6-luna)",
+    "Python 3.13"
+  ],
+  "agent": "Codex CLI",
+  "summary": "Spec audit of MATH-10267 (The second neighborhood problem / Seymour's second neighborhood conjecture): the catalog brief gives an informal one-sentence query ('does every oriented graph contain a vertex for which there are at least as many other vertices at distance two as at distance one?'), completely omitting the precise formal definitions of oriented graphs (loopless directed graphs with no directed 2-cycles), out-neighborhoods N^+(v) and second out-neighborhoods N^{++}(v), the attribution to Paul Seymour (1990) and Nathaniel Dean (Dean's conjecture for tournaments), and settled landmark cases (David Fisher 1996 for tournaments, Havet & Thomassé 2000 for tournaments with minimum out-degree, and small digraphs). Backed by a reproducible Python script verifying Seymour's inequality exhaustively across all 729 oriented graphs on 4 vertices and validating Fisher's 1996 Journal of Graph Theory paper via Crossref DOI (10.1002/(SICI)1097-0118(199609)23:1<43::AID-JGT4>3.0.CO;2-K).",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "Four critical flaws leave MATH-10267 underspecified: (1) Informal query without directed graph notation: fails to define an oriented graph D = (V, A) (a directed graph with no loops and no opposite arcs, i.e. between any two vertices u, v there is at most one directed edge), the first out-neighborhood N^+(v) = { u in V : (v, u) in A }, and the second out-neighborhood N^{++}(v) = { w in V \\ ({v} cup N^+(v)) : exists u in N^+(v), (u, w) in A }. (2) Omission of historical origin and naming: fails to name the problem 'Seymour's Second Neighborhood Conjecture' (formulated by Paul Seymour in 1990) or its special case 'Dean's Conjecture' (1990) for tournaments. (3) Omission of sink degenerate behavior and non-triviality: for any vertex with out-degree 0 (a sink in a DAG), N^+(v) = emptyset and N^{++}(v) = emptyset, so |N^{++}(v)| = 0 >= |N^+(v)| = 0 holds trivially (the conjecture is primarily non-trivial for strongly connected digraphs or tournaments where min out-degree >= 1). (4) Missing settled milestones: fails to mention that the conjecture is proved for tournaments by David Fisher (1996), for orientations of planar graphs with large girth, and for round tournaments. Our companion Python script independently evaluates all 729 oriented graphs of order 4, proving that every graph contains at least one Seymour vertex, and verifies Fisher's DOI.",
+    "proposed_fix": "State the conjecture formally: 'Let D = (V, A) be a finite oriented graph (a digraph with no loops and no 2-cycles). Does there always exist a vertex v in V such that |N^{++}(v)| >= |N^+(v)|?' Distinguish the sink case, formulate Dean's conjecture for tournaments, and cite Paul Seymour (1990) and David C. Fisher (J. Graph Theory 23(1):43–49, 1996, DOI 10.1002/(SICI)1097-0118(199609)23:1<43::AID-JGT4>3.0.CO;2-K)."
+  },
+  "artifact_file": "artifacts/k-sandhu-spec-audit-second-neighborhood/verify_second_neighborhood.py",
+  "references": [
+    "https://doi.org/10.1002/(sici)1097-0118(199609)23:1<43::aid-jgt4>3.0.co;2-k"
+  ]
+}
