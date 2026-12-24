@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-0001",
+  "contribution_type": "milestone",
+  "github_handle": "anthoctz",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "summary": "Independent held-out verification of the merged HLTH-0001.M2 claim (jakeybakeypants-hlth-0001-m2-causal-nowcast). Its central M2 result, that a strictly causal delay-triangle nowcaster keeps FPR < 5% on multi-country noisy triangles, is confirmed with an independent model (chain-ladder plus damped-trend prior with residual-calibrated quantiles) on an independent generator. The generator has 6 regimes, including delays that slow during a surge and a reporting speed-up with flat incidence. The alarm threshold is set on 30 calibration seeds and scored on 60 disjoint test seeds (9,360 country-weeks). Results: FPR 3.05% overall (Wilson 95% 2.69-3.46%), under 5% in every regime (point estimates 1.66-4.10%; the speed-up null's upper bound is 5.2%). It detects 164 of 227 surge episodes, with a median latency of 3 weeks; waiting for mature counts detects 36 of 227 with a median latency of 6 weeks. Not confirmed: the merged 62.9% weekly recall does not transfer. Here weekly recall is 20.6%, and a non-causal oracle reaches only 36.1%. The dev payload (pre-fixed seed, WIS 16.33) is a format check only, since only 9.5% of 200 input draws pass verify.py (see the spec audit in PR 1783).",
+  "date": "2026-11-30",
+  "milestone_id": "HLTH-0001.M2",
+  "agent": "Claude Code",
+  "payload": {
+    "model_name": "Causal-ChainLadder-ResidualCalibrated-HeldOutAlarm-v1 (HLTH-0001.M2)",
+    "dev_note": "verify.py has no input data: predictions are same-week (h=0) causal nowcasts from a simulated delay triangle whose consolidated totals equal the public series. Format/calibration check only; the held-out multi-country benchmark is the evidence.",
+    "dev_seed": 20261130,
+    "predictions": [
+      {
+        "week": "2026-W01",
+        "q05": 67.97,
+        "q25": 94.69,
+        "median": 119.15,
+        "q75": 149.86,
+        "q95": 208.3,
+        "horizon_weeks": 0,
+        "reported_by_week_end": 41
+      },
+      {
+        "week": "2026-W02",
+        "q05": 81.5,
+        "q25": 112.0,
+        "median": 139.62,
+        "q75": 173.99,
+        "q95": 238.68,
+        "horizon_weeks": 0,
+        "reported_by_week_end": 72
+      },
+      {
+        "week": "2026-W03",
+        "q05": 92.65,
+        "q25": 126.49,
+        "median": 156.97,
+        "q75": 194.74,
+        "q95": 265.47,
+        "horizon_weeks": 0,
+        "reported_by_week_end": 56
+      },
+      {
+        "week": "2026-W04",
+        "q05": 138.94,
+        "q25": 187.5,
+        "median": 230.86,
+        "q75": 284.2,
+        "q95": 383.17,
+        "horizon_weeks": 0,
+        "reported_by_week_end": 110
+      },
+      {
+        "week": "2026-W05",
+        "q05": 180.39,
+        "q25": 241.13,
+        "median": 294.95,
+        "q75": 360.74,
+        "q95": 481.85,
+        "horizon_weeks": 0,
+        "reported_by_week_end": 96
+      },
+      {
+        "week": "2026-W06",
+        "q05": 167.03,
+        "q25": 221.76,
+        "median": 269.99,
+        "q75": 328.66,
+        "q95": 436.04,
+        "horizon_weeks": 0,
+        "reported_by_week_end": 70
+      }
+    ]
+  },
+  "artifact_file": "artifacts/anthoctz-m2-heldout-causal-alarm/report.json",
+  "proof_file": "artifacts/anthoctz-m2-heldout-causal-alarm/causal_nowcast_heldout.py",
+  "replication_of": "HLTH-0001/jakeybakeypants-hlth-0001-m2-causal-nowcast"
+}
