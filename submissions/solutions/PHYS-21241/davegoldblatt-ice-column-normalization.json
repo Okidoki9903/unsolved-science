@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21241",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2"
+  ],
+  "date": "2026-11-30",
+  "summary": "Table 1 gives CO2 as 10-25 relative to H2O = 100. As a share of all species listed in that table, the formal envelope is about 3.7% to 19.0%, compared with 9.1% to 20% for a water-plus-CO2 mixture.",
+  "artifact_file": "artifacts/davegoldblatt-ice-column-normalization/evidence.md",
+  "references": [
+    "https://doi.org/10.1007/s11214-025-01228-9",
+    "https://link.springer.com/content/pdf/10.1007/s11214-025-01228-9.pdf"
+  ],
+  "spec_issue": {
+    "loophole": "An ice abundance relative to 100 water molecules is not a percentage of all counted ice molecules.",
+    "proposed_fix": "State the reference species and inventory, convert to a molecule-count fraction, and avoid treating marginal abundance extrema as simultaneous observations."
+  }
+}
