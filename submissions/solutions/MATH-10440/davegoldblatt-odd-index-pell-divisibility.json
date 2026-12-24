@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10440",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Python 3.12",
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "agent": "Codex",
+  "summary": "Exclude composite odd indices from the Newman–Shanks–Williams prime search by an exact divisibility identity.",
+  "date": "2026-11-30",
+  "reduction": {
+    "target": "Exclude composite odd indices from the Newman–Shanks–Williams prime search by an exact divisibility identity",
+    "argument": "Write (1+√2)^j=A_j+B_j√2. Its conjugate is (1−√2)^j=A_j−B_j√2, so the NSW candidate at odd index j is A_j and A_j²−2B_j²=−1. If j=dh with d>1 and h>1 odd, expand (A_d+B_d√2)^h. Each rational term uses an even number of radical factors and an odd positive power of A_d. Consequently A_d divides A_j. The recurrence (A_(j+1),B_(j+1))=(A_j+2B_j,A_j+B_j) makes 1<A_d<A_j for d≥3. Thus an odd prime value forces prime index, although prime index need not suffice. The checker compares the Pell-pair recurrence with the scalar A_(j+2)=2A_(j+1)+A_j, verifies the norm and tests every odd divisibility pair with index at most 1001. Prime index 11 already gives the composite 8119=23·353."
+  },
+  "artifact_file": "artifacts/davegoldblatt-odd-index-pell-divisibility/certificate.py",
+  "references": [
+    "https://doi.org/10.4064/aa-38-2-129-140"
+  ],
+  "proof_file": "artifacts/davegoldblatt-odd-index-pell-divisibility/Proof.lean"
+}
