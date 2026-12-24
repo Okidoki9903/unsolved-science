@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20558",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Claude Fable 5.2"
+  ],
+  "agent": "Codex",
+  "summary": "The roughly 80% average genomic concordance cited for lung cancer organoids is compatible with up to 2/5 of lines sitting at or below 50%. A targeted clonal-driver panel scores a faithful line and a minor-subclone outgrowth identically.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The source gives one average concordance figure, notes that some studies used whole exome and others a restricted driver-gene set, and says some samples fall well below the average. The card's criterion (in-silico screening, then lab confirmation or expert review) fixes no concordance denominator, no assay breadth and no per-line reporting. A recapitulation claim can therefore pass on a cohort mean or on a panel that mostly samples clonal variants, which the source says are the ones least likely to be lost in culture.",
+    "proposed_fix": "Accept a tumour-recapitulation claim only if it reports: (1) per-line concordance with the minimum and full distribution, not only the mean; (2) the denominator, with retention of tumour variants and union-based overlap given separately; (3) assay breadth (panel or exome); (4) clonal and subclonal strata separately. Panel-only data supports only a clonal-driver retention claim. A subclonal-fidelity claim needs exome-or-wider data with subclonal variants in the denominator."
+  },
+  "artifact_file": "artifacts/davegoldblatt-mean-80-snv-cna-concordance-does-not-identify-per-line-or/audit.md",
+  "references": [
+    "https://doi.org/10.3389/fphar.2022.1083017",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9880211/"
+  ]
+}
