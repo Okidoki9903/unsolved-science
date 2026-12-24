@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "smazhara",
+  "models_or_engines": [
+    "C++ exhaustive enumeration (g++ -O2, OpenMP)",
+    "Python 3 (Burnside recount)",
+    "verifiers/phys-0001-qldpc (controls)"
+  ],
+  "agent": "claude-code",
+  "approach": "CSS codes with check weight <= 6 whose X and Z stabiliser spaces are both invariant under a free action of Z13 on 5 qubit orbits (n = 65) or of Z11 on 6 orbits (n = 66). No two-block (bicycle / group-algebra) structure is assumed: any number of check orbits per sector, H_Z unrelated to H_X. Target: k >= 12, d >= 7, to beat [[72,12,6]]. For N = 13, 11, F2[Z_N] = F2 x GF(2^(N-1)), so k = (N-1)(M - rX - rZ) + (M - tX - tZ), with rX, rZ the ranks of the sectors over GF(2^(N-1)) and tX, tZ their block-parity ranks. If d >= 7, each sector equals the span of the weight-<=6 words orthogonal to the other, so a code is fixed by one (rX = 1) or two (rX = 2) weight-<=6 words plus a parity space. All such words and ordered word pairs were enumerated modulo per-block shifts, multipliers and block permutations, and the closure condition was tested exactly for every parity space.",
+  "reason": "Z13 x 5 (n = 65), exhaustive: no code with d >= 7 for any rank pattern with rX + rZ <= 4, i.e. for any k >= 6 (here k <= 5 or k >= 12). rX = 0 leaves weight-1 logicals. rX = 1 (rZ = 1 by X/Z exchange): 188 word classes; the forced Z sector has the required rank rZ in 0, 0 and 19 (word, parity space) cases for rZ = 1, 2, 3, and none of the 19 closes. An older program with a smaller symmetry group agrees: of 8,273 classes, the block-even weight-<=6 words orthogonal to the word span rank 4 for 8,215 (so rX + rZ >= 5) and rank 3 for 58, where the forced Z side then forces X rank 2 > 1. rX = rZ = 2: 12,052,893 classes of ordered word pairs; 9,379 dependent; 7,918,458 share >= 2 empty blocks (a short lemma shows these force rX + rZ >= 5); 372,814 have block-even orthogonal words of rank >= 3; 954,297 have rank < 2 for the largest parity space; 50,760 have no parity space with Z rank exactly 2; 2,747,185 reach Z rank 2 but the X sector does not close; 0 survive. Z11 x 6 (n = 66), partial: rX = 1, rZ = 1..4: 119 word classes, the Z sector never has rank rZ (374 / 1,122 / 3,740 / 31,369 cases tested). rX = rZ = 2: 3,820,939 pair classes (2,630 dependent; 3,447,007 with >= 2 common empty blocks; 314,559 rank >= 3; 47 no parity space; 56,696 X closure fails), 0 survive. So no such code has k >= 17, and 10 <= k <= 16 needs ranks (2,3) or (3,2). That pattern is NOT excluded: the run timed out after 4 of 119 word classes. Checks: the full Z13 run was repeated with both engine versions (identical per-class counters; the versions share code, so this is not an independent implementation). A separate Burnside / closed-form script reproduces the class counts 188, 119, 12,052,893, 3,820,939 and the orbit-size sums. The fast path agrees with a slow path on explicit stabiliser rows in 9,239 + 5,113 + 15,883 + 13,449 random (pair, parity space) cases, including 415 positive verdicts at n = 52. The same engine with 4 orbits (n = 52) outputs closed codes that the repo verifier confirms as exact [[52,3,7]] and [[52,2,7]] with weight 6. Limits: both sectors must be invariant under the same free Z_N. Nothing is excluded for other groups, non-free actions, one-sided symmetry, weight > 6, or n = 65 / 66 codes without this symmetry. The closure tests have a single implementation. This is a finite computer exclusion with three short hand-proved lemmas, not a formal proof.",
+  "category": "failed_attempt",
+  "summary": "No weight-<=6 CSS code with d >= 7 and k >= 12 has both sectors invariant under a free Z13 on 5 qubit orbits (n = 65): exhaustive over all rank patterns (188 word classes, 12,052,893 pair classes, 0 survivors). For a free Z11 on 6 orbits (n = 66) the rank patterns (1,1..4) and (2,2) are excluded; (2,3)/(3,2) is not.",
+  "date": "2026-12-24",
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/tree/main/submissions/solutions/PHYS-0001",
+    "https://doi.org/10.1038/s41586-024-07107-7"
+  ]
+}
