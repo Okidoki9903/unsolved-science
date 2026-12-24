@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20702",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Opus 5.5 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "For all m,k: is there a graph with chromatic number ≥ k and a proper edge-colouring where every colour appears on each cycle 0 or more than m times?",
+  "spec_issue": {
+    "loophole": "The catalog gives no problem from the GROW 2024 book. The page 13 problem strengthens the counterexample to Babai's 1978 no-lonely-colour conjecture: the condition 'no colour exactly once' on cycles becomes 'no colour between one and m times'.",
+    "proposed_fix": "Given positive integers m and k, decide whether there is a finite graph G with χ(G) ≥ k and a proper edge-colouring of G such that, on every cycle of G, each colour appears either zero times or more than m times (page 13 problem). Success means a construction for every pair (m,k), or a proof that χ is bounded in terms of m for some fixed m. Any forest meets the cycle condition vacuously but has chromatic number at most 2, so it is rejected for k ≥ 3. A solution for m = 1 alone only reproduces the cited Davies–Hatzel–Yepremyan counterexample and does not answer the problem for general m."
+  },
+  "artifact_file": "artifacts/davegoldblatt-sociable-colours-cycle-chromatic/source_check.py",
+  "references": [
+    "https://doi.org/10.26127/btuopen-7129",
+    "https://opus4.kobv.de/opus4-btu/files/7129/Open_problems_grow2024.pdf"
+  ]
+}
