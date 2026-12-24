@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20819",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "Under the unit-volatility Brownian model, smooth fit gives f0=1 at α=1/2, δ=1, λ=3/10. At α=1/2 and δ=1, the condition f0>1/(2δ) holds exactly when 5/26<λ<1/2. The example gives an exact stopping boundary and continuation value for the no-fuel problem.",
+  "reduction": {
+    "target": "Closed-form no-fuel stopping boundary f0 and an exact rational test case",
+    "argument": "For unit-volatility Brownian motion on the nonnegative side, the no-fuel continuation equation is ½V″−αV+λx²=0. Set γ=√(2α) and k=δ−λ/α>0. The continuation solution with no growing exponential is V(x)=(λ/α)x²+λ/α²+Ae^(−γx). Value matching and smooth fit at f give Ae^(−γf)=−2kf/γ and kf²+(2k/γ)f−λ/α²=0. The unique positive root is f0=(√((αδ+λ)/(αδ−λ))−1)/γ. Since the quadratic is strictly increasing for f>0, f0>1/(2δ) exactly when k(1/(4δ²)+1/(γδ))<λ/α². At α=1/2 and δ=1, this reduces to λ>5/26 within 0<λ<1/2. With λ=3/10, k=2/5 and f0=1. The continuation value is (3/5)x²+6/5−(4/5)e^(1−x). At x=1 it matches the stopping cost 1 and its derivative 2. A no-fuel solver for this case should place the boundary at x=1 and return 18/5−4/(5e) at x=2."
+  },
+  "artifact_file": "artifacts/davegoldblatt-closed-form-f0-benchmark-finite-fuel-stopping/README.md",
+  "references": [
+    "https://doi.org/10.48550/arxiv.1509.08224",
+    "https://arxiv.org/pdf/1509.08224"
+  ],
+  "payload": {
+    "scope": "The derivation assumes unit-volatility Brownian motion and applies to the positive-side no-fuel boundary. The calculation verifies the stated inequality for f0. Classification under the paper’s finite-fuel parameter cutoff and any limits of the moving boundaries require additional source text."
+  }
+}

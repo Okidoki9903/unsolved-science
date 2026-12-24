@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20497",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "Four of the six mapped cases have a national stage, and three consider prior teaching performance. Colombia, Ecuador and Peru satisfy both criteria. Chile has a national stage and is classified as years-only for teaching experience. Argentina and Rio de Janeiro are local and years-only.",
+  "reduction": {
+    "target": "Three of six principal-selection cases combine a national stage with a teaching-performance criterion",
+    "argument": "Count national and mixed cases as having a national stage. Of the four cases with a national stage, three consider teaching performance and one uses years of experience. Both local cases use years of experience. The national-stage count is 4/6 = 2/3, the teaching-performance count is 3/6 = 1/2, and the joint count is 3/6 = 1/2. The local systems supply no within-scope comparison of teaching performance versus years of experience because their teaching-performance cell is empty."
+  },
+  "artifact_file": "artifacts/davegoldblatt-principal-selection-two-recommendations-crosstab/README.md",
+  "references": [
+    "https://openalex.org/W3112090623",
+    "https://www.iier.org.au/iier30/aravena.pdf"
+  ],
+  "payload": {
+    "scope": "The counts describe the six mapped cases. The criteria coding concerns how each case evaluates prior teaching experience. The cross-tabulation measures how the practices coincide across cases."
+  }
+}

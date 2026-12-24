@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20463",
+  "contribution_type": "reduction",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "Python 3 exact arithmetic and source matching"
+  ],
+  "date": "2026-11-30",
+  "summary": "Among decided cases, System A averages 2 months and System B averages 6. Across both application cohorts through the same 24-month follow-up, A averages 6.4 months spent awaiting a decision and B averages 6. The faster system changes when pending cases enter the comparison.",
+  "reduction": {
+    "target": "Measuring asylum timeliness on decided cases only can reverse which system looks faster",
+    "argument": "Construct two systems with 100 applications each and observe every application through 24 months after filing or until decision, whichever comes first. A decides 80 applications at month 2 and has 20 still pending at month 24. B decides all 100 at month 6. The decided-case means are 2 months for A and 6 for B, so a rule that ranks systems by the lower decided-case mean selects A. For the same application cohorts, average the time spent awaiting a decision through month 24, counting each pending application’s observed 24 months. A averages (80 × 2 + 20 × 24)/100 = 6.4 months, and B averages (100 × 6)/100 = 6 months. The lower restricted mean selects B. It is exact through the common follow-up horizon and requires no assumptions about when A’s pending cases will be decided."
+  },
+  "artifact_file": "artifacts/davegoldblatt-decided-case-denominator-reverses-asylum-timeliness-ranking/README.md",
+  "references": [
+    "https://doi.org/10.1108/ijopm-11-2024-1019",
+    "https://dau.url.edu/bitstream/20.500.14342/6134/1/Impact%20pathways%20-%20On%20the%20grand%20challenge%20of%20forced%20displacement%20and%20how%20to%20address%20European%20refugee%20crises.pdf"
+  ],
+  "payload": {
+    "scope": "The systems and application counts are constructed. The 24-month horizon is the common observation window in the example. The calculation does not estimate national performance."
+  }
+}
