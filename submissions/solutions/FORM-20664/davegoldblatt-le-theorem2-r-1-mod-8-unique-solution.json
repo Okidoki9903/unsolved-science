@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20664",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Le's Theorem 2: for r ≡ 1 (mod 8), m ≡ 2 (mod 4), m > 41r^(3/2) and c = m²+1 prime, a^x + b^y = c^z has only the solution (2,2,r).",
+  "spec_issue": {
+    "loophole": "The catalog title writes the equation as a^x+b^x=c^z and calls it open. The paper studies a^x+b^y=c^z for a=|V(r)|, b=|U(r)|, c=m²+1 with V(r)+U(r)√−1=(m+√−1)^r, and proves uniqueness of (2,2,r) under explicit hypotheses in Theorems 1–2 (PDF page 2).",
+    "proposed_fix": "Recast as a reproduction of Theorem 2 (PDF page 2). Let r > 1 be odd with r ≡ 1 (mod 8), m ≡ 2 (mod 4), m > 41r^(3/2), and c = m²+1 prime, with a = |V(r)|, b = |U(r)| where V(r)+U(r)√−1 = (m+√−1)^r. Prove that a^x + b^y = c^z in positive integers has only (x,y,z) = (2,2,r). Success means excluding every other triple, including those with y odd. The excerpts do not state which cases remain open, so no residual open problem is asserted here. Uniqueness among solutions with x and y both even (Lemma 7) is not enough: Lemma 4 forces only 2 | x, so odd y needs a separate argument. For r = 9 the bound is m > 41·27 = 1107, so m = 10 (c = 101, prime) falls outside Theorem 2."
+  },
+  "artifact_file": "artifacts/davegoldblatt-le-theorem2-r-1-mod-8-unique-solution/source_check.py",
+  "references": [
+    "https://doi.org/10.5486/pmd.2006.3006"
+  ]
+}

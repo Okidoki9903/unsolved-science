@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20755",
+  "contribution_type": "spec_audit",
+  "github_handle": "davegoldblatt",
+  "models_or_engines": [
+    "GPT-6.2 Astra",
+    "Claude Fable 5.2 (high)",
+    "Python 3.12 / Poppler pdftotext"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Problem 1.1 (Kadets): does the James space J have the 2-Daugavet property in some equivalent norm?",
+  "spec_issue": {
+    "loophole": "The catalog statement names no problem, while the paper is a problem-session list of many unrelated questions. Problem 1.1 on PDF page 1 is one concrete, fully defined item.",
+    "proposed_fix": "Decide whether the James space J admits an equivalent norm in which every finite rank operator T: J→J satisfies ‖Id+T‖² ≥ 1+‖T‖² (Problem 1.1, PDF page 1). Success is either an explicit equivalent norm with a proof of the inequality for all finite rank T, or a proof that no equivalent norm works. The source says the only way to a negative answer is to find a new isomorphic consequence; the excerpt breaks off before finishing the phrase, and context indicates a consequence of the 2-Daugavet property. Aiming for the stronger identity ‖Id+T‖ = 1+‖T‖ in a renorming of J is ruled out: the source notes that the Daugavet property forces an isomorphic copy of ℓ1, so J has it in no equivalent norm. A positive answer would therefore make J a space with the 2-Daugavet property that has the Daugavet property under no equivalent norm, whereas every known 2-Daugavet example has the Daugavet property in its original norm or after a renorming."
+  },
+  "artifact_file": "artifacts/davegoldblatt-james-space-2-daugavet-renorming/source_check.py",
+  "references": [
+    "https://doi.org/10.30970/ms.38.2.203-211"
+  ]
+}
