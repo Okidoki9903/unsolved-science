@@ -269,5 +269,19 @@ def main() -> int:
     return 1 if FAILED else 0
 
 
+def run_with_extra_output_cleanup() -> int:
+    # The catalog builder writes these feeds outside the test's tracked snapshots.
+    paths = [DATA / "benchmark.json", DATA / "wetlab_export.json"]
+    backups = {path: path.read_bytes() if path.exists() else None for path in paths}
+    try:
+        return main()
+    finally:
+        for path, data in backups.items():
+            if data is None:
+                path.unlink(missing_ok=True)
+            else:
+                path.write_bytes(data)
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run_with_extra_output_cleanup())
