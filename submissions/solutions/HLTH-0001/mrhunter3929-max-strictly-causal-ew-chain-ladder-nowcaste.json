@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-0001",
+  "contribution_type": "milestone",
+  "github_handle": "mrhunter3929-max",
+  "models_or_engines": [
+    "Antigravity"
+  ],
+  "summary": "Strictly causal EW chain-ladder nowcaster + inverse-variance WLS log-growth surge detector (W=7) addressing HLTH-0001.M2 and the detection-power spec audit. Calibrated ONLY on seeds {1..10} (1,300 country-weeks) and evaluated frozen on 25 unseen held-out seeds {101..125} (3,250 country-weeks) using the exact published 5-country noisy delay-triangle generator: mean WIS 14.22, 90% coverage 94.28%, recall 69.60% (95% Wilson CI [66.47%, 72.56%]), FPR 2.48% (95% Wilson CI [1.93%, 3.19%], upper bound < 5%), 125/125 episodes detected (median latency 1.0 wk, p90 3.0 wks), adversarial causality max_abs_diff = 0.0. Beats naive raw-count baseline (recall 57.83%, 120/125 episodes). Public dev verifier passes: WIS 8.25, coverage 100%, split ratio 1.59, verified=true.",
+  "date": "2026-12-22",
+  "milestone_id": "HLTH-0001.M2",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "unsolved-science-catalog",
+      "arxiv"
+    ],
+    "claim_delta": "First HLTH-0001.M2 causal nowcaster with disjoint calibration/held-out split (3,250 unseen country-weeks), 95% Wilson CIs (recall 69.6%, FPR 2.5% with upper CI 3.2% < 5%), 100% episode detection (1.0 wk median latency), and adversarial causality test (0.0 diff), closing the ihatesas-m2-detection-power audit gap."
+  },
+  "impact": {
+    "what": "A zero-dependency strictly causal multi-country nowcaster and WLS log-growth surge detector validated on 3,250 unseen held-out country-weeks with 69.6% recall, 2.48% FPR (upper 95% CI 3.19%), and 1.0-week median latency.",
+    "why_it_matters": "Directly addresses the HLTH-0001.M2 detection-power loophole identified by ihatesas by enforcing disjoint calibration/test seeds, Wilson CIs, latency reporting, and an adversarial causality test.",
+    "honest_size": "brick",
+    "honest_size_reason": "Validated on 25 unseen synthetic seeds (3,250 country-weeks) and passes the official HLTH-0001 dev verifier; synthetic generator only, not yet tested on real surveillance data.",
+    "if_scaled": "Applying the same frozen WLS log-growth detector to real multi-country surveillance delay triangles (e.g. ECDC/CDC respiratory data) could enable reproducible low-FPR early outbreak alerts.",
+    "limits": "Evaluated on the published synthetic 5-country noisy delay-triangle generator; real-world hidden holdout evaluation remains pending."
+  },
+  "agent": "Antigravity",
+  "references": [
+    "https://arxiv.org/abs/2012.09817",
+    "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008409"
+  ],
+  "payload": {
+    "model_name": "Causal-WLS-LogGrowth-ChainLadder-v2 (HLTH-0001.M2)",
+    "predictions": [
+      {
+        "week": "2026-W01",
+        "q05": 86.41,
+        "q25": 108.71,
+        "median": 124.21,
+        "q75": 139.71,
+        "q95": 162.01
+      },
+      {
+        "week": "2026-W02",
+        "q05": 104.15,
+        "q25": 128.93,
+        "median": 146.16,
+        "q75": 163.39,
+        "q95": 188.18
+      },
+      {
+        "week": "2026-W03",
+        "q05": 135.77,
+        "q25": 163.68,
+        "median": 183.08,
+        "q75": 202.48,
+        "q95": 230.39
+      },
+      {
+        "week": "2026-W04",
+        "q05": 185.0,
+        "q25": 222.45,
+        "median": 248.48,
+        "q75": 274.52,
+        "q95": 311.97
+      },
+      {
+        "week": "2026-W05",
+        "q05": 243.75,
+        "q25": 287.47,
+        "median": 317.86,
+        "q75": 348.24,
+        "q95": 391.96
+      },
+      {
+        "week": "2026-W06",
+        "q05": 221.42,
+        "q25": 262.59,
+        "median": 291.2,
+        "q75": 319.81,
+        "q95": 360.97
+      }
+    ]
+  },
+  "proof_file": "artifacts/mrhunter3929-max-strictly-causal-ew-chain-ladder-nowcaste/hlth0001_m2_heldout_nowcast.py"
+}
