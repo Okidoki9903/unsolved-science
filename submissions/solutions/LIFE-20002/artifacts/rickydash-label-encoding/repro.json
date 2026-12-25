@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20002",
+  "title": "Label-storage invariance in accuracy and F1 scoring",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py /tmp/encoding-run",
+    "expected_runtime_minutes": 4
+  },
+  "environment": {
+    "python": "3.12.16",
+    "requirements": "requirements.txt",
+    "hardware": "Linux x86_64 CPU, Java and native Viash 0.9.7"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "No model fitting or stochastic comparison. PYTHONHASHSEED=0. All component outcomes, raw scores, ordered labels and confusion counts were compared across fresh runs. Timing may differ.",
+  "datasets": [
+    {
+      "name": "Official KNN immune-atlas fixture solution.h5ad",
+      "url": "https://openproblems-data.s3.amazonaws.com/resources_test/task_label_projection/cxg_immune_cell_atlas/solution.h5ad",
+      "sha256": "845a7d3e7511689e432fe328f5abeee2f3550517fe0650209f1450186e39ae43",
+      "license": "CC BY 4.0 (underlying CELLxGENE data)"
+    },
+    {
+      "name": "Official KNN immune-atlas fixture prediction.h5ad",
+      "url": "https://openproblems-data.s3.amazonaws.com/resources_test/task_label_projection/cxg_immune_cell_atlas/prediction.h5ad",
+      "sha256": "755102926edfce408db714750ba79e133fa4a4c448a22b9956ac3c1b18adf88d",
+      "license": "CC BY 4.0 (underlying CELLxGENE data)"
+    },
+    {
+      "name": "Official KNN immune-atlas fixture score.h5ad",
+      "url": "https://openproblems-data.s3.amazonaws.com/resources_test/task_label_projection/cxg_immune_cell_atlas/score.h5ad",
+      "sha256": "3262c247c49a98bed311f5d8655cba16e7ac4f87e8be66d264e50f73e4f89b91",
+      "license": "CC BY 4.0 (underlying CELLxGENE data)"
+    }
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "af1d92f8d02f9e47a19453c43211eeab782938d8d5fa714deabd07e0591d9908"
+    },
+    {
+      "path": "LICENSE-OpenProblems.txt",
+      "sha256": "5b6c37405c699f2ee89d46b09dbc1079edb0ff7c1a1a7188c57645cd47eba539"
+    },
+    {
+      "path": "PROTOCOL.md",
+      "sha256": "68bf195dd1535c5e1f5ac0d16bc3168ac5ffd963a7ae439788ce6c0d70a75731"
+    },
+    {
+      "path": "README.md",
+      "sha256": "808eedb4a0b11bbf7f17caebaf276f6fde5db08bd0c62cdaaa13c670b52aabe4"
+    },
+    {
+      "path": "commands.json",
+      "sha256": "2c7dca99e59c80023b110c6e1f765eb9c7aad536ae3247a0fbd42d9300adf463"
+    },
+    {
+      "path": "independent-review.md",
+      "sha256": "3d836fcf092e0bb3842e4e73af6bcb34909201fc44707dd0dead17df4eda854c"
+    },
+    {
+      "path": "raw-evidence.tar.gz",
+      "sha256": "5728b36ada73948ff2ce5bb669208708629c3e596bc85f46a8656328b159d2bc"
+    },
+    {
+      "path": "reference.json",
+      "sha256": "2a5a1456491696a84d94f2d6bf1facab2419329a75b347adac35ed472003cd4e"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "12c81bd4ef525d34cad23857674d21bd29ad80b9bd10fbfce9d5117fd53be1a6"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "00a09917dd3fcdfc390b248757f131c3630d5bdb35b6e0cde14c22f8e8122589"
+    },
+    {
+      "path": "results.json",
+      "sha256": "e06fea0d63004bce3f097eb1d75fd56d85b024fba6ce9007c9dcd7e1493e0a2a"
+    },
+    {
+      "path": "upstream.patch",
+      "sha256": "62ec6170608086b977d5b54224581c03a27350e3b3defc166c87b145d2d93d74"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "accuracy",
+      "value": 0.49693251533742333,
+      "tolerance": 1e-12,
+      "output_file": "reference.json"
+    },
+    {
+      "metric": "f1_macro",
+      "value": 0.2699924218442737,
+      "tolerance": 1e-12,
+      "output_file": "reference.json"
+    },
+    {
+      "metric": "f1_micro",
+      "value": 0.49693251533742333,
+      "tolerance": 1e-12,
+      "output_file": "reference.json"
+    },
+    {
+      "metric": "f1_weighted",
+      "value": 0.4857982848780395,
+      "tolerance": 1e-12,
+      "output_file": "reference.json"
+    }
+  ]
+}
