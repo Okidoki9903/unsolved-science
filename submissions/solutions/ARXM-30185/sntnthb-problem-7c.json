@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30185",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Affirmatively resolves Open Problem (7.C) of Arzhantseva, de la Harpe, and Kahrobaei (arXiv:math/0512242v2, Geometriae Dedicata 124 (2007), 5-26): constructs a countable residually soluble non-free subgroup Gamma <= PS(F_2) and homomorphism psi : F_2 -> Gamma inducing isomorphisms F_2 / D^j(F_2) -> Gamma / D^j(Gamma) for all j >= 1 and PS(F_2) -> PS(Gamma). Built via a tower of right-ordered soluble Magnus-type groups G_{m+1} = (Z[G_m]^2) rtimes G_m, Fox fundamental identity, zero-divisor-free group rings Z[G_m], and augmentation-1 diagonalization. Formalized in 3,207 lines of standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms). Disjoint from PR #2344 (Problem 6.G).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:math/0512242v2 (Arzhantseva-de la Harpe-Kahrobaei)",
+      "OpenAlex 15 citing works through Dec 2026",
+      "unsolved-science PR #2344 (disjoint: Problem 6.G)"
+    ],
+    "claim_delta": "Provides the first affirmative resolution of Open Problem (7.C) — the true prosoluble analogue of Grothendieck's problem for finitely generated free groups — with a complete standalone Lean 4 proof (Prosoluble7C.problem_7C_resolution)."
+  },
+  "impact": {
+    "what": "Constructs an explicit residually soluble non-free group Gamma <= PS(F_2) with F_2 / D^j(F_2) isomorphic to Gamma / D^j(Gamma) for all j >= 1 and PS(F_2) isomorphic to PS(Gamma), verified in standalone Lean 4.",
+    "why_it_matters": "Answers Open Problem (7.C) of Arzhantseva-de la Harpe-Kahrobaei on whether finitely generated free groups are determined among residually soluble groups by their derived quotients and true prosoluble completion.",
+    "honest_size": "brick",
+    "honest_size_reason": "Answers Open Problem (7.C) for F_2 in standalone Lean 4; constructed Gamma is countable and not finitely generated (finitely generated / finitely presented variant remains open).",
+    "if_scaled": "The right-ordered Magnus tower and augmentation-1 diagonalization method could potentially extend to other residually soluble completions or higher-rank free groups.",
+    "limits": "Constructs a countable, non-finitely-generated residually soluble non-free group Gamma <= PS(F_2), matching the exact statement of Open Problem (7.C); whether a finitely generated non-free example exists remains open."
+  },
+  "proof_file": "artifacts/sntnthb-problem-7c/ProsolubleCompletion7C.lean",
+  "artifact_file": "artifacts/sntnthb-problem-7c/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/math/0512242",
+    "https://github.com/sntntHb/prosoluble-completion-7c-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "Prosoluble7C.problem_7C_resolution"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/prosoluble-completion-7c-lean4"
+  }
+}
