@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21195",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Source: Matejicka, Note to an Open Problem (2013). Condition (1): int_t^1 f^g >= int_t^1 x^g for all t in [0,1]; inequality (2): int_0^1 f^(a+b) >= int_0^1 x^a f^b. Lean proves: (i) for every g>0 and a,b>=0, (1) forces (2) for all continuous f>=0 iff a=0 or a+b>=g, with explicit counterexamples c*x^s for every s>1 with a+s*b<g; the source's negative answer to Huang's question covers only small b, and Hu (2008) states the case g=1, a,b>0. (ii) For the Section 3 question: (2) holds for all a,b>=0 with a+b<g iff int_0^1 f^s >= 1/(s+1) for all 0<s<g (the sufficiency half is in Zabandan 2008). (iii) In the whole failing region there are counterexamples that are C^1, strictly increasing, convex, zero at 0, with equality in (1) at t=0, and uniformly close to x. (iv) int_t^1 log f >= int_t^1 log x for all t suffices for all a,b>=0. Filed as a reduction: the yes/no question was answered in print and Section 3 is open-ended.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/unbowedgod-exact-region/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-exact-region/ExactRegion.lean",
+  "reduction": {
+    "target": "FORM-21195: Section 3 open problem and Huang's Open Problem 1.1 (exact exponent region, all gamma > 0)",
+    "argument": "Young's inequality reduces (2) on each segment a+b=s to the single inequality int f^s >= 1/(s+1), which is its b=0 member, so the two-parameter family in the Section 3 question is equivalent to one moment inequality per s in (0,g). For s>=g that inequality follows from (1) (Huang). For a>0 and a+b<g the functions c*x^s with c^g=(g*s+1)/(g+1), s>1, a+s*b<g satisfy (1) and violate (2) by Bernoulli's inequality, so (1) alone suffices exactly when a=0 or a+b>=g. Prior art: Huang 2012 (a+b>=g), Matejicka 2013 (counterexample for small b), Hu 2008 (g=1, a,b>0, abstract excerpt only), Zabandan 2008 (sufficiency of the moment inequality)."
+  },
+  "references": [
+    "https://openalex.org/W2963448978",
+    "https://web.archive.org/web/20180421093106/http://www.e-hilaris.com/MA/2013/MA3_3_7.pdf",
+    "https://web.archive.org/web/20180421092200/http://www.e-hilaris.com/MA/2012/MA2_4_5.pdf",
+    "https://sxjk.magtechjournal.com/CN/Y2008/V23/I4/554",
+    "https://web.archive.org/web/20090922161416/http://jipam.vu.edu.au/images/275_07_JIPAM/275_07.pdf",
+    "https://emis.de/ft/14448",
+    "https://files.ele-math.com/articles/jmi-03-20.pdf"
+  ]
+}
