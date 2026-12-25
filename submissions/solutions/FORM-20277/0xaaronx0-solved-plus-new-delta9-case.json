@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20277",
+  "contribution_type": "spec_audit",
+  "github_handle": "0xAaronx0",
+  "models_or_engines": [
+    "unknown"
+  ],
+  "summary": "The posed question (a 3-gamma_t-critical graph of order Delta+3 with Delta odd) was answered in 2008-2011. The follow-up problem of Sohn et al. (2010) left six cases open; all six are now settled here by hand proofs or explicit graphs. (k=5, Delta=9) exists, by an explicit 14-vertex graph G14 (new), and (7,11) follows. (5,7) and (7,9) exist, by explicit graphs. (5,5) and (7,7) have no graph, by short hand proofs: the (7,7) proof is new in this update and also covers k=3, 5. So for k in {5,7} and delta >= 2, such a graph exists iff Delta >= k-1 and Delta != k. Preprint (TeX + PDF) in artifacts/.../preprint/; (7,7) proof and checker in artifacts/.../case77/.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "artifact_file": "artifacts/0xaaronx0-delta9-k5-critical-graph/graphs.json",
+  "spec_issue": {
+    "loophole": "The entry lists the Mojdeh-Rad question (Expo. Math. 25 (2007) 175-179: does a 3-gamma_t-critical graph of order Delta(G)+3 exist with Delta(G) odd?) as open, but it was answered: Chen-Sohn (Ars Combin. 88, 2008) and Wang-Xu-Yang-Wang (arXiv:1103.2415) show such a graph exists iff Delta is not 3, 5 or 7. The natural generalisation (k-gamma_t-critical graphs of order Delta+k with minimum degree >= 2) was reduced by Sohn, Kim, Kwon and Lee (DAM 158 (2010), arXiv:1001.0797) to six open cases, Delta = 5, 7, 9 for k = 5 and Delta = 7, 9, 11 for k = 7; according to its abstract, Y. Wang and C. Wang (Graphs Combin. 32 (2016) 377-402) treat Delta = 5, 7 for k = 5 and Delta = 7, 9 for k = 7. New in this submission: an explicit connected 5-gamma_t-critical graph G14 of order 14 = Delta+5 with Delta = 9 and minimum degree 2 (edge list in graphs.json; exhaustive check and a hand proof of gamma_t = 5 in solution.md), and by Sohn et al.'s Lemma 4 (amalgamation with C5) a 7-gamma_t-critical graph of order 18 = Delta+7 with Delta = 11. The minimum-degree hypothesis is essential: without it both cases are trivial (add K2 components). Also included are hand proofs that no such graph exists for (k, Delta) = (5, 5) (preprint Theorem 5.3) and (7, 7) (case77/solution77.md, Theorem 1; this one argument covers k = 3, 5, 7). With these, all six cases are settled: for k in {5, 7}, a graph exists iff Delta >= k-1 and Delta != k. Caveat: the full text of Wang-Wang could not be read; only its abstract was available.",
+    "proposed_fix": "Mark the Mojdeh-Rad question resolved (Chen-Sohn 2008; Wang-Xu-Yang-Wang 2011). If the catalog keeps a follow-up item, state it precisely as the existence of connected k-gamma_t-critical graphs of order Delta(G)+k with delta(G) >= 2 (Sohn et al. 2010), record (k=5, Delta=9) and (k=7, Delta=11) as settled by the attached graphs (reproduce with verify.py, Python standard library only), and cite Wang-Wang 2016 for the other four cases after checking its full text."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.exmath.2006.09.003",
+    "https://arxiv.org/abs/1001.0797",
+    "https://arxiv.org/abs/1103.2415"
+  ]
+}

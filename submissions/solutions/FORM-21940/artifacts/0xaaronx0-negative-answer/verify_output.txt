@@ -1,0 +1,395 @@
+==============================================================================
+FORM-21940: diagonal M, coordinate-gcd condition does NOT imply JTCS
+==============================================================================
+
+[control] M = 2I_2, A = {(0,0),(1,0),(0,1),(1,1)}  (H = unit square, lambda = 1)
+  contact graph on Z^2: |Gamma_max\{0}| = 8, growth ~ 2.0000, certificate K = 2
+
+------------------------------------------------------------------------------
+PART I: examples satisfying the paper's hypotheses
+        (M = diag(m_1..m_k), |m_j| > 1 pairwise distinct = k distinct eigenvalues
+        of distinct modulus)
+------------------------------------------------------------------------------
+
+[I.0] MAIN  M=diag(2,5), A={(b,b): 0<=b<=9}, L={x==y mod 3}
+  A = [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9)]
+  finite facts for MAIN  M=diag(2,5), A={(b,b): 0<=b<=9}, L={x==y mod 3}:
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 3
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 3 translates H+g, lambda(H) >= 3, NOT a JTCS.
+  hand-proof data for Theorem 3.9 (lambda(H) = 3 exactly):
+    [ok] H lies in the parallelogram 0<=y<=9/4, 0<=2x-5y<=27/4
+    [ok] C0 = {0, +-(1,1), +-(3,0), +-(4,1), +-(2,2), +-(5,2), +-(8,2)} (13 points)
+    [ok] A - A = {(s,s)} with multiplicity 10-|s|
+    [ok] pruning removes exactly +-(2,2); S* (11 points) is stable
+    [ok] successor table with multiplicities as in Theorem 3.9
+    [ok] M g + d' - d != 0 for g != 0
+    [ok] det(10 I - C') on S*\{0} = 1013760000 (nonzero => f = 0 on Lambda\{0})
+  exact measure via contact graph on L (t = 10):
+    candidates in L-box: 31, |Gamma_max \ {0}| = 10, growth rate ~ 6.674010
+    CERTIFICATE: K = 4, max row sum of C'^K = 7529 < t^K = 10000
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 3  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 26, growth rate ~ 10.000000 (t = 10), certificate: none (as expected, lambda>1)
+  Monte Carlo, level n= 8, 3000 pts: lambda(H_n) ~ 3.3077 +- 0.0097, min N_n = 3, per-L-coset min [1, 1, 1], mean ['1.097', '1.105', '1.106']
+  Monte Carlo, level n=14, 3000 pts: lambda(H_n) ~ 3.0217 +- 0.0027, min N_n = 3, per-L-coset min [1, 1, 1], mean ['1.007', '1.007', '1.008']
+  Monte Carlo, level n=22, 3000 pts: lambda(H_n) ~ 3.0010 +- 0.0006, min N_n = 3, per-L-coset min [1, 1, 1], mean ['1.000', '1.001', '1.000']
+
+[I.1] M=diag(2,5), scout digits, L={x==y mod 3}
+  A = [(0, 0), (3, 0), (4, 1), (1, 1), (2, 2), (5, 2), (0, 3), (3, 3), (4, 4), (1, 4)]
+  finite facts for M=diag(2,5), scout digits, L={x==y mod 3}:
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 3
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 3 translates H+g, lambda(H) >= 3, NOT a JTCS.
+  exact measure via contact graph on L (t = 10):
+    candidates in L-box: 11, |Gamma_max \ {0}| = 8, growth rate ~ 5.000000
+    CERTIFICATE: K = 2, max row sum of C'^K = 82 < t^K = 100
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 3  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 22, growth rate ~ 10.000000 (t = 10), certificate: none (as expected, lambda>1)
+  Monte Carlo, level n= 8, 3000 pts: lambda(H_n) ~ 3.0100 +- 0.0018, min N_n = 3, per-L-coset min [1, 1, 1], mean ['1.006', '1.000', '1.004']
+  Monte Carlo, level n=14, 3000 pts: lambda(H_n) ~ 3.0000 +- 0.0000, min N_n = 3, per-L-coset min [1, 1, 1], mean ['1.000', '1.000', '1.000']
+
+[I.2] M=diag(2,5), digits of Theorem 4.1(b), L={x==y mod 3}
+  A = [(0, 0), (4, 1), (2, 2), (0, 3), (4, 4), (3, 0), (1, 1), (5, 2), (3, 3), (1, 4)]
+  finite facts for M=diag(2,5), digits of Theorem 4.1(b), L={x==y mod 3}:
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 3
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 3 translates H+g, lambda(H) >= 3, NOT a JTCS.
+  exact measure via contact graph on L (t = 10):
+    candidates in L-box: 11, |Gamma_max \ {0}| = 8, growth rate ~ 5.000000
+    CERTIFICATE: K = 2, max row sum of C'^K = 82 < t^K = 100
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 3  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 22, growth rate ~ 10.000000 (t = 10), certificate: none (as expected, lambda>1)
+
+[I.3] M=diag(3,5), A={(b,b): 0<=b<15}, L={x==y mod 2}
+  A = [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10), (11, 11), (12, 12), (13, 13), (14, 14)]
+  finite facts for M=diag(3,5), A={(b,b): 0<=b<15}, L={x==y mod 2}:
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 2
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 2 translates H+g, lambda(H) >= 2, NOT a JTCS.
+  exact measure via contact graph on L (t = 15):
+    candidates in L-box: 53, |Gamma_max \ {0}| = 6, growth rate ~ 8.093829
+    CERTIFICATE: K = 2, max row sum of C'^K = 127 < t^K = 225
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 2  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 14, growth rate ~ 15.000000 (t = 15), certificate: none (as expected, lambda>1)
+
+[I.4] M=diag(2,9), A={(b,b): 0<=b<18}, L={x==y mod 7}
+  A = [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10), (11, 11), (12, 12), (13, 13), (14, 14), (15, 15), (16, 16), (17, 17)]
+  finite facts for M=diag(2,9), A={(b,b): 0<=b<18}, L={x==y mod 7}:
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 7
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 7 translates H+g, lambda(H) >= 7, NOT a JTCS.
+  exact measure via contact graph on L (t = 18):
+    candidates in L-box: 25, |Gamma_max \ {0}| = 10, growth rate ~ 10.802268
+    CERTIFICATE: K = 3, max row sum of C'^K = 5102 < t^K = 5832
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 7  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 60, growth rate ~ 18.000000 (t = 18), certificate: none (as expected, lambda>1)
+
+[I.5] M=diag(3,8), A={(b,b): 0<=b<24}, L={x==y mod 5}
+  A = [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10), (11, 11), (12, 12), (13, 13), (14, 14), (15, 15), (16, 16), (17, 17), (18, 18), (19, 19), (20, 20), (21, 21), (22, 22), (23, 23)]
+  finite facts for M=diag(3,8), A={(b,b): 0<=b<24}, L={x==y mod 5}:
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 5
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 5 translates H+g, lambda(H) >= 5, NOT a JTCS.
+  exact measure via contact graph on L (t = 24):
+    candidates in L-box: 31, |Gamma_max \ {0}| = 6, growth rate ~ 11.333842
+    CERTIFICATE: K = 2, max row sum of C'^K = 307 < t^K = 576
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 5  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 30, growth rate ~ 24.000000 (t = 24), certificate: none (as expected, lambda>1)
+
+[I.6] M=diag(5,9), A={(b,b): 0<=b<45}, L={x==y mod 4}
+  A = [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10), (11, 11), (12, 12), (13, 13), (14, 14), (15, 15), (16, 16), (17, 17), (18, 18), (19, 19), (20, 20), (21, 21), (22, 22), (23, 23), (24, 24), (25, 25), (26, 26), (27, 27), (28, 28), (29, 29), (30, 30), (31, 31), (32, 32), (33, 33), (34, 34), (35, 35), (36, 36), (37, 37), (38, 38), (39, 39), (40, 40), (41, 41), (42, 42), (43, 43), (44, 44)]
+  finite facts for M=diag(5,9), A={(b,b): 0<=b<45}, L={x==y mod 4}:
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 4
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 4 translates H+g, lambda(H) >= 4, NOT a JTCS.
+  exact measure via contact graph on L (t = 45):
+    candidates in L-box: 63, |Gamma_max \ {0}| = 6, growth rate ~ 15.229535
+    CERTIFICATE: K = 2, max row sum of C'^K = 895 < t^K = 2025
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 4  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 22, growth rate ~ 45.000000 (t = 45), certificate: none (as expected, lambda>1)
+
+[I.7] M=diag(7,9), A={(b,b): 0<=b<63}, L={x==y mod 2}
+  A = [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10), (11, 11), (12, 12), (13, 13), (14, 14), (15, 15), (16, 16), (17, 17), (18, 18), (19, 19), (20, 20), (21, 21), (22, 22), (23, 23), (24, 24), (25, 25), (26, 26), (27, 27), (28, 28), (29, 29), (30, 30), (31, 31), (32, 32), (33, 33), (34, 34), (35, 35), (36, 36), (37, 37), (38, 38), (39, 39), (40, 40), (41, 41), (42, 42), (43, 43), (44, 44), (45, 45), (46, 46), (47, 47), (48, 48), (49, 49), (50, 50), (51, 51), (52, 52), (53, 53), (54, 54), (55, 55), (56, 56), (57, 57), (58, 58), (59, 59), (60, 60), (61, 61), (62, 62)]
+  finite facts for M=diag(7,9), A={(b,b): 0<=b<63}, L={x==y mod 2}:
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 2
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 2 translates H+g, lambda(H) >= 2, NOT a JTCS.
+  exact measure via contact graph on L (t = 63):
+    candidates in L-box: 157, |Gamma_max \ {0}| = 6, growth rate ~ 17.833570
+    CERTIFICATE: K = 2, max row sum of C'^K = 1535 < t^K = 3969
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 2  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 10, growth rate ~ 63.000000 (t = 63), certificate: none (as expected, lambda>1)
+
+------------------------------------------------------------------------------
+PART II: scalar matrices m I_k (repeated eigenvalue): OUTSIDE the paper's
+         hypotheses, kept for comparison only
+------------------------------------------------------------------------------
+
+[II.0] M=2I_2, A={(0,0),(1,1),(1,-2),(-2,1)}, L={x==y mod 3}  [earlier draft's example]
+  A = [(0, 0), (1, 1), (1, -2), (-2, 1)]
+  finite facts for M=2I_2, A={(0,0),(1,1),(1,-2),(-2,1)}, L={x==y mod 3}  [earlier draft's example]:
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 3
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 3 translates H+g, lambda(H) >= 3, NOT a JTCS.
+  exact measure via contact graph on L (t = 4):
+    candidates in L-box: 17, |Gamma_max \ {0}| = 12, growth rate ~ 3.000000
+    CERTIFICATE: K = 3, max row sum of C'^K = 53 < t^K = 64
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 3  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 36, growth rate ~ 4.000000 (t = 4), certificate: none (as expected, lambda>1)
+  Monte Carlo, level n= 8, 3000 pts: lambda(H_n) ~ 3.4703 +- 0.0191, min N_n = 3, per-L-coset min [1, 1, 1], mean ['1.156', '1.160', '1.154']
+  Monte Carlo, level n=14, 3000 pts: lambda(H_n) ~ 3.0787 +- 0.0084, min N_n = 3, per-L-coset min [1, 1, 1], mean ['1.027', '1.027', '1.025']
+
+[II.1] M=2I_2, A={(0,0),(1,1),(3,0),(0,3)} (nonnegative digits)
+  A = [(0, 0), (1, 1), (3, 0), (0, 3)]
+  finite facts for M=2I_2, A={(0,0),(1,1),(3,0),(0,3)} (nonnegative digits):
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 3
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 3 translates H+g, lambda(H) >= 3, NOT a JTCS.
+  exact measure via contact graph on L (t = 4):
+    candidates in L-box: 17, |Gamma_max \ {0}| = 12, growth rate ~ 3.000000
+    CERTIFICATE: K = 3, max row sum of C'^K = 53 < t^K = 64
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 3  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 36, growth rate ~ 4.000000 (t = 4), certificate: none (as expected, lambda>1)
+
+[II.2] M=2I_2, A={(0,0),(1,1),(5,0),(0,5)}, L={x==y mod 5}
+  A = [(0, 0), (1, 1), (5, 0), (0, 5)]
+  finite facts for M=2I_2, A={(0,0),(1,1),(5,0),(0,5)}, L={x==y mod 5}:
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 5
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 5 translates H+g, lambda(H) >= 5, NOT a JTCS.
+  exact measure via contact graph on L (t = 4):
+    candidates in L-box: 25, |Gamma_max \ {0}| = 18, growth rate ~ 3.439911
+    CERTIFICATE: K = 9, max row sum of C'^K = 234621 < t^K = 262144
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 5  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 90, growth rate ~ 4.000000 (t = 4), certificate: none (as expected, lambda>1)
+
+[II.3] M=2I_2, A={(0,0),(1,1),(7,0),(0,7)}, L={x==y mod 7}
+  A = [(0, 0), (1, 1), (7, 0), (0, 7)]
+  finite facts for M=2I_2, A={(0,0),(1,1),(7,0),(0,7)}, L={x==y mod 7}:
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 7
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 7 translates H+g, lambda(H) >= 7, NOT a JTCS.
+  exact measure via contact graph on L (t = 4):
+    candidates in L-box: 33, |Gamma_max \ {0}| = 24, growth rate ~ 3.570261
+    CERTIFICATE: K = 13, max row sum of C'^K = 66733482 < t^K = 67108864
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 7  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 168, growth rate ~ 4.000000 (t = 4), certificate: none (as expected, lambda>1)
+
+[II.4] M=2I_2, A={(0,0),(1,1),(9,0),(0,9)}, L={x==y mod 9}
+  A = [(0, 0), (1, 1), (9, 0), (0, 9)]
+  finite facts for M=2I_2, A={(0,0),(1,1),(9,0),(0,9)}, L={x==y mod 9}:
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 9
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 9 translates H+g, lambda(H) >= 9, NOT a JTCS.
+  exact measure via contact graph on L (t = 4):
+    candidates in L-box: 41, |Gamma_max \ {0}| = 30, growth rate ~ 3.642831
+    CERTIFICATE: K = 17, max row sum of C'^K = 16693988198 < t^K = 17179869184
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 9  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 270, growth rate ~ 4.000000 (t = 4), certificate: none (as expected, lambda>1)
+
+[II.5] M=2I_2, A={(0,0),(1,1),(11,0),(0,11)}, L={x==y mod 11}
+  A = [(0, 0), (1, 1), (11, 0), (0, 11)]
+  finite facts for M=2I_2, A={(0,0),(1,1),(11,0),(0,11)}, L={x==y mod 11}:
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 11
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 11 translates H+g, lambda(H) >= 11, NOT a JTCS.
+  exact measure via contact graph on L (t = 4):
+    candidates in L-box: 49, |Gamma_max \ {0}| = 36, growth rate ~ 3.686685
+    CERTIFICATE: K = 21, max row sum of C'^K = 4216621733063 < t^K = 4398046511104
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 11  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 396, growth rate ~ 4.000000 (t = 4), certificate: none (as expected, lambda>1)
+
+[II.6] M=2I_2, A={(0,0),(1,1),(1,-4),(-4,1)}, L={x==y mod 5}
+  A = [(0, 0), (1, 1), (1, -4), (-4, 1)]
+  finite facts for M=2I_2, A={(0,0),(1,1),(1,-4),(-4,1)}, L={x==y mod 5}:
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 5
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 5 translates H+g, lambda(H) >= 5, NOT a JTCS.
+  exact measure via contact graph on L (t = 4):
+    candidates in L-box: 25, |Gamma_max \ {0}| = 18, growth rate ~ 3.439911
+    CERTIFICATE: K = 9, max row sum of C'^K = 234621 < t^K = 262144
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 5  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 90, growth rate ~ 4.000000 (t = 4), certificate: none (as expected, lambda>1)
+
+[II.7] M=2I_2, A={(0,0),(1,1),(1,-6),(-6,1)}, L={x==y mod 7}
+  A = [(0, 0), (1, 1), (1, -6), (-6, 1)]
+  finite facts for M=2I_2, A={(0,0),(1,1),(1,-6),(-6,1)}, L={x==y mod 7}:
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 7
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 7 translates H+g, lambda(H) >= 7, NOT a JTCS.
+  exact measure via contact graph on L (t = 4):
+    candidates in L-box: 33, |Gamma_max \ {0}| = 24, growth rate ~ 3.570261
+    CERTIFICATE: K = 13, max row sum of C'^K = 66733482 < t^K = 67108864
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 7  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 168, growth rate ~ 4.000000 (t = 4), certificate: none (as expected, lambda>1)
+
+[II.8] M=3I_2, constructed digits, L={x==y mod 2}
+  A = [(0, 0), (3, 1), (0, 2), (4, 0), (1, 1), (4, 2), (2, 0), (5, 1), (2, 2)]
+  finite facts for M=3I_2, constructed digits, L={x==y mod 2}:
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 2
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 2 translates H+g, lambda(H) >= 2, NOT a JTCS.
+  exact measure via contact graph on L (t = 9):
+    candidates in L-box: 7, |Gamma_max \ {0}| = 6, growth rate ~ 3.025105
+    CERTIFICATE: K = 1, max row sum of C'^K = 5 < t^K = 9
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 2  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 14, growth rate ~ 9.000000 (t = 9), certificate: none (as expected, lambda>1)
+
+[II.9] M=2I_3, constructed digits, L={x1==x2 mod 3}
+  A = [(0, 0, 0), (0, 0, 1), (4, 1, 0), (4, 1, 1), (3, 0, 0), (3, 0, 1), (1, 1, 0), (1, 1, 1)]
+  finite facts for M=2I_3, constructed digits, L={x1==x2 mod 3}:
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 3
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 3 translates H+g, lambda(H) >= 3, NOT a JTCS.
+  exact measure via contact graph on L (t = 8):
+    candidates in L-box: 27, |Gamma_max \ {0}| = 26, growth rate ~ 4.000000
+    CERTIFICATE: K = 3, max row sum of C'^K = 484 < t^K = 512
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 3  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 62, growth rate ~ 8.000000 (t = 8), certificate: none (as expected, lambda>1)
+
+[II.10] M=diag(2,2,3), constructed digits, L={x1==x2 mod 3}
+  A = [(0, 0, 0), (0, 0, 1), (0, 0, 2), (4, 1, 0), (4, 1, 1), (4, 1, 2), (3, 0, 0), (3, 0, 1), (3, 0, 2), (1, 1, 0), (1, 1, 1), (1, 1, 2)]
+  finite facts for M=diag(2,2,3), constructed digits, L={x1==x2 mod 3}:
+    [ok] F1 CRS mod M, 0 in A
+    [ok] F2 coordinate gcds = [1, 1, 1]
+    [ok] F3 A subset L
+    [ok] F4 M L subset L (generators generate L: True)
+    [ok] F5 [Z^k:L] = 3
+    [ok] F6 D_n is a CRS of L/M^n L for n=1,2,3
+  => (Theorem 3.3) H + L = R^k, every x lies in >= 3 translates H+g, lambda(H) >= 3, NOT a JTCS.
+  exact measure via contact graph on L (t = 12):
+    candidates in L-box: 27, |Gamma_max \ {0}| = 26, growth rate ~ 6.000000
+    CERTIFICATE: K = 4, max row sum of C'^K = 11086 < t^K = 20736
+    => translates H + l (l in L) pairwise measure-disjoint, H + L = R^k,
+    => lambda(H) = [Z^k : L] = 3  EXACTLY.
+  control: same computation on the full lattice Z^k:
+    |Gamma_max \ {0}| = 62, growth rate ~ 12.000000 (t = 12), certificate: none (as expected, lambda>1)
+
+[vandermonde] diagonal digit sets (b,...,b), pairwise coprime m_i (Corollary 4.2)
+  diag(2, 3, 5): hypotheses True, pairwise coprime True, (b,..,b) is a CRS True, M^k v in Lambda_V True, [Z^k:Lambda_V] = |det V| = 6  => lambda(H) >= 6
+  diag(3, 5, 7): hypotheses True, pairwise coprime True, (b,..,b) is a CRS True, M^k v in Lambda_V True, [Z^k:Lambda_V] = |det V| = 16  => lambda(H) >= 16
+  diag(2, 3, 5, 7): hypotheses True, pairwise coprime True, (b,..,b) is a CRS True, M^k v in Lambda_V True, [Z^k:Lambda_V] = |det V| = 240  => lambda(H) >= 240
+
+[sweep] all M = diag(m1,m2), 2 <= m1,m2 <= 9, and every prime p <= 13 with
+        p !| m1 and p | m1 - m2: constructed digit set, finite facts + exact lambda
+  cases checked: 67, finite facts all ok: True, exact lambda(H)=p certified in 67 cases
+    of which m1 != m2 (inside the paper's hypotheses): 28 cases, 28 certified;
+    m1 == m2 (scalar, outside the hypotheses): 39 cases, 39 certified
+  pairs (m1,m2) in range NOT covered by the construction (no such p <= 13): [(2, 3), (2, 4), (2, 6), (3, 2), (3, 4), (3, 6), (4, 2), (4, 3), (4, 5), (4, 6), (4, 8), (5, 4), (5, 6), (6, 2), (6, 3), (6, 4), (6, 5), (6, 7), (6, 8), (6, 9), (7, 6), (7, 8), (8, 4), (8, 6), (8, 7), (8, 9), (9, 6), (9, 8)]
+  every uncovered pair satisfies the escape condition (E): True
+
+[remark check] escape-case M: random admissible digit sets (gcd condition) have
+               Z[M,A] = Z^2 (index of the M-invariant lattice generated by A is 1).
+               Also reported (information only, not a claim): whether the contact
+               graph on Z^2 certifies lambda(H) = 1 for these samples.
+  samples: 42, with [Z^2 : Z[M,A]] = 1: 42, lambda(H)=1 certified: 42
+
+ALL CHECKS PASSED

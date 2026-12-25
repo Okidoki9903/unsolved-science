@@ -1,0 +1,54 @@
+[1] reduced model (good sets), exhaustive over all graphs H on N(v)
+  k=3: 8 graphs H; |C0|=2 |C1|=2 |C2|=2 |C1&C2|=0 |C0&C1|=0 |C0&C1&C2|=0
+  k=5: 1024 graphs H; |C0|=50 |C1|=344 |C2|=344 |C1&C2|=20 |C0&C1|=0 |C0&C1&C2|=0
+  k=7: 2097152 graphs H; |C0|=8298 |C1|=841450 |C2|=841450 |C1&C2|=168904 |C0&C1|=2 |C0&C1&C2|=0
+[2] direct model on SKKL-structured graphs (definition of gamma_t), all compositions, all edge sets in N(v)
+  k=3 comp=(1, 2): |gamma_t>=k|=2, critical (with deg<=k): 0, critical (no degree filter): 0
+  k=3 comp=(2, 1): |gamma_t>=k|=2, critical (with deg<=k): 0, critical (no degree filter): 0
+    normalised composition: {gamma_t>=k} = C0 (Lemma 3.1) and {G-x_i has a (k-1)-TDS avoiding N(x_i)} = C_i (Lemma 3.2) on all 8 graphs; gamma_t(G-u) <= k-1 for every u not in {x1,x2} on all 8 graphs (Lemma 3.3)
+  k=3: graphs with all degrees in [2,3], summed over compositions: 8 (ss.out: 8)
+  k=5 comp=(1, 1, 1, 2): |gamma_t>=k|=50, critical (with deg<=k): 0, critical (no degree filter): 0
+  k=5 comp=(1, 1, 2, 1): |gamma_t>=k|=50, critical (with deg<=k): 0, critical (no degree filter): 0
+  k=5 comp=(1, 2, 1, 1): |gamma_t>=k|=50, critical (with deg<=k): 0, critical (no degree filter): 0
+  k=5 comp=(2, 1, 1, 1): |gamma_t>=k|=50, critical (with deg<=k): 0, critical (no degree filter): 0
+    normalised composition: {gamma_t>=k} = C0 (Lemma 3.1) and {G-x_i has a (k-1)-TDS avoiding N(x_i)} = C_i (Lemma 3.2) on all 1024 graphs; gamma_t(G-u) <= k-1 for every u not in {x1,x2} on all 1024 graphs (Lemma 3.3)
+  k=5: graphs with all degrees in [2,5], summed over compositions: 3072 (ss.out: 3072)
+  k=7 comp=(1, 1, 1, 1, 1, 2): |gamma_t>=k|=8298, critical (with deg<=k): 0, critical (no degree filter): 0
+  k=7 comp=(1, 1, 1, 1, 2, 1): |gamma_t>=k|=8298, critical (with deg<=k): 0, critical (no degree filter): 0
+  k=7 comp=(1, 1, 1, 2, 1, 1): |gamma_t>=k|=8298, critical (with deg<=k): 0, critical (no degree filter): 0
+  k=7 comp=(1, 1, 2, 1, 1, 1): |gamma_t>=k|=8298, critical (with deg<=k): 0, critical (no degree filter): 0
+  k=7 comp=(1, 2, 1, 1, 1, 1): |gamma_t>=k|=8298, critical (with deg<=k): 0, critical (no degree filter): 0
+  k=7 comp=(2, 1, 1, 1, 1, 1): |gamma_t>=k|=8298, critical (with deg<=k): 0, critical (no degree filter): 0
+    normalised composition: {gamma_t>=k} = C0 (Lemma 3.1) and {G-x_i has a (k-1)-TDS avoiding N(x_i)} = C_i (Lemma 3.2) on all 2097152 graphs; gamma_t(G-u) <= k-1 for every u not in {x1,x2} on all 2097152 graphs (Lemma 3.3)
+  k=7: graphs with all degrees in [2,7], summed over compositions: 11323704 (ss.out: 11323704)
+[3] controls of the direct model (labelled solutions per composition)
+  (k,Delta)=(3,3): per composition type [type x #compositions: counts]: ((2, 1),) x2: 0/0
+    total 0 labelled solutions (ss.out: 0); graphs with degrees in [2,3]: 8 (ss.out: 8)
+  (k,Delta)=(3,4): per composition type [type x #compositions: counts]: ((3, 1),) x2: 0/0; ((2, 2),) x1: 6
+    total 6 labelled solutions (ss.out: 6); graphs with degrees in [2,4]: 123 (ss.out: 123)
+  (k,Delta)=(3,5): per composition type [type x #compositions: counts]: ((4, 1),) x2: 0/0; ((3, 2),) x2: 0/0
+    total 0 labelled solutions (ss.out: 0); graphs with degrees in [2,5]: 3072 (ss.out: 3072)
+  (k,Delta)=(3,7): per composition type [type x #compositions: counts]: ((6, 1),) x2: 0/0; ((5, 2),) x2: 0/0; ((4, 3),) x2: 0/0
+    total 0 labelled solutions (ss.out: 0); graphs with degrees in [2,7]: 11323704 (ss.out: 11323704)
+  (k,Delta)=(5,4): per composition type [type x #compositions: counts]: ((1, 1), (1, 1)) x1: 9
+    total 9 labelled solutions (ss.out: 9); graphs with degrees in [2,4]: 41 (ss.out: 41)
+  (k,Delta)=(5,5): per composition type [type x #compositions: counts]: ((2, 1), (1, 1)) x4: 0/0/0/0
+    total 0 labelled solutions (ss.out: 0); graphs with degrees in [2,5]: 3072 (ss.out: 3072)
+  (k,Delta)=(5,6): per composition type [type x #compositions: counts]: ((3, 1), (1, 1)) x4: 0/0/0/0; ((2, 2), (1, 1)) x2: 562/562; ((2, 1), (2, 1)) x4: 30/30/30/30
+    total 1244 labelled solutions; graphs with degrees in [2,6]: 274490
+  (k,Delta)=(5,7): per composition type [type x #compositions: counts]: ((4, 1), (1, 1)) x4: 0/0/0/0; ((3, 2), (1, 1)) x4: 0/0/0/0; ((3, 1), (2, 1)) x8: 0/0/0/0/0/0/0/0; ((2, 2), (2, 1)) x4: 8/8/8/8
+    total 32 labelled solutions (ss.out: 32); graphs with degrees in [2,7]: 37745680 (ss.out: 37745680)
+  (k,Delta)=(7,6): per composition type [type x #compositions: counts]: ((1, 1), (1, 1), (1, 1)) x1: 543
+    total 543 labelled solutions; graphs with degrees in [2,6]: 27449
+[4] proof steps as stand-alone lemmas (no use of C0)
+  (a) explicit per-graph check, k=5, all 1024 graphs H; counters {'pairs': 36, 'step2_pairs': 4, 'step2_fail_points': 0, 'step34': 0, 'step5': 488, 'F': 1024}
+  (b) bitset check, k=3, ALL 8 graphs H and all admissible (A1,A2); counters {'pairs': 0, 'step2_pairs': 0, 'step2_fail_points': 0, 'step34': 0, 'step5': 0, 'F': 8, 'step4': 0, 'misses_without_step5': 0, 'chain_fail': 0}
+  (b) bitset check, k=5, ALL 1024 graphs H and all admissible (A1,A2); counters {'pairs': 36, 'step2_pairs': 4, 'step2_fail_points': 0, 'step34': 0, 'step5': 488, 'F': 1024, 'step4': 0, 'misses_without_step5': 0, 'chain_fail': 0}
+      k=5 counters of (a) and (b) agree
+  (b) bitset check, k=7, ALL 2097152 graphs H and all admissible (A1,A2); counters {'pairs': 1825528, 'step2_pairs': 257952, 'step2_fail_points': 5224, 'step34': 160, 'step5': 5239984, 'F': 2097152, 'step4': 160, 'misses_without_step5': 160, 'chain_fail': 0}
+[5] the graphs G_k of Theorem 2
+  G_9: order 18, Delta 9, delta 2, gamma_t 9, all gamma_t(G-u) = 8; explicit witnesses OK
+  G_11: order 22, Delta 11, delta 2, gamma_t 11, all gamma_t(G-u) = 10; explicit witnesses OK
+  G_13: order 26, Delta 13, delta 2, gamma_t 13, all gamma_t(G-u) = 12; explicit witnesses OK
+time 22.5s
+ALL CHECKS PASSED
