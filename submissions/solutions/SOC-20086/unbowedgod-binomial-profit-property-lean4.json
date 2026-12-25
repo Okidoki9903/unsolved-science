@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20086",
+  "contribution_type": "solution",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "summary": "Answers Problem 4 of Halidias, 'Option pricing: Examples and open problems': does the binomial model produce a replicating portfolio with the profit property for any known contract, does the cheapest one have it, and what is then the probability of profit? Lean proves: (1) No: for a butterfly spread no portfolio at all has the profit property, for any rates 0<d<u; for a cash-or-nothing call the cheapest replicating portfolio loses at the strike. (2) One asset: the binomial portfolio is the unique cheapest one; it has the profit property for every convex payoff, and it never loses between the two binomial prices for all rates iff the payoff is convex. (3) Several assets: all replicating portfolios are loss-free on the box d_i <= S_i(T)/S_i(0) <= u_i, for all rates, iff the payoff is convex in each price separately (the paper's max and spread options, and S1*S2). (4) For a convex non-affine payoff the probability of profit is exactly P(d < S_T/S_0 < u), under every law. Scope: one period, zero interest as in the paper; Problems 1, 2, 3, 5 are not addressed. The problem is quoted from the open-access version 4.",
+  "artifact_file": "artifacts/unbowedgod-binomial-profit-property/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-binomial-profit-property/BinomialHedge.lean",
+  "payload": {
+    "source_question": "Problem 4: Does the (realistic) binomial model can produce a replicating portfolio with the profit property for any known contract? ... does this [cheapest] portfolio has the profit property for a specific contract? If yes, what is the probability of profit for the writer?",
+    "answer": "No (butterfly spread: no portfolio). The cheapest portfolio works exactly for convex payoffs on one asset; in several assets safety on the box is equivalent to convexity in each price separately. Probability of profit = P(d < S_T/S_0 < u) for convex non-affine payoffs.",
+    "theorems": [
+      "BinomialHedge.butterfly_no_portfolio",
+      "BinomialHedge.digital_loss",
+      "BinomialHedge.hedge_minimal",
+      "BinomialHedge.hedge_unique",
+      "BinomialHedge.convex_profitProperty",
+      "BinomialHedge.safe_iff_convex",
+      "BinomialHedge.no_loss_on_box",
+      "BinomialHedge.safe_iff_separatelyConvex",
+      "BinomialHedge.profit_pos_iff",
+      "BinomialHedge.probability_of_profit",
+      "BinomialHedge.max_option",
+      "BinomialHedge.spread_option",
+      "BinomialHedge.product_option"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/SOC-20086/artifacts/unbowedgod-binomial-profit-property/BinomialHedge.lean"
+  },
+  "references": [
+    "https://doi.org/10.1515/mcma-2023-2014",
+    "https://doi.org/10.20944/preprints202211.0210.v4",
+    "https://doi.org/10.20944/preprints202211.0210.v1"
+  ]
+}
