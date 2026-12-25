@@ -107,6 +107,14 @@ def main() -> int:
             if len(errors) >= 20:
                 break
 
+    if not errors:
+        declared_total = manifest.get("total_problems")
+        if type(declared_total) is not int or declared_total != total_checked:
+            errors.append(
+                f"catalog_manifest.json : total_problems={declared_total!r}, "
+                f"nombre attendu d'après les shards : {total_checked}"
+            )
+
     if errors:
         print("ECHEC DE VALIDATION :")
         for e in errors[:20]:
