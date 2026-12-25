@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10092",
+  "title": "Egg color, missing fates and predation in two field studies",
+  "entrypoint": {
+    "script": "partridge.py",
+    "command": "python fetch.py data && python partridge.py counts.json replay && python plover.py data/kittlitz.csv replay && python verify.py counts.json data/kittlitz.csv replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 20261202,
+  "deterministic_notes": "The bounds are exact fractions. Integer witnesses are verified against the original margins. Nest-level bootstrap and permutation estimates use a fixed NumPy seed.",
+  "datasets": [
+    {
+      "name": "Castilla et al., 2007, original paper with Tables 3 and 4 (facsimile)",
+      "url": "https://pdfs.semanticscholar.org/0120/30475659cce31ae2b330d52a380eaa8e45f2.pdf",
+      "sha256": "281e720a929b40012caf52d0d4b9cb5097d7713e6a1a634dbf5246df2020a36b",
+      "version": "Avian Conservation and Ecology 2(1) article 2",
+      "license": "Publisher copyright; source fetched separately. Factual aggregate counts only in this artifact."
+    },
+    {
+      "name": "Troscianko et al., Kittlitz\u2019s plover original field archive",
+      "url": "https://ndownloader.figshare.com/files/56739230",
+      "sha256": "4a4386e543fc5f73f89b2870bf5bcc39c923e2b76a01e3c9e00c31a0ac6cd8e3",
+      "version": "Figshare article 29722172 v1 / 10871/23232",
+      "license": "All rights reserved in the repository. Fetch original from authors; aggregate results only."
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "320ebe668f75b585826caa6106bd9b38454218c76538c0649e55311fc9799406"
+    },
+    {
+      "path": "counts.json",
+      "sha256": "109fd48b68e9a80d00e0002c7199bc29932e5fff68a48bdf1de67fefdc108ccb"
+    },
+    {
+      "path": "fetch.py",
+      "sha256": "bfea251055ba05c362d2d24d92aeb2f050740526ba1c4798f793e7a268e28280"
+    },
+    {
+      "path": "methods.md",
+      "sha256": "fb275ce744756a6b42458523555386e98ce1d70791a408fac7ec610f9942ff89"
+    },
+    {
+      "path": "partridge.py",
+      "sha256": "a0c2feff1ba20e8e9a698a3ff12d538607d93e9593af4409ae5a751b0ac11bd7"
+    },
+    {
+      "path": "plot.py",
+      "sha256": "f16c69f8ff126bae30d44368ca21dc97d4ff55675a1c93c281e6daa64b4d48e3"
+    },
+    {
+      "path": "plover.py",
+      "sha256": "da118dcabb3297a72b8030d6518301673c1e768702e848f4f88336809ef8c899"
+    },
+    {
+      "path": "predation.png",
+      "sha256": "62125b171ef921f0507fff5665303a4d17f26f31398e6aac1a4f09a8db7b9470"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "d1b0a8d072852123a0a50cd8564f8517b1a3bb12947db5d177d5d059f20b38a2"
+    },
+    {
+      "path": "results/partridge.json",
+      "sha256": "fffa07ce2f3bcfb277949a3b0cc0c567cfdda67fc6c6703423c32efa2b790071"
+    },
+    {
+      "path": "results/plover.json",
+      "sha256": "371951802a5db7b2e180f8bc58681ce2c8b05e68cdf77ff66a9907e872f3536e"
+    },
+    {
+      "path": "results/witnesses.json",
+      "sha256": "d4f4792bf36b8a930a426ff1959d0e2904cdfc5340c7fe4416777ad7d0d5fcfb"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "f55fa12a314a6ffa98f55234917280c3188d2a9e174c5bea010da9aa15e66b47"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Lower observed predation difference, percentage points among retained clutches",
+      "value": 4.8834628190899005,
+      "output_file": "results/partridge.json"
+    },
+    {
+      "metric": "Upper observed predation difference, percentage points among retained clutches",
+      "value": 13.735579995291427,
+      "output_file": "results/partridge.json"
+    },
+    {
+      "metric": "Plover clutches closer in color to nest cover than to mean of two five-metre backgrounds",
+      "value": 34,
+      "output_file": "results/plover.json"
+    },
+    {
+      "metric": "Comparable nest-pair concordance for predicted longer survival",
+      "value": 0.4986225895316804,
+      "output_file": "results/plover.json"
+    }
+  ]
+}
