@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Python 3 exact enumeration",
+    "binary linear algebra"
+  ],
+  "approach": "Encode every data site in an intact [[4,2,2]] inner block and choose arbitrary mixed-Pauli outer checks with physical weight at most six to reach 15% rate and growing distance.",
+  "reason": "At physical distance at least five the local incidence proof gives 10K <= 5M - 2A for M four-qubit blocks and a nonnegative exceptional-block count A. Thus K/(4M) <= 1/8. A connected [[24m,4m,4]] family reaches one-sixth rate with distance four. The argument permits redundant generators and independent logical frames on each block. A hybrid with bare sites is outside the intact-block assumption, as illustrated by an explicit [[35,6,5]] with two blocks and 27 bare sites.",
+  "category": "theoretical_barrier",
+  "date": "2026-12-01",
+  "summary": "All intact four-qubit inner-block constructions with six-site checks have distance at most four at the 15% rate target, and a connected family attains four."
+}
