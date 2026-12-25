@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20648",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0 with pinned Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Answers Berberian's question. Every weakly Rickart star ring embeds in a Rickart star ring preserving right projections.",
+  "payload": {
+    "source_question": "Thakare and Waphare, Indian Journal of Pure and Applied Mathematics 28 (1997), pp. 189–195, Introduction p. 189; restated by More, Khairnar and Waphare (2025), Problem 1 p. 180. Does every weakly Rickart star ring admit a star-ring embedding into a Rickart star ring preserving its annihilating right projections?",
+    "scope": "Affirmative for every weakly Rickart star ring, including mixed-characteristic examples. The source asks for preservation of right projections under an embedding.",
+    "method": "The projection order is directed, the unital corners inherit right projections, and their reduced product modulo eventual equality is Rickart. The map sending x to the class of its corner compressions is injective, multiplicative, star-preserving, and preserves right projections.",
+    "verification": "Lean theorem RickartEmbedding.berberian_question verifies the full unrestricted existence and preservation theorem. It constructs the unital target and injective star-ring embedding, verifies the right-annihilator definition directly, and uses only propext, Classical.choice, and Quot.sound.",
+    "prior_scope": "Berberian and Thakare–Waphare prove restricted scalar-unitization and nonzero-characteristic cases. More–Khairnar–Waphare (2025), Theorem 2.9, still uses scalar-annihilator boundedness. The existing PR #1145 is a source-specification audit."
+  },
+  "artifact_file": "artifacts/aghilliotti-rickart-embedding/proof.md",
+  "proof_file": "artifacts/aghilliotti-rickart-embedding/RickartEmbedding.lean",
+  "references": [
+    "https://insa.nic.in/writereaddata/UpLoadedFiles/IJPAM/20005a18_189.pdf#page=1",
+    "https://doi.org/10.1007/978-3-642-15071-5",
+    "https://www.ieja.net/files/papers/volume-37/12-IEJA1424-1.pdf#page=2",
+    "https://arxiv.org/pdf/2508.20842#page=2",
+    "https://arxiv.org/abs/1908.00304"
+  ]
+}
