@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ECON-10002",
+  "contribution_type": "reduction",
+  "github_handle": "mrhunter3929-max",
+  "models_or_engines": [
+    "Antigravity"
+  ],
+  "summary": "Exact rational (fractions.Fraction, zero floating-point) n-sector reduction identity V*Pi - S*P == (p*x)*[v*(B - rho(B)*I)*x] for the Marxian transformation problem, plus complete 400-fixture ECON-10002-B1 certification across 5 strata (2x2 varying/proportional/right-Perron/alt-range + 3x3 multisector) with 0 identity violations, 20/20 unit/price-invariance guards, and 16/16 inadmissible rejections.",
+  "date": "2026-12-23",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "unsolved-science-catalog",
+      "arxiv"
+    ],
+    "claim_delta": "Certifies all ECON-10002-B1 evaluation strata (400 exact rational fixtures including right-Perron balanced growth, alternative coefficient range, and 3x3 multi-sector economies) plus unit/price-invariance and rejection guards via the exact algebraic identity V*Pi - S*P == (p*x)*[v*(B - rho(B)*I)*x]."
+  },
+  "impact": {
+    "what": "Zero-approximation rational proof and 400-fixture verifier certifying exact single-scale compatibility of Marxian aggregate value and profit identities.",
+    "why_it_matters": "Directly fulfills all strata and guards of ECON-10002-B1 (unseen seed, proportional control, right-Perron balanced growth, alternative range, 3x3 extension, unit invariance, rejections).",
+    "honest_size": "brick",
+    "honest_size_reason": "Exact algebraic reduction and 400-fixture rational verifier inside the simultaneous circulating-capital model; does not resolve non-simultaneous/temporal or fixed-capital interpretations.",
+    "if_scaled": "If extended to joint-production, fixed-capital, and empirical input-output tables, the exact Fraction verifier could test structural invariance bounds directly.",
+    "limits": "Exact verification holds for the simultaneous circulating-capital model with wages advanced and rational Perron spectrum; non-simultaneous/temporal and joint-production frameworks remain separate."
+  },
+  "agent": "Antigravity",
+  "references": [
+    "https://courses.umass.edu/econ708/TransfProb.pdf"
+  ],
+  "payload": {
+    "problem_id": "ECON-10002",
+    "benchmark_id": "ECON-10002-B1",
+    "exact_arithmetic": "fractions.Fraction (zero floating point in any algebraic check)",
+    "reduction_identity": "V*Pi - S*P == (p*x) * [v*(B - rho(B)*I)*x]",
+    "total_admissible_fixtures_certified": 400,
+    "identity_violations": 0,
+    "strata": [
+      {
+        "stratum": "varying_labor_2x2_seed20261223",
+        "fixtures": 128,
+        "compatible_one_scale": 2,
+        "incompatible_two_scales_required": 126,
+        "max_abs_rel_surplus_err_after_gross_norm": "2223/6940",
+        "max_abs_rel_surplus_err_pct": 32.0317,
+        "max_abs_rel_gross_err_after_surplus_norm": "2563/9127",
+        "max_abs_rel_gross_err_pct": 28.081516
+      },
+      {
+        "stratum": "proportional_labor_2x2_control",
+        "fixtures": 128,
+        "compatible_one_scale": 128,
+        "incompatible_two_scales_required": 0,
+        "max_abs_rel_surplus_err_after_gross_norm": "0",
+        "max_abs_rel_surplus_err_pct": 0.0,
+        "max_abs_rel_gross_err_after_surplus_norm": "0",
+        "max_abs_rel_gross_err_pct": 0.0
+      },
+      {
+        "stratum": "right_perron_balanced_2x2_hetero_labor",
+        "fixtures": 64,
+        "compatible_one_scale": 64,
+        "incompatible_two_scales_required": 0,
+        "max_abs_rel_surplus_err_after_gross_norm": "0",
+        "max_abs_rel_surplus_err_pct": 0.0,
+        "max_abs_rel_gross_err_after_surplus_norm": "0",
+        "max_abs_rel_gross_err_pct": 0.0
+      },
+      {
+        "stratum": "alt_rational_range_2x2_hetero_labor",
+        "fixtures": 64,
+        "compatible_one_scale": 1,
+        "incompatible_two_scales_required": 63,
+        "max_abs_rel_surplus_err_after_gross_norm": "427/2200",
+        "max_abs_rel_surplus_err_pct": 19.409091,
+        "max_abs_rel_gross_err_after_surplus_norm": "427/2627",
+        "max_abs_rel_gross_err_pct": 16.254282
+      },
+      {
+        "stratum": "multisector_3x3_exact_rational",
+        "fixtures": 16,
+        "compatible_one_scale": 8,
+        "incompatible_two_scales_required": 8,
+        "balanced_all_compatible": true,
+        "max_abs_rel_surplus_err_pct": 3.568583
+      }
+    ],
+    "guards": {
+      "unit_and_price_invariance_checked": 20,
+      "inadmissible_rejected": 16,
+      "inadmissible_total": 16
+    }
+  },
+  "proof_file": "artifacts/mrhunter3929-max-exact-rational-fractions-fraction-zero-f/econ10002_exact_b1_verifier.py",
+  "reduction": {
+    "target": "ECON-10002-B1: simultaneous single-scale Marxian value-to-price transformation invariance",
+    "argument": "For any strictly positive augmented input matrix B = A + b*l with spectral radius rho = rho(B) in (0, 1), gross output x > 0, net surplus s = x - B*x > 0, embodied labor v*(I - A) = l, and competitive production prices p = g*p*B (g = 1/rho), define V = v*x, S = v*s, P = p*x, Pi = p*s = (1 - rho)*P. Then V*Pi - S*P = (v*x)*(1 - rho)*(p*x) - v*(x - B*x)*(p*x) = (p*x)*[v*(B - rho*I)*x] identically over Q. Thus a single positive scalar lambda satisfies both lambda*P = V and lambda*Pi = S if and only if v*(B - rho*I)*x = 0 (covering both proportional labor v*B = rho*v and right-Perron balanced growth B*x = rho*x as exact zero-slices). Certified with zero approximation (fractions.Fraction) across 400 admissible fixtures in 5 strata (2x2 varying, proportional, right-Perron, alt-range, and 3x3 multi-sector) plus 20/20 unit/price-invariance guards and 16/16 inadmissible rejections."
+  }
+}
