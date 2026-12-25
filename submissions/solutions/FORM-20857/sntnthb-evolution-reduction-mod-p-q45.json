@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete machine-checked resolution of all three clauses of Question 45 (q:reduction, Reduction modulo primes: describe primes p with a Z_(p)-model reducing to a perfect evolution F_p-algebra with the same graph, and compare automorphism groups and idempotents before and after reduction) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from all 22 prior FORM-20857 PRs and Zenodo items. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 4,474 lines, 16 audited main theorems, zero custom axioms). Proves: (1) good-reduction iff exists k in Z^n with k_j - 2k_i = v_p(omega_{ij}) along all edges and v_p(det M) + sum k_i = 0, uniqueness of the good-reduction lattice, cofiniteness, and sharp boundary witnesses (good_reduction_iff, edge_valuation_unique); (2) triviality of D_A(Q), automatic Z_(p)-unitness, canonical injective homomorphism red_p : Aut_Q(A) -> Aut_{F_p}(A_p) at EVERY good-reduction prime including p = 2, and universal everywhere-failure of surjectivity for M = [[0,1],[2,0]] (redAut_injective, witness_everywhere_strict_aut_growth); (3) automatic Z_(p)-integrality of Q-idempotents, equivariant reduction map, Jacobian singularity collision criterion, and sharp witnesses for all three cardinality regimes (increase 1->2, bijection 1->1, collision decrease 3->2).",
+  "proof_file": "artifacts/sntnthb-evolution-reduction-mod-p-q45/EvolutionReductionModP.lean",
+  "artifact_file": "artifacts/sntnthb-evolution-reduction-mod-p-q45/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/evolution-reduction-mod-p-q45-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Question 45 reduction modulo primes",
+      "evolution Q-algebra Z_(p)-model reduction F_p",
+      "evolution algebra idempotents automorphisms mod p"
+    ],
+    "claim_delta": "Strictly disjoint from all 22 prior FORM-20857 PRs and Zenodo items, resolves all three clauses of Question 45 (good-reduction valuation/determinant criterion + lattice uniqueness, injective Aut reduction + everywhere strict growth, idempotent integrality + Jacobian collision + all 3 regimes) in 4,474 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Question 45 (q:reduction) of arXiv:2610.22248: characterizes good-reduction primes and lattice uniqueness, proves Aut_Q(A) embeds injectively into Aut_{F_p}(A_p) (with everywhere-non-surjective witness), and classifies idempotent reduction and collisions.",
+    "why_it_matters": "Establishes an arithmetic local-global theory for perfect evolution Q-algebras: good-reduction lattices are unique, automorphism groups never shrink mod p (and can grow at every good prime), whereas idempotents can increase, stay bijective, or collide via singular Jacobians.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes p-adic valuations, F_p, general-field det/adj/Gaussian elimination, good-reduction characterization, injective Aut reduction, idempotent Jacobian collision, and all boundary witnesses in 4,474 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to number fields and prime ideals of O_K, this valuation-lattice and Jacobian framework could analyze Chebotarev densities of automorphism growth and idempotent splitting across primes.",
+    "limits": "Settles Question 45 for arbitrary finite-dimensional perfect evolution Q-algebras and arbitrary primes p; natural-basis-free models and arbitrary number fields K remain separate extensions."
+  }
+}
