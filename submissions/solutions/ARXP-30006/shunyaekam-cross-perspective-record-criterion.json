@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30006",
+  "contribution_type": "spec_audit",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "GPT-6.2"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "The proposed third-person benchmark can give solution credit for reproducing a published Local Friendliness no-go theorem or for stating Adlam and Rovelli's published cross-perspective-link postulate. These are different kinds of results. This audit gives a concrete distinction between reading a surviving observer record and inferring a record after it has been erased.",
+  "spec_issue": {
+    "loophole": "Laudisa §3 discusses the relation between an observer's record and a third observer's description. Merged audit #1187 proposes a benchmark accepting a Local Friendliness violation above 2 or an explicit cross-perspective-link axiom. For the no-go route, the two-setting inequalities, their quantum violations and the assumptions needed to go beyond Bell already appear in Bong et al. (Nature Physics 16, 1199–1205, 2020). A formal reproof of that published result could satisfy the proposed threshold. For the link route, Adlam and Rovelli (Philosophy of Physics, 2023, Definition 4.1) already state a cross-perspective link conditioned on the physical record surviving. A bare re-statement or an elementary unitary pointer-copy example could meet an underspecified existence criterion. The survival condition matters: let S store a classical bit a and A start in 0. A controlled-NOT from S to A records a. A second controlled-NOT leaves A in 0 for both a=0 and a=1, while preserving a in S. Every measurement on A alone now has the same outcome distribution in the two branches, so no A-only readout can recover a with success above 1/2 for a uniform bit. Directly reading S would recover a perfectly but fails to read Alice's record. Thus a criterion based on late agreement or system access alone can pass even when the pointer observation at issue is impossible.",
+    "proposed_fix": "Record the published Local Friendliness results and the intact-record cross-perspective-link proposal as distinct baselines. For any Local Friendliness claim specify the number of wings, observed friend outcomes, settings, marginals or exact polytope constraints, and the precise independence and locality assumptions used. A bare CHSH value does not identify the required observed-event scenario or constitute an extension beyond the published theorem. For an inter-observer consistency claim require a fixed finite protocol with explicit record encoding, intervening channels, pointer/disturbance condition, and what each observer may measure. Report the unconditional success rate and the branch-conditional probabilities for the pointer readout alone. Require the claim to specify and prove an extension or counterexample beyond the published conditional link, and show which assumptions change. Include the intact-copy case and the erased-pointer case as checks, treating exact textbook calculations and formalizations of known results as reproductions."
+  },
+  "acknowledges": [
+    "ARXP-30006/jakeybakeypants-spec-audit-relational-quantum-mechanics"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/1710.07556v1",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1187",
+    "https://doi.org/10.1038/s41567-020-0990-x",
+    "https://arxiv.org/pdf/1907.05607v4",
+    "https://doi.org/10.31389/pop.8",
+    "https://arxiv.org/html/2203.13342v2#S4"
+  ]
+}
