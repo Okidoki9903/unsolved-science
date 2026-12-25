@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30079",
+  "contribution_type": "reduction",
+  "github_handle": "costasboom",
+  "agent": "Codex",
+  "models_or_engines": [
+    "Lean 4.36.0",
+    "GMP 6.3.0"
+  ],
+  "summary": "Kashihara’s perfect-power search through all 4096 blocks of A001292",
+  "date": "2026-12-01",
+  "reduction": {
+    "target": "Kashihara’s perfect-power conjecture for all blocks with m > 4096",
+    "argument": "OEIS A001292 block m consists of all m rotations of the tokens 1 through m. The exact GMP predicate tests each nontrivial term in blocks 2 through 4096 inclusive, for 8,390,655 inputs and no perfect powers. The last term has index 8,390,656, extending the previous repository result at m=500, index 125,250. Lean proves the arithmetic token rotation used in the search and the reduction of a composite exponent to a prime exponent. The search checks 10,010 rotations against direct decimal string construction. Independently, the sequence generator agrees with the first 10,000 entries in the OEIS b-file, and direct concatenation with exact prime-exponent roots agrees with the main result on 90 sampled rotations through the final block. The finite computation leaves the general conjecture open."
+  },
+  "proof_file": "artifacts/costasboom-kashihara-through-4096/DecimalRotation.lean",
+  "artifact_file": "artifacts/costasboom-kashihara-through-4096/KashiharaSearch.cpp",
+  "references": [
+    "https://arxiv.org/abs/2205.10163v4",
+    "https://oeis.org/A001292",
+    "https://github.com/Okidoki9903/unsolved-science/pull/325",
+    "https://gmplib.org/manual/Integer-Roots.html"
+  ]
+}
