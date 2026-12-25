@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30154",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Non-asymptotic disproof of positive-density Lieb-Thirring inequalities for small exponents (Section 4.11, line 1108 of Rupert L. Frank, 'The Lieb-Thirring inequalities: Recent results and open problems', arXiv:2007.09326v1), formalized from first principles in 2,455 lines of standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms). Proves no finite positive-density constant L'_{gamma,d} < infinity exists for d = 2, gamma in (0, 1/2] (even though zero-density LT holds for all gamma > 0 in 2D) or for d = 1, gamma in (0, 1], via an explicit 3-mode Rayleigh-Ritz variational lower bound on periodic cosine potentials V(x) = 2*eps*cos((2 + 2^{-K}) x_1) yielding Oresme harmonic-series divergence. Also proves the exact 2k_F^+ linear-response ratio 1/(2*gamma + d - 3) > 1 on (3-d)/2 < gamma < 2 - d/2 (d = 2, gamma in (1/2, 1) and d = 3, gamma in (0, 1/2)). Disjoint from PRs #3698 (gamma >= 3/2 and 1D gamma > 1), #4163 (fractional LT), #1711, and #4782.",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:2007.09326v1 (Frank 2020, Sec. 4.11 line 1108)",
+      "FLLS (2013) positive-density LT literature through Dec 2026",
+      "unsolved-science PRs #3698, #4163, #1711, #4782 (disjoint)"
+    ],
+    "claim_delta": "Disproves positive-density Lieb-Thirring inequalities for d = 2, gamma in (0, 1/2] and d = 1, gamma in (0, 1] via non-asymptotic 3-mode Rayleigh-Ritz divergence, and proves exact 2k_F^+ semiclassical constant failure on (3-d)/2 < gamma < 2 - d/2 in standalone pure Lean 4."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 non-asymptotic disproof of positive-density Lieb-Thirring inequalities for 0 < gamma <= (3-d)/2 (d = 2, gamma in (0, 1/2] and d = 1, gamma in (0, 1]) plus exact 2k_F^+ semiclassical failure ratio 1/(2*gamma + d - 3).",
+    "why_it_matters": "Answers Frank's Section 4.11 question on positive-density Lieb-Thirring inequalities for gamma < 1 negatively on the entire range gamma <= (3-d)/2, separating 2D positive-density LT (fails on (0, 1/2]) from zero-density LT (holds for all gamma > 0).",
+    "honest_size": "brick",
+    "honest_size_reason": "Disproves positive-density LT for all rational gamma in (0, 1/2] (d=2) and (0, 1] (d=1) and proves exact 2k_F^+ semiclassical failure in standalone Lean 4; existence of finite constants on (3-d)/2 < gamma < 1 remains open.",
+    "if_scaled": "The 3-mode Rayleigh-Ritz periodic cosine construction could potentially be adapted to test positive-density spectral inequalities for fractional or magnetic Schrodinger operators.",
+    "limits": "Proves failure of positive-density LT for 0 < gamma <= (3-d)/2 and failure of the semiclassical constant on (3-d)/2 < gamma < 2 - d/2; existence of a finite non-semiclassical constant in the complementary sub-unit regime (3-d)/2 < gamma < 1 remains open."
+  },
+  "proof_file": "artifacts/sntnthb-positive-density-lt/PositiveDensityLT.lean",
+  "artifact_file": "artifacts/sntnthb-positive-density-lt/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2007.09326",
+    "https://github.com/sntntHb/positive-density-lt-disproof-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "PositiveDensityLT.disproof_positive_density_LT_2D",
+      "PositiveDensityLT.disproof_positive_density_LT_1D",
+      "PositiveDensityLT.exact_semiclassical_failure_ratio",
+      "PositiveDensityLT.d3_semiclassical_ratio_unbounded"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/positive-density-lt-disproof-lean4"
+  }
+}
