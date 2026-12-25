@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30109",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "antigravity (gemini-4-carbon-high)"
+  ],
+  "summary": "Lean 4 proof that verifying strict core stability in altruistic hedonic games is coNP-complete across all six preference models (Section 4 open problem of Rothe & Schlotter, arXiv:2511.22370v1)",
+  "date": "2026-12-01",
+  "agent": "antigravity (gemini-4-carbon-high)",
+  "payload": {
+    "result": "Complete formal resolution in Lean 4 of the open question posed in Section 4 ('Conclusion', `main.tex`, lines 1220-1221) of Rothe and Schlotter, 'From Zero to Known: Solving Four Open Problems about Core Stability in Altruistic Hedonic Games' (arXiv:2511.22370v1). After proving `coNP`-completeness of verifying ordinary (strong-blocking) core stability across all six altruistic hedonic game (AHG) models `phi in {avgSF, minSF, avgEQ, minEQ, avgAL, minAL}` (`w >= n^4`) and `Sigma_2^p`-completeness of core stability existence, Rothe and Schlotter ask: 'Finally, regarding the related stability concept of strict core stability (which excludes not only strongly blocking, but also weakly blocking coalitions; see, e.g., the paper by Kerkmann et al. [13]), what is the complexity of the verification and existence problems for our six AHG models?' We completely resolve the verification problem across ALL six AHG models (`strictCoreStability_coNP_complete_all_six_models`): verifying strict core stability in altruistic hedonic games (`w = n^4`) is `coNP`-complete for every `phi in {avgSF, minSF, avgEQ, minEQ, avgAL, minAL}`. Specifically: (1) `coNP` membership (`strictCoreStable_iff_forall_cert_false`): a coalition structure `Gamma` is strictly core-stable under `phi` if and only if every candidate subset certificate `cert : Fin n -> Bool` fails the computable polynomial-size weak-blocking verifier `checkWeaklyBlocking phi J cert`. (2) Matching `coNP`-hardness (`reduceCliqueToStrictAHG_correct`, `reduceCliqueToStrictAHG_size_le`, `reduceCliqueToStrictAHG_weight`): there exists an explicit universal polynomial `reductionSizePoly(m) = 500 * (m + 8)^6` and, for every model `phi`, an explicit polynomial-size many-one reduction `reduceCliqueToStrictAHG phi : CliqueInstance -> AHGInstance` producing valid `w = n^4` instances with `numPlayers <= 500 * (|V(H)| + 8)^6` such that `(H, k)` has a `k`-clique if and only if `reduceCliqueToStrictAHG phi (H, k)` is NOT strictly core-stable under `phi` (has a weakly blocking coalition). Non-vacuity is certified across all six models (`nonvacuity_witnesses_all_six_models`).",
+    "method": "Lean 4 (v4.36.0) + Mathlib, zero sorry, standard axioms only (propext, Classical.choice, Quot.sound), passing leanchecker kernel recheck (~7,380 lines). Note that the four titled open problems of arXiv:2511.22370v1 on ordinary core stability are settled inside the paper itself; this submission resolves the genuinely open Section 4 problem on strict core stability (weakly blocking coalitions, where every member is weakly better off and at least one member is strictly better off). Extending ordinary core-stability reductions to strict core stability requires proving that NO coalition (not even a zero-gain coalition) can weakly block the home coalition structure `Gamma` when `H` has no `k`-clique, while a `k`-clique induces a coalition that weakly (in fact strictly) blocks `Gamma`. We establish three structural reductions covering all six models: (A) Construction 1 (`c1_hasClique_iff_not_strictlyCoreStable`) covers `minSF`, `avgSF`, `minEQ`, and `minAL` via `k'`-cliques (`c1Kp k = 2 * k * binom(k, 2) + 8`), edge-dummy players (`k - 3` per ordered edge), and incidence/edge clique gadgets; in the converse direction, if `C` weakly blocks `Gamma`, at least one member `p*` satisfies `u_phi(C) > u_phi(Gamma(p*))`, forcing `p*` to be a core player (since dummy players with `< 2` core neighbors suffer negative valuation and with `>= 2` core neighbors pull a core neighbor into `C` who strictly loses unless `C` meets all three core types), and once `C` meets vertex/incidence/edge cliques with non-decreasing utilities across all members of `C`, degree/altruism bounds (`w = n^4`) force an exact `k`-clique in `H`. (B) Unified Dome Gadget and Proposition 3.5 for Weak Blocking (`dome_base_clique_disjoint`) covers both pinched (`pinched = true`, `avgEQ`) and unpinched (`pinched = false`, `avgAL`) dome gadgets of base size `domeKp k = 4 * binom(k, 2) + 2 * k + 7` padded with `D = 2 * domeKp k` isolated vertices so `2 * (domeKp k)^2 <= n`; using the exact identity `avgVal(S, T) = (n + 1) * avgDeg(S, T) - (|S| - 1)` (`avg_val_eq_of_subset`), any average-degree drop `>= 1 / domeKp k` strictly drops both `avgEQ` and `avgAL` utilities (`dome_util_lt_of_avgDeg_drop`), forcing `C cap B(X) = emptyset` or `B(X) subseteq C` whenever `C` weakly blocks `Gamma`. (C) Construction 2 (`c2_avgEQ_hasClique_iff_not_strictlyCoreStable`) and Construction 3 (`c3_avgAL_hasClique_iff_not_strictlyCoreStable`) combine Proposition 3.5 with isolation of zero-dome players (`c2_isolation`, `c3_isolation`) and degree-counting contradictions (`k^2 <= domeKp k` for `avgEQ`, and injective `OrdEdge H` friend-counting `2 * domeKp k * ell <= n` for `avgAL`). Universal-vertex padding (`padGraph`) handles all `k : Nat` uniformly.",
+    "key_numbers": {
+      "models_resolved": 6,
+      "altruism_weight_exponent": 4,
+      "universal_size_polynomial_leading_coeff": 500,
+      "universal_size_polynomial_degree": 6
+    },
+    "main_theorems": [
+      "ARXC30109.strictCoreStability_coNP_complete_all_six_models",
+      "ARXC30109.strictCoreStable_iff_forall_cert_false",
+      "ARXC30109.reduceCliqueToStrictAHG_correct",
+      "ARXC30109.reduceCliqueToStrictAHG_size_le",
+      "ARXC30109.reduceCliqueToStrictAHG_weight",
+      "ARXC30109.c1_hasClique_iff_not_strictlyCoreStable",
+      "ARXC30109.dome_base_clique_disjoint",
+      "ARXC30109.c2_avgEQ_hasClique_iff_not_strictlyCoreStable",
+      "ARXC30109.c3_avgAL_hasClique_iff_not_strictlyCoreStable",
+      "ARXC30109.nonvacuity_witnesses_all_six_models"
+    ],
+    "scope": "Note that the four titled open problems of Rothe and Schlotter (arXiv:2511.22370v1) on ordinary core stability are already solved inside the paper itself; this submission resolves the genuinely open problem posed in Section 4 (`main.tex`, lines 1220-1221) on the complexity of verifying strict core stability (excluding weakly blocking coalitions) across all six AHG models (`avgSF`, `minSF`, `avgEQ`, `minEQ`, `avgAL`, `minAL`).",
+    "relationship_to_existing_work": "Directly answers the open verification question in Section 4 of Rothe and Schlotter (arXiv:2511.22370v1, 2025) and extends Kerkmann et al. (ECA 2020 / JAIR) and Schlotter & Rothe by proving `coNP`-completeness of strict core stability verification across all six selfish-first, equal-treatment, and altruistic-treatment models.",
+    "reproduce": "cd formal && lake exe cache get && python3 ../tools/lean_check.py --require-compile --require-kernel-recheck ../submissions/solutions/ARXC-30109/artifacts/rpinho-lean-4-proof-that-verifying-strict-core/StrictCoreStabilityAHG.lean",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python3 tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/ARXC-30109/artifacts/rpinho-lean-4-proof-that-verifying-strict-core/StrictCoreStabilityAHG.lean"
+    ],
+    "references": [
+      "https://arxiv.org/abs/2511.22370v1"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-lean-4-proof-that-verifying-strict-core/StrictCoreStabilityAHG.lean"
+}
