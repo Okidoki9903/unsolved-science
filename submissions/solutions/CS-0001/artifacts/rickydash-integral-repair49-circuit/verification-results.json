@@ -1,0 +1,90 @@
+{
+  "input_sha256": "81258788e039f1693161bc58b91539b8d03b9dbcdd572381180315ab81e87f86",
+  "polynomial_coefficient_checks_per_circuit": 4096,
+  "arithmetic": "integer polynomials, no random numerical identity tests",
+  "circuits": {
+    "direct-circuit": {
+      "sha256": "f2602c388b3fb609cd1483f47472e180b1de7c130ca9dd9e15699c53cb03161f",
+      "counts": {
+        "left_add_sub": 272,
+        "right_add_sub": 257,
+        "output_add_sub": 246,
+        "add_sub": 775,
+        "bilinear_multiplications": 49,
+        "zero_minus_negations_included": 0
+      },
+      "executed_python_operations": {
+        "+": 430,
+        "-": 345,
+        "*": 49
+      },
+      "exact_source_forms_recovered": true,
+      "complete_polynomial_identity": true,
+      "renamed_product_labels_preserve_stage_counts": true,
+      "negative_controls": [
+        {
+          "case": "incorrect_count",
+          "rejected": true,
+          "reason": "Reported arithmetic counts do not equal executed instructions"
+        },
+        {
+          "case": "flipped_output_operation",
+          "rejected": true,
+          "reason": "Polynomial identity fails at C[3][3]"
+        },
+        {
+          "case": "redefined_ssa_destination",
+          "rejected": true,
+          "reason": "SSA destination redefined"
+        },
+        {
+          "case": "renamed_products_forged_stage_counts",
+          "rejected": true,
+          "reason": "Reported arithmetic counts do not equal executed instructions"
+        }
+      ]
+    },
+    "circuit": {
+      "sha256": "fb9cea19bbbab6b787e1448dcdc06723e553094e7d1ef7cd4ce00e4503c20837",
+      "counts": {
+        "left_add_sub": 81,
+        "right_add_sub": 85,
+        "output_add_sub": 110,
+        "add_sub": 276,
+        "bilinear_multiplications": 49,
+        "zero_minus_negations_included": 4
+      },
+      "executed_python_operations": {
+        "-": 135,
+        "+": 141,
+        "*": 49
+      },
+      "exact_source_forms_recovered": true,
+      "complete_polynomial_identity": true,
+      "renamed_product_labels_preserve_stage_counts": true,
+      "negative_controls": [
+        {
+          "case": "incorrect_count",
+          "rejected": true,
+          "reason": "Reported arithmetic counts do not equal executed instructions"
+        },
+        {
+          "case": "flipped_output_operation",
+          "rejected": true,
+          "reason": "Polynomial identity fails at C[3][3]"
+        },
+        {
+          "case": "redefined_ssa_destination",
+          "rejected": true,
+          "reason": "SSA destination redefined"
+        },
+        {
+          "case": "renamed_products_forged_stage_counts",
+          "rejected": true,
+          "reason": "Reported arithmetic counts do not equal executed instructions"
+        }
+      ]
+    }
+  },
+  "saved_add_sub": 499
+}
