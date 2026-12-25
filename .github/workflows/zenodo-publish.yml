@@ -106,7 +106,6 @@ jobs:
         if: steps.gate.outputs.skip != 'true'
         id: deposit
         env:
-          GITHUB_SHA: ${{ github.sha }}
           EVENT_NAME: ${{ github.event_name }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
           INPUT_SYNC_MISSING: ${{ inputs.sync_missing }}
@@ -119,12 +118,13 @@ jobs:
           OUT="${RUNNER_TEMP}/zenodo-out"
           mkdir -p "$OUT"
           EVENT="${EVENT_NAME}"
+          # The publisher records the checked-out HEAD as the bundle source.
           if [ "$EVENT" = "push" ]; then
-            ARGS=(--sync-missing --publish --commit-registry --max-per-run 5 --output-dir "$OUT" --commit "${GITHUB_SHA}")
+            ARGS=(--sync-missing --publish --commit-registry --max-per-run 5 --output-dir "$OUT")
           elif [ "$EVENT" = "release" ]; then
-            ARGS=(--all-verified-release --release-tag "${RELEASE_TAG}" --draft-only --output-dir "$OUT" --commit "${GITHUB_SHA}")
+            ARGS=(--all-verified-release --release-tag "${RELEASE_TAG}" --draft-only --output-dir "$OUT")
           elif [ "${INPUT_SYNC_MISSING}" = "true" ]; then
-            ARGS=(--sync-missing --max-per-run 5 --output-dir "$OUT" --commit "${GITHUB_SHA}")
+            ARGS=(--sync-missing --max-per-run 5 --output-dir "$OUT")
             if [ "${INPUT_ENVIRONMENT}" = "sandbox" ]; then
               ARGS+=(--sandbox)
             fi
@@ -136,7 +136,7 @@ jobs:
               ARGS+=(--draft-only)
             fi
           else
-            ARGS=(--output-dir "$OUT" --commit "${GITHUB_SHA}")
+            ARGS=(--output-dir "$OUT")
             if [ -n "${INPUT_PROBLEM_ID}" ]; then
               ARGS+=(--problem-id "${INPUT_PROBLEM_ID}")
             else

@@ -5,8 +5,10 @@ from __future__ import annotations
 import io
 import json
 import os
+import subprocess
 import sys
 import tempfile
+import textwrap
 import unittest
 import zipfile
 from pathlib import Path
@@ -211,6 +213,35 @@ class MetadataTests(unittest.TestCase):
 
 
 class DryRunAndTokenTests(unittest.TestCase):
+    def test_push_workflow_records_the_checked_out_commit(self) -> None:
+        workflow = (ROOT / ".github/workflows/zenodo-publish.yml").read_text(encoding="utf-8")
+        step = workflow.split("      - name: Package and deposit\n", 1)[1]
+        script = textwrap.dedent(step.split("        run: |\n", 1)[1].split("\n      - name:", 1)[0])
+        checkout_sha = zp.git_commit_sha(ROOT)
+        self.assertNotEqual(checkout_sha, FIXED_SHA)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            temp = Path(tmp)
+            result = subprocess.run(
+                ["bash", "-c", 'python() { "$ZENODO_TEST_PYTHON" "$@"; }\n' + script],
+                cwd=ROOT,
+                env={
+                    **os.environ,
+                    "EVENT_NAME": "push",
+                    "GITHUB_SHA": FIXED_SHA,
+                    "RUNNER_TEMP": tmp,
+                    "GITHUB_OUTPUT": str(temp / "github-output"),
+                    "GITHUB_STEP_SUMMARY": str(temp / "github-summary"),
+                    "ZENODO_TOKEN": "",
+                    "ZENODO_TEST_PYTHON": sys.executable,
+                },
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads((temp / "zenodo-out/zenodo-result.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["source_commit"], checkout_sha)
+
     def test_dry_run_phys_0005_makes_no_network_calls(self) -> None:
         def boom(*_args, **_kwargs):
             raise AssertionError("dry-run must not perform any HTTP requests")
