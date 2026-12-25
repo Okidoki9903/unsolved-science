@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10312",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10312 by defining an almost perfect number in Lean 4.36.0 as a positive n with sigma(n) = 2n - 1, and stating the question as existence of an almost perfect n that is not a power of 2, with 1 = 2^0 counted as a power of 2. The attached file proves that every power of 2 is almost perfect (so 1 is), proves that the question is equivalent to existence of an almost perfect n with n != 2^k for every k, proves that a negative answer means every almost perfect number is a power of 2, and checks that 2, 4, 8 and 16 are almost perfect while 3, 6, 9 and 12 are not; it does not settle the question.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-almost-perfect-numbers-statement/AlmostPerfect.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether any non-power of 2 almost perfect numbers exist without defining almost perfect (sigma(n) = 2n - 1 versus the sum of proper divisors equal to n - 1) and without saying whether 1, which is 2^0 and is almost perfect, counts as a power of 2. Excluding 1 from the powers of 2 would make the question trivially answered by n = 1.",
+    "proposed_fix": "Define IsAlmostPerfect n as 0 < n and sigma 1 n = 2n - 1, and state the question as existence of an almost perfect n such that n is not 2^k for any natural k, so 1 = 2^0 is excluded from being a counterexample. Prove that every power of 2 is almost perfect, prove the equivalence with the unfolded statement, and check 2, 4, 8, 16 are almost perfect while 3, 6, 9, 12 are not. The file does not settle the question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Almost_perfect_number",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
