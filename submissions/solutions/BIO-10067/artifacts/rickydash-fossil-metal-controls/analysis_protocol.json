@@ -1,0 +1,81 @@
+{
+  "problem_id": "BIO-10067",
+  "design_date": "2026-12-02",
+  "status": "Fixed before classifier outputs after reading primary studies, inspecting workbook structure and initial rows; retrospective protocol, not preregistration or blinded fossil analysis",
+  "source": {
+    "paper_doi": "10.1098/rspb.2019.1649",
+    "dataset_doi": "10.5061/dryad.c5c7601",
+    "mirror": "https://zenodo.org/records/5022405",
+    "license": "CC0-1.0",
+    "original_md5": "ff7726f575e0869cb8a21bd43080abd2",
+    "bytes": 54858
+  },
+  "question": "Do calibrated metal-profile proxies transfer from modern eyes to independently held-out known fossil controls, and are the unknown Tully proxy assignments robust to tissue/reference/representation choices?",
+  "data_grain": {
+    "xrf": "48 region-of-interest summaries: three ROIs per each of 16 taxon/tissue groups. Individual modern specimen IDs are absent, so no invented specimen replication. Four modern genera (2 vertebrate, 2 cephalopod) are conservative reference units.",
+    "geometry": "Audit all paired long/short measurements and their source cells; only one vertebrate genus is present, with no individual IDs. Do not fit a classifier claiming vertebrate-genus holdout from these data. Retain a numeric sclera pair in the axis-header row rather than silently dropping it."
+  },
+  "labels": {
+    "modern_vertebrates": [
+      "Dicentrachus labrax",
+      "Petromyzon marinus"
+    ],
+    "modern_cephalopods": [
+      "Loligo vulgaris",
+      "Octopus vulgaris"
+    ],
+    "core_known_fossils": {
+      "Knightia": "vertebrate",
+      "Tetradontiformes": "vertebrate",
+      "Keuppia": "cephalopod"
+    },
+    "expanded_source_assigned_fossils": {
+      "Mayomyzon": "vertebrate",
+      "Gilpichthys": "vertebrate"
+    },
+    "unknowns": [
+      "Tullimonstrum CKGM F 6426",
+      "Tullimonstrum FMNH PE 22061",
+      "Pohlsepia; not used as a hard truth control"
+    ]
+  },
+  "features": {
+    "log_absolute4": "log10 calibrated concentrations of Fe,Ti,Cu,Zn in micrograms per square centimetre; assert every concentration positive",
+    "log_Cu_Zn": "log10(Cu/Zn)",
+    "log_ratios2": "log10(Cu/Zn), log10(Fe/Ti)",
+    "centred_log_ratios4": "The four log10 concentrations minus their within-row mean; removes total metal burden, retains compositional information"
+  },
+  "aggregation": "Transform original ROI values first, average within a taxon/tissue group, then form one equally weighted prototype per modern genus. In the all-tissue scenario, average tissue prototypes equally. Fossil specimen predictions use mean transformed ROIs; also report the 3 ROI assignments as measurement sensitivity, never independent specimens.",
+  "tissue_scenarios": {
+    "primary_retinal_comparison": {
+      "Dicentrachus labrax": "choroid & RPE",
+      "Petromyzon marinus": "choroid & RPE",
+      "Loligo vulgaris": "RPL",
+      "Octopus vulgaris": "RPL"
+    },
+    "full_sensitivity": "Enumerate all 12 choices of one observed tissue per modern genus (1*3*2*2), plus the all-tissue equal-weight prototype. Do not choose tissue after looking at Tully assignments."
+  },
+  "models": {
+    "nearest_centroid": "Train-fold standardization; balanced class means; squared Euclidean distance, equal genus weights",
+    "ridge_LDA": "Same standardization and equal priors; pooled within-class covariance shrunk 50% toward identity in standardized coordinates; no fitted hyperparameters",
+    "nearest_taxon": "Nearest modern genus prototype with the same train-fold standardization; tied opposite-class minima reported as ties"
+  },
+  "evaluation": {
+    "modern": "Leave one entire modern genus out, fit scaling and model on the other 3; all 4 folds reported. This tests transfer across known genera, not new higher clades.",
+    "fossil": "Fit on all 4 modern genera; independently evaluate the 3 core known fossil taxa and the 5-taxon expanded source-assigned set. Tully/Pohlsepia labels do not enter any fitting, validation or model choice.",
+    "baseline": "Balanced-class chance balanced accuracy 0.5. Also report the majority-class baseline and row-count imbalance to avoid treating ROI count as taxon replication.",
+    "control_gate": "Descriptive finite gate: all four modern genus holdouts and all three core known fossil controls correctly classified. Report every model, not only settings passing this gate; do not equate gate passage with validated affinity."
+  },
+  "uncertainty": {
+    "reference_dependence": "Report assignments under every tissue scenario, feature representation and model, plus leave-one-modern-genus training deletions. These are model/reference sensitivity ranges, not independent studies or posterior probabilities.",
+    "small_n_calibration": "Enumerate all six balanced 2-versus-2 modern-genus label assignments for an exact permutation diagnostic. Complementary global label swaps give identical accuracy, so the best possible one-sided p is at least 2/6 for this deterministic balanced classifier. Exchangeability is an assumption; no phylogenetic p-value is claimed.",
+    "ROI": "Report 3 ROI predictions per fossil without treating them as 3 animals. Published within-ROI sigma values are heterogeneous pixel variability, not independent specimen standard errors; do not invent Gaussian specimen replicates or confidence intervals."
+  },
+  "limits": [
+    "Only four modern reference genera and few fossils; no broad vertebrate/cephalopod classifier is validated",
+    "Modern and fossil chemistry differ through preservation, environment and tissue as well as ancestry",
+    "Calibrated beamline comparisons do not remove fossilization effects or ensure biological transfer",
+    "No new molecular assay, specimen manipulation, phylogenetic reconstruction or taxonomic solution",
+    "Raman and 3D-anatomy studies are primary context, not extra independent samples in this workbook"
+  ]
+}

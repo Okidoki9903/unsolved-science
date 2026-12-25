@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10067",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy",
+    "pandas"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "An eye-metal copper/zinc classifier correctly assigned four of four held-out living genera but one of three fossils of known affinity. It assigned both known bony fish fossils to the cephalopod class. Across 156 model, chemical and tissue settings, none recovered all three fossil controls, and both Tully specimens changed proxy assignment under alternative metal representations.",
+  "reduction": {
+    "target": "Measure how well modern eye-metal reference chemistry transfers to fossils of known affinity before using it to interpret Tullimonstrum.",
+    "argument": "Average region summaries within taxon and tissue, hold out complete modern genera, and predict known fossil controls with the same model. Four modern reference genera provide six balanced label allocations. The independent source audit recovers 48 regions, eight fossil specimens and 656 paired melanosome axes. The shape data contain only one modern vertebrate genus. These limitations qualify this diagnostic proxy without assigning an affinity to the Tully monster."
+  },
+  "proof_file": "artifacts/rickydash-fossil-metal-controls/repro.json",
+  "references": [
+    "https://doi.org/10.1098/rspb.2019.1649",
+    "https://doi.org/10.5061/dryad.c5c7601",
+    "https://zenodo.org/records/5022405"
+  ]
+}
