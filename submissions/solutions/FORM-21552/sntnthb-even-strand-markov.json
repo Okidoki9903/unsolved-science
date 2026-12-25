@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21552",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Problem 42 (Section 8.1) of Fenn, Ilyutko, Kauffman, and Manturov, Unsolved problems in virtual knot theory and combinatorial knot theory (Banach Center Publ. 103, 2014; arXiv:1409.2823; strictly disjoint from open PR #3978 on Problems 47 and 51). Reformulates Markov's theorem using exclusively braids with even numbers of strands via four purely even-strand moves on B_even = disjoint union of B_{2k}: (EM1) conjugation in B_{2k}, (EM2) double stabilization between B_{2k} and B_{2k+2}, (EM3) terminal curl sign-flip on last-strand-free words, and (EM4) terminal curl slide. Proves even-strand representation (markov_liftEven), soundness, completeness, and exact equivalence (even_strand_markov_theorem), plus a bonus derivation of sigma_1 ~ sigma_1^-1 on B_2 from (EM1)+(EM2) alone via the half-twist Delta_4 in B_4. Formalized in standalone Init-only Lean 4 v4.36.0 (EvenStrandMarkov.lean, 804 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-even-strand-markov/EvenStrandMarkov.lean",
+  "artifact_file": "artifacts/sntnthb-even-strand-markov/README.md",
+  "references": [
+    "https://github.com/sntntHb/even-strand-markov-lean4",
+    "https://arxiv.org/abs/1409.2823",
+    "https://doi.org/10.4064/bc103-0-1"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Fenn-Ilyutko-Kauffman-Manturov arXiv:1409.2823 Problem 42",
+      "Okidoki9903/unsolved-science PR #3978 (Problems 47 & 51)",
+      "arXiv, OpenAlex, and web search through Dec 2026"
+    ],
+    "claim_delta": "Problem 42 of arXiv:1409.2823 asked whether Markov's theorem can be reformulated using only braids with even numbers of strands; this submission gives an explicit 4-move even-strand Markov calculus and proves exact equivalence to classical Markov equivalence in standalone Lean 4, strictly disjoint from PR #3978."
+  },
+  "impact": {
+    "what": "Resolves Problem 42 of Fenn, Ilyutko, Kauffman, and Manturov (arXiv:1409.2823) by proving an exact 4-move reformulation of Markov's theorem using only even-strand braids, formalized in pure Lean 4.",
+    "why_it_matters": "Establishes a self-contained even-strand Markov calculus for standard braid closures without passing through odd-strand braids, cleanly separated from Birman's plat-closure theorem.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves Problem 42 (Section 8.1) of the multi-problem collection arXiv:1409.2823 in pure Lean 4, while other problems in the collection remain open or addressed separately.",
+    "if_scaled": "If extended to virtual, welded, or singular braid groups, this parity-preserving double-stabilization and terminal-curl calculus could yield analogous even-strand Markov theorems for generalized link theories.",
+    "limits": "Resolves Problem 42 for classical braids (standard braid closure); virtual-braid generalizations and other problems in arXiv:1409.2823 remain open."
+  },
+  "payload": {
+    "problem_id": "FORM-21552",
+    "paper": "R. Fenn, D. P. Ilyutko, L. H. Kauffman, V. O. Manturov, Unsolved problems in virtual knot theory and combinatorial knot theory, Banach Center Publ. 103 (2014), arXiv:1409.2823",
+    "resolved_problem": "Problem 42 (Section 8.1): Even-strand reformulation of Markov's theorem (strictly disjoint from PR #3978 on Problems 47 & 51)",
+    "lean4_formal_verification": {
+      "file": "EvenStrandMarkov.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "EvenStrandMarkov.markov_liftEven",
+        "EvenStrandMarkov.soundness",
+        "EvenStrandMarkov.completeness",
+        "EvenStrandMarkov.even_strand_markov_theorem",
+        "EvenStrandMarkov.b2_curlFlip_from_em1_em2"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-even-strand-markov/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/even-strand-markov-lean4"
+  }
+}
