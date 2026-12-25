@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete machine-checked resolution of Question 39 Part 1 (q:rb, Rota-Baxter and local maps: classify Rota-Baxter operators of arbitrary weight on perfect evolution algebras in terms of the graph and describe the variety of such operators) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from all 23 prior FORM-20857 PRs and Zenodo items. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,097 lines, 11 audited main theorems, zero custom axioms). Proves: (1) exact spectral characterization of rank-1 weight-0 Rota-Baxter operators on any n-dim perfect evolution algebra (rank1_weight0_iff, rank1_weight0_square_zero); (2) complete classification of RB_lambda(A(a,b)) across the 1-parameter symmetric K_2^o family via the arithmetic invariant 2*gamma - 1 (symEvo_weight0_classification_line/trivial, symEvo_nonzero_weight_size2/size8); (3) complete negative resolution of graphical classification for ALL weights lambda in K over char K not in {2,3,5}: A_1 = A(3,1) and A_2 = A(3,-2) share the identical digraph K_2^o yet dim RB_0(A_1) = 1 vs RB_0(A_2) = {0} and |RB_lambda(A_1)| = 2 vs |RB_lambda(A_2)| = 8 for every lambda != 0 (non_graphicality_all_weights); (4) all-dimension lifting to every n >= 2 (non_graphicality_weight0_all_dim); (5) sharp weight-0 rigidity for all permutation-graph perfect evolution algebras (perm_graph_weight0_rigidity, diag_weight0_rigidity, char3_twoCycle_nonzero_rb0).",
+  "proof_file": "artifacts/sntnthb-evolution-rota-baxter-q39/EvolutionRotaBaxter.lean",
+  "artifact_file": "artifacts/sntnthb-evolution-rota-baxter-q39/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/evolution-rota-baxter-q39-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Question 39 Rota-Baxter evolution",
+      "Rota-Baxter operators perfect evolution algebras graph",
+      "variety of Rota-Baxter operators evolution algebra"
+    ],
+    "claim_delta": "Strictly disjoint from all 23 prior FORM-20857 PRs and Zenodo items, resolves Question 39 Part 1 by disproving graphicality of RB_lambda(A) for all weights lambda, classifying the symmetric K_2^o family, lifting to all n >= 2, and proving sharp permutation-graph rigidity in 3,097 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Question 39 Part 1 (q:rb) of arXiv:2610.22248: proves RB_lambda(A) is NOT determined by the graph Gamma(A) for any weight lambda (dim 1 vs 0 at lambda=0; size 2 vs 8 at lambda!=0 on K_2^o), lifts to all n >= 2, and proves sharp permutation-graph rigidity.",
+    "why_it_matters": "Shows that unlike automorphisms and derivations of perfect evolution algebras, Rota-Baxter varieties depend on arithmetic invariants beyond the directed graph even among 2D absolutely simple algebras, and isolates the spectral 1/2-eigenvalue mechanism.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the rank-1 spectral characterization, complete symmetric K_2^o classification for all weights, all-weight non-graphicality, all-dimension lifting, and sharp permutation-graph rigidity in 3,097 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to asymmetric 2D/3D perfect evolution families, this eigenbasis-factorization and spectral-1/2 method could classify Rota-Baxter varieties across higher-dimensional simple evolution algebras.",
+    "limits": "Settles Part 1 of Question 39 (Rota-Baxter operators on perfect evolution algebras); Part 2 on local/2-local derivations and local automorphisms remains open and is not claimed."
+  }
+}
