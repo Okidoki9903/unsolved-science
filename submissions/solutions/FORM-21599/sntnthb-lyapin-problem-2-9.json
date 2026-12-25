@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21599",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Complete resolution of Section 2, Problem 2.9 (V. Makaridina) from The Lyapin's notebook: a collection of unsolved problems in Semigroup Theory (arXiv:2604.04763, April 2026), strictly disjoint from PRs #2865, #4244, and #4287, formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1083 lines, zero custom axioms). For any system Sigma of semigroup identities and identical inequalities defining an ordered semigroup variety Mod_ord(Sigma), we prove the equivalence of four conditions (makaridina_problem_2_9_complete): (1) every ordered semigroup in Mod_ord(Sigma) at Type has only the trivial order; (2) the same holds at every universe Type u; (3) there exists d >= 1 such that Mod_ord(Sigma) satisfies the Burnside identities x^(d+1) = x and x^d = y^d and Mod_ord(Sigma) = Mod_ord(Sigma^=); (4) there exists d >= 1 such that every nonempty member of Mod_ord(Sigma) is a periodic group of exponent dividing d with the trivial order. We also prove the pure-identity forbidden-four characterization (N2, Y2, L2, R2) and a sharpness counterexample showing omitting those four with standard orientation does not suffice for general inequality systems (via N2^op).",
+  "proof_file": "artifacts/sntnthb-lyapin-problem-2-9/MakaridinaProblem29.lean",
+  "artifact_file": "artifacts/sntnthb-lyapin-problem-2-9/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2604.04763",
+    "https://doi.org/10.48550/arxiv.2604.04763",
+    "https://github.com/sntntHb/lyapin-problem-2-9-ordered-semigroups-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:2604.04763 Makaridina Problem 2.9 trivial order",
+      "Makaridina ordered semigroups varieties trivial order",
+      "varieties of ordered semigroups only trivial order"
+    ],
+    "claim_delta": "Disjoint from PRs #2865, #4244, and #4287 on arXiv:2604.04763, we give a complete machine-verified characterization of all ordered semigroup varieties whose members carry only the trivial order (Problem 2.9 of V. Makaridina): they are precisely the periodic group varieties satisfying x^(d+1) = x and x^d = y^d (d >= 1), and every defining inequality system automatically collapses to its symmetric identity system."
+  },
+  "impact": {
+    "what": "Characterizes all varieties of ordered semigroups in which every semigroup has only the trivial order (Makaridina Problem 2.9, arXiv:2604.04763): they are precisely periodic group varieties satisfying x^(d+1) = x and x^d = y^d (d >= 1), in Init-only Lean 4.",
+    "why_it_matters": "Resolves Problem 2.9 of Lyapin's Notebook (2026), showing that trivial-order varieties of ordered semigroups collapse to pure semigroup identity varieties of periodic groups of bounded exponent and clarifying why omitting N2, Y2, L2, R2 alone is insufficient for general inequality systems.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Makaridina's Problem 2.9 (arXiv:2604.04763) in full generality across all universes in 1,083 lines of standalone Init-only Lean 4, including the forbidden-four theorem and sharpness counterexample.",
+    "if_scaled": "If extended to ordered monoids, ordered inverse semigroups, or pseudovarieties of finite ordered semigroups, this inequality-collapse and forbidden-model method could help classify trivial-order classes in other ordered algebraic signatures.",
+    "limits": "Resolves Problem 2.9 of arXiv:2604.04763 (disjoint from PRs #2865, #4244, #4287); other open problems in Lyapin's Notebook remain open."
+  }
+}
