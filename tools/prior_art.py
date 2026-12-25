@@ -566,21 +566,46 @@ def _changed_submissions(base_ref: str) -> list[pathlib.Path]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Run prior-art check on submission JSON files.")
+    ap = argparse.ArgumentParser(description="Run a prior-art check on a proposed claim or submission JSON files.")
     ap.add_argument("files", nargs="*", help="Submission JSON file(s) to check.")
     ap.add_argument("--changed", default="", help="Check submission JSONs added/modified vs this git base ref.")
+    ap.add_argument("--problem-id", help="Catalog problem ID for a proposed claim.")
+    ap.add_argument("--summary", help="Summary of the proposed claim to check for novelty.")
     ap.add_argument("--online", action="store_true", help="Enable online API queries (arXiv, OpenAlex, Semantic Scholar, Grokipedia/Wikipedia, Loogle).")
     ap.add_argument("--index", type=pathlib.Path, default=None, help="Optional local prior-art index JSON (from Part B4).")
     ap.add_argument("--cache-dir", type=pathlib.Path, default=None, help="Optional directory to cache online API responses.")
     ap.add_argument("--out", type=pathlib.Path, default=None, help="Write JSON report to this path.")
     args = ap.parse_args(argv)
 
+    if (args.problem_id is None) != (args.summary is None):
+        ap.error("--problem-id and --summary are required together")
+
+    idx = load_local_index(args.index)
+    reports: list[dict[str, Any]] = []
+    if args.problem_id is not None:
+        if args.files or args.changed:
+            ap.error("--problem-id and --summary cannot be combined with files or --changed")
+        pid = args.problem_id.strip().upper()
+        problem = sl.catalog().get(pid)
+        if problem is None:
+            ap.error(f"unknown problem ID: {pid!r}")
+        summary = args.summary.strip()
+        if not summary:
+            ap.error("--summary must contain a claim")
+        reports.append(check_prior_art(
+            pid,
+            summary,
+            declared_class="new_result",
+            problem=problem,
+            index_entries=idx,
+            online=args.online,
+            cache_dir=args.cache_dir,
+        ))
+
     targets = [pathlib.Path(f) for f in args.files]
     if args.changed:
         targets.extend(_changed_submissions(args.changed))
 
-    idx = load_local_index(args.index)
-    reports: list[dict[str, Any]] = []
     for t in targets:
         if not t.is_file():
             continue
@@ -605,7 +630,10 @@ def main(argv: list[str] | None = None) -> int:
         "online": args.online,
         "local_index_entries": len(idx),
         "checked_count": len(reports),
-        "needs_novelty_review": [r["submission_path"] for r in reports if r.get("action") == "needs-novelty-review"],
+        "needs_novelty_review": [
+            r.get("submission_path") or r["problem_id"]
+            for r in reports if r.get("action") == "needs-novelty-review"
+        ],
         "reports": reports,
     }
     text = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"

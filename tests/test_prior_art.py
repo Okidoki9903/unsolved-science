@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import subprocess
 import sys
 import unittest
 
@@ -14,6 +15,43 @@ import prior_art as pa  # noqa: E402
 
 
 class PriorArtTests(unittest.TestCase):
+    def test_cli_checks_claim_without_a_submission_file(self) -> None:
+        result = subprocess.run(
+            [
+                sys.executable, str(ROOT / "tools" / "prior_art.py"),
+                "--problem-id", "cs-0001",
+                "--summary", "Exact Strassen 2x2 matrix multiplication in 7 multiplications over Q.",
+            ],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        payload = json.loads(result.stdout)
+        self.assertEqual(payload["checked_count"], 1)
+        self.assertEqual(payload["needs_novelty_review"], ["CS-0001"])
+        report = payload["reports"][0]
+        self.assertEqual(report["problem_id"], "CS-0001")
+        self.assertEqual(report["action"], "needs-novelty-review")
+        self.assertTrue(any("Strassen" in hit["title"] for hit in report["hits"]))
+
+    def test_cli_rejects_invalid_claim_arguments(self) -> None:
+        cases = (
+            (["--problem-id", "CS-0001"], "--problem-id and --summary are required together"),
+            (["--summary", "Claim"], "--problem-id and --summary are required together"),
+            (["--problem-id", "unknown", "--summary", "Claim"], "unknown problem ID"),
+            (["--problem-id", "CS-0001", "--summary", " "], "--summary must contain a claim"),
+            (["--problem-id", "CS-0001", "--summary", "Claim", "--changed", "HEAD"], "cannot be combined"),
+        )
+        for args, error in cases:
+            with self.subTest(args=args):
+                result = subprocess.run(
+                    [sys.executable, str(ROOT / "tools" / "prior_art.py"), *args],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(error, result.stderr)
+
     def test_exact_local_index_hit_forces_needs_novelty_review(self) -> None:
         index = [
             {
