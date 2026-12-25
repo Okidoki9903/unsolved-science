@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21099",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles negative resolution and 2,161-line standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms) formalization of two open decidability problems from Friedrich Otto ('25 Years of Restarting Automata: Lots of Results and Open Problems', ITAT 2020, CEUR Vol. 2718, pp. 16-17; expanded in Springer 2025): (1) for any given c >= 1, whether an RRWW-automaton is weakly c-monotone over computations starting from proper initial configurations over Sigma*; and (2) whether weak monotonicity is decidable for RRWW-automata in general. Proves that both problems are undecidable, already for length-reducing RWW-automata of window size k = 3 (a strict subclass of RRWW-automata), via an explicit computable many-one reduction T |-> buildRWW T from deterministic single-tape Turing machines on the blank tape: non-halting TMs yield weakly 1-monotone RWW-automata on all computations from proper initial configurations (not_halts_implies_weakly_1_monotone), whereas halting TMs yield accepting computations violating weak c-monotonicity for every c (halts_implies_accepting_violation).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Otto (2020) ITAT CEUR Vol. 2718 pp. 16-17 & Springer 2025",
+      "weak monotonicity RRWW-automata literature through Dec 2026",
+      "unsolved-science FORM-21099 (zero open solution PRs)"
+    ],
+    "claim_delta": "Proves undecidability of both weak c-monotonicity (for every c >= 1) and weak monotonicity for RWW- and RRWW-automata (already at window size k = 3) in standalone Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 proof of a simultaneous many-one reduction establishing undecidability of weak c-monotonicity (c >= 1) and general weak monotonicity for RWW- and RRWW-automata (k = 3).",
+    "why_it_matters": "Answers two open decidability problems in Otto's restarting automata program (ITAT 2020 / Springer 2025) for computations from proper initial configurations over Sigma*.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves both open weak-monotonicity decidability problems for RWW- and RRWW-automata from first principles in standalone Lean 4; other open problems in Otto's ITAT 2020 survey remain open.",
+    "if_scaled": "The halving-fuel weakly 1-monotone Turing machine simulation and auxiliary-symbol halting gadget could potentially resolve further decidability questions for restarting automaton variants.",
+    "limits": "Resolves weak c-monotonicity (c >= 1) and general weak monotonicity decidability for RWW- and RRWW-automata (window size k = 3); other open problems in Otto (2020) such as deterministic subclass hierarchies remain open."
+  },
+  "proof_file": "artifacts/sntnthb-weak-monotonicity/WeakMonotonicityUndecidable.lean",
+  "artifact_file": "artifacts/sntnthb-weak-monotonicity/PROOF.md",
+  "references": [
+    "https://ceur-ws.org/Vol-2718/invited4.pdf",
+    "https://github.com/sntntHb/restarting-weak-monotonicity-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "RestartingAutomata.not_halts_implies_weakly_1_monotone",
+      "RestartingAutomata.halts_implies_accepting_violation",
+      "RestartingAutomata.weakly_c_monotone_iff_not_halts",
+      "RestartingAutomata.weakly_monotone_iff_not_halts",
+      "RestartingAutomata.undecidability_reduction_weak_c_monotone",
+      "RestartingAutomata.undecidability_reduction_weak_monotone"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/restarting-weak-monotonicity-lean4"
+  }
+}
