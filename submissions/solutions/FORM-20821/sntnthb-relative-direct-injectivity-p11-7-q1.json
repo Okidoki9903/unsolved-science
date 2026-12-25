@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20821",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Machine-checked resolution of Problem 11.7 Question 1 (For which pairs (R, P) is every P-direct-injective module P-injective? In particular, for Cohn purity, must rings where every pure-C2 module is pure-injective be pure-semisimple?) from R. J. Pandey and A. K. Pandey, Purity in Module Theory and Its Relatives, SJPMS 13(10) (2026), 331-349, DOI 10.36347/sjpms.2026.v13i10.002, strictly disjoint from PR #4999 (which covers Problem 11.7 Question 2 only). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,480 lines, 9 audited main theorems, zero custom axioms). Proves: (1) Commutative Noetherian Cohn-Purity Theorem (complete_local_noetherian_pureC2_obstructions): over a commutative Noetherian ring R, every pure-C2 module is pure-injective iff R is pure-semisimple (Artinian PIR), via universal finitely-presented pure-C2 theorem over ANY ring (fp_is_pureDirectInjective), quotient inheritance (quotient_inheritance_counterexample), Artinian non-PIR square-zero retraction obstruction over k[x,y]/(x^2,xy,y^2) (artinian_M_is_C2, artinian_M_pureC2_not_pureInjective), and complete DVR null-sequence torsion obstruction (dvr_T_not_splits, dvr_T_pureC2_not_pureInjective); (2) classical P = All theorem closing the non-semisimple QI-ring/Cozzens-domain gap (maximalSubmodule_indecomposableInjective_C2_not_injective); (3) universal proper-class fully-invariant P-submodule machine (fullyInvariant_pSubmodule_is_pDirectInjective_not_pInjective).",
+  "proof_file": "artifacts/sntnthb-relative-direct-injectivity-p11-7-q1/RelativeDirectInjectivity.lean",
+  "artifact_file": "artifacts/sntnthb-relative-direct-injectivity-p11-7-q1/verify_all.py",
+  "references": [
+    "https://doi.org/10.36347/sjpms.2026.v13i10.002",
+    "https://github.com/sntntHb/relative-direct-injectivity-p11-7-q1-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Pandey 2026 Problem 11.7 pure-direct-injective",
+      "pure-C2 module pure-injective commutative Noetherian",
+      "Maurya Das Alagoz pure-direct-injective pure-semisimple"
+    ],
+    "claim_delta": "Strictly disjoint from PR #4999 (Problem 11.7 Question 2 only), resolves the named Cohn-purity question of Problem 11.7 Question 1 for all commutative Noetherian rings (pure-C2 = pure-injective iff pure-semisimple) plus the classical P = All case over all rings in 2,480 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves the Cohn-purity question of Problem 11.7 Q1 of Pandey & Pandey (2026) for all commutative Noetherian rings (every pure-C2 module is pure-injective iff R is pure-semisimple / Artinian PIR) and the classical P = All case over all rings.",
+    "why_it_matters": "Drops the Noetherian hypothesis from the finitely-presented pure-C2 theorem, rules out non-PIR Artinian local rings and complete DVRs via explicit infinite direct-sum and null-sequence obstructions, and closes the non-semisimple QI-ring gap for P = All.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the universal finitely-presented pure-C2 theorem, quotient inheritance, Artinian non-PIR square-zero retraction, complete DVR null-sequence torsion obstruction, and classical QI-ring lemma in 2,480 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to non-Noetherian or noncommutative semiperfect rings, these quotient-inheritance and fully-invariant submodule obstructions could settle the general Cohn-purity conjecture for arbitrary rings.",
+    "limits": "Settles Problem 11.7 Q1 completely for Cohn purity over commutative Noetherian rings and for P = All over all rings; arbitrary non-Noetherian/noncommutative rings and arbitrary proper classes P remain open."
+  }
+}
