@@ -446,6 +446,19 @@ class IssueFromRawTests(unittest.TestCase):
         self.assertEqual(parsed.problem_id, "PHYS-0001")
         self.assertEqual(parsed.expires_at, "2026-11-30T07:00:00Z")
 
+    def test_expiry_outside_utc_range_falls_back_to_ttl(self) -> None:
+        for expires_at in ("0001-01-01T00:00:00+01:00", "9999-12-31T23:59:59-01:00"):
+            with self.subTest(expires_at=expires_at):
+                raw = {
+                    "number": 42,
+                    "title": "[LEASE] PHYS-0001",
+                    "body": json.dumps({"expires_at": expires_at, "ttl_minutes": 60}),
+                    "created_at": L.format_utc(NOW),
+                }
+                parsed = L.issue_from_raw(raw)
+                assert parsed is not None
+                self.assertEqual(parsed.expires_at, L.format_utc(ts(60)))
+
     def test_pr_from_raw_uses_title_and_head_ref(self) -> None:
         raw = {
             "number": 640,
