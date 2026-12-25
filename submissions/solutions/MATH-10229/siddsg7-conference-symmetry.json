@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10229",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Spectral trace argument", "Python exact integer replay"],
+  "date": "2026-12-09",
+  "summary": "In a possible conference graph on 145 vertices, only 2, 3, 5 and 7 can divide the automorphism-group order. Every automorphism has an even number of cycles of each nontrivial length. The fixed-set trace inequality also excludes the larger prime from the group of any conference graph on a product of two distinct odd primes.",
+  "artifact_file": "artifacts/siddsg7-conference-symmetry/results.json",
+  "proof_file": "artifacts/siddsg7-conference-symmetry/README.md",
+  "reduction": {
+    "target": "Exclude automorphism types at a currently unresolved conference-graph order",
+    "argument": "A prime-order automorphism with f fixed vertices and r moved cycles forces v max(0,f-r-1) <= f(f-1) by the trace of the squared fixed Seidel block. Cyclotomic parity and four explicit checks rule out all primes at least eleven for v=145."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Gives an order-145 prime exclusion using the fixed-block trace and orthogonality of forced orbit profiles, with even cycle multiplicities for all elements.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "Conference graph parameters and automorphisms"],
+    "prior_art": [
+      {"source": "other", "ref": "https://aeb.win.tue.nl/drg/graphs/srg/srgtab101-150.html", "relation": "related"},
+      {"source": "other", "ref": "https://doi.org/10.1016/j.jalgebra.2014.09.007", "relation": "related"},
+      {"source": "other", "ref": "https://spectrum.library.concordia.ca/id/eprint/976720/1/NR63369.pdf#page=86", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Rules out all prime-order symmetries of order eleven or higher in the conference graph at order 145.",
+    "why_it_matters": "Removes whole classes of orbit-matrix searches and rules out vertex transitivity.",
+    "honest_size": "ant",
+    "honest_size_reason": "A necessary condition on automorphisms at a specific unresolved order and a general restriction for a family of composite orders.",
+    "if_scaled": "The same trace inequality could constrain the automorphism types of other conference parameters.",
+    "limits": "The graph existence question remains open. The surviving prime orders and cycle types are necessary possibilities only."
+  },
+  "references": [
+    "https://aeb.win.tue.nl/drg/graphs/srg/srgtab101-150.html",
+    "https://doi.org/10.1016/j.jalgebra.2014.09.007",
+    "https://spectrum.library.concordia.ca/id/eprint/976720/1/NR63369.pdf#page=86"
+  ]
+}
