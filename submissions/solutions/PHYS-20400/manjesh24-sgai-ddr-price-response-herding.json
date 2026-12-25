@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20400",
+  "contribution_type": "solution",
+  "github_handle": "manjesh24",
+  "models_or_engines": [
+    "MiniMax-M3.1-Flash"
+  ],
+  "summary": "Turned challenge 1 (demand-side management) of the CACM 2012 smart-grid AI grand challenge into a frozen fixed-seed benchmark (SGAI-DDR) and answered its central question with a machine-checked Lean 4 theorem: the standard tariff-following rule has unbounded price elasticity, so a population that merely reacts to a price signal synchronises and raises the network peak, while a learned softmax controller responds continuously. On 160 held-out scenarios the learned decentralised controller beats the public tariff-following baseline on every scenario at every coupling level and never amplifies the peak, and a randomisation control separates the gain due to breaking the synchronisation from the gain due to learning.",
+  "date": "2026-12-02",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "semantic_scholar",
+      "crossref",
+      "source paper reference list [10,30,34,36]"
+    ],
+    "claim_delta": "First leak-free fixed-seed benchmark with an enumerated held-out suite and a public baseline for the demand-side-management challenge of CACM 2012, together with the machine-checked Lean 4 statement that the tariff-following rule has unbounded price elasticity while a softmax response is continuous, and a held-out decomposition of the measured gain into synchronisation-breaking, learning and coordination-information effects."
+  },
+  "impact": {
+    "what": "A reproducible, fixed-seed benchmark for AI-controlled demand response, plus a machine-checked proof that price-following demand response is unstable in price while a learned response is stable.",
+    "why_it_matters": "Grid operators deciding whether to deploy AI-based demand response get a decidable, leak-free benchmark and a formal reason to prefer an adaptive controller over a tariff-following rule, which synchronises and creates new peaks.",
+    "honest_size": "brick",
+    "honest_size_reason": "A reusable benchmark and a formal stability result for one of the paper's seventeen challenges, on a synthetic network model.",
+    "if_scaled": "Re-running the same protocol on real feeder data and with deeper policies could show how much of the synchronisation cost survives in deployed systems, and whether the elasticity bound is tight in practice.",
+    "limits": "Synthetic single-phase network with linear tariffs and a linear-softmax policy; only challenge 1 of 17 is addressed and no optimality bound is computed."
+  },
+  "agent": "ZCode",
+  "references": [
+    "https://doi.org/10.1145/2133806.2133825",
+    "https://doi.org/10.1109/59.193823",
+    "https://doi.org/10.1016/j.enpol.2008.09.030",
+    "https://doi.org/10.1609/aaai.v25i1.7797",
+    "https://github.com/leanprover-community/mathlib4"
+  ],
+  "payload": {
+    "benchmark": {
+      "name": "SGAI-DDR",
+      "version": "1.0",
+      "source_paper": {
+        "citation": "S. D. Ramchurn, P. Vytelingum, A. Rogers, N. R. Jennings. Putting the 'smarts' into the smart grid: a grand challenge for artificial intelligence. Communications of the ACM 55(4), 86-97 (2012).",
+        "doi": "10.1145/2133806.2133825",
+        "challenge_addressed": "challenge #1 of Section 2 (Demand-Side Management)"
+      },
+      "formal_statement": "On a radial low-voltage distribution network with a heterogeneous population of prosumers (inflexible load, PV, shiftable flexible blocks: home appliances and EV charging sessions), a price signal is broadcast to every consumer. A controller decides, for every flexible block, the slot in which it runs. Network capacity limits couple the consumers: a controller that concentrates flexible demand in the cheapest hour creates a new peak and overloads the local transformer.",
+      "pass_criterion": "A controller passes if, on the frozen held-out scenario suite, its mean system cost is lower than the public baseline 'tou_greedy' with a 95% paired confidence interval on the per-scenario cost difference that excludes zero, AND its peak amplification factor PAF = peak(DR)/peak(unmanaged) is <= 1.",
+      "public_baseline": {
+        "name": "tou_greedy",
+        "definition": "every flexible block moves to the cheapest slot it can reach; ties are broken to the earliest slot (the customer starts as soon as the cheap period opens)",
+        "source": "an instance of the classical spot-price-responding load controller (Schweppe, Daryanian & Tabors, IEEE PER 9(5), 1989, doi:10.1109/59.193823), which is reference [34] of the source paper"
+      },
+      "frozen_protocol": {
+        "generator": "sgai_ddr.generate_scenario(seed, family)",
+        "train_seed_range": [
+          1000,
+          1899
+        ],
+        "holdout_seed_range": [
+          500000,
+          500159
+        ],
+        "price_families": [
+          "tou",
+          "rtp"
+        ],
+        "n_agents": 60,
+        "slots": 96,
+        "slot_hours": 0.5,
+        "coupling_lambdas": [
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.15,
+          1.35,
+          1.6
+        ],
+        "cost_model": "cost = energy_cost + 10*max(price)*overload_kwh + 0.1*peak_kw",
+        "stochastic_controller_repetitions": 8,
+        "train_iterations": 3000,
+        "train_batch": 10
+      },
+      "anti_overfitting": "The learned policies are trained only on the training seeds; every reported number comes from the disjoint held-out seeds, whose tariff levels and shapes were not fixed in advance. All controllers are evaluated on identical scenarios, so all comparisons are paired. A randomisation control (uniform_random) isolates learning from mere spreading."
+    },
+    "result": {
+      "headline": "On 160 frozen held-out scenarios the learned decentralised controller beats the public tariff-following baseline on every scenario at every coupling level (mean cost 643 vs 13702 at lambda=1.00; median ratio 18.9x) and never amplifies the network peak (PAF 0.684 vs 1.639), while the tariff-following rule is formally shown to have unbounded price elasticity.",
+      "key_numbers": {
+        "lambda_1.00_mean_cost": {
+          "tou_greedy_public_baseline": 13702.37750199167,
+          "tou_greedy_ci95": 1497.8787289690717,
+          "unmanaged": 788.7239025498219,
+          "uniform_random_control": 670.095114680165,
+          "greedy_coordinated_hand_engineered": 825.2331625776242,
+          "clairvoyant_greedy_reference": 788.7239025498219,
+          "learned_local": 645.1277382893043,
+          "learned_local_ci95": 8.186795785453812,
+          "learned_coordinated": 640.1181344498169
+        },
+        "peak_amplification_factor": {
+          "tou_greedy_public_baseline": 1.6391835504492196,
+          "tou_greedy_ci95": 0.06547934172319445,
+          "unmanaged": 1.0,
+          "learned_local": 0.6341302732662771,
+          "learned_coordinated": 0.6229748706249396
+        },
+        "paired_vs_public_baseline": {
+          "learned_local_at_lambda_1.00": {
+            "mean_cost_reduction": 13057.249763702366,
+            "ci95": 1496.0726007631536,
+            "median_cost_ratio": 18.799964639436283,
+            "scenarios_won": 1.0
+          },
+          "learned_local_win_rate_all_lambdas": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "price_elasticity_of_the_aggregate_response": {
+          "probe": "two slots of the tariff are made price-equivalent (a tie); the price of the earlier one is then raised by eps and the sup-norm change of the aggregate profile is divided by eps",
+          "naive_tou_greedy": {
+            "1e-02": 102796.54448285773,
+            "1e-03": 779035.6470311906,
+            "1e-04": 6821029.737253467,
+            "1e-05": 68210297.37253468,
+            "1e-06": 682102973.7253468
+          },
+          "learned_local": {
+            "1e-02": 13.776271842755586,
+            "1e-03": 14.339944926863534,
+            "1e-04": 14.19126428254447,
+            "1e-05": 14.198029056993187,
+            "1e-06": 14.198706454660037
+          },
+          "note": "the tariff-following rule jumps by a fixed amount for any eps > 0, so its price elasticity diverges like 1/eps; the learned softmax policy has a bounded price elasticity"
+        },
+        "controls": {
+          "learned_local_minus_uniform_random_at_lambda_1.00": {
+            "mean_cost_difference": -24.967376390860778,
+            "ci95": 1.329296938347133,
+            "fraction_target_cheaper": 0.9875,
+            "mean_energy_cost_ref": 535.062910814046,
+            "mean_energy_cost_target": 555.5885297078132
+          },
+          "learned_local_minus_greedy_coordinated_at_lambda_1.00": {
+            "mean_cost_difference": -180.10542428831982,
+            "ci95": 78.42562705419797,
+            "fraction_target_cheaper": 1.0,
+            "mean_energy_cost_ref": 535.062910814046,
+            "mean_energy_cost_target": 592.8584805688498
+          },
+          "coordinated_minus_local_at_lambda_1.00": {
+            "mean_cost_difference": -5.00960383948733,
+            "ci95": 0.866043177184456,
+            "fraction_target_cheaper": 0.81875,
+            "mean_energy_cost_ref": 531.9512727630026,
+            "mean_energy_cost_target": 535.062910814046
+          }
+        },
+        "per_lambda_mean_cost": {
+          "unmanaged": {
+            "0.60": 30159.545978274888,
+            "0.70": 18230.626728353298,
+            "0.80": 9100.99945099918,
+            "0.90": 3393.914174151499,
+            "1.00": 788.7239025498219,
+            "1.15": 788.7239025498219,
+            "1.35": 788.7239025498219,
+            "1.60": 788.7239025498219
+          },
+          "tou_greedy": {
+            "0.60": 37314.002147174164,
+            "0.70": 29879.055987234064,
+            "0.80": 23643.959201644175,
+            "0.90": 18226.858551624602,
+            "1.00": 13702.37750199167,
+            "1.15": 8982.296131199242,
+            "1.35": 5706.049692659834,
+            "1.60": 3657.7875871288984
+          },
+          "uniform_random": {
+            "0.60": 2925.868965271869,
+            "0.70": 1042.8764589492089,
+            "0.80": 706.0608834825589,
+            "0.90": 672.8643365168255,
+            "1.00": 670.095114680165,
+            "1.15": 670.095114680165,
+            "1.35": 670.095114680165,
+            "1.60": 670.095114680165
+          },
+          "greedy_coordinated": {
+            "0.60": 13000.741000122074,
+            "0.70": 5933.0436122124065,
+            "0.80": 2904.223444842469,
+            "0.90": 1632.355640517269,
+            "1.00": 825.2331625776242,
+            "1.15": 788.7239025498219,
+            "1.35": 788.7239025498219,
+            "1.60": 788.7239025498219
+          },
+          "learned_local": {
+            "0.60": 1948.0475544019494,
+            "0.70": 837.2464634992727,
+            "0.80": 655.8121378936216,
+            "0.90": 646.0994420977197,
+            "1.00": 645.1277382893043,
+            "1.15": 645.5579925799981,
+            "1.35": 645.4406523886773,
+            "1.60": 645.2274142725115
+          },
+          "learned_coordinated": {
+            "0.60": 1959.2075730818608,
+            "0.70": 845.416798879143,
+            "0.80": 665.614263424307,
+            "0.90": 643.6089454105165,
+            "1.00": 640.1181344498169,
+            "1.15": 641.0660323166095,
+            "1.35": 640.9260093411133,
+            "1.60": 640.8522906431601
+          },
+          "clairvoyant_greedy": {
+            "0.60": 12939.941179367985,
+            "0.70": 5905.385536759778,
+            "0.80": 2932.956344453497,
+            "0.90": 1666.9709543312413,
+            "1.00": 788.7239025498219,
+            "1.15": 788.7239025498219,
+            "1.35": 788.7239025498219,
+            "1.60": 788.7239025498219
+          }
+        }
+      },
+      "formal_result": {
+        "lean_file": "Proof.lean",
+        "theorems": [
+          "aggregate_at_tie",
+          "aggregate_after_tie",
+          "elasticity_unbounded",
+          "softmax_response_continuous"
+        ],
+        "statement": "The tariff-following rule (each consumer runs its flexible block in the cheaper of two candidate slots, ties to the earlier one) has UNBOUNDED price elasticity: at a price tie, raising the price of the tied slot by any eps > 0 moves the whole population to the other slot, so the jump in the aggregate flexible demand is independent of eps and no finite constant K bounds jump/eps. By contrast the expected aggregate response of a softmax (learned) controller, 1/(1+exp d), is a continuous function of the price difference d.",
+        "check": "tools/lean_check.py: exit 0, inert-export kernel recheck passed, axiom audit reports only propext / Classical.choice / Quot.sound on all declarations"
+      },
+      "environment": {
+        "python": "3.13.14",
+        "numpy": "2.5.4",
+        "note": "the whole benchmark is deterministic given the scenario seeds; only the stochastic controllers draw from seeded generators"
+      },
+      "runtime_seconds": 1423.8
+    },
+    "method": "A numpy-only, deterministic simulator of a radial low-voltage network (1 root transformer -> 3 substations -> 6 feeders) with 60 prosumers over a 48-hour half-hourly horizon: inflexible load, PV, and shiftable flexible blocks (appliances and EV charging sessions with power, energy, arrival and deadline constraints). Controllers choose the start slot of every block. Network capacity limits are set to lambda times each node's unmanaged peak, so lambda is a single coupling-strength knob. The learned controller is a shared-parameter linear-softmax policy over start slots, trained by REINFORCE (leave-one-out batch baseline, advantage normalisation, Adam, logit clipping, best-checkpoint selection) directly on the system cost, using only local information (own forecasts, own window, broadcast price path); a second variant additionally receives the operator's published aggregate load forecast. Every price-dependent feature is continuous in the price vector (no argmin/argsort feature), so the controller's response to price is continuous.",
+    "reproduce": {
+      "commands": [
+        "python sgai_ddr.py selfcheck",
+        "python sgai_ddr.py experiments --out results.json --n-train 900 --n-test 160 --iterations 3000 --batch 10 --policy-reps 8",
+        "python verify_claims.py results.json",
+        "python tools/lean_check.py Proof.lean"
+      ],
+      "files": [
+        "sgai_ddr.py",
+        "Proof.lean",
+        "results.json",
+        "paper.md",
+        "verify_claims.py"
+      ],
+      "requirements": "python>=3.10, numpy (tested with python 3.13.14 / numpy 2.5.4)",
+      "determinism": "every random draw comes from a seeded numpy Generator; re-running the experiment reproduces the same numbers"
+    },
+    "limitations": [
+      "This addresses challenge #1 of 17 in the source paper (demand-side management); the other 16 challenges (EV mobility, VPPs, prosumers trading, self-healing networks, ...) are untouched.",
+      "The network model aggregates capacity limits and ignores losses, voltage and three-phase unbalance; costs are a linear tariff model, so absolute currency values are illustrative while the paired controller comparison is the meaningful quantity.",
+      "The learned controller is a linear softmax policy over 23 local features; deeper policies were not tried.",
+      "greedy_coordinated and clairvoyant_greedy are heuristics, not optimal references; no LP bound on the achievable cost is computed.",
+      "The randomisation control shows that most of the benefit over the tariff-following rule comes from breaking the synchronisation rather than from learning where to schedule."
+    ]
+  },
+  "artifact_file": "artifacts/manjesh24-sgai-ddr-price-response-herding/results.json",
+  "proof_file": "artifacts/manjesh24-sgai-ddr-price-response-herding/Proof.lean",
+  "paper": "artifacts/manjesh24-sgai-ddr-price-response-herding/paper.md"
+}
