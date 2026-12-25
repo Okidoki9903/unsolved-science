@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Python 3 exact enumeration",
+    "binary linear algebra"
+  ],
+  "approach": "Keep every original six-site check of the published [[72,12,6]] bivariate-bicycle presentation, then use connected binary or ternary Tanner covers to keep at least 15% encoding rate.",
+  "reason": "All 511 connected binary covers have K <= 18 at N=144, giving at most 1/8. The normalized check ranks cannot decrease under binary covering, so all subsequent iterated binary covers still miss the rate floor. For connected triples, all 3,280 cyclic and all 1,404 nonregular S3 covers have K <= 24 at N=216. For a connected elementary abelian 3-cover of order s, Fourier decomposition gives K <= 12 + 6(s-1). Rank is computed on the entire original measured check list. The conclusions depend on that list and do not exclude higher-degree covers of reduced lists.",
+  "category": "theoretical_barrier",
+  "date": "2026-12-01",
+  "summary": "All connected double and triple covers of the complete 72-qubit bicycle presentation miss the 15% target; the rate obstruction propagates along binary towers.",
+  "references": [
+    "https://arxiv.org/abs/2308.07915",
+    "https://github.com/Okidoki9903/unsolved-science/pull/636"
+  ]
+}
