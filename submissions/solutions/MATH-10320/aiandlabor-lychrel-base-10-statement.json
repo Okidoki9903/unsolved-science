@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10320",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10320 by defining a base-10 Lychrel number in Lean 4.36.0 as a natural number n such that no iterate of the reverse-and-add step (n plus n written with its decimal digits reversed), starting from n itself, is a base-10 palindrome, and stating the question as existence of such an n. The attached file proves that a number whose trajectory ever reaches a palindrome is not Lychrel, that every palindrome is not Lychrel, and that existence implies a non-palindrome Lychrel number, and checks that 10, 19, 47, 79 and 89 reach palindromes, that 121 is a palindrome, and that 196 is not a palindrome; it does not settle the question.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-lychrel-base-10-statement/Lychrel.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether any Lychrel numbers exist in base 10 without defining a Lychrel number or the reverse-and-add process. It is unstated whether the starting value itself must be checked for being a palindrome (so whether palindromes can be Lychrel), whether 0 counts, and whether the reverse of a number is taken in base 10 with leading zeros ignored. Different choices change which numbers are Lychrel only at the boundary, but a formalization should fix them.",
+    "proposed_fix": "Define the base-10 reverse as Nat.ofDigits 10 of the reversed decimal digit list, the step as n plus its reverse, and a palindrome as a number whose decimal digit list equals its reverse. Define Lychrel as: for every k, the k-th iterate of the step applied to n is not a palindrome, including k = 0, so palindromes are not Lychrel. State the question as existence of a Lychrel n. Prove that reaching a palindrome rules out being Lychrel and check 10, 19, 47, 79, 89 and 121. The file does not settle the question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Lychrel_number",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
