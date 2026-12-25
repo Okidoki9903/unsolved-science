@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22041",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles resolution and 2,277-line standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms) formalization of the open question from Section 6 (Concluding Remarks, Bullet 3) of N. Alon, P. Frankl, H. Huang, V. Rodl, A. Rucinski, and B. Sudakov ('Large matchings in uniform hypergraphs and the conjectures of Erdos and Samuels', arXiv:1107.1219, JCTA 2012) on the binomial model of distributed storage allocation. Proves over exact rationals Q: (1) first-principles 2^n subset-sum equivalence (probGe_eq_subsetSum) and exact attainment 1 - (1-p)^T for minimal spreading (minimal_spreading_attains); (2) full-range global optimality for T = 1 across all p in [0, 1] (minimal_spreading_optimal_T1); (3) an n-independent optimal-order Theta(1/T) global optimality threshold p in [0, 1/(4T)] across all integer T >= 1, all n >= T, and all (symmetric or non-symmetric) nonnegative allocations with sum x_i <= T (minimal_spreading_optimal), improving Leong-Dimakis-Ho's O(1/n^2) bound; and (4) a sharp asymptotic converse via exact binomial variance and Chebyshev's inequality showing minimal spreading strictly fails for all T >= 2 and all p in (1/T, 1) at sufficiently large n = kT (minimal_spreading_fails_above_threshold).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:1107.1219 (Alon et al., Sec. 6 Bullet 3)",
+      "binomial distributed storage allocation through Dec 2026",
+      "unsolved-science FORM-22041 (zero open PRs)"
+    ],
+    "claim_delta": "Establishes an n-independent optimal-order Theta(1/T) global optimality threshold p <= 1/(4T) for minimal spreading in binomial distributed storage allocation (improving O(1/n^2)) and a sharp converse for p > 1/T in standalone Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 proof of an n-independent optimal-order Theta(1/T) global optimality threshold (p <= 1/(4T)) and sharp converse (p > 1/T) for minimal spreading in binomial distributed storage allocation.",
+    "why_it_matters": "Answers Section 6 Bullet 3 of Alon et al. (2012) by replacing the vanishing O(1/n^2) threshold of Leong-Dimakis-Ho with an n-independent optimal-order Theta(1/T) threshold.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves the binomial distributed storage allocation open question (Sec. 6 Bullet 3) up to the constant factor 4 (p <= 1/(4T) vs. p > 1/T) in standalone Lean 4; the exact constant and intermediate EMC regimes remain open.",
+    "if_scaled": "The leave-one-out second-order peeling Markov technique could potentially tighten the constant factor between 1/(4T) and 1/T in binomial storage allocation.",
+    "limits": "Proves global optimality for all integer T >= 1, all n >= T, and p <= 1/(4T), and converse for T >= 2 and p > 1/T; narrowing the constant gap [1/(4T), 1/T], non-integer T, and remaining intermediate Erdos Matching Conjecture regimes remain open."
+  },
+  "proof_file": "artifacts/sntnthb-binomial-storage/BinomialStorage.lean",
+  "artifact_file": "artifacts/sntnthb-binomial-storage/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1107.1219",
+    "https://github.com/sntntHb/binomial-storage-allocation-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "BinomialStorage.probGe_eq_subsetSum",
+      "BinomialStorage.minimal_spreading_attains",
+      "BinomialStorage.minimal_spreading_optimal_T1",
+      "BinomialStorage.minimal_spreading_optimal",
+      "BinomialStorage.minimal_spreading_fails_above_threshold"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/binomial-storage-allocation-lean4"
+  }
+}
