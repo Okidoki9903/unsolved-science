@@ -204,8 +204,10 @@ def strip_comments_and_strings(src: str) -> str:
 
 
 def imports_of(code: str) -> list[str]:
+    """Extract imported modules from stripped source, including Lean module modifiers."""
     mods: list[str] = []
-    for m in re.finditer(r"(?m)^[ \t]*import[ \t]+([^\n]+)", code):
+    pattern = r"(?m)^[ \t]*(?:public[ \t]+)?(?:meta[ \t]+)?import[ \t]+(?:all[ \t]+)?([^\n]+)"
+    for m in re.finditer(pattern, code):
         mods += m.group(1).split()
     return mods
 
