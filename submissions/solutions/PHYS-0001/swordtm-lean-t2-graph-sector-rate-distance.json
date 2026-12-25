@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SwordTM",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "summary": "Lean 4 proof (Mathlib, standard axioms only, 191 declarations) of theorem T2 for every CSS code whose qubits each lie in at least 2 X- and 2 Z-checks: if no logical has weight <= 2R+1 then k*R <= |C|*R + 4N(log2 N + 1), where C = qubits in >= 3 X- AND >= 3 Z-checks and N = n + m_X + m_Z; and (T2_counting) with check weight <= 6, 4n + 2|C| <= 6(m_X + m_Z). Together: a weight-6 family with rate above ~1/4 (plus redundancy) has distance O(log n), so M3 families must have rate in [0.15, ~1/4] and many degree-(3,3) qubits.",
+  "reduction": {
+    "target": "PHYS-0001.M3: restricts any weight-6 family with distance omega(log n) to rate <= ~1/4",
+    "argument": "(1) Cleaning: k = g_Z(A) + g_X(A^c) and g(R1 u R2) <= g(R1) + |R2| (CssCleaning, any field). (2) Graph systole lemma: for a multigraph and a subspace W containing all cycles of weight <= 2R+1, dim(cycles/W) * R <= 2(|E|+|V|)(log2(|E|+|V|)+1); proved by a ball-growing clustering with radius-R parent paths and few cut edges, plus the identity that a cycle vanishing on cut edges is a sum of short cycles e + p(s e) + p(t e) (GraphSys2). (3) Glue: the qubits A of X-degree 2 are edges of a graph on the X checks; vectors in ker H_X supported on A are exactly its cycles; with W = Z-stabilizers on A, (2) bounds g_Z(A) whenever there is no short Z-logical; symmetrically g_X(B). (4) A^c lies in B u C, so k <= g_Z(A) + g_X(B) + |C|. (5) Double counting with row weight <= 6 and degrees >= 2 gives 4n + 2|C| <= 6(m_X + m_Z), i.e. |C| <= (1 - 3 rho) n + 3 * redundancy. Combining: if rho > 1/4 + 3 red/(4n) + eps then d <= C(eps) log n."
+  },
+  "date": "2026-12-01",
+  "agent": "claude-code",
+  "model": "Claude Opus 5.5",
+  "model_provider": "anthropic",
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/3002"
+  ],
+  "proof_file": "artifacts/lean-t2-graph-sector-rate-distance/T2.lean"
+}
