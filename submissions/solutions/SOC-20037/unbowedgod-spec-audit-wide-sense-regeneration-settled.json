@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20037",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "summary": "Spec audit of SOC-20037 (Glynn, Queueing Systems 68 (2011), 305-311): the open problem has a claimed negative answer. arXiv:2608.15344 (15 August 2026), by Y. Qu and P. Glynn, the second being the author who posed it, states that it constructs a Harris recurrent continuous-time Markov process on a compact metric space that is not wide-sense regenerative under any initial state. The same paper covers the first form of the question, because Glynn's note shows that conditions (i') and (ii') would give wide-sense regeneration. I read the construction, the Harris recurrence proof and the time rigidity argument (Sections 2 to 5) and found no gap in them; I did not check the strong Markov verification of Section 6 in full. It is a preprint and no journal version was found.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The catalog lists the problem as an open frontier, with no statement beyond the title. The 2011 note asks (Section 3, p. 309): 'Open Problem: Does every Harris recurrent Markov process (satisfying (3.1)) necessarily satisfy (i') and (ii') (or, more generally, exhibit wide-sense regeneration)?' arXiv:2608.15344 says in its abstract: 'we construct a Harris recurrent Markov process (in continuous time) that is not wide-sense regenerative, thereby giving a negative answer to the open problem first raised in the 1990s and later posed in Glynn (2011)'. Its Theorem 1 reads: 'There exist a compact separable metric space S and a time-homogeneous strong Markov process X on S, with right-continuous paths having left limits, such that X is Harris recurrent but, for every initial state x in S, X under P_x is not wide-sense regenerative.' A new counterexample or a formalization submitted here as a solution would repeat that result.",
+    "proposed_fix": "Mark SOC-20037 as answered in the negative in the literature (preprint), citing arXiv:2608.15344. If the entry is kept, restate it as a formalization target, for example Theorem 1 of that paper or its time rigidity proposition (every almost surely finite random time that is independent of the state observed at that time is almost surely constant). Do not accept a positive answer, and treat a counterexample as a formalization of known work."
+  },
+  "references": [
+    "https://web.stanford.edu/~glynn/papers/2011/G11q.pdf",
+    "https://arxiv.org/abs/2608.15344"
+  ]
+}
