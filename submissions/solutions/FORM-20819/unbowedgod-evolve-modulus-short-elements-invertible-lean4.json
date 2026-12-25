@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20819",
+  "contribution_type": "solution",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Settles the invertibility question in the survey's open problem 'Modulus choice'. EVOLVE needs challenges and their differences to be units of Z_q[X]/(X^256+1) at q = 2^31-2^7-2^5+1, but there X^256+1 has 16 factors, EVOLVE's Lemma 2.8 (8 factors) does not apply, and the Lyubashevsky-Seiler bound covers no nonzero element. The survey records this as a discrepancy with PQKryvos to be resolved, saying invertibility 'has to be argued differently'. Lean proves that every nonzero f with max-norm at most 2 is a unit, so all EVOLVE challenges and all differences of distinct challenges are units. The bound is sharp: some nonzero f of max-norm 3 is not a unit. The finite core, a 16-dimensional lattice with no nonzero point in [-2,2]^16, is enumerated by the Lean kernel with a verified pruning rule. Scope: this prime and N = 256; general moduli and the survey's other open problems (threshold tallying, coercion resistance, everlasting privacy, benchmarking) are not addressed.",
+  "artifact_file": "artifacts/unbowedgod-evolve-modulus-short-elements-invertible-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-evolve-modulus-short-elements-invertible-lean4/EvolveModulus.lean",
+  "references": [
+    "https://doi.org/10.52171/herald.482",
+    "https://doi.org/10.1145/3133956.3134101",
+    "https://doi.org/10.56553/popets-2026-0164",
+    "https://eprint.iacr.org/2017/523"
+  ],
+  "payload": {
+    "source_question": "Alizadeh (2026), open problem 'Modulus choice': does invertibility of challenge differences hold for EVOLVE's modulus, which the cited lemma does not cover?",
+    "answer": "Yes, for every nonzero f with max-norm at most 2. The bound 2 is optimal.",
+    "theorems": [
+      "EvolveModulus.isUnit_of_abs_le_two",
+      "EvolveModulus.challenge_differences",
+      "EvolveModulus.isUnit_sub",
+      "EvolveModulus.three_fails",
+      "EvolveModulus.not_covered"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20819/artifacts/unbowedgod-evolve-modulus-short-elements-invertible-lean4/EvolveModulus.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
