@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-02",
+  "upstream": {
+    "git_commit": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+    "searches": {
+      "is:pr \"BIO-10076\"": [
+        [
+          3496,
+          "spec_audit: 50 verified code-backed audits (ARXB-30007, ARXC-30180, ARXC-30185, ARXC-30190, ARXM-30009 +45 more)",
+          "open"
+        ],
+        [
+          3154,
+          "spec_audit: 10 verified code-backed audits (ASTR-10077, BIO-10076, BIO-10088, FORM-20132, FORM-20223 +5 more)",
+          "closed"
+        ]
+      ],
+      "is:issue \"BIO-10076\"": [],
+      "is:pr \"Hubbard Brook\"": [],
+      "is:pr \"mast seeding\"": [],
+      "is:pr \"Cleavitt\"": [],
+      "is:pr \"seedfall\"": []
+    },
+    "claims_cli": "BIO-10076 is free to claim (no active lease, no open PR).",
+    "related_PRs": "#3154 and #3496 contain specification audits about scale and transformations. Neither tests seed crops. Direct PR search found the latter open, despite the claims CLI response.",
+    "verified_graveyard_milestones": "No BIO-10076 entry found in the three live registries."
+  },
+  "question": {
+    "problem_id": "BIO-10076",
+    "contribution_type": "wet_lab_prediction",
+    "novelty": {
+      "class": "special_case"
+    },
+    "summary": "Does the published relative-summer-temperature cue for sugar maple and American beech seedfall at Hubbard Brook distinguish annual mast or seed-crop levels in chronologically new trap years beyond the original 1993–2016 study, and is this cue consistent across archived field sampling strata? Freeze original definitions, compare simple benchmarks and distinguish a same-site time holdout from independent sites."
+  },
+  "commands": {
+    "offline": {
+      "online": false,
+      "local_index_entries": 0,
+      "checked_count": 1,
+      "needs_novelty_review": [],
+      "reports": [
+        {
+          "problem_id": "BIO-10076",
+          "declared_class": "special_case",
+          "status": "informational",
+          "action": "informational",
+          "auto_mergeable": true,
+          "points_hold": false,
+          "labels": [],
+          "suggested_class": null,
+          "checked_sources": [
+            "catalog_source",
+            "canonical_known"
+          ],
+          "strong_hit_count": 0,
+          "hits": [],
+          "api_errors": [],
+          "submission_path": "../mast/question.json"
+        }
+      ]
+    },
+    "online": {
+      "online": true,
+      "local_index_entries": 0,
+      "checked_count": 1,
+      "needs_novelty_review": [],
+      "reports": [
+        {
+          "problem_id": "BIO-10076",
+          "declared_class": "special_case",
+          "status": "informational",
+          "action": "informational",
+          "auto_mergeable": true,
+          "points_hold": false,
+          "labels": [],
+          "suggested_class": null,
+          "checked_sources": [
+            "catalog_source",
+            "canonical_known",
+            "arxiv",
+            "openalex",
+            "semantic_scholar",
+            "grokipedia",
+            "wikipedia"
+          ],
+          "strong_hit_count": 0,
+          "hits": [],
+          "api_errors": [
+            {
+              "source": "arxiv",
+              "error": "HTTP Error 403: Forbidden"
+            },
+            {
+              "source": "openalex",
+              "error": "HTTP Error 429: Too Many Requests"
+            },
+            {
+              "source": "semantic_scholar",
+              "error": "HTTP Error 429: Too Many Requests"
+            },
+            {
+              "source": "grokipedia",
+              "error": "HTTP Error 404: Not Found"
+            }
+          ],
+          "submission_path": "../mast/question.json"
+        }
+      ]
+    }
+  },
+  "primary_sources": [
+    {
+      "url": "https://doi.org/10.1139/cjfr-2017-0096",
+      "relation": "1998–2016 temporal cue model comparison defines the two predictor structures. No scoring on the later eight years.",
+      "manuscript": "https://utoronto.scholaris.ca/bitstreams/5336f127-8435-4dc8-b07c-8c86f1c21508/download",
+      "manuscript_sha256": "0c9fdb1b680b32089e45d95978a37b54e255e2cc24654b5f085044e7e6eb9edb"
+    },
+    {
+      "url": "https://doi.org/10.6073/pasta/19e69d787124d60ccdfede1b5b813061",
+      "relation": "Fahey and Cleavitt 2025 seed-count EML v4, 1993–2024, source for the site publication. Direct EDI returned HTTP 403 for the anonymous read. Accessible DataONE metadata were inspected.",
+      "eml_sha256": "81fdee66ce639b228e2f60de6a162009735a6cc1cded5e1ffc226ceeccb74660"
+    },
+    {
+      "url": "https://github.com/HBR-LTER/OnlineBookGraphs/tree/4f55323b4995e17d78ed336a2c197afa1e94fc8c/chapters/forest_composition",
+      "relation": "Hubbard Brook site publication of annual field values and exact aggregation code, descriptive graphs only. All records except TF enter its mean.",
+      "R_sha256": "8d877250188820bb3795daeb059672440cde3df7aa5dbf24138b0c9d76986869"
+    },
+    {
+      "url": "https://doi.org/10.1111/1365-2745.13687",
+      "relation": "Direct earlier comparison of calcium-treated and reference watersheds, already documents the 2017 mast event."
+    },
+    {
+      "url": "https://doi.org/10.1111/1365-2656.14148",
+      "relation": "Earlier authors reported cross-forest beech mast correlation and rodent response. Excluded that already-published proxy comparison."
+    },
+    {
+      "url": "https://doi.org/10.1002/ajb2.70046",
+      "relation": "Harvard Forest maple wind-pollination/seed predation experiment and historical context. Different field site, years and outcome."
+    },
+    {
+      "url": "https://doi.org/10.5061/dryad.69p8cz98q",
+      "relation": "Co-Mast archives a shorter original trap series. Its metadata and data documentation are public; current file routes returned 401/403 from this environment."
+    },
+    {
+      "url": "https://github.com/JJFoest/MASTREEplus/tree/c758085c67c543e9202f57644369d40e2866edda/Data",
+      "relation": "V2 study M01009 contains nine stand indices per species transcribed from original Fig. S1, all ending in 2016.",
+      "csv_sha256": "218790c1cbc2bfad684b56a96be0228d17037c257842582f8a6a7e62f86c1ea9"
+    },
+    {
+      "url": "https://doi.org/10.3334/ORNLDAAC/2129",
+      "relation": "Daymet gridded temperatures projected onto the geographic coordinates of USDA weather stations, not original thermograph data."
+    }
+  ],
+  "question_searches": [
+    "Hubbard Brook seedfall masting Cleavitt Fahey out of sample post 2016 2017 2024",
+    "Hubbard Brook Daymet sugar maple American beech 2017–2024 delta summer climatic cue seed forecasting",
+    "Hubbard Brook seedfall 2019 2023 reference calcium multi-site seed production and masting"
+  ],
+  "assessment": "The field series and cue are published. A chronologically held-out skill score for this eight-year series and these model structures was not located in the checked sources. The optional local index was empty and several online service calls failed. No claim of global priority."
+}

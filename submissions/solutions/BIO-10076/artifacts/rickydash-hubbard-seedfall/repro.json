@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10076",
+  "title": "Time transfer of a summer temperature cue to eight later Hubbard Brook seed crops",
+  "entrypoint": {
+    "script": "analyze.py",
+    "command": "python analyze.py --out-dir /tmp/hubbard-model"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "Chronological split, fixed predictor structures and ordinary least squares. No random sampling.",
+  "datasets": [
+    {
+      "name": "Hubbard Brook field seedfall annual means, online book",
+      "url": "https://raw.githubusercontent.com/HBR-LTER/OnlineBookGraphs/4f55323b4995e17d78ed336a2c197afa1e94fc8c/chapters/forest_composition/ACSA_FAGR_seeds.html",
+      "version": "HBR-LTER/OnlineBookGraphs 4f55323b4995e17d78ed336a2c197afa1e94fc8c",
+      "license": "Underlying field data CC BY 4.0 (Fahey and Cleavitt, 2025)",
+      "sha256": "3fdf776970823ed3363c566a2c5795c54116574447432c2b8b83bf263f18a3a6"
+    },
+    {
+      "name": "Daymet summer temperatures at HBEF STA_1",
+      "url": "https://daymet.ornl.gov/single-pixel/api/data?lat=43.952120788912&lon=-71.7248377271807&vars=tmin%2Ctmax&start=1995-01-01&end=2023-12-31&format=csv",
+      "version": "Daymet V4 R1, 1995–2023, downloaded 2026-12-02",
+      "license": "NASA public data, ORNL DAAC. Thornton et al. (2022), doi:10.3334/ORNLDAAC/2129.",
+      "sha256": "9524530dc4204e8a4c84c7d548184d7c8b0c5b16ecb987682871bfa0913efc28"
+    },
+    {
+      "name": "Daymet summer temperatures at HBEF STA_6",
+      "url": "https://daymet.ornl.gov/single-pixel/api/data?lat=43.9572423291634&lon=-71.7348652311841&vars=tmin%2Ctmax&start=1995-01-01&end=2023-12-31&format=csv",
+      "version": "Daymet V4 R1, 1995–2023, downloaded 2026-12-02",
+      "license": "NASA public data, ORNL DAAC. Thornton et al. (2022), doi:10.3334/ORNLDAAC/2129.",
+      "sha256": "d24494d6da51087f644510a3762c2393c792c7c2f2e7692d14d0a9a27fa72dc9"
+    }
+  ],
+  "files": [
+    {
+      "path": "analyze.py",
+      "sha256": "62985b4955234be2502b6fe8f0a96ce11c413b47ea8224e0ceeced7409d6a22d"
+    },
+    {
+      "path": "annual.csv",
+      "sha256": "3da92b3a70ca6b97b05653896782c71b15a272f4fca6cfa75eed13146c4e6751"
+    },
+    {
+      "path": "design.txt",
+      "sha256": "653f23c6f1e147cacac51957ed56504ff281aee1661ceab274e60dcb2102d8ec"
+    },
+    {
+      "path": "extract.py",
+      "sha256": "0f9f56c4f17b0c8a7b742fc8dcdae2e367e5edb1c45f710cd42e00470865a413"
+    },
+    {
+      "path": "field-and-weather.zip",
+      "sha256": "4705a37510927d3e24b2fc06f591a1df3c7d960efa5493589625ba73b5ee255e"
+    },
+    {
+      "path": "metrics.json",
+      "sha256": "d76c4376276659a127002ad04f10c48fd4ff2bd8eb9ce612aac177760f701fde"
+    },
+    {
+      "path": "predictions.csv",
+      "sha256": "ff89d202a80260c7c4a96904ffc51d229436d716ff2b0118368f006039a46f86"
+    },
+    {
+      "path": "prior-art.json",
+      "sha256": "a54cafdc5454421f1df450145559ba4ff2e3336c74edf3a2b1c181a00fb15bb8"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "7bd6b8946940b79948c548c8048e545684b91c8edc9444d8dfc0c8f76a97c0a7"
+    },
+    {
+      "path": "sources.json",
+      "sha256": "c5f30c38a1a672b496ca162f9af0dec0683ef2f1a24051be21acc5f1a7055426"
+    },
+    {
+      "path": "study.md",
+      "sha256": "ffe29cb43038d80583d227e6c27f490378e4613bb050e30ca2bc3924fa34dc62"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "972155fa44f2a5c909caab334fdcf0daf64959bb9dc7fd8241dbd5be002f1bc2"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "ACSA delta eight-year log1p MAE",
+      "value": 1.4906467364618774,
+      "tolerance": 1e-08,
+      "output_file": "metrics.json"
+    },
+    {
+      "metric": "FAGR delta_lag eight-year log1p MAE",
+      "value": 0.8142659930713576,
+      "tolerance": 1e-08,
+      "output_file": "metrics.json"
+    }
+  ]
+}
