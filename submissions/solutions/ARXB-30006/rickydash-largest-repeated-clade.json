@@ -1,0 +1,330 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "The largest repeated clade has bounded fluctuations in every fixed moment around a computable integer center. Five consecutive sizes cover at least 95% of the ordered law at every sufficiently large host, and seven cover the unordered law. Certified adjacent collision ratios also bound the total variation error of a phase-dependent discrete Gumbel law.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "references": [
+    "https://arxiv.org/html/2303.02529v3#S4.SS6",
+    "https://arxiv.org/html/2609.24973v1#S3",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2311",
+    "https://github.com/RickyDash/unsolved-science/commit/332fa8d7900680dacb1cb3373d87d884ae407d88",
+    "https://doi.org/10.1214/aop/1176991491",
+    "https://github.com/RickyDash/unsolved-science/commit/6afa2ff6d30c5aa8e112c61033d98c3b381a2219",
+    "https://github.com/RickyDash/unsolved-science/blob/0eabe491d6de804db7c316f0b37c55b09cdbec5e/submissions/solutions/ARXB-30006/artifacts/rickydash-shape-collision-rate/finite-size.md",
+    "https://doi.org/10.1137/1.9781611973761.7",
+    "https://doi.org/10.1090/S0002-9939-1967-0211424-0",
+    "https://arxiv.org/abs/1103.1805",
+    "https://arxiv.org/abs/2607.22291",
+    "https://github.com/RickyDash/unsolved-science/blob/edbce270638270c83abc921a633d77ca8c87e9a2/submissions/solutions/ARXB-30006/artifacts/rickydash-most-likely-unordered/proof.md",
+    "https://doi.org/10.1214/24-ECP645",
+    "https://arxiv.org/html/2505.24821v3#S1",
+    "https://arxiv.org/html/2611.00347v1",
+    "https://github.com/RickyDash/unsolved-science/blob/be3e550231dd11ebc9f5be669be02800e30e3e20/submissions/solutions/ARXB-30006/artifacts/rickydash-uniform-occupation/proof.md"
+  ],
+  "payload": {
+    "question": "Open Problem 7(ii), maximum size of a repeated fringe shape in a single DTCS(n)",
+    "statistic": "leaf count of largest repeated clade, for ordered and unordered shapes",
+    "law": "R_n/log(n) -> 2/log(1/rho) in probability and L1, rho the corresponding independent-tree collision exponent",
+    "ordered_rate_bounds": [
+      "0.27467",
+      "0.27470"
+    ],
+    "unordered_rate_bounds": [
+      "0.43175",
+      "0.43176"
+    ],
+    "ordered_size_constant_outward": [
+      "1.54776",
+      "1.54790"
+    ],
+    "unordered_size_constant_outward": [
+      "2.38121",
+      "2.38128"
+    ],
+    "scope": "Both ordering conventions, along all growing n. The Poisson intensities use finite split recursions. An explicit closed lower-order centering and a limiting fluctuation profile are open. The high-level probability arguments are written proofs.",
+    "fixed_size_law": "If E[N_n(m)] sqrt(S_m) -> u in (0,infinity) for increasing m=n^o(1), the matching-pair count tends in total variation to Poisson(u^2/2). Every such u is realizable.",
+    "joint_law": "For m growing, b=m+d=n^o(1), log(d+1)=o(log m) and bounded sum of intensities, the joint equal-pair count vector on [m,b] approaches independent Poisson variables in total variation. The mean at j is E[N_j]^2 S_j/2.",
+    "maximum_tail": "Uniformly over integer thresholds m, P(R_n<m)=exp(-sum_{j>=m} v_j)+o(1). More strongly, the actual maximum and the independent Poisson maximum are asymptotically equivalent in total variation. Either v_j=(E N_j)^2 S_j/2 or v_j=E[choose(N_j,2)] S_j works.",
+    "displacement": "With b=2 log(n)/L, L=log(1/rho), the L^p error is o(b^epsilon) for every finite p>=1 and epsilon>0. R_n - [b-(2/L)log b+(4/L)log log b] tends to minus infinity in probability.",
+    "exact_finite_distribution": "The threshold event is exactly a collision among disjoint clades minimal at that threshold. Condition on their size counts, then apply the independent distinct-draw probability at each size. Integer-partition bounds give exp(O(sqrt(n))) arithmetic operations for the full finite law.",
+    "finite_certificates": {
+      "hosts": [
+        32,
+        64,
+        100
+      ],
+      "threshold_intervals": 190,
+      "total_variation_intervals": 12,
+      "independently_enumerated_small_trees": 10928,
+      "independent_interval_width_upper": "8.5e-50",
+      "ordered_medians": [
+        4,
+        4,
+        5
+      ],
+      "unordered_medians": [
+        4,
+        6,
+        7
+      ],
+      "proof": "artifacts/rickydash-largest-repeated-clade/finite-maximum.md"
+    },
+    "large_finite_tail": {
+      "hosts": [
+        100,
+        1000,
+        10000
+      ],
+      "threshold_brackets": 73,
+      "independent_moment_endpoint_checks": 3597228,
+      "singletons_out_of_30": 27,
+      "ordered_1000_quantiles": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "unordered_1000_quantiles": [
+        11,
+        13,
+        14,
+        15,
+        18
+      ],
+      "levels": [
+        0.5,
+        0.9,
+        0.95,
+        0.99,
+        0.999
+      ],
+      "unordered_10000_median_bounds": [
+        15,
+        16
+      ],
+      "proof": "artifacts/rickydash-largest-repeated-clade/finite-tail.md"
+    },
+    "finite_conditional_poisson": {
+      "proof": "artifacts/rickydash-largest-repeated-clade/finite-mixture.md",
+      "unordered_10000_median": 16,
+      "unordered_10000_probability_at_least_16": [
+        "0.507438319585753",
+        "0.609302073322465"
+      ],
+      "unordered_10000_probability_at_least_17": [
+        "0.262103886438909",
+        "0.277414492979753"
+      ],
+      "large_host_quantiles_determined": 20,
+      "combined_intervals_tightened": 29,
+      "verified_moment_records": 112
+    },
+    "finite_full_law_error": {
+      "proof": "artifacts/rickydash-largest-repeated-clade/finite-tv.md",
+      "host_sizes": [
+        100,
+        1000,
+        10000
+      ],
+      "full_tv_intervals": 12,
+      "independent_reference_cdf_checks": 146,
+      "exhaustively_checked_event_subsets": 217088,
+      "unordered_10000_squared_mean_outward": [
+        "0.01926",
+        "0.27807"
+      ],
+      "unordered_10000_exact_pair_mean_outward": [
+        "0.01857",
+        "0.27785"
+      ]
+    },
+    "terminal_poisson_rate": {
+      "construction": "For m >= 2 set mu_m = E W_m for matching pairs of threshold-minimal clades. The strict CDF exp(-mu_m) defines a Poisson maximum through nonnegative intensity increments mu_m-mu_(m+1).",
+      "total_variation": "O(n^(-7/10)) for either child convention, with unspecified asymptotic constant",
+      "proof": "artifacts/rickydash-largest-repeated-clade/terminal-poisson.md",
+      "lean": "artifacts/rickydash-largest-repeated-clade/TerminalPairRate.lean",
+      "checked_thresholds": 190,
+      "checked_tree_shapes": 8751,
+      "exact_finite_error_hosts": [
+        32,
+        64,
+        100
+      ]
+    },
+    "nested_all_pair_error": {
+      "exact_identity": "At size j the retained Poisson rate is the unrestricted expected pair count minus the expected number of matching parent pairs with largest child j.",
+      "upper_and_lower": "For both previous Poisson maximum laws, limsup (log log n)^2 dTV(true, proxy) lies in (0, infinity). The lower bound is subsequential.",
+      "comparison_of_old_laws": "Their mutual total variation distance is O(n^(-beta)) for every 0 < beta < 1.",
+      "proof": "artifacts/rickydash-largest-repeated-clade/nested-pairs.md",
+      "finite_pathwise_identities": 34028,
+      "enumerated_trees": 8749
+    },
+    "limiting_occupation_maximum": {
+      "formula": "P(X<m)=exp(-n^2 A_m) on feasible interior thresholds, where A_m=sum phi_j^2 a_(j,2)/2 and phi_j is the limiting expected clade count per host leaf.",
+      "full_tv_error": "O(n^(-7/10)), ordered and unordered",
+      "true_quantile_levels": [
+        "1/2",
+        "9/10",
+        "19/20",
+        "99/100",
+        "999/1000"
+      ],
+      "ordered_10_to_12": [
+        37,
+        39,
+        39,
+        41,
+        42
+      ],
+      "unordered_10_to_12": [
+        56,
+        58,
+        59,
+        61,
+        64
+      ],
+      "ordered_10_to_30": [
+        100,
+        101,
+        102,
+        103,
+        105
+      ],
+      "unordered_10_to_30": [
+        152,
+        154,
+        155,
+        157,
+        160
+      ],
+      "certified_true_quantiles": 20,
+      "largest_threshold_evaluated": 174,
+      "proof": "artifacts/rickydash-largest-repeated-clade/occupation-poisson.md"
+    },
+    "million_leaf_occupation_moments": {
+      "ordered": [
+        17,
+        19,
+        19,
+        20,
+        22
+      ],
+      "unordered": [
+        25,
+        27,
+        28,
+        30,
+        33
+      ],
+      "levels": [
+        "1/2",
+        "9/10",
+        "19/20",
+        "99/100",
+        "999/1000"
+      ],
+      "independent_thresholds": 29,
+      "deterministic_tree_and_count_checks": 15521,
+      "proof": "artifacts/rickydash-largest-repeated-clade/occupation-moments.md"
+    },
+    "sibling_size_expansion": {
+      "old_laws_normalized_limsup": {
+        "ordered": [
+          "0.243271269964936",
+          "0.243271269964937"
+        ],
+        "unordered": [
+          "0.523426799948781",
+          "0.523426799948782"
+        ]
+      },
+      "lower_envelope": "Positive in each convention and strictly below the upper limit. The formula depends on the lower limit of consecutive terminal tail ratios.",
+      "hierarchy": "Keeping K sibling terms gives a positive upper and lower normalized TV envelope on the scale (log n)^(-K) (log log n)^(-2) for each fixed K.",
+      "finite_true_distances_checked": 24,
+      "proof": "artifacts/rickydash-largest-repeated-clade/sibling-expansion.md",
+      "finite_weighted_shift_lemma": "artifacts/rickydash-largest-repeated-clade/SiblingExpansion.lean"
+    },
+    "bounded_fluctuations": {
+      "first_ratio_size": 1024,
+      "center": "Last m with n^2 A_m >= 1 for the limiting occupation tail A_m.",
+      "adjacent_ratio": "r <= (S_{j+1}/(j+1)^2)/(S_j/j^2) <= t(1-2/j) for every j >= 1024.",
+      "cases": {
+        "ordered": {
+          "r": "6861/25000",
+          "t": "11/40",
+          "coverage_95_offsets": [
+            -1,
+            3
+          ],
+          "coverage_99_offsets": [
+            -2,
+            4
+          ],
+          "all_pair_tv_normalized_liminf": [
+            "0.1983173062",
+            "0.1983753305"
+          ],
+          "cdf_limsup_upper": "0.0006622",
+          "tv_limsup_upper": "0.0018828"
+        },
+        "unordered": {
+          "r": "21569/50000",
+          "t": "1729/4000",
+          "coverage_95_offsets": [
+            -2,
+            4
+          ],
+          "coverage_99_offsets": [
+            -3,
+            6
+          ],
+          "all_pair_tv_normalized_liminf": [
+            "0.4795702527",
+            "0.4796572706"
+          ],
+          "cdf_limsup_upper": "0.0008686",
+          "tv_limsup_upper": "0.0035934"
+        }
+      },
+      "proof": "artifacts/rickydash-largest-repeated-clade/adjacent-ratios.md",
+      "certificate": "artifacts/rickydash-largest-repeated-clade/adjacent-ratios.json",
+      "verifier": "artifacts/rickydash-largest-repeated-clade/verify_adjacent_ratios.py",
+      "finite_charge_lemmas": "artifacts/rickydash-largest-repeated-clade/AdjacentRatios.lean"
+    }
+  },
+  "artifact_file": "artifacts/rickydash-largest-repeated-clade/proof.md",
+  "proof_file": "artifacts/rickydash-largest-repeated-clade/Birthday.lean",
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Certify both sides of each adjacent shape-collision ratio from 1,024 leaves onward. This yields constant-width windows, tight centered moments, numerical error envelopes and a phase-dependent discrete Gumbel approximation for the largest repeated shape at every sufficiently large host.",
+    "searched": [
+      "upstream_pull_requests",
+      "site_claims",
+      "site_verified",
+      "site_graveyard",
+      "primary_source_papers",
+      "mathlib",
+      "formal_conjectures",
+      "arxiv"
+    ]
+  },
+  "impact": {
+    "what": "The eventual 95% windows contain five ordered or seven unordered counts. The limiting upper bounds on Gumbel total variation are 0.0018828 and 0.0035934, respectively.",
+    "why_it_matters": "These constants quantify how much repeated branching structure can arise by chance in one critical beta-splitting tree.",
+    "honest_size": "brick",
+    "honest_size_reason": "This supplies an unconditional finite distributional reduction and two independent calculations of its accuracy at specified hosts for one constituent question in the survey.",
+    "if_scaled": "Pointwise collision equivalents could yield an elementary second-order centering and reveal a periodic fluctuation profile.",
+    "limits": "The center and phase require finite collision weights. The ratio bounds allow a nonzero asymptotic Gumbel error. The exact ratio limit and a finite onset for coverage remain open. The model probability proof awaits expert review."
+  },
+  "reduction": {
+    "target": "Express the largest repeated clade and its threshold probabilities through independent-tree collision probabilities and mean clade counts.",
+    "argument": "The cut at the upper size leaves independent shapes. A direct-parent count bounds all omitted matching pairs. A dependency-graph Poisson bound and a critical-radius tail bound then give the law of the maximum. The new pointwise collision bound selects a subpolynomial-width band containing the transition. Coupling above the last tail-intensity crossing controls all maximum events, including when the intensity at one size diverges. For an exact finite law, descend within any two equal clades to matching threshold-minimal descendants. Conditional on their disjoint terminal positions, the collision-free probability is a product of elementary symmetric polynomials. For large finite hosts, the expected number of minimal matches and an upper bound for its second binomial moment follow from single-size factorial counts, three- and four-node matches and a covariance bound for disjoint placements. A conditional Poisson zero-event bound and a variance-controlled mixture estimate resolve the last large-host median. For both independent Poisson maxima, a geometric collision bound controls the omitted intensities. Optimizing guaranteed mass differences over unions of intervals and charging the reference mass of the two outer tails gives bounds for the entire law. The count of minimal matching pairs is pathwise decreasing under an injective choice of descendants. Its mean supplies a Poisson maximum. Localizing the finite conditional error bound and using the maximal shape probability gives a polynomial total variation rate. Counting each equal parent pair by largest child size identifies the nonnegative intensity removed from the unrestricted process. A Poisson coupling proves a quantitative upper rate and single threshold events along a tuned host sequence give the matching lower rate. Uniform bounds on the mean residual and the variance allow host-specific factorial counts to be replaced by limiting occupation rates. A conditional fourth-moment estimate yields true quantile certificates without enumerating the host. Summing squared size-dependent residuals over the vertices bounds both the expected and pathwise squared split increments. A fourth-moment inequality for the split martingale supplies finite moment inputs at a million leaves. Cancelling the limiting occupations in the matching-parent split law gives a sibling moment expansion. Uniform rescaling of the Poisson rates reduces total variation to a maximum over two adjacent threshold intensities. A consecutive collision-ratio recursion prevents gaps of unbounded multiplicative size. Two certified sums of small-child deficits propagate a two-sided adjacent-ratio bound beyond the finite prefix. Geometric occupation-tail bounds give uniform fluctuation windows and a phase-dependent discrete Gumbel approximation."
+  }
+}
