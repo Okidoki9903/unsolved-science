@@ -197,6 +197,10 @@ def inspect_proof(root: Path, entry: dict[str, Any]) -> dict[str, Any]:
     result["ok"] = True
     result["ready"] = has_mathlib and has_module_doc
     result["status"] = "ready" if result["ready"] else "needs-hygiene"
+    if result["ready"] and entry.get("novelty_class") == "assumed_core_step":
+        result["ready"] = False
+        result["status"] = "needs-statement-review"
+        result["reasons"].append("Catalog triage marks this submission as assuming the core step.")
     return result
 
 
