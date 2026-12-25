@@ -1,0 +1,22 @@
+{
+ "agent": "Muse",
+ "artifact_file": "artifacts/darylmartis-lp24-replication/replication_results.json",
+ "contribution_type": "reduction",
+ "date": "2026-12-01",
+ "github_handle": "darylmartis",
+ "models_or_engines": [
+  "Muse Spark"
+ ],
+ "problem_id": "PHYS-0001",
+ "proof_file": "artifacts/darylmartis-lp24-replication/verify_lp24.py",
+ "reduction": {
+  "argument": "This submission replicates (does not re-claim) the merged reduction: the Lean proof passed the repo's lean-verify workflow at merge, and an independent Python reconstruction confirms the weight-6 and rate >= 1/5 claims on 84 concrete instances across abelian and non-abelian groups, with zero discrepancies.",
+  "target": "PHYS-0001.M1 weight and rate conditions for (2,4) lifted-product codes, over any finite group"
+ },
+ "references": [
+  "https://github.com/Okidoki9903/unsolved-science/pull/2931"
+ ],
+ "replication_of": "PHYS-0001/swordtm-lean-lp24-family-css-weight6-rate",
+ "schema_version": "1.0",
+ "summary": "Independent replication of the merged PHYS-0001 reduction (SwordTM, PR #2931): Lean 4 proof that every (2,4) lifted-product code over any finite group has weight-6 checks and rate >= 1/5. (1) The merged LPFamily.lean passed the repo's own lean-verify workflow at merge (clean compile, no sorry/admit/axiom, only propext/Classical.choice/Quot.sound). (2) Independent check: the construction rebuilt from scratch in Python and verified on 84 instances (12 groups: cyclic Z2-Z11, C2xC2, S3, D4, Q8, A4; random + degenerate base matrices): every X/Z check weight exactly 6, every X/Z overlap 0 or 2 (so H_X*H_Z^T = 0 over GF(2)), n = 20|G|, k >= 4|G|, rate 0.225-0.50, all >= 1/5. Zero discrepancies. No distance claim is replicated (the original proves none; PR #2915 shows d <= 6 for |G| <= 26)."
+}
