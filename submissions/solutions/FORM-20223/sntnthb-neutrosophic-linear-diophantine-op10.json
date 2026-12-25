@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete machine-checked resolution of Open Problem 10 (Find an easy algorithm to solve linear Diophantine equations in the n-cyclic refined neutrosophic ring of integers) from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory, JNFS 3(2), 37-42 (2022), DOI 10.54216/jnfs.030204, strictly disjoint from PR #3749 (Open Problems 1-8, 11, 13, 15, 16) and Open Problems 17, 19, and 39. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,945 lines, 4 audited main theorems, standard axioms [propext, Classical.choice, Quot.sound] only). Proves: (1) canonical ring isomorphism Z_n(I) ~= Z x Z[C_n] for all n >= 1; (2) exact bijective decoupling of any m-variable linear Diophantine equation sum A_j X_j = C in Z_n(I) into a 1 x m scalar integer equation and an n x (mn) integer block-circulant linear system; (3) total terminating constructive solver (solveNeutrosophicLinearDiophantine) via unimodular 2x2 column-echelon reduction and forward substitution, with verified decision soundness/completeness (solveNeutrosophicLinearDiophantine_none_iff) and bijective general solution parameterization Z^d ~= Sol(A, C) (solveNeutrosophicLinearDiophantine_some_spec); (4) exact Bezout/GCD obstruction dichotomy (bezoutCriterion_iff_n_eq_one): the classical common-divisor solvability criterion holds in Z_n(I) iff n = 1, with explicit universal counterexample for all n >= 2; (5) exact reduction of linear congruences AX == B (mod M) to m = 2 linear Diophantine equations (linearCongruence_iff_linearDiophantine).",
+  "proof_file": "artifacts/sntnthb-neutrosophic-linear-diophantine-op10/NeutrosophicLinearDiophantine.lean",
+  "artifact_file": "artifacts/sntnthb-neutrosophic-linear-diophantine-op10/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-linear-diophantine-op10-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Basheer Ahmad Ali 2022 Open Problem 10 Diophantine",
+      "n-cyclic refined neutrosophic linear Diophantine",
+      "jnfs.030204 linear Diophantine equations"
+    ],
+    "claim_delta": "Strictly disjoint from PR #3749 and Open Problems 17, 19, and 39, resolves Open Problem 10 with a total verified unimodular column-echelon solver, bijective Z^d parameterization, and exact n=1 Bezout/GCD dichotomy in 2,945 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Problem 10 of Basheer, Ahmad, and Ali (2022, DOI 10.54216/jnfs.030204): gives a verified decision and bijective parameterization algorithm for m-variable linear Diophantine equations in Z_n(I) and proves the Bezout/GCD criterion holds iff n = 1.",
+    "why_it_matters": "Decouples n-cyclic refined neutrosophic linear Diophantine equations into classical scalar and block-circulant integer systems while revealing why naive GCD criteria fail for every n >= 2 via an explicit augmentation-norm counterexample.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes Z_n(I) ~= Z x Z[C_n], block-circulant linearization, unimodular 2x2 column-echelon reduction, bijective Z^d solution parameterization, congruence reduction, and the n=1 Bezout dichotomy in 2,945 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to general finite-abelian group rings Z[G], this unimodular column-echelon linearization framework could yield verified solvers for linear Diophantine systems over broader non-domain integer algebras.",
+    "limits": "Settles Open Problem 10 completely for all n >= 1 and all m >= 1 over Z_n(I); nonlinear Diophantine equations (such as Pell or quadratic equations in Z_n(I)) remain separate open problems."
+  }
+}
