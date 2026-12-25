@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10407",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10407 by stating Dickson's conjecture in Lean 4.36.0 for finite sets of linear forms (a, b) : ℤ × ℕ with b ≥ 1, pinning the informal \"congruence condition\" to the non-existence of a fixed prime divisor of ∏(a + b*n). The attached file proves that the product-divisor and per-form prime-obstruction conditions are equivalent, proves that {n, n + 2} is unobstructed, and proves that {n, n + 1} and {n, n + 2, n + 4} are obstructed; it does not prove the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-dickson-conjecture-statement/Dickson.lean",
+  "spec_issue": {
+    "loophole": "The catalog leaves \"unless there is some congruence condition preventing it\" completely informal, does not specify whether the constant terms a_i range over ℤ or ℕ or whether n ranges over ℕ or positive integers, and does not state that negative values of a_i + b_i n must not count as prime. Without a formal congruence-obstruction predicate, a contributor could either drop the obstruction hypothesis (making the statement false on {n, n + 1}) or substitute a weaker ad-hoc condition. The card is also misfiled under Algebra rather than Number Theory.",
+    "proposed_fix": "Model each linear form as (a, b) : ℤ × ℕ with 1 ≤ b evaluated at n : ℕ as a + b * n, and pin the congruence condition to ¬ HasPrimeObstruction fs (no prime p divides at least one form for every n : ℕ, proved equivalent to no prime p dividing ∏(a + b * n) for every n). Require positive prime values: 0 < a + b * n ∧ (a + b * n).natAbs.Prime. Recategorize under Number Theory. The attached Lean 4.36.0 / Mathlib v4.36.0 file records this statement, proves the equivalence of both obstruction forms, proves {n, n + 2} is unobstructed, and proves {n, n + 1} (at p = 2) and {n, n + 2, n + 4} (at p = 3) are obstructed. It does not prove the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Dickson%27s_conjecture",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/DicksonConjecture.lean"
+  ]
+}
