@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-15",
+  "summary": "Complete proof of Conjecture 3 (c:maxperfect) and Conjecture 4 (c:maxsimple) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248), disjoint from PRs #3542, #4215, #3617, #3615, and #2287, formalized in standalone pure Lean 4 (v4.36.0, Init-only, 5,274 lines, 225 declarations, zero custom axioms). Over every field K, every n-dimensional simple (and weakly connected perfect) evolution algebra satisfies |Aut(A)| <= max(n!, n(2^n - 1)), attained with exact equality over any char-0 field containing a primitive (2^n - 1)-th root of unity (e.g., C) via cycOmega and symOmega. Over every field K, every n-dimensional perfect evolution algebra satisfies |Aut(A)| <= maxPerfectVal(n) = max{prod_l (l(2^l - 1))^{m_l} m_l! : sum l m_l = n}, taking values 1, 6, 21, 72, 155, 1296 for n = 1..6 and n! for n >= 7, attained with exact equality over C.",
+  "proof_file": "artifacts/sntnthb-evolution-algebras-conjectures-3-4/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-evolution-algebras-conjectures-3-4/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://doi.org/10.48550/arxiv.2610.22248",
+    "https://github.com/sntntHb/evolution-algebras-max-aut-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:2610.22248 Conjecture 3 Conjecture 4 maxperfect",
+      "evolution algebras maximal automorphism group order",
+      "Kaygorodov Martin Gonzalez Viruel 2026 maxsimple"
+    ],
+    "claim_delta": "Conjectures 3 (c:maxperfect) and 4 (c:maxsimple) of Kaygorodov-Martin Gonzalez-Viruel (arXiv:2610.22248, Oct 2026) were previously verified only for n <= 4 by computer enumeration. Disjoint from PRs #3542, #4215, #3617, #3615, and #2287, we prove both conjectures unconditionally for all n >= 1 in standalone Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Proves Conjectures 3 and 4 of arXiv:2610.22248 for all n >= 1: maximal |Aut(A)| is max(n!, n(2^n-1)) for simple evolution algebras and 1, 6, 21, 72, 155, 1296 (n=1..6), n! (n>=7) for perfect evolution algebras, with exact attainment over C.",
+    "why_it_matters": "Completes the exact extremal classification of automorphism group orders for both simple and perfect finite-dimensional evolution algebras across all dimensions n >= 1, moving beyond the prior n <= 4 enumeration barrier.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves two named open conjectures (Conjectures 3 and 4) from the October 2026 evolution algebras survey arXiv:2610.22248 for all dimensions n >= 1, completely verified in standalone Init-only Lean 4.",
+    "if_scaled": "If extended to non-perfect or finite-field evolution algebras, the weakly connected component decomposition and monomial automorphism counting framework could help classify maximal symmetry groups of broader non-associative algebras.",
+    "limits": "Resolves Conjectures 3 and 4 of arXiv:2610.22248 (disjoint from Conjectures 5 and 8 and Questions 10, 31); other open questions in the same survey remain open."
+  }
+}
