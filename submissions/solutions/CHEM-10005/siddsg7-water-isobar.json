@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CHEM-10005",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": ["GPT-6.2", "Python 3 rational arithmetic", "Kell liquid-water correlation"],
+  "date": "2026-12-01",
+  "summary": "Derives the largest volume separation between liquid waters of identical mean molecular mass in Kell's published 10–60 °C correlation. At 25 °C the maximizing pair differs by 0.090862 cm³/mol and 5.559 kg/m³ despite its identical mean molar mass. A four-isotopologue double difference yields a separate sharp bound for site-additive models.",
+  "reduction": {
+    "target": "Quantify which equilibrium water isotope effects require information about the substituted atom sites.",
+    "argument": "Reduce Kell equation 45 to a two-variable rectangular polynomial in deuterium and oxygen-18 fractions. Prove that the maximum volume gap at identical mass occurs at pure H2-18O and oxygen-16 water with deuterium fraction 0.995871663. Certify the optimizing composition on the entire temperature interval using exact rational Bernstein enclosures. Use the four pure corners to derive the sharp uniform error for site-additive models and calculate the two distinct diagonal endpoint averages for the same equilibrated composition."
+  },
+  "artifact_file": "artifacts/siddsg7-water-isobar/README.md",
+  "references": [
+    "https://doi.org/10.1063/1.555561",
+    "https://doi.org/10.1039/TF9635900331",
+    "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=H",
+    "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=O",
+    "https://doi.org/10.1073/pnas.1818182116"
+  ]
+}
