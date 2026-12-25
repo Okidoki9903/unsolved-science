@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20199",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Problem 14 (p. 108) of A. I. Bandura and O. B. Skaskiv, Open problems for entire functions of bounded index in direction (Matematychni Studii 43(1), 2015, pp. 103-109), strictly disjoint from PRs #4891 (Problems 8 & 9), #4904 (Problem 11 / Conjecture 3), and #4912 (Problem 16 / Conjecture 4). For arbitrary dimension n >= 2, arbitrary non-parallel nonzero directions b1, b2 in C^n, and every positive function L : C^n -> R_+, we construct two explicit genus-0 canonical products with planar zeros: (1) a single-ray product pi(z) = prod_{j>=1} (1 - <z, u2>/2^j)^j (with u2 perp b1, <b2, u2> = |m2| > 0) having bounded L-index 0 in b1 and unbounded L-index in b2 (exact zero multiplicity M at z^(M) = 2^M u2 via Bernoulli cofactor non-vanishing); and (2) a non-degenerate two-ray product pi_tilde(z) = (1 - <z, u1>/|m1|) pi(z) (with u1 perp b2, <b1, u1> = |m1| > 0) that is non-constant in both directions, has bounded L-index <= 1 in b1, and has unbounded L-index in b2. Formalized from first principles in standalone Init-only Lean 4 v4.36.0 (PlanarZerosBoundedIndex.lean, 5,336 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-bounded-index-problem14/PlanarZerosBoundedIndex.lean",
+  "artifact_file": "artifacts/sntnthb-bounded-index-problem14/README.md",
+  "references": [
+    "https://github.com/sntntHb/bounded-index-planar-zeros-p14-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Bandura Skaskiv 2015 Problem 14 planar zeros direction",
+      "entire function planar zeros bounded L-index unbounded",
+      "Skaskiv 2018 progress open problems bounded index"
+    ],
+    "claim_delta": "Bandura & Skaskiv (Mat. Stud. 43(1), 2015, Problem 14, p. 108) asked to construct an entire function with planar zeros of bounded L-index in b1 and unbounded L-index in b2 for b1 not parallel to b2; this submission gives two universal genus-0 constructions (including non-constant in both directions) for every n >= 2 and every L > 0 in 5,336 lines of Init-only Lean 4, disjoint from PRs #4891, #4904, #4912."
+  },
+  "impact": {
+    "what": "Resolves Problem 14 of Bandura & Skaskiv (2015): constructs two genus-0 planar-zero entire functions (including non-constant in both directions) of bounded L-index in b1 and unbounded L-index in b2 for all n >= 2 and L > 0 in 5,336 lines of Init-only Lean 4.",
+    "why_it_matters": "Demonstrates unconditionally for every dimension n >= 2 and every positive weight L that planar-zero entire functions can exhibit maximal directional contrast (index <= 1 in b1 vs. unbounded in b2) even while remaining non-constant in both directions.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problem 14 of Bandura & Skaskiv (2015) for all n >= 2, b1 not parallel to b2, and all L > 0 in 5,336 lines of Init-only Lean 4.36.0, strictly disjoint from PRs #4891, #4904, #4912.",
+    "if_scaled": "If extended to higher-genus canonical products and multi-ray hyperplane configurations, this orthogonal-projection and Bernoulli cofactor technique could help classify directional index spectra for planar-zero entire functions in C^n.",
+    "limits": "Resolves Problem 14 with genus-0 canonical products; characterizing all sequences of hyperplanes yielding bounded index in a prescribed cone of directions remains open."
+  },
+  "payload": {
+    "problem_id": "FORM-20199",
+    "paper": "A. I. Bandura and O. B. Skaskiv, Open problems for entire functions of bounded index in direction, Matematychni Studii 43(1), 2015, pp. 103-109 (Problem 14, p. 108)",
+    "resolved_problem": "Problem 14: Universal genus-0 planar-zero entire functions (single-ray and non-constant two-ray) of bounded L-index in b1 and unbounded L-index in b2 (strictly disjoint from PRs #4891, #4904, #4912)",
+    "lean4_formal_verification": {
+      "file": "PlanarZerosBoundedIndex.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "PlanarZeros.problem14_single_ray_resolution",
+        "PlanarZeros.problem14_nonconstant_resolution"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-bounded-index-problem14/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/bounded-index-planar-zeros-p14-lean4"
+  }
+}
