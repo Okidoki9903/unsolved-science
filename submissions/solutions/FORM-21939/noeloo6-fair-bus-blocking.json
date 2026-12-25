@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21939",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an independent Python checker"
+  ],
+  "summary": "Give infinite three-task two-core families in both directions: each memory-access model can meet every sporadic deadline on systems where the other misses. For rational dense time, an exact finite safety and blocking analysis includes carry-in and variable phase times. The worst sum of both waits on an event word is the smaller of two shortest-path matchings, with a separate attainment test.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-fair-bus-blocking/README.md",
+  "proof_file": "artifacts/noeloo6-fair-bus-blocking/BlockingWindow.lean",
+  "references": [
+    "https://www.cister-labs.pt/docs/open_questions_for_the_bus_blocking_problem_in_the_3_phase_task_model_under_partitioned_scheduling/1725/",
+    "https://cister-labs.pt/docs/schedulability_analysis_for_3_phase_tasks_with_partitioned_fixed_priority_scheduling/1814/view.pdf",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3081",
+    "https://www.mpi-sws.org/tr/2018-009.pdf",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21939/fair-bus-blocking",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46636105263"
+  ],
+  "reduction": {
+    "target": "Finite timed-automaton reachability for exact all-arrivals schedulability and difference-constraint matching for joint waiting on a trace",
+    "argument": "Encode each phase, release clock, deadline and queue in a finite timed automaton. The first deadline miss is reachable exactly when unsafe. On any feasible discrete event word, flow duality turns the sum of two waits into a two-by-two shortest-path assignment, with strict attainability tested separately."
+  }
+}
