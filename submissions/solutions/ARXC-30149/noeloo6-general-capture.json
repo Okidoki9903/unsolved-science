@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30149",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Proves Universal Three-Cohort Absorption for all N >= 3 (every partition (3, n_1, ..., n_m) with n_j >= 2 has exact full-genie value z_3), proves exact real-feedback optimality V_real(2, 5) = 2 via a 1-slot-delayed Bellman bootstrap, and resolves global optimality for N = 7 (E[T] >= z_7, Descartes-unique p_7*), reducing Neely's conjecture to N >= 8 on partitions without a 3-cohort and not all-even. Formally verified in Lean 4.36 (152 declarations, leanchecker + standard axioms only) and 0.22s zero-float rational certificates.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/noeloo6-general-capture/README.md",
+  "proof_file": "artifacts/noeloo6-general-capture/GeneralCapture.lean",
+  "paper": "artifacts/noeloo6-general-capture/README.md",
+  "references": [
+    "https://arxiv.org/pdf/2110.09638",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1354",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXC-30149/general-capture"
+  ],
+  "reduction": {
+    "target": "ARXC-30149 (general N >= 8 without a 3-cohort and not all-even)",
+    "argument": "Proves Universal Three-Cohort Absorption (exact full-genie value z_3 for every partition (3, n_1, ..., n_m) with all n_j >= 2 across all N >= 3), proves V_real(2, 5) = 2 via a 1-slot-delayed Bellman bootstrap, and resolves N = 7 globally (E[T] >= z_7 with Descartes-unique p_7*), reducing Neely's unrestricted capture conjecture to N >= 8 on partitions without a 3-cohort and not all-even."
+  }
+}
