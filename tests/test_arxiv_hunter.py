@@ -235,6 +235,36 @@ class ArxivInvariantHunterTests(unittest.TestCase):
         self.assertEqual(fallback["extraction_mode"], "offline_heuristic")
         self.assertEqual(hunter.validate_candidate(fallback), [])
 
+    def test_hf_extraction_rejects_non_string_claim_fields(self) -> None:
+        paper = hunter.parse_arxiv_xml(_feed_xml([_entry_xml(
+            paper_id="2612.00401",
+            title="A Worst-Case Bound for Scheduling with Carry-in Jobs",
+            abstract="We prove a worst-case scheduling bound for jobs with unequal release times.",
+        )]), window_hours=None)[0]
+        valid_response = {
+            "domain": "Formal Sciences",
+            "claim_or_lemma": "The bound holds for arbitrary release times.",
+            "implicit_invariant": "All jobs have bounded processing times.",
+            "suggested_verifier_plugin": "cs_algorithms",
+            "testable_edge_case_hint": "Check instances with two carry-in jobs.",
+        }
+        bad_values = {
+            "claim_or_lemma": ["The bound holds for arbitrary release times."],
+            "implicit_invariant": {"hypothesis": "Processing times are bounded."},
+            "testable_edge_case_hint": 123456789012345,
+        }
+        for field, value in bad_values.items():
+            with self.subTest(field=field):
+                response = {**valid_response, field: value}
+
+                def fake_hf_post(url, payload, headers, timeout):
+                    return {"choices": [{"message": {"content": json.dumps(response)}}]}
+
+                candidate = hunter.extract_candidate_with_hf(
+                    paper, hf_token="test-token", http_post_json=fake_hf_post,
+                )
+                self.assertEqual(candidate, hunter.extract_candidate_offline(paper))
+
     def test_deduplication_against_catalog_exact_lexical_and_hf_embeddings(self) -> None:
         mini_catalog = {
             "ARXM-99901": {
