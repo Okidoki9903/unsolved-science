@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10436",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10436 by defining Kummer numbers as one less than the product of the first n primes (OEIS A057588, not Mathlib primorial) and stating the infinitude of Kummer primes in Lean 4.36.0. The attached file proves the cases n ≤ 6, including the primes 5, 29, 2309 and 30029 and the factorization 209 = 11*19; it does not prove the conjecture.",
+  "date": "2026-12-02",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-kummer-primes-statement/KummerPrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement is only the question \"Are there infinitely many Kummer primes?\" It never defines a Kummer number or a Kummer prime. Wikipedia's page title Kummer prime redirects to Primorial prime, which covers both p_n# − 1 and p_n# + 1, so a contributor could formalize the +1 family instead and collide with the separate catalog card MATH-10434 (Euclid primes). A second ambiguity is the word primorial: Wikipedia and OEIS take p_n# to be the product of the first n primes, whereas Mathlib's Nat.primorial n is the product of all primes ≤ n, and those conventions already disagree at small n (the same pitfall recorded for Euclid numbers in MATH-10425). Regular primes, which also go back to Kummer, are a different notion entirely.",
+    "proposed_fix": "Pin a Kummer number, for n : ℕ, to be one less than the product of the first n primes, using Nat.nth Nat.Prime (not Nat.primorial). This is OEIS A057588 (1-based: 1, 5, 29, 209, 2309, 30029, …) and is the p_n# − 1 side of the primorial-prime family, complementary to Euclid numbers (product of the first n primes, plus one). A Kummer prime is a prime term of that sequence (OEIS A057705). State the conjecture as {n : ℕ | Nat.Prime (KummerNumber n)}.Infinite. The empty product makes KummerNumber 0 = 0, which is not prime; KummerNumber 1 = 1 is not prime. The attached Lean 4.36.0 / Mathlib v4.36.0 file records this statement and proves the values n ≤ 6, including Nat.Prime at n = 2,3,5,6 and the factorization KummerNumber 4 = 209 = 11*19. It does not prove the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Primorial_prime",
+    "https://oeis.org/A057588",
+    "https://oeis.org/A057705",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers"
+  ]
+}
