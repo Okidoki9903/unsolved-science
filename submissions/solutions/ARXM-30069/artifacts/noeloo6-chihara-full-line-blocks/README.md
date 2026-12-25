@@ -45,3 +45,13 @@ Finally, fix a positive integer $k$ and any $R>0$. Choose $k$ distinct sufficien
 ## Scope and prior work
 
 This is an explicit example for Chihara's existence question. Full-line support here follows from the displayed recurrence. A statement about every one-quarter-class system would require further hypotheses or a separate proof. Świderski studied the finite lower-edge problem under additional hypotheses. Yafaev obtained full-line absolutely continuous spectra in smooth critical regimes. The block construction gives a direct finite-section error bound and makes no assertion about the spectral type of its measure. [Świderski](https://arxiv.org/abs/1501.03420) · [Yafaev](https://arxiv.org/abs/2305.19680)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30069` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `BlockResidual.lean` covering `pulse`, `action`, `residual`, `error_ratio` (no `sorry`, no custom axioms).
+- **Limitations and scope:** The Lean 4 artifact `BlockResidual.lean` formally certifies the supporting declarations listed above; the surrounding analytic arguments and any companion scripts remain subject to independent statement review against `ARXM-30069`.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30069/artifacts/noeloo6-chihara-full-line-blocks/BlockResidual.lean
+```

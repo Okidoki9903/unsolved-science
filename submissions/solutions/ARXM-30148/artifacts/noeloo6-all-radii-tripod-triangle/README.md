@@ -39,3 +39,13 @@ the unique minimizing network is the union of the three radial segments of lengt
 **Edge midpoint and coverage.** Normalize $R=1$ and put one vertex at $(1,0)$, with the adjacent vertex at $(-1/2,\sqrt3/2)$. Their midpoint $D=(1/4,\sqrt3/4)$ has perpendicular projection $(1/4,0)$ on the first radial arm when $r\le3/4$. Its distance to that arm is then exactly $\sqrt3/4$. When $3/4<r<1$ its distance to the arm is at most $\|D\|=1/2<r$ because $O$ belongs to the arm. For every $r\ge\sqrt3/4$ with $r<1$, the tube of the first arm thus contains $O$, its own vertex and $D$. By convexity it covers their triangular sector. The six congruent sectors cover even the filled triangle. Conversely, for $r<\sqrt3/4$ the two neighboring rays are both at distance $\sqrt3/4$ from $D$. The third ray is opposite to $OD$ and stays at distance at least $1/2$. The unique vertex optimizer cannot cover $D$, so by existence of a minimizing continuum the optimum for either triangular target strictly exceeds the vertex bound. At $r=0$ the filled triangle has infinite cost.
 
 The Lean file verifies the support inequality for a unit vector, cancellation of three balanced supports, and the squared midpoint-distance certificate. The reduction to a junction, the equality cases and coverage are proved above. [Lean certificate](Calibration.lean)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30148` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `Calibration.lean` covering `unit_projection`, `balanced_lower_bound`, `midpoint_distance`, `midpoint_obstruction` (no `sorry`, no custom axioms).
+- **Limitations and scope:** The Lean 4 artifact `Calibration.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30148` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30148/artifacts/noeloo6-all-radii-tripod-triangle/Calibration.lean
+```

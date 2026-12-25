@@ -13,3 +13,13 @@ The machine input is Mathlib's binary encoding of the nested pair $(p,(g,h))$. T
 `PrimeFieldDLogInFP` quantifies over one finite transition table for all primes and all input lengths. Mathlib's ordinary deterministic Post–Turing machine has $q+1$ states, two bit symbols and a blank. A transition reads the scanned symbol and executes a single move or write. The machine must halt on every input word $w$ within $K(1+|w|)^d$ transitions, including malformed inputs. Correct output is required on promised encodings. The promise appears in the correctness condition and supplies no extra tape input. [Mathlib machine semantics](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Computability/TuringMachine/PostTuringMachine.lean)
 
 At halt, the tape starting at the head and continuing to the right must consist of the canonical output bits followed by blanks. Working storage to the left is unrestricted. In particular, an all-blank output encodes zero. This milestone defines the open proposition and proves its input and answer semantics. The existence of such a polynomial-time transducer remains open.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `CS-10005` (`milestone`, milestone `CS-10005.M1`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `PrimeFieldSearch.lean` covering `primitive`, `promise`, `answer`, `unique_answer`, `encode`, `decode`, and 4 additional declarations (no `sorry`, no custom axioms).
+- **Limitations and scope:** This milestone (`CS-10005.M1`) formalizes the specific target described above and does not claim a full resolution of the parent problem `CS-10005`.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/CS-10005/artifacts/noeloo6-prime-field-dlog-transducer/PrimeFieldSearch.lean
+```

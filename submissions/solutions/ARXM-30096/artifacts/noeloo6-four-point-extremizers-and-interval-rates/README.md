@@ -36,3 +36,14 @@ At the displayed candidate let $s=1/\sqrt3$. The seven maxima over the two color
 ## Verification
 
 The Lean file proves rigidity from the two necessary bias inequalities, including the reduction that eliminates the first coordinate. It also checks the odd-order arithmetic improvement. The Python program evaluates the seven upper-bound coefficients with exact quadratic-field arithmetic, checks a rational 24-cell continuous upper bound, and verifies the finite-field formula in sample prime orders. The Fourier sampling and all-orders group arguments are given in the accompanying proofs. [Lean certificate](IntervalBounds.lean) · [Exact checker](check.py)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30096` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `IntervalBounds.lean` covering `center_eliminate`, `gap_identity`, `negative_middle`, `positive_cutoff`, `positive_slack`, `nonnegative_middle`, and 2 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `IntervalBounds.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30096` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30096/artifacts/noeloo6-four-point-extremizers-and-interval-rates/IntervalBounds.lean
+(cd submissions/solutions/ARXM-30096/artifacts/noeloo6-four-point-extremizers-and-interval-rates && python3 check.py)
+```

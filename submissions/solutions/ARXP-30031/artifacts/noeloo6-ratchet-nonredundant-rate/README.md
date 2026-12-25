@@ -47,3 +47,14 @@ For the same Brownian path the derivative of the lifted final position with resp
 This linear bound uses reflection symmetry and a positive uniform mobility estimate. For an asymmetric potential the earlier load-dependent comparison applies. The source's older per-actuation bounds and the later entropy measurements do not assume this concentration argument. [Per-step flux](https://arxiv.org/abs/cond-mat/0703492) · [Per-step power](https://arxiv.org/abs/cond-mat/0703758)
 
 `python check.py` independently enumerates 1,020 paths in a finite flashing model, checks each likelihood ratio exactly, and compares the replay and direct cumulant calculations for 48 tilted bounds. `FeedbackRate.lean` proves the all-tilts-to-flux inequality, block oscillation induction step and load-optimized envelope. The stochastic physical argument is the proof above.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXP-30031` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `FeedbackRate.lean` covering `square_flux`, `power_envelope`, `block_step` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `FeedbackRate.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXP-30031` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXP-30031/artifacts/noeloo6-ratchet-nonredundant-rate/FeedbackRate.lean
+(cd submissions/solutions/ARXP-30031/artifacts/noeloo6-ratchet-nonredundant-rate && python3 check.py)
+```

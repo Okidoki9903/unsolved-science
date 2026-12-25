@@ -43,3 +43,14 @@ The Palm identity $S_\pi'(t)=-\mu S_\alpha(t)$ follows directly from $\pi C=-\mu
 Run `python3 check_crossings.py`. The script certifies the six signs at $t=1/4,3/4,5/4,7/4,9/4,11/4$ for the 32-state chain including refreshes. With $\nu=n+3$ and $P=I+C/\nu$, the coordinates of $P^j\mathbf1$ stay in $[0,1]$ because $P$ is nonnegative with row sums at most one. The absolute signed coefficient $(\pi-\alpha)P^j\mathbf1$ is bounded by $1/3$. After removing the positive common factor $e^{-\nu t}$, the omitted series beyond order $K$ is bounded by
 $$\frac{(\nu t)^{K+1}}{3(K+1)!}\left(1-\frac{\nu t}{K+2}\right)^{-1}$$
 when $K+2>\nu t$. The script sums using integer vectors and rational endpoints, and tests strict separation from zero at each time. Lean verifies the substochastic iterate bound and the interior-zero deduction from strict endpoint signs. The coupling, counting of sign reversals and variability inequality are proved in the text. [Python certificate](check_crossings.py) · [Lean certificate](CrossingCertificate.lean)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30126` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `CrossingCertificate.lean` covering `uniformization_coefficients`, `crossing` (no `sorry`, no custom axioms). Exact companion verification script(s): `check_crossings.py`.
+- **Limitations and scope:** The Lean 4 artifact `CrossingCertificate.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30126` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30126/artifacts/noeloo6-arrival-survival-crossings/CrossingCertificate.lean
+(cd submissions/solutions/ARXM-30126/artifacts/noeloo6-arrival-survival-crossings && python3 check_crossings.py)
+```

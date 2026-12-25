@@ -46,3 +46,14 @@ For linearly independent target parities $v_1,\ldots,v_J$ the additive formula s
 For one agreement audit with co-coverage probability $3/4$, the optimal pseudo-count is $1/2$ and the risk is exactly $1/12$. At co-coverage $1/4$, the endpoint prior is least favorable and the risk is $3/16$. Run `python estimate.py --samples 1 --coverage 3/4 --seen 1 --positive 1` for a certified estimate and `python estimate.py --self-test` for direct outcome enumeration. The implementation brackets all algebraic roots and reported risks using rational arithmetic. Lean checks the risk decomposition, strict monotonicity after clearing denominators, and prior-bound algebra. The least-favorable experiment and identifiability arguments are in the proof above. [Estimator and tests](estimate.py) · [Lean certificate](MaskedRisk.lean)
 
 The fixed-n binomial equalizer is classical. Population recovery studies missing bits with an objective of estimating all cell probabilities. Here the specified variational loss, the general mask design, and the least-favorable interaction family determine the exact risk and both calibration regimes. [Binomial minimax derivation](https://www2.stat.duke.edu/~pdh10/Teaching/732/Notes/OldNotes/minimax.pdf) · [Polyanskiy, Suresh and Wu on population recovery](https://proceedings.mlr.press/v65/polyanskiy17a.html)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30053` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `MaskedRisk.lean` covering `centered_risk`, `equalizer_strict`, `beta_risk_numerator`, `best_prior_bound` (no `sorry`, no custom axioms). Exact companion verification script(s): `estimate.py`.
+- **Limitations and scope:** The Lean 4 artifact `MaskedRisk.lean` formally certifies the supporting declarations listed above; the surrounding analytic arguments and any companion scripts remain subject to independent statement review against `ARXC-30053`.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30053/artifacts/noeloo6-masked-interaction-minimax/MaskedRisk.lean
+(cd submissions/solutions/ARXC-30053/artifacts/noeloo6-masked-interaction-minimax && python3 estimate.py)
+```

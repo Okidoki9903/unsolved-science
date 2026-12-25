@@ -66,3 +66,14 @@ Put disjoint smooth bumps of width less than c/(2m) at the chosen nodes, of comm
 For m≥3, every allowed grid integrates $\cos(2\pi x)$ exactly. The Chebyshev residual has strictly positive variance because this cosine differs from its interpolating polynomial by a nonconstant function. For $f(x)=x(1-x)$, interpolation is exact, while every randomly shifted grid has strictly positive variance: its Fourier coefficient at nonzero integer ℓ is $-1/(2\pi^2\ell^2)$. Both functions belong to the periodic first-order Sobolev space and are smooth on the closed interval. Thus neither rule dominates the other pointwise.
 
 [Lean certificate for the finite lower bound and the complementary-divisor tail](GridMinimax.lean) · [Exact rational checks of 27 uniform laws and 567 expected-budget optima](check_grids.py)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30101` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `GridMinimax.lean` covering `lower_certificate`, `consecutive_tail`, `sparse_tail` (no `sorry`, no custom axioms). Exact companion verification script(s): `check_grids.py`.
+- **Limitations and scope:** The Lean 4 artifact `GridMinimax.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30101` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30101/artifacts/noeloo6-finite-budget-randomized-quadrature/GridMinimax.lean
+(cd submissions/solutions/ARXC-30101/artifacts/noeloo6-finite-budget-randomized-quadrature && python3 check_grids.py)
+```

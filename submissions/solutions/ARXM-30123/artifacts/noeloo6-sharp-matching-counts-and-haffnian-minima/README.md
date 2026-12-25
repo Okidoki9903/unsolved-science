@@ -56,3 +56,14 @@ One can answer the survey’s growth question without the capacity argument. Let
 ## Verification
 
 `python3 check.py` checks the factor lower bound using an independent cycle matching enumerator, tests the coefficient comparison over a finite grid, checks weighted cubic expansions and directional second derivatives on exact rational matrices, and reproduces the six-vertex counterexample. `MatchingBounds.lean` checks the short endpoint table, the large-order endpoint comparison, the counting split in the direct growth proof, and the algebraic estimates in the weighted argument. The all-orders factor argument, Newton inequality application, and matrix identities are proved in the text.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30123` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `MatchingBounds.lean` covering `modelCoeff`, `small_endpoints`, `triangle_endpoint_bound`, `exponential_from_factor`, `residual_square`, `spectral_moment`, and 4 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `MatchingBounds.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30123` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30123/artifacts/noeloo6-sharp-matching-counts-and-haffnian-minima/MatchingBounds.lean
+(cd submissions/solutions/ARXM-30123/artifacts/noeloo6-sharp-matching-counts-and-haffnian-minima && python3 check.py)
+```

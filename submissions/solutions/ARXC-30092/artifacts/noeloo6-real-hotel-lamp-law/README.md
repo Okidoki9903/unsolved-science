@@ -29,3 +29,13 @@ The continuum semantics for this refinement is consequently a random counting me
 Suppose room r draws s with density k(r,s) relative to length, continuous on the closed unit square and with integral one in s for each r. Choose any representative rᵢ in each interval Aᵢ. Its hit probability is $p_i=\int_{A_i} k(r_i,s)\,ds$. Conditional on a hit, the location has the normalized restriction of that density. The same cellwise coupling approximates the finite output by a Poisson point process with piecewise intensity k(rᵢ,s)ds on Aᵢ, to within Σᵢpᵢ² in total variation. Zero-probability cells contribute zero. Two Poisson processes with densities f and g can be coupled by sharing intensity min(f,g) and adding the excesses independently. Their probability of disagreement is at most ∫|f−g|.
 
 Write δ for the mesh, M for the maximum of k, and ω(δ) for its uniform modulus of continuity in the first argument. Then Σᵢpᵢ² ≤ M²δ and the difference from the diagonal intensity k(s,s)ds has integral at most ω(δ). Hence the full point process converges in total variation with error at most M²δ+ω(δ). The continuum void probability of A is $\exp(-\int_A k(s,s)\,ds)$, independent of representative or partition sequence. The continuity assumption fixes the diagonal density through nearby cell probabilities. These constructions specify semantics for the hotel's equality tests and their unions. General process expressions outside this fragment require their own semantics.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30092` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `HotelEvent.lean` covering `lamp`, `measurable_inside_lamp_null`, `measurable_meets_lamp` (no `sorry`, no custom axioms).
+- **Limitations and scope:** The Lean 4 artifact `HotelEvent.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30092` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30092/artifacts/noeloo6-real-hotel-lamp-law/HotelEvent.lean
+```

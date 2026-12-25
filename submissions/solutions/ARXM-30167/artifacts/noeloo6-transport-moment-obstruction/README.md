@@ -46,3 +46,13 @@ Thus the polynomial orbit converges geometrically to the inverse throughout this
 ## Extension to unbounded sources
 
 A supplementary analytic proof classifies all smooth data for which the integrating factor and its reciprocal are bounded on the source support. It gives an exact moment-determinacy test, a sharp stretched-exponential threshold, and an obstruction for spatial gaps even with general absorption. The Lean file in this submission verifies the two lemmas described above. [Read the supplementary proof](SpectralCriterion.md)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30167` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `MomentObstruction.lean` covering `moment_vanishing`, `excludes_closed_orbit` (no `sorry`, no custom axioms).
+- **Limitations and scope:** The Lean 4 artifact `MomentObstruction.lean` formally certifies the supporting declarations listed above; the surrounding analytic arguments and any companion scripts remain subject to independent statement review against `ARXM-30167`.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30167/artifacts/noeloo6-transport-moment-obstruction/MomentObstruction.lean
+```
