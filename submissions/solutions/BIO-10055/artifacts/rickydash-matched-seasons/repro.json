@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10055",
+  "title": "Seasonal turnover in matched four-date lake surveys",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py cache rerun",
+    "expected_runtime_minutes": 1
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 10055,
+  "deterministic_notes": "Original study downloads verified by SHA-256. Exact within-block pairing and sign probabilities. Whole-year-pair bootstrap with fixed random seed.",
+  "datasets": [
+    {
+      "name": "Magnuson, Carpenter and Stanley, North Temperate Lakes LTER phytoplankton data v31 (BioTIME 254)",
+      "url": "https://biotime.st-andrews.ac.uk/dl_request.php?dl=rawdata&study=254",
+      "sha256": "cdb7cc8c3f270a1fbe343fc131e688ca1bf7ca4431615f9e5dde02897c4315fd",
+      "license": "CC BY, per original BioTIME study metadata"
+    },
+    {
+      "name": "Pomati and colleagues, Lake Zürich phytoplankton time series (BioTIME 426)",
+      "url": "https://biotime.st-andrews.ac.uk/dl_request.php?dl=rawdata&study=426",
+      "sha256": "3efc26a2fea48de76350d6a7d33d772358807f14249b38ae9982afd0426eecf2",
+      "license": "ODC Attribution, per original BioTIME study metadata"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "ccda0d13643d6de07f98d3b9f555ebc955f1ff096197da9a083d5a9a3a01522e"
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "08ca9346d13c46e01500f18c6bc47d8fd4be6378dbd619130b1f4ad6663f3350"
+    },
+    {
+      "path": "check.py",
+      "sha256": "ae97b3c452b4667540dfa4a3bb650abfea12fe310aefaed3f175376beeb8cb0f"
+    },
+    {
+      "path": "figure.py",
+      "sha256": "ba06eb89fa7e3c8af1cb6b175a947fe634d5f814c941e71ae666db63722606a6"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "c957593b61fb8d2faad4763062207a0837a6222ad3c71efa867f53068314a7b4"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "e3673b2789fc419e95eac8e06fb2ce80aedbe246aabf8560a498cc3f775e437a"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "0f5d07dee2ce0fc23cdce64a01bb8a309fc53581a9f0a034dd97a1a8492ec4f2"
+    },
+    {
+      "path": "results/blocks.csv",
+      "sha256": "768d885b88e0ec9b1d976d06d50cad60d9eca401811959626211e19b20670e4d"
+    },
+    {
+      "path": "results/results.json",
+      "sha256": "db8223182564dbfebd2374ff0431aed19ca161c62e7f88b281a46f6085e24eac"
+    },
+    {
+      "path": "results/seasonal-pooling.png",
+      "sha256": "f332902c5600bad3641c33bbe9616a95277a4434266d32ed869521f3a447ea05"
+    },
+    {
+      "path": "results/verification.json",
+      "sha256": "f52c97a80559711b899f84dd68e4c589fbd03b39c01dc383fcf0856b7d3bd9ae"
+    },
+    {
+      "path": "seasonal.py",
+      "sha256": "e001ab43f5bfc5c46801d55f9144898285a6aeb0997e1c1566daeedbe5747a3d"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "wisconsin_extra_genera",
+      "value": 3.3666666666666667,
+      "tolerance": 1e-09,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "zurich_extra_genera",
+      "value": 0.8,
+      "tolerance": 1e-09,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "wisconsin_repeated_lakes_extra_genera",
+      "value": 2.8,
+      "tolerance": 1e-09,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "wisconsin_year_pair_blocks",
+      "value": 23,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "zurich_year_pair_blocks",
+      "value": 10,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "design_blocks_verified",
+      "value": 171,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "genus_or_taxon_block_patterns_verified",
+      "value": 25275,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    }
+  ]
+}
