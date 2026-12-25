@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10213",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3.12",
+    "Lean 4.36.0"
+  ],
+  "date": "2026-12-02",
+  "summary": "A long connecting snake supports prescribed rooted cacti at both ends, on interior triangle tips and at shared vertices with arbitrarily many offshoots. Every construction at an order uses the same difference partition. For each fixed branching skeleton, every multi-segment path contributes a positive limiting fraction of its subdivisions in each residue. All segments can grow proportionally.",
+  "artifact_file": "artifacts/flash631-three-growing-arms/README.md",
+  "proof_file": "artifacts/flash631-three-growing-arms/ThreeArms.lean",
+  "reduction": {
+    "target": "Label arbitrary rooted pieces at both ends and at independently prescribed interior sites of a long snake, and count inequivalent labelings and graph shapes.",
+    "argument": "Use one Skolem or hooked Skolem row per triangle. Nest most rows along a snake with alternating endpoints. Two withheld rows use the exterior vertex at the start and a private tip at the end. Both omissions add width only to right moves. Other omitted rows have distinct even distances from the final retained row. Place the rooted blocks one at a time with these distances in one eligible residue class modulo six, preserving every old vertex identity. Previous labels and used rows leave an available distance at every step. The sign keeps both new labels in a free interval, and a protected route handles the unit row when required. The written proofs check the four complete bank spectra and all intersections. A dominant segment of a fixed typed skeleton leaves two small rooted pieces. Counting the admissible lengths and passing to unlabelled shapes gives the stated lower fraction. One occupied low mark and its two neighbors eliminate at most one distance in the candidate residue class. The complete choice tree gives a product bound on labelings, after dividing by symmetries of the prescribed pieces. Two uniquely marked terminal rows identify the connector from the labeled graph. Moving those end rows leaves private low labels available at every interior site in a quarter-width interval of G indices. A reserved unit row can point either way when neighboring sites are used. For fixed branching patterns the size count adds disjoint contributions from paths through branching triangles. The two longest segments identify which path was used. In these additional regions the largest segment can lie below five eighths of the total added length. A change of moving endpoint after an even site creates a third incident triangle at a shared vertex. Deleting these offshoot triangles recovers the prescribed path. Accounting for their positions gives disjoint additional subdivision families for paths through either type of degree-three node. Repeating the same endpoint move creates a group of offshoots on one shared vertex. A reserved last leaf can be chosen at an exposed low mark. Reassigning the first triangle to its end piece reverses all group-entry parities in Hilton's table without changing the graph. This extends the subdivision sum to every path, including arbitrary degrees at its internal shared vertices."
+  },
+  "novelty": {
+    "class": "special_case",
+    "searched": [
+      "Australasian Journal of Combinatorics",
+      "Alkasasbeh's thesis",
+      "Unsolved Science submissions and open PRs"
+    ],
+    "claim_delta": "The construction permits shared junctions of any degree along a long connector, with rooted pieces at both ends and along the way. Accounting for a single end triangle removes a parity loss, and gives a contribution from every multi-segment path of any fixed branching skeleton.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3754",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3794",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Any number of offshoots can meet at a shared vertex on the chain. Each can carry a prescribed rooted cactus. For every fixed branching pattern, the proof covers a positive fraction of subdivisions even when all segments grow in proportion to total size.",
+    "why_it_matters": "The rooted pieces can branch arbitrarily and can be given without labelings. For each fixed typed skeleton with E segments, the same result covers a lower limiting fraction of at least E/288^(E-1) of its unlabelled subdivisions in each order residue.",
+    "honest_size": "brick",
+    "honest_size_reason": "It gives a reusable construction for arbitrary branching cores, with an explicit bound. Rosa's full conjecture stays open.",
+    "if_scaled": "Extending the permitted internal positions or reducing the length needed for the prescribed pieces would cover more branching geometries.",
+    "limits": "The connection must be long and the interior sites lie in a specified interval. Lean checks local edge and vertex placement and the donor-menu bound. The global construction, rooted pieces, counting and shape recovery use written proofs and separate literal replays."
+  },
+  "references": [
+    "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+    "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
+    "https://doi.org/10.7146/math.scand.a-10490",
+    "https://doi.org/10.7146/math.scand.a-10624",
+    "https://doi.org/10.61091/ars159-11",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2160",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3754",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3794"
+  ]
+}
