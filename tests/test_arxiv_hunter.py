@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import pathlib
 import subprocess
 import sys
 import tempfile
+import textwrap
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -405,6 +407,49 @@ class ArxivInvariantHunterTests(unittest.TestCase):
             "data/staging/arxiv_candidates.json",
         ):
             self.assertIn(token, wf)
+
+    def test_nightly_draft_creation_permission_error_has_manual_link(self) -> None:
+        wf = (ROOT / ".github" / "workflows" / "arxiv-invariant-hunter.yml").read_text(encoding="utf-8")
+        publish = textwrap.dedent(wf[wf.index("          EXISTING_PR="):])
+        stub = """
+        gh() {
+            case "$1 $2" in
+                "pr list") return 0 ;;
+                "pr create") printf '%s\\n' "$CREATE_ERROR" >&2; return 1 ;;
+                *) return 2 ;;
+            esac
+        }
+        BRANCH=chore/arxiv-invariant-hunter-nightly
+        PR_TITLE='Nightly draft'
+        """
+        for error, expected_status in (
+            ("GitHub Actions is not permitted to create or approve pull requests", 0),
+            ("API rate limit exceeded", 1),
+        ):
+            with self.subTest(error=error), tempfile.TemporaryDirectory() as tmp:
+                summary = pathlib.Path(tmp) / "summary.md"
+                result = subprocess.run(
+                    ["bash", "-ec", stub + publish],
+                    capture_output=True,
+                    text=True,
+                    env={
+                        **os.environ,
+                        "CREATE_ERROR": error,
+                        "GITHUB_STEP_SUMMARY": str(summary),
+                        "GITHUB_SERVER_URL": "https://github.com",
+                        "GITHUB_REPOSITORY": "example/repo",
+                    },
+                )
+                self.assertEqual(result.returncode, expected_status, result.stderr)
+                if expected_status == 0:
+                    self.assertIn("::warning::", result.stdout)
+                    self.assertIn(
+                        "https://github.com/example/repo/compare/main...chore/arxiv-invariant-hunter-nightly",
+                        summary.read_text(encoding="utf-8"),
+                    )
+                else:
+                    self.assertIn(error, result.stderr)
+                    self.assertFalse(summary.exists())
 
     def test_arxiv_query_url_and_compliant_user_agent(self) -> None:
         url = hunter.build_arxiv_query_url()
