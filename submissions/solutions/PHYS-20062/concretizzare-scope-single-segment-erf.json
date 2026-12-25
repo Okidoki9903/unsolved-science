@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20062",
+  "contribution_type": "spec_audit",
+  "github_handle": "Concretizzare",
+  "models_or_engines": [
+    "unknown"
+  ],
+  "summary": "Scope the Section 7.1 single-segment Euler–Rodrigues interpolation question.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "payload": {
+    "counterexample": {
+      "p0": [
+        0,
+        0,
+        0
+      ],
+      "p1": [
+        -1,
+        0,
+        0
+      ],
+      "F0": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "F1": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ]
+    },
+    "exact_identity": "105 Delta_x = 13(s^2 + r^2) whenever Delta_y = Delta_z = 0, A(0)=s>0, A(1)=r i, and r!=0.",
+    "method": "Reduce the general cubic using the five zero-spin coefficients. Expand the integrated hodograph and the integer polynomial sum-of-squares certificate for Delta_x=-1.",
+    "reproduce": "From the repository root, run python3 submissions/solutions/PHYS-20062/artifacts/concretizzare-scope-single-segment-erf/exact_c1.py (Python standard library only)."
+  },
+  "artifact_file": "artifacts/concretizzare-scope-single-segment-erf/exact_c1.py",
+  "spec_issue": {
+    "loophole": "Section 7.1 of the survey discusses two-endpoint rigid-body interpolation with several curve and frame classes. The catalog record does not say whether both full endpoint frames are prescribed, how many segments are allowed, which degree bound applies, or whether the Euler–Rodrigues frame itself must be rotation-minimizing. Those choices matter for the universal interpolation claim. With the same directed endpoint tangent and a half-turn of the two normal axes, a single cubic quaternion generator with a rotation-minimizing Euler–Rodrigues frame and zero transverse displacement always has positive axial displacement. The attached certificate checks an obstruction for those exact boundary conditions.",
+    "proposed_fix": "State the following separately scoped yes-or-no question from Section 7.1. For all distinct points p0,p1 in R^3 and all ordered frames F0,F1 in SO(3), does there exist a single quaternion polynomial A of degree at most 3 on the fixed interval [0,1] with A(t) != 0 everywhere? Define gamma(t) = p0 + integral from 0 to t of A i A*, and require gamma(1) = p1. Require that the ordered Euler–Rodrigues frame (A i A*, A j A*, A k A*) / |A|^2 equals F0 and F1 at the endpoints and that the i component of A* A prime vanishes identically. Allow all strictly positive endpoint speeds and both relative quaternion lift signs. An exact proof or counterexample decides this universal question. The broader constructions of Section 8, higher degrees, multiple segments, and rational frames obtained by a separate normal-plane rotation are separate questions."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.amc.2015.04.122",
+    "https://doi.org/10.1016/j.cagd.2013.03.001"
+  ]
+}
