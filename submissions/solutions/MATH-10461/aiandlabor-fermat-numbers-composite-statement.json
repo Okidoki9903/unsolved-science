@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10461",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10461 by defining the n-th Fermat number F_n = 2^(2^n) + 1 in Lean 4.36.0 and stating that every Fermat number for n > 4 is composite. The attached file proves F_n ≥ 3 for all n, proves equivalence between non-primality and having a nontrivial divisor 1 < d < F_n, verifies that F_0 through F_4 are prime, and verifies Euler's divisor 641 ∣ F_5 showing F_5 is composite; it does not settle the question.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-fermat-numbers-composite-statement/FermatNumbersComposite.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether every Fermat number 2^(2^n) + 1 is composite for n > 4 without fixing whether compositeness is formalized as non-primality (which relies on F_n ≥ 2) or as existence of a nontrivial divisor, and without recording the boundary cases F_0..F_4 (prime) and F_5 (composite).",
+    "proposed_fix": "Define fermatNumber n := 2 ^ (2 ^ n) + 1 and EveryFermatNumberCompositeAfterFour as ∀ n, 4 < n → ¬ (fermatNumber n).Prime. Prove 3 ≤ fermatNumber n for all n, prove equivalence with existence of a nontrivial divisor 1 < d < fermatNumber n, verify F_0..F_4 are prime, and verify 641 ∣ F_5 implies ¬ (fermatNumber 5).Prime. The file does not settle the question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Fermat_number",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
