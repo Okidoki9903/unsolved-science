@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10085",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "Two sites occupied in 2014 were 59.57 km apart but their modeled horizontal and vertical fields differed by only 18.36 nT. Under 10 nT uncertainty the best possible worst geographic error is 29.79 km across the 129 occupied site-years, even when the decoder knows the year. The first different-site ambiguity occurs at √13/2 nT.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/rickydash-magnetic-site-localization/repro.json",
+  "proof_file": "artifacts/rickydash-magnetic-site-localization/Ambiguity.lean",
+  "reduction": {
+    "target": "Which Mexican monarch overwintering sites can a two-component magnetic cue distinguish, and how does regional updating affect identification with historical templates?",
+    "argument": "Finite disk intersections give all positions compatible with each reading. Spherical cap geometry reduces the minimax problem to supports of at most three sites. Exact rational magnetic thresholds, an independent disk-arrangement calculation, and a Lean rounding certificate check the result. Previous-year templates identify 28/122 occupied targets. A hypothetical regional reference correction gives 1342/1342 nominal assignments across repeated reference choices, with 586 guaranteed if both current readings have 10 nT uncertainty."
+  },
+  "references": [
+    "https://doi.org/10.1002/ece3.9498",
+    "https://doi.org/10.7945/74qa-e577",
+    "https://whc.unesco.org/en/list/1290/maps/"
+  ]
+}
