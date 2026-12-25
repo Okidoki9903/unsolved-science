@@ -350,14 +350,18 @@ def check_doi(
         elif status == 200:
             try:
                 meta = json.loads(body)
-            except json.JSONDecodeError:
+                if not isinstance(meta, dict):
+                    raise ValueError("expected one metadata record")
+                authors_raw = meta.get("author")
+                if authors_raw is not None and not isinstance(authors_raw, list):
+                    raise ValueError("expected an author list")
+            except ValueError:
                 res = (False, "DOI response is not valid CSL JSON")
             else:
                 meta_title = str(meta.get("title") or "")
-                authors_raw = meta.get("author") or []
                 author_blob = " ".join(
                     f"{a.get('given', '')} {a.get('family', '')} {a.get('literal', '')}"
-                    for a in authors_raw
+                    for a in (authors_raw or [])
                     if isinstance(a, dict)
                 )
                 title_ok = bool(_tokenize(expected_title) & _tokenize(meta_title)) if expected_title else True
