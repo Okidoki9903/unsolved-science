@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10445",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10445 by pinning \"prime triplet\" in Lean 4.36.0 to three primes whose least and greatest differ by 6, i.e. p with p and p + 6 prime and p + 2 or p + 4 prime, and stating the question as infinitude of such starts p. The attached file proves this is the union of the forms (p, p + 2, p + 6) and (p, p + 4, p + 6), proves that for p > 3 a start is of exactly one of the two kinds, proves that infinitude implies one kind occurs infinitely often, and checks the triplets starting at 5, 7, 11, 13 and 17; it does not settle the question.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-prime-triplets-statement/PrimeTriplets.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks \"Are there infinitely many prime triplets?\" without defining a prime triplet. A prime triplet can mean (p, p + 2, p + 6), (p, p + 4, p + 6), or the union of both (three primes with largest minus smallest equal to 6); it can also be read as three consecutive primes in a short interval. Counting starts versus counting triples, and whether (2, 3, 5) and (3, 5, 7) count, are also unstated, so different formalizations could target different conjectures.",
+    "proposed_fix": "Define IsPrimeTripletStart p as p.Prime ∧ (p + 6).Prime ∧ ((p + 2).Prime ∨ (p + 4).Prime), counting each triplet once by its least member, and state the question as infinitude of that set, matching formal-conjectures PrimeTriplets.lean. Prove it is the union of the two kinds, prove that for p > 3 exactly one kind holds, prove that infinitude implies one kind is infinite, and check starts 5, 7, 11, 13, 17 and non-start 9. The file does not settle the question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Prime_triplet",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/PrimeTriplets.lean"
+  ]
+}
