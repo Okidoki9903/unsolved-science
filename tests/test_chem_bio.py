@@ -59,6 +59,23 @@ def errors_of(path: pathlib.Path, **kw) -> list[str]:
     return sci_check.check_file(path, **kw).errors
 
 
+class SelfTestInputs(unittest.TestCase):
+    def test_expect_fail_requires_existing_fixtures(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            for args, message in (
+                ([], "no self-test fixtures to check"),
+                ([tmp], "no self-test fixtures to check"),
+                ([str(pathlib.Path(tmp) / "missing.repro.json")], "self-test fixture is not a file"),
+            ):
+                with self.subTest(args=args):
+                    result = subprocess.run(
+                        [sys.executable, "tools/sci_check.py", "--expect-fail", *args],
+                        cwd=ROOT, capture_output=True, text=True,
+                    )
+                    self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                    self.assertIn(message, result.stderr)
+
+
 # --------------------------------------------------------------------------- fixtures
 @needs_deps
 class SelfTestFixtures(unittest.TestCase):
