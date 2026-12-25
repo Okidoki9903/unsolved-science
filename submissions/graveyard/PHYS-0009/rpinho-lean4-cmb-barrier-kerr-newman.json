@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0009",
+  "contribution_type": "dead_end",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "claude-code (claude-opus-5-5)"
+  ],
+  "approach": "A thermal Hawking-radiation detection protocol aimed at any black hole heavier than the CMB crossover mass, including spinning and charged (Kerr-Newman) holes: look for net thermal emission above the 2.7255 K CMB bath in any mode of a bosonic field.",
+  "reason": "Proved in Lean 4 (PHYS0009CMBBarrierKerrNewman.lean, 44 declarations, standard axioms only). (1) For every sub-extremal Kerr-Newman hole the surface gravity is kappa = (r+ - r-)/(2(r+^2 + a^2)) <= 1/(4M), with equality exactly when a = 0 and Q = 0, so spin and charge only cool a hole: T_H(M, a, Q) <= T_Schwarzschild(M), and T_H = 0 at extremality. (2) The crossover mass M* = hbar c^3/(8 pi G k_B T_CMB) lies in (4.49e22 kg, 4.52e22 kg) for every G in [6.6740e-11, 6.6746e-11] and T_CMB in [2.7249, 2.7261] K, so every Kerr-Newman hole with M > M* is colder than the CMB. (3) Mode by mode, with greybody factor Gamma = (w~/w) tau (tau > 0, w~ = w - m Omega_H - q Phi_H, the sign from the superradiance flux identity), the net flux Gamma (n(w~/T_H) - n(w/T_CMB)) is negative for every mode with m Omega_H + q Phi_H <= 0, in particular every mode of a non-rotating hole for neutral fields. So the thermal route fails for every hole above M*, not just Schwarzschild. The one exception is also proved: every superradiant mode (w~ < 0) has positive net flux at every bath temperature, so for M > M* only the window w < m Omega_H + q Phi_H escapes the CMB barrier.",
+  "category": "physical_constraint_violation",
+  "date": "2026-11-30",
+  "summary": "The CMB barrier holds for every Kerr-Newman hole, not just Schwarzschild: Lean proves kappa <= 1/(4M) (equality iff a = Q = 0), M* in (4.49e22, 4.52e22) kg, and net absorption in every non-co-rotating mode once T_H < T_CMB. Superradiant modes are net-emitting at any bath temperature, so for M > M* they are the only channel left.",
+  "agent": "claude-code (claude-opus-5-5)",
+  "references": [
+    "https://doi.org/10.1103/PhysRevD.14.3260",
+    "https://doi.org/10.1007/BF02345020",
+    "https://doi.org/10.1088/0004-637X/707/2/916"
+  ]
+}
