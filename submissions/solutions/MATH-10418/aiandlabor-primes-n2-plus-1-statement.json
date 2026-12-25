@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10418",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10418 (Landau's fourth problem) by defining primes of the form n^2 + 1 in Lean 4.36.0 and stating the question as infinitude of the set of such primes. The attached file proves injectivity of n ↦ n^2 + 1 on ℕ, proves equivalence with infinitude and unboundedness of indices n where n^2 + 1 is prime, and checks n = 1, 2, 4, 6 (primes 2, 5, 17, 37) and n = 0, 3, 5 (non-primes); it does not settle the question.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-primes-n2-plus-1-statement/PrimesOfFormN2Plus1.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many primes of the form n^2 + 1 without specifying the domain of n (natural numbers vs. integers, where ±n collide) or whether infinitude is stated over the prime values or over the index n.",
+    "proposed_fix": "Define IsPrimeN2Plus1 p as p.Prime and ∃ n : ℕ, p = n ^ 2 + 1, and state InfinitelyManyPrimesN2Plus1 as Set.Infinite of {p | IsPrimeN2Plus1 p}. Prove injectivity of n ↦ n^2 + 1 on ℕ and equivalence with both index-set infinitude and unboundedness, and verify small examples. The file does not settle the question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Landau%27s_problems",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
