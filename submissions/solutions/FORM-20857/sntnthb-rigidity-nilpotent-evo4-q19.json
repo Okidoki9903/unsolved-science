@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete machine-checked affirmative resolution of the explicit dimension-4 rigidity subquestion of Question 19 (q:degen, Degenerations and rigidity: Is the generic nilpotent evolution algebra of Proposition 20 rigid within N_n when n = 4?) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from all 17 prior FORM-20857 PRs (#2287-#5003) and Zenodo items. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,331 lines, 5 audited main theorems, zero custom axioms, not even Classical.choice). Proves: (1) characteristic-free degree-6 polynomial identity P_M(x) = (x^2)^2 * x^2 - (x * x^2)^2 = a12^2 * a13 * a23 * a34 * x1^6 * e4 (polyObstruction_SUT4); (2) geometric rigidity over every quadratically closed field of any characteristic including char 2: A ~ A0 iff exists x, P_A(x) != 0, so the GL_4-orbit of A0 is Zariski-open in N_4 (orbit_A0_eq_open_locus); (3) universal 1-parameter degeneration M_t proving Zariski-density and uniqueness of A0 as the sole rigid algebra in N_4 (universal_degeneration); (4) formal rigidity over every field of char != 2 via explicit Hensel square root and formal power series inversion in k[[t]] (formal_rigidity_A0_in_N4).",
+  "proof_file": "artifacts/sntnthb-rigidity-nilpotent-evo4-q19/RigidityNilpotentEvo4.lean",
+  "artifact_file": "artifacts/sntnthb-rigidity-nilpotent-evo4-q19/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/rigidity-nilpotent-evo4-q19-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Question 19 rigid nilpotent N4",
+      "generic nilpotent evolution algebra rigid dimension 4",
+      "Makhlouf Perez-Rodriguez 2512.07002 deformations evolution"
+    ],
+    "claim_delta": "Strictly disjoint from all 17 prior FORM-20857 PRs (#2287-#5003), affirmatively resolves the n = 4 rigidity subquestion of Question 19 both geometrically (all char) and formally (char != 2) via a degree-6 polynomial obstruction and Hensel power-series trivialization in 1,331 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Affirmatively resolves the n = 4 rigidity subquestion of Question 19 (q:degen) of arXiv:2610.22248: the generic 4D nilpotent evolution algebra A_0 is both geometrically rigid (all char, including char 2) and formally rigid (char != 2) within N_4.",
+    "why_it_matters": "Shows that the GL_4-orbit of A_0 is the exact Zariski-open complement of the degree-6 polynomial identity (x^2)^2*x^2 = (x*x^2)^2 in N_4, establishing A_0 as the unique rigid algebra in N_4 and providing explicit Hensel trivialization of all formal deformations.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the characteristic-free degree-6 polynomial identity, universal SUT4 normalization, Zariski-openness, universal degeneration, and formal power series Hensel trivialization in 1,331 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to higher-degree non-associative polynomial obstructions in dimension >= 5, this method could help isolate open orbits and rigid components inside N_n.",
+    "limits": "Settles the n = 4 rigidity subquestion of Question 19; determining rigid evolution algebras and full degeneration Hasse diagrams in dimension >= 5 remains open."
+  }
+}
