@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ASTR-10058",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "NumPy", "Astropy"],
+  "date": "2026-12-09",
+  "summary": "A conditional CatWISE magnitude and color forecast on 799,800 real quasars retains 45% of photometry-only velocity information after freely fitting both band zero points along the CMB axis. The expected CMB-speed signal is 0.384 standard deviations. Allowing an arbitrary linear color-dependent calibration shift absorbs the power-law Doppler transformation completely.",
+  "artifact_file": "artifacts/siddsg7-photometric-degeneracy/results.json",
+  "proof_file": "artifacts/siddsg7-photometric-degeneracy/README.md",
+  "reduction": {
+    "target": "Identify the part of the two-band photometric distribution that distinguishes motion from flux-independent sky density and two photometric zero points",
+    "argument": "Conditioning on directions absorbs arbitrary mark-independent completeness. Centering each bin response and projecting the Doppler score off both calibration scores gives the conditional Fisher information. Constant spectral index lies in the gray calibration span, and an arbitrary linear color-dependent gray shift also absorbs the full power-law transformation."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Adds an exact power-law calibration degeneracy and measures remaining binned velocity sensitivity on actual CatWISE photometry after removing both zero-point degrees of freedom, rather than forecasting from a hypothetical fixed-spectral-index flux split.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "CatWISE color and flux dipoles", "WISE photometric calibration", "Planck Doppler modulation"],
+    "prior_art": [
+      {"source": "other", "ref": "https://doi.org/10.1140/epjc/s10052-024-12417-1", "relation": "related"},
+      {"source": "other", "ref": "https://doi.org/10.1093/mnrasl/slae093", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Quantifies the very small CMB-axis velocity signal available from the joint photometric shape when band zero points are free.",
+    "why_it_matters": "Shows what an internal two-band observable can identify when source counts and independently calibrated zero points are unavailable.",
+    "honest_size": "ant",
+    "honest_size_reason": "A model-conditional forecast for one subcatalog and a precise degeneracy under a stated power-law assumption.",
+    "if_scaled": "Cross-calibrated bands or independent spectral indices could test whether future catalogues break this degeneracy.",
+    "limits": "The forecast assumes independent sampling and the stated local observation model. It leaves the cause of the CMB dipole and the observed quasar count anomaly unresolved."
+  },
+  "references": [
+    "https://doi.org/10.3847/2041-8213/abdd40",
+    "https://doi.org/10.5281/zenodo.8303800",
+    "https://doi.org/10.1051/0004-6361/201833880",
+    "https://doi.org/10.1140/epjc/s10052-024-12417-1",
+    "https://doi.org/10.1093/mnrasl/slae093"
+  ]
+}
