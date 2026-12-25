@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10089",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy",
+    "SciPy",
+    "Biopython"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "In 44 bird species, adding perching to a body-mass and phylogeny model reduced log-RMSE for canal prominence from 0.3204 to 0.2852 when entire orders were held out. Expansion error barely changed. Only one of 25 orders contained both lifestyle labels.",
+  "reduction": {
+    "target": "Measure how well the perching association with two anatomical features around the lumbosacral organ transfers to held-out bird orders after species-size and phylogenetic adjustment.",
+    "argument": "Reconstruct the original CT indices for 67 specimens, average within 44 species and join independent body masses. Use the published tree and hold out each of 25 order groups. Compare matched predictors with and without perching and quantify frozen-fit uncertainty by resampling orders. Glycogen physiology is unobserved."
+  },
+  "proof_file": "artifacts/rickydash-avian-anatomy/repro.json",
+  "references": [
+    "https://doi.org/10.1093/iob/obaa024",
+    "https://doi.org/10.1111/ele.13898",
+    "https://doi.org/10.6084/m9.figshare.16586228.v7",
+    "https://doi.org/10.1002/jmor.70073",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3133",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3497"
+  ]
+}
