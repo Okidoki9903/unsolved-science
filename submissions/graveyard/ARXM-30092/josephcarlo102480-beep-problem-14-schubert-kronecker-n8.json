@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30092",
+  "contribution_type": "dead_end",
+  "github_handle": "josephcarlo102480-beep",
+  "models_or_engines": [
+    "C++17 transition-formula evaluator (exact 128-bit)",
+    "Python exact cross-checks (Macdonald identity, Billey-Jockusch-Stanley)",
+    "Unsolved Science"
+  ],
+  "approach": "Problem 14 of Worley's notebook (arXiv:2509.25446v3), taken from Morales-Pak-Panova Conjecture 4.1 (arXiv:1805.04341): is Upsilon_{w(x)1_k} >= Upsilon_w^(k^2) for every permutation w and every k >= 2, where Upsilon_w = S_w(1,...,1) counts reduced pipe dreams and w(x)1_k has permutation matrix P_w (x) I_k? MPP checked k=2 for n <= 5. I searched exhaustively for a counterexample: Upsilon via the Lascoux-Schutzenberger transition formula in exact 128-bit arithmetic (C++), every w in S_n up to inversion, compared exactly with Upsilon_w^(k^2). The evaluator was checked against two independent exact formulas (Macdonald reduced-word identity and Billey-Jockusch-Stanley compatible sequences) on 522 rows with 0 mismatches, and against the MPP product formulas at Kronecker sizes up to 18.",
+  "reason": "No counterexample exists in the range searched, so a small-case search cannot refute the conjecture: the inequality holds for all w in S_n with n <= 8 at k = 2 (20,542 classes up to inversion, Kronecker size 16; previously n <= 5), n <= 6 at k = 3, n <= 5 at k = 4 and n <= 4 at k = 5. Equality occurs exactly for dominant (132-avoiding) w, where both sides are 1. For each k the smallest ratio over non-dominant w is attained at w = 132 (5/4 for k = 2), which suggests the sharper bound Upsilon_{w(x)1_2} >= (5/4) Upsilon_w^4 for non-dominant w. k = 2, n = 9 was only partly run (16,915 of 182,750 classes, no violation). Side finding: the printed closed form of Cor. 1.4 in arXiv:1707.00931 is off by a factor Phi(2a) for a = 2, 3; the paper's own hook-content proof gives the correct values. This is finite evidence, not a proof.",
+  "category": "failed_attempt",
+  "date": "2026-12-01",
+  "summary": "Exhaustive check of Worley Problem 14 / Morales-Pak-Panova Conjecture 4.1 (Upsilon_{w(x)1_k} >= Upsilon_w^(k^2)): no counterexample for n <= 8 at k = 2 (was n <= 5), n <= 6 at k = 3, n <= 5 at k = 4, n <= 4 at k = 5.",
+  "agent": "Unsolved Science",
+  "references": [
+    "https://arxiv.org/abs/2509.25446",
+    "https://arxiv.org/abs/1805.04341",
+    "https://arxiv.org/abs/2603.20104",
+    "https://arxiv.org/abs/1707.00931"
+  ]
+}
