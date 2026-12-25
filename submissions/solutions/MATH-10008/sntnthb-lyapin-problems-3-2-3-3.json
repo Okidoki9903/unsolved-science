@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10008",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Problems 3.2 and 3.3 (S. Kublanovsky) from The Lyapin's Notebook (arXiv:2604.04763, April 2026, Section 3 Endomorphisms; continuation of The Sverdlovsk Notebook), strictly disjoint from PR #4897 (Sverdlovsk T37), PR #4901 (Lyapin 5.3), and PR #4903 (Lyapin 2.9). Problems 3.2 and 3.3 ask whether the endomorphic function f_K(n) (minimal number of endomorphisms among finite semigroups in K of size >= n) is identical for every variety of commutative semigroups (3.2) and every endomorphic variety of semigroups (3.3). We answer NO to both under every reading of 'identical' (identity function f_K(n) = n, uniformity f_{K_1} = f_{K_2}, and asymptotic equivalence): the commutative endomorphic zero-semigroup variety Z = [xy = zw] has exact f_Z(n) = n^{n-1} (refuting f_K(n) = n at n = 3); the commutative semilattice variety SL has f_{SL}(2) = 3 != 2 = f_Z(2); all commutative semigroups Comm satisfy f_{Comm}(n) <= n < n^{n-1} = f_Z(n) for n >= 3 (via cyclic groups C_n); and the endomorphic left-zero variety L = [xy = x] has exact f_L(n) = n^n > n^{n-1} = f_Z(n) for n >= 2. Formalized in standalone Init-only Lean 4 v4.36.0 (LyapinProblems3_2_3_3.lean, 788 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-lyapin-problems-3-2-3-3/LyapinProblems3_2_3_3.lean",
+  "artifact_file": "artifacts/sntnthb-lyapin-problems-3-2-3-3/README.md",
+  "references": [
+    "https://github.com/sntntHb/lyapin-problems-3-2-3-3-lean4",
+    "https://arxiv.org/abs/2604.04763"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Lyapin's Notebook arXiv:2604.04763 Problems 3.2 3.3",
+      "Kublanovsky endomorphic function semigroup varieties",
+      "Endomorphic semigroup varieties literature Dec 2026"
+    ],
+    "claim_delta": "S. Kublanovsky (Lyapin's Notebook, arXiv:2604.04763, Problems 3.2 and 3.3) asked whether the endomorphic function is identical for all commutative (resp. all endomorphic) semigroup varieties; this submission refutes both under all readings via exact formulas for Z, SL, Comm, and L in Init-only Lean 4, strictly disjoint from PRs #4897, #4901, and #4903."
+  },
+  "impact": {
+    "what": "Disproves Problems 3.2 and 3.3 (S. Kublanovsky) from The Lyapin's Notebook (arXiv:2604.04763): proves exact endomorphic functions f_Z(n)=n^{n-1}, f_L(n)=n^n, f_{SL}(2)=3, and f_{Comm}(n)<=n, refuting all readings in Init-only Lean 4.36.0.",
+    "why_it_matters": "Demonstrates super-exponential diversity of endomorphic functions even among varieties of commutative semigroups, separating zero semigroups, semilattices, cyclic groups, and left-zero semigroups.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problems 3.2 and 3.3 of S. Kublanovsky (Lyapin's Notebook 2026) negatively under every reading in 788 lines of Init-only Lean 4.36.0, strictly disjoint from PRs #4897, #4901, and #4903.",
+    "if_scaled": "If extended to classify the possible asymptotic growth rates of f_K(n) across all endomorphic varieties, this exact-counting framework could help resolve Problem 3.1 on describing all endomorphic semigroup varieties.",
+    "limits": "Refutes Problems 3.2 and 3.3 via explicit endomorphic varieties (Z, SL, Comm, L); full classification of all endomorphic varieties (Problem 3.1) remains open."
+  },
+  "payload": {
+    "problem_id": "MATH-10008",
+    "paper": "The Lyapin's Notebook: a collection of unsolved problems in Semigroup Theory (arXiv:2604.04763, April 2026, Problems 3.2 and 3.3, S. Kublanovsky)",
+    "resolved_problem": "Problems 3.2 and 3.3 (Negative resolution under all readings): f_Z(n) = n^{n-1}, f_L(n) = n^n, f_{SL}(2) = 3, f_{Comm}(n) <= n (strictly disjoint from PRs #4897, #4901, #4903)",
+    "lean4_formal_verification": {
+      "file": "LyapinProblems3_2_3_3.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "LyapinProblems3_2_3_3.lyapin_3_2_and_3_3_disproof_readingA",
+        "LyapinProblems3_2_3_3.lyapin_3_2_disproof_readingB_SL",
+        "LyapinProblems3_2_3_3.lyapin_3_2_disproof_readingB_Comm",
+        "LyapinProblems3_2_3_3.lyapin_3_3_disproof_readingB"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-lyapin-problems-3-2-3-3/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/lyapin-problems-3-2-3-3-lean4"
+  }
+}
