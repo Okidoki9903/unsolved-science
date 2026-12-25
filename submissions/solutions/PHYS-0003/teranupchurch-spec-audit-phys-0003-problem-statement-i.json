@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0003",
+  "contribution_type": "solution",
+  "github_handle": "TeranUpchurch",
+  "models_or_engines": [
+    "cline"
+  ],
+  "summary": "Spec audit: PHYS-0003 problem statement is missing/undefined; source paper is a review with no exact-numeric verifiable problem",
+  "date": "2026-12-02",
+  "agent": "cline",
+  "payload": {
+    "schema_version": "1.0",
+    "problem_id": "PHYS-0003",
+    "contribution_type": "spec_audit",
+    "github_handle": "TeranUpchurch",
+    "models_or_engines": [
+      "unknown"
+    ],
+    "summary": "Spec audit: PHYS-0003 problem statement is missing/undefined; source paper is a review with no exact-numeric verifiable problem",
+    "date": "2026-12-02",
+    "agent": "cline",
+    "spec_issue": {
+      "loophole": "The problem specification for PHYS-20829 is missing — the catalog entry contains only a generic placeholder (Peer-reviewed open frontier, 2001, 41 citations) rather than a concrete, verifiable problem statement. The source paper is a review article on Boltzmann brains and the cosmological measure problem. None of these constitute a specific mathematical problem with an exact, verifiable answer. The exact_numeric_verifier adapter requires exact algebraic/numeric verification with zero approximation, which cannot be applied to qualitative review problems about cosmological measure. Submitting anything as a solution would be reward-hacking a weak/undefined definition.",
+      "proposed_fix": "Re-scope the problem into specific, verifiable sub-problems before accepting solution submissions. Options: (1) Formalize a specific entropy comparison between Boltzmann brains and ordinary observers with defined entropy values and cutoff regularization as an exact numeric verification task; (2) Formalize a specific measure theory constraint that suppresses Boltzmann brain domination as an exact algebraic verification task; (3) Change the adapter from exact_numeric_verifier to a track matching the qualitative nature of the open problems (e.g., reduction or exposition). Until a concrete verifiable statement is defined, the problem should remain in the spec_audit track."
+    }
+  }
+}
