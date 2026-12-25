@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import subprocess
 import sys
 import unittest
 
@@ -14,6 +15,24 @@ import prior_art as pa  # noqa: E402
 
 
 class PriorArtTests(unittest.TestCase):
+    def test_changed_invalid_base_fails_instead_of_reporting_zero_checks(self) -> None:
+        base = "refs/heads/invalid base"
+        result = subprocess.run(
+            [sys.executable, "tools/prior_art.py", "--changed", base],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("cannot list changed submissions", result.stderr)
+        self.assertIn(base, result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_changed_valid_empty_diff_reports_zero_checks(self) -> None:
+        result = subprocess.run(
+            [sys.executable, "tools/prior_art.py", "--changed", "HEAD"],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        )
+        self.assertEqual(json.loads(result.stdout)["checked_count"], 0)
+
     def test_exact_local_index_hit_forces_needs_novelty_review(self) -> None:
         index = [
             {
