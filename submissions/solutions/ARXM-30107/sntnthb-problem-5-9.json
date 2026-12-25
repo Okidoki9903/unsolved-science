@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30107",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Affirmatively resolves Dilworth-Girardi Problem 5.9 (2001) in J. Rodriguez, Open problems in Banach spaces and measure theory (arXiv:1607.07787), which asks whether there exist infinite-dimensional reflexive Banach spaces with property (D_1). Completely disjoint from Kadets-Kadets Problem 3.3 (open PR #2847). We prove that the original Tsirelson space T* (the dual of Figiel-Johnson's Tsirelson space T) is an infinite-dimensional reflexive Banach space enjoying property (D_1) (and hence (D_p) for all 1 <= p <= infinity), and more generally that every reflexive Banach space with a basis whose dual satisfies the asymptotic l_1 Schreier bound (such as T_theta* for 0 < theta < 1) enjoys (D_1). Given any L^1([0,1], T*)-bounded, scalarly-null-in-measure sequence (f_n), gliding-hump block reduction (Dilworth-Girardi Lemma 3.7) and the Brooks-Chacon Biting Lemma yield disjointly supported blocks g_tilde_r with uniformly integrable norms and tail modulus eta(M) -> 0. Extracting a fast subsequence independently of x* in T with minimal support coordinates d_q satisfying eta(d_q / q) <= 2^{-q}, the Schreier admissibility of blocks in T forces sum_{q in F} s_q <= 2 for every finite F subseteq {r, r+1, ...} with |F| <= d_r. Sorting any finite prefix yields sorted-block sum <= 2, pointwise decay s*_{r+d_r-1} <= 2/d_r, and a uniform finite upper bound C(epsilon, d, eta) independent of M on sum_{q=1}^M lambda({|x* g_tilde_{r_q}| >= epsilon}), so Borel-Cantelli gives x* f_{n_{j_{r_q}}} -> 0 a.e. for every x* in T. Core combinatorial-analytic theorems are formalized in 1,726 lines of standalone Init-only Lean 4.36.0 (6 main exported theorems, standard axioms only).",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Affirmatively resolves Dilworth-Girardi Problem 5.9 (2001) in arXiv:1607.07787 by proving the original Tsirelson space T* has property (D_1), formalizing the Schreier-tail sorted-block Borel-Cantelli summability machinery in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Proves that the original Tsirelson space T* (and T_theta*) is an infinite-dimensional reflexive Banach space with property (D_1), affirmatively resolving Dilworth-Girardi Problem 5.9 in arXiv:1607.07787.",
+    "why_it_matters": "Resolves a 25-year-old open question of Dilworth and Girardi (2001) on scalar convergence modes in L_0(X) for reflexive Banach spaces.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 1,726-line standalone Init-only Lean 4.36.0 formalization of Schreier admissibility, sorted-block pigeonhole bounds, pointwise decay, and uniform Borel-Cantelli summability (6 main theorems) plus a complete proof in PROOF.md.",
+    "if_scaled": "This Schreier-tail sorted-block summability method could be extended to characterize property (D_1) across broader classes of asymptotic c_0 and mixed Tsirelson Banach spaces.",
+    "limits": "Resolves Problem 5.9 of the 36-problem survey arXiv:1607.07787 (excluding Problem 3.3 / PR #2847); the gliding-hump and Brooks-Chacon biting reductions are proved analytically in PROOF.md while the core Schreier summability is formalized in Lean 4."
+  },
+  "proof_file": "artifacts/sntnthb-problem-5-9/DilworthGirardiD1.lean",
+  "artifact_file": "artifacts/sntnthb-problem-5-9/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1607.07787",
+    "https://github.com/sntntHb/tsirelson-dual-d1-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30107",
+    "subproblem": "Affirmative resolution of Dilworth-Girardi Problem 5.9 (reflexive infinite-dimensional Banach spaces with property (D_1)) in arXiv:1607.07787 (excludes Problem 3.3 / PR #2847)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "DilworthGirardiD1.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "DilworthGirardiD1.admissible_of_subseq_blocks",
+        "DilworthGirardiD1.schreier_tail_bound_from_tsirelson",
+        "DilworthGirardiD1.sorted_block_sum_le_two",
+        "DilworthGirardiD1.sorted_pointwise_decay",
+        "DilworthGirardiD1.core_schreier_tail_summability",
+        "DilworthGirardiD1.tsirelson_dual_D1_borel_cantelli_summable"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-problem-5-9/verify_all.py"
+  }
+}
