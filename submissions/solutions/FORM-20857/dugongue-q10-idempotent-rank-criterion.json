@@ -1,0 +1,22 @@
+{
+    "schema_version":  "1.0",
+    "problem_id":  "FORM-20857",
+    "contribution_type":  "reduction",
+    "github_handle":  "Dugongue",
+    "models_or_engines":  [
+                              "Codex",
+                              "Lean"
+                          ],
+    "summary":  "Reduces existence of a nonzero idempotent in a finite-dimensional complex evolution algebra to rank tests on coefficient matrices built from a rank factorization of its structure matrix, including singular matrices.",
+    "date":  "2026-12-01",
+    "artifact_file":  "artifacts/dugongue-q10-idempotent-rank-criterion/02-evolution-idempotents.md",
+    "reduction":  {
+                      "target":  "Question 10, existence of a nonzero idempotent over the complex numbers",
+                      "argument":  "A nonzero idempotent lies in the image of the structure matrix. Its rank-factorization coordinates give an affine quadratic system on each normalization chart. The informal proof uses an effective Nullstellensatz to reduce chart feasibility to a bounded coefficient-matrix rank test."
+                  },
+    "references":  [
+                       "https://arxiv.org/html/2610.22248v1#Thmquestion10",
+                       "https://github.com/Dugongue/MathProofs/blob/3a6bdbfd34b4dfbd5a454362ace9d0be35626c8f/UnsolvedScienceProofTargets/02-evolution-idempotents.md",
+                       "https://github.com/Dugongue/MathProofs/blob/3a6bdbfd34b4dfbd5a454362ace9d0be35626c8f/UnsolvedScienceProofTargets/EvolutionIdempotents.lean"
+                   ]
+}
