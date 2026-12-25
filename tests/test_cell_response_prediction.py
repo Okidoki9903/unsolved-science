@@ -160,6 +160,17 @@ class CellResponsePredictionTests(unittest.TestCase):
         self.assertTrue(res.ok, res.errors)
         self.assertTrue(any("computational prediction, not a lab result" in h.lower() for h in res.human_review))
 
+    def test_rejects_duplicate_stage2_gene_labels(self) -> None:
+        for suffix, repeated_label in (("exact", "GENE1"), ("padded", " GENE1 ")):
+            with self.subTest(repeated_label=repeated_label):
+                sub_path, _ = self._write_fixture(
+                    f"duplicate-stage2-{suffix}",
+                    stage2_obj={"genes": ["GENE1", repeated_label], "lfc": [0.2, -0.4]},
+                )
+                res = sl.check_submission(sub_path, lambda _pid: None)
+                self.assertFalse(res.ok)
+                self.assertIn("stage2_expression_file 'genes' must contain unique labels", res.errors)
+
     def test_rejects_mutable_revision_missing_seed_missing_smiles_bad_hash_and_prose(self) -> None:
         # 1. Mutable revision ("main")
         p1, _ = self._write_fixture("bad-rev", override_crp={"revision": "main"})
