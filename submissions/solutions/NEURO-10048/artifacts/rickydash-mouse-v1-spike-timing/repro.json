@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "NEURO-10048",
+  "title": "Temporal-frequency information from count-preserving mouse V1 spike timing",
+  "entrypoint": {
+    "script": "analyze.py",
+    "command": "python extract.py extracted && python analyze.py extracted replay && python verify.py extracted replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 20261202,
+  "deterministic_notes": "Input NWBs are version-locked with If-Match and HEAD checks for all 32 session objects. The 31 clipped spike-event archives have independent SHA-256 hashes in results/cohort.json. Fixed unit draw, fixed controls, training-only fitting, final-block testing, fixed mouse bootstrap.",
+  "datasets": [
+    {
+      "name": "Allen Visual Coding Neuropixels session index for the pinned public cohort",
+      "url": "https://allen-brain-observatory.s3.amazonaws.com/visual-coding-neuropixels/ecephys-cache/sessions.csv",
+      "sha256": "cdd12b8becac84d284f222718a2a94f4155893fb9f26f1a9c725f541acc738f8",
+      "version": "AWS snapshot 2026-12-02; individual NWB version checks in source_objects.json",
+      "license": "Allen Institute Terms of Use (https://alleninstitute.org/legal/terms-use/)"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "c93e5c066ea3cea6eae0a604a43fdf5443b877eaeec7f05dae49f478eea351c3"
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "f33e4ee39b4911db95207776efc7a91279a2502743b7796bee1a2f2ffdbfb074"
+    },
+    {
+      "path": "catalog.py",
+      "sha256": "78b5001628138c0ccb05e7b59674351315120c1f59750070d7e8fcde3edd8f8d"
+    },
+    {
+      "path": "extract.py",
+      "sha256": "0971cde839e9bada5d9e690856de07adfa45e14c67a7625dc5a22c3f8b1c78f8"
+    },
+    {
+      "path": "plot.py",
+      "sha256": "44c3a5a67c129b8cc960f61c969edad2784d151d54c0fdf5a665299a0e35c2bb"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "16eff46c3753de2b6fbe7435034029605497f904b07021d36fc5b15b314be56a"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "fdfc900b71d84202b26b06901888ac1378763365cec90e22b5c5d9bfba1a1261"
+    },
+    {
+      "path": "results/cohort.json",
+      "sha256": "2f87de4fa177f9dde57f6ebf1839fc344320d7ae295f9808f9b2e64b60e742ef"
+    },
+    {
+      "path": "results/predictions.csv.gz",
+      "sha256": "2d94a1f1421c5f34c23bc81fa1678c58a227747510005965e3a22ed35b772c04"
+    },
+    {
+      "path": "results/results.json",
+      "sha256": "1e5db33909631f908314477a0cee7678781c27dccf3d1b23f847f285bc4289a5"
+    },
+    {
+      "path": "results/session_scores.csv",
+      "sha256": "69bbfed361ac04d146d6d3791b18ef8a4590219af8b7dd234ae76d01c189d845"
+    },
+    {
+      "path": "source_objects.json",
+      "sha256": "e8b208480a7bd88f1ef18a6c9a511b561f49ad6520daf1dad1cf7dead9db460c"
+    },
+    {
+      "path": "spike-timing.png",
+      "sha256": "028f6d07faab78ed6a13f51040b93ce76460a4d09baa0bf1954d135344ebb307"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "d041f2a79dee7e03a8bf4be42f42acab8ca84667094048a6d1e8fa1289d777ad"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Included mice",
+      "value": 31,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Count-only mean balanced accuracy",
+      "value": 0.43856566862483415,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Count-plus-timing mean balanced accuracy",
+      "value": 0.5618217136253097,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "Paired gain from recorded timing",
+      "value": 0.12325604500047581,
+      "output_file": "results/results.json"
+    }
+  ]
+}
