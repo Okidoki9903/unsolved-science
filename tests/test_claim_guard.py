@@ -13,10 +13,13 @@ import pathlib
 import shutil
 import subprocess
 import sys
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "scripts"))
 import claim_guard as cg  # noqa: E402
+import verify_submissions as vs  # noqa: E402
 
 PASSED: list[str] = []
 FAILED: list[str] = []
@@ -84,6 +87,14 @@ def main() -> int:
                       audit("bob", "TST-0003", "The verifier reads the weight limit from the payload, so any code passes!",
                             acknowledges=["TST-0003/alice-audit"]), aud)
     check(err and "already documented" in err[0], "near-identical loophole is flagged as a duplicate, politely")
+
+    with (
+        patch.object(sys, "argv", ["verify_submissions.py", "--base", "HEAD"]),
+        patch.object(vs.sl, "all_submission_files", return_value=[]) as scan,
+        patch.object(vs, "write_summary"),
+    ):
+        check(vs.main() == 0 and scan.call_count == 0,
+              f"empty PR diff skips historical submission scans (scanned {scan.call_count} times)")
 
     # ---- end to end: verify_submissions.py explicit mode on temporary files
     pid = "CS-0001"
