@@ -118,7 +118,17 @@ class ChemMaterialsVerifier(DomainVerifier):
                 logs=["No JSON or SMILES/SDF/MOL submission found for chemistry/materials verifier."],
             )
 
-        payload: dict[str, Any] = json.loads(json_files[0].read_text(encoding="utf-8"))
+        try:
+            payload: dict[str, Any] = json.loads(json_files[0].read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            return VerificationResult(
+                problem_id,
+                self.name,
+                "FAIL",
+                "lennard_jones_energy",
+                higher_is_better=False,
+                logs=[f"Invalid submission JSON: {exc}"],
+            )
         if not isinstance(payload, dict):
             return VerificationResult(
                 problem_id=problem_id,
