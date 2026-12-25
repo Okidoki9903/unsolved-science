@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20069",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Claude Opus 5.5",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Unconditionally disproves Problem 6.4 of Irena Peeva and Mike Stillman (J. Commut. Algebra 1(1), 2009, 159-195, Section 6, p. 9; originally raised in Duke Math. J. 111(3), 2002, 419-449; catalog entry FORM-20069 covers the full survey and this submission specifically resolves Problem 6.4). In S = k[x1,x2,x3,y1,y2,y3,q,r] over every field k of arbitrary characteristic, constructs the 8-variable projective, normal, arithmetically Cohen-Macaulay toric ideal P = I_{A_8} of V(x1*x2*x3 - q^3) x P^1 in P^7 and the non-coherent square-free Cohen-Macaulay monomial ideal M = <x1*y2, x2*y3, x3*y1, y1*q, y2*q, y3*q, x1*x2*x3, y1*y2*y3> of the 3D Schonhardt-twisted unimodular triangulation of (3*Delta_2) x [0,1]. Proves by an elementary closed-form bijection that dim_k(S/M)_b = dim_k(S/P)_b = 1_{N*A_8}(b) for all b in Z^4, establishes b^S(S/M) = (1, 8, 16, 13, 4) < (1, 10, 20, 15, 4) = b^S(S/P) over every field k (via elementary deg_{xy}-homogeneity for b_1, exact S^1 sqcup {*} homotopy at (3,3,3,1) and (3,3,3,2), Grobner upper semicontinuity M_reg = in_omega(P), and exhaustive Z-SNF with max invariant factor 1), with fine Z^4-multigraded domination b_{i,b}(S/M) <= b_{i,b}(S/P) everywhere and strict inequality 0 < 1 in exactly 8 slots. Extends to two explicit infinite families (r-fold projective normal CM joins with total Betti ratio (25/21)^r -> inf, and irreducible height-h prisms with b_1 deficit 2 in every codimension c >= 4). Independently cross-model audited and recomputed over GF(2), GF(3), GF(5), GF(7), GF(1000003); stdlib-only verify.py passes python -O -W error.",
+  "date": "2026-12-01",
+  "references": [
+    "https://doi.org/10.1216/JCA-2009-1-1-159",
+    "https://doi.org/10.1215/S0012-7094-02-11132-6",
+    "https://pi.math.cornell.edu/~irena/papers/finiteRes.pdf",
+    "https://arxiv.org/abs/math/9912014",
+    "https://arxiv.org/abs/math/0204044"
+  ],
+  "artifact_file": "artifacts/s66lem-peeva-stillman-problem-6-4/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-peeva-stillman-problem-6-4/Solution.lean",
+  "orcid": "0009-0007-1952-2772"
+}
