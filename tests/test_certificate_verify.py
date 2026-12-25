@@ -2,8 +2,11 @@
 """Tests for offline certificate verification and data-drift documentation (Phase 4.3)."""
 from __future__ import annotations
 
+import json
 import pathlib
+import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -35,6 +38,20 @@ class CertificateVerifyTests(unittest.TestCase):
         total, signed, errors = vc.verify_leaderboard_file(ROOT / "web" / "data" / "leaderboard.json")
         self.assertEqual(errors, [])
         self.assertGreaterEqual(total, 0)
+
+    def test_cli_rejects_non_array_leaderboard_contributors(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "leaderboard.json"
+            for contributors in (None, {}, {"alice": {}}, "", "alice"):
+                with self.subTest(contributors=contributors):
+                    path.write_text(json.dumps({"contributors": contributors}), encoding="utf-8")
+                    proc = subprocess.run(
+                        [sys.executable, str(ROOT / "scripts" / "verify_certificate.py"), str(path)],
+                        capture_output=True, text=True,
+                    )
+                    self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+                    self.assertIn("leaderboard contributors must be a JSON array", proc.stderr)
+                    self.assertNotIn("Traceback", proc.stderr)
 
     def test_web_data_readme_documents_live_rebuild_vs_snapshots(self) -> None:
         readme = (ROOT / "web" / "data" / "README.md").read_text(encoding="utf-8")
