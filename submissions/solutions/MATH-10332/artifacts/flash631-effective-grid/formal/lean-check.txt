@@ -1,0 +1,39 @@
+Command: lean -j 1 Restoration.lean
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Source SHA-256: 59ac05b77168d5a06ac3667733c13047a7c84f33dbb1b3d2fa67332a3234b08e
+Exit code: 0
+Wall seconds: 4.483
+
+'Transfer.overlapIncrement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.exactRefill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.refillPairAtMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.splitRefill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.restoreGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.cyclicPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.overlapIncrementCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.restoreCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.restoreMidpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rational instance checks (separate stdin compile of the same source with #check):
+Transfer.overlapIncrementCyclic : ∀ (k : Fin ?m.7) (p q α β : Fin ?m.7 → Rat),
+  (∀ (i : Fin ?m.7), p i ≤ 1) →
+    (∀ (i : Fin ?m.7), q i + β i ≤ 1) →
+      (∀ (i : Fin ?m.7), 0 ≤ α i) →
+        (∀ (i : Fin ?m.7), 0 ≤ β i) →
+          ((Transfer.total (List.finRange ?m.7) fun i => (p i + α i) * (q (i + k) + β (i + k))) -
+              Transfer.total (List.finRange ?m.7) fun i => p i * q (i + k)) ≤
+            Transfer.total (List.finRange ?m.7) α + Transfer.total (List.finRange ?m.7) β
+Transfer.restoreMidpoints : ∀ (n : Nat) (p q : Fin (4 * n) → Rat),
+  (∀ (i : Fin (4 * n)), 0 ≤ p i ∧ 0 ≤ q i) →
+    (∀ (i : Fin (4 * n)), i ∈ Transfer.midpointInterior n → p i + q i ≤ 1) →
+      Transfer.total (List.finRange (4 * n)) p = OfNat.ofNat n →
+        Transfer.total (List.finRange (4 * n)) q = OfNat.ofNat n →
+          ∃ P Q,
+            (∀ (i : Fin (4 * n)), i ∈ Transfer.midpointInterior n → 0 ≤ P i ∧ 0 ≤ Q i ∧ P i + Q i = 1) ∧
+              (∀ (i : Fin (4 * n)), ¬i ∈ Transfer.midpointInterior n → P i = 0 ∧ Q i = 0) ∧
+                Transfer.total (List.finRange (4 * n)) P = OfNat.ofNat n ∧
+                  Transfer.total (List.finRange (4 * n)) Q = OfNat.ofNat n ∧
+                    ∀ (k : Fin (4 * n)),
+                      ((Transfer.total (List.finRange (4 * n)) fun i => P i * Q (i + k)) -
+                          Transfer.total (List.finRange (4 * n)) fun i => p i * q (i + k)) ≤
+                        Transfer.total (Transfer.midpointInterior n) fun i => 1 - (p i + q i)
