@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "STAT-10004",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": ["GPT-6.2", "Python 3.12", "SciPy 1.18.1"],
+  "date": "2026-12-01",
+  "summary": "Derives the logarithmic endpoint expansion of the two-sided Welch–Satterthwaite test's null rejection probability when a sample of size two dominates the variance of the mean difference. An explicit leading coefficient determines when the test approaches nominal size from above or below for every fixed second sample size.",
+  "reduction": {
+    "target": "Exact local null calibration of the Welch–Satterthwaite test for two independent normal samples of sizes 2 and m>=2.",
+    "argument": "Condition on the independent chi-square sample variances. Subtract the first-order integrand in the region where the dominant chi-square exceeds the smaller variance contribution. Its integral gives K times p log(1/p), while a rescaling and dominated convergence give the linear coefficient D. Differentiating the Student quantile at one degree of freedom gives an integral formula for K and proves its unique sign change at nominal level about 0.728373439202. In particular, K>0 at conventional thresholds and is independent of m. Two independent quadratures reproduce finite-ratio controls, and a separate evaluation of D checks the expansion."
+  },
+  "acknowledges": ["STAT-10004/0jz-spec-audit-behrens-fisher-ump-already-settled"],
+  "artifact_file": "artifacts/siddsg7-welch-endpoint/README.md",
+  "proof_file": "artifacts/siddsg7-welch-endpoint/verify.py",
+  "references": [
+    "https://doi.org/10.1093/biomet/34.1-2.28",
+    "https://doi.org/10.2307/2283538"
+  ]
+}
