@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20368",
+  "contribution_type": "solution",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Answers Problem 5.1(a) of arXiv:2012.15691 completely: for every prime power q ≠ 2, a q × q NSC quasi-unitary matrix exists over F_{q²}. Answers part (b) (q+2 ≤ k ≤ q²) at both ends, k = q+2 and k = q², for every q ≠ 2. General theorem, proved in Lean: for every prime power q > 2 and every divisor M of q²−1 there is an (M+1) × (M+1) NSC quasi-unitary matrix over F_{q²}; size M also exists if M is odd or if q−1 does not divide M. Prior art: Cao and Zhou (2026, the catalog source) prove size 2m+1 when 2m | q²−1, which covers even M and is empty for even q because q²−1 is then odd. New: odd M, hence all of characteristic two, and the size-M statements. Scope: part (b) for general k strictly between q+2 and q² is NOT settled, and the source's quantum-code applications are not addressed. The 2026 paper's full text is paywalled; its theorem is quoted from its abstract.",
+  "artifact_file": "artifacts/unbowedgod-nsc-quasi-unitary-all-divisors-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-nsc-quasi-unitary-all-divisors-lean4/NSCQuasiUnitary.lean",
+  "references": [
+    "https://doi.org/10.1109/TIT.2026.3681560",
+    "https://arxiv.org/abs/2012.15691",
+    "https://arxiv.org/abs/2405.06292",
+    "https://arxiv.org/abs/2606.14253"
+  ],
+  "payload": {
+    "source_question": "arXiv:2012.15691, Problem 5.1: (a) for q ≠ 2, 3 and k = q, (b) for q ≠ 2 and q+2 ≤ k ≤ q², do k × k NSC quasi-unitary matrices exist over F_{q²}?",
+    "answer": "(a) Yes, for every q. (b) Yes for k = q+2 and k = q², and for k = M+1 for every divisor M ≥ q+1 of q²−1; also k = M if M is odd or q−1 does not divide M. Other k in (b) are not settled.",
+    "not_settled": "Part (b) for general k strictly between q+2 and q².",
+    "theorems": [
+      "NSCQuasiUnitary.problem_5_1_a",
+      "NSCQuasiUnitary.problem_5_1_b_endpoints",
+      "NSCQuasiUnitary.hasNSCQU_succ",
+      "NSCQuasiUnitary.hasNSCQU_odd",
+      "NSCQuasiUnitary.hasNSCQU_geom",
+      "NSCQuasiUnitary.hasNSCQU_q_sq_sub_one",
+      "NSCQuasiUnitary.source_hypothesis_empty_of_even",
+      "NSCQuasiUnitary.exists_field"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20368/artifacts/unbowedgod-nsc-quasi-unitary-all-divisors-lean4/NSCQuasiUnitary.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
