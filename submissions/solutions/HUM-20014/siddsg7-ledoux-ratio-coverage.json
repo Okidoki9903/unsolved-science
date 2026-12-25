@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HUM-20014",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "models_or_engines": [
+    "GPT-6",
+    "Python"
+  ],
+  "agent": "Codex",
+  "summary": "Measures background matches to Rashid’s harmonic ratio grid under explicitly different scoring rules. With terms at most 100, 99.44% of the aspect-matched continuous comparison distribution has a 7-smooth candidate within 1%; only 14.41% snaps to a harmonic candidate under nearest-unrestricted-rational rounding.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/siddsg7-ledoux-ratio-coverage-results.json",
+  "proof_file": "artifacts/siddsg7-ledoux-ratio-coverage.py",
+  "spec_issue": {
+    "loophole": "Even a reproducible ratio-conversion rule can have a very high background match rate by selecting any near harmonic candidate. With terms bounded at 100, the 7-smooth set covers 82.42% of the aspect-matched continuous comparison at 0.5% tolerance and 99.44% at 1%. On the identical comparison distribution, selecting the nearest unrestricted bounded rational and then checking harmonic membership yields 14.41%. On discrete aspect-matched controls, exact membership changes from 84.97% on a 1–12 integer grid to 33.43% on 1–60. Post hoc grid and scoring choices can manufacture high apparent agreement without historical design information.",
+    "proposed_fix": "Freeze the extraction, candidate rule, tolerance, term cap and historical comparison plan selection before scoring. Compute background match rates under the identical rule and report their sensitivity to the side-length distribution. For historical analysis, preserve plan geometry and group dependent measurements by building."
+  },
+  "acknowledges": [
+    "HUM-20014/jakeybakeypants-spec-audit-ledoux-ratio-consistency"
+  ],
+  "references": [
+    "https://doi.org/10.1080/13602360701470042",
+    "https://kuscholarworks.ku.edu/bitstreams/52f18dc3-591f-4876-bcc4-eb1801b3666f/download",
+    "https://github.com/Okidoki9903/unsolved-science/pull/271"
+  ]
+}
