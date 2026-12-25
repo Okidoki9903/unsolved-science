@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Complete resolution of the 3-dimensional part of Question 9 (q:idfree) from Kaygorodov, Martin Gonzalez, and Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248), strictly disjoint from PRs #2287, #3542, #3615, #3617, #4215, and #4962, formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 4580 lines, zero custom axioms) over any algebraically closed field K of characteristic != 2 (including C). We first prove via a degree-7 Sylvester resultant elimination (without Bezout's theorem) that every 3D evolution algebra with det(A) != 0 has a non-zero idempotent. We then prove A is 3D idempotent-free and non-solvable iff dim(A^2) = 2 and A^2 is isomorphic to W_0, answering YES to whether A^(infinity) is always isomorphic to W_0. Finally, we prove an exhaustive disjoint classification into a genuine 2-parameter family algFamily(z0,z1,z2) (in exact bijection with depressed-cubic moduli {(p,q) : 4p^3 + 27q^2 != 0} when char K != 3) plus exactly one isolated exceptional isomorphism class algExceptional isomorphic to Hu-Wen's E_2 and non-isomorphic to every member of algFamily. Dimension 4 of Question 9 remains open.",
+  "proof_file": "artifacts/sntnthb-evolution-algebras-q9-dim3/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-evolution-algebras-q9-dim3/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://doi.org/10.48550/arxiv.2610.22248",
+    "https://github.com/sntntHb/evolution-algebras-q9-dim3-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:2610.22248 Question 9 idempotent-free W_0",
+      "idempotent-free non-solvable evolution algebra 3D",
+      "Hu Wen evolution algebra E_2 two-parameter family"
+    ],
+    "claim_delta": "Disjoint from all prior FORM-20857 PRs (#2287, #3542, #3615, #3617, #4215, #4962) and extending Hu-Wen's single 3D counterexample E_2, we completely classify all 3D idempotent-free non-solvable evolution algebras over any algebraically closed field of char != 2 into a depressed-cubic 2-parameter family plus one isolated exceptional class (E_2), proving A^(infinity) = A^2 ~= W_0 and non-existence for det(A) != 0 via first-principles Sylvester resultant elimination."
+  },
+  "impact": {
+    "what": "Classifies all 3D idempotent-free non-solvable evolution algebras over any algebraically closed field of char != 2 (Question 9 of arXiv:2610.22248): A^(infinity) ~= W_0 always, forming a 2-parameter depressed-cubic family plus one isolated exceptional class E_2.",
+    "why_it_matters": "Resolves all three 3-dimensional parts of Question 9 in Kaygorodov-Martin Gonzalez-Viruel (2026) and refines the two-parameter family expectation by proving Hu-Wen's E_2 is the unique isolated isomorphism class outside the generic 2-parameter moduli space.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves the 3-dimensional part of Question 9 (arXiv:2610.22248) over all algebraically closed fields of char != 2 in 4,580 lines of Init-only Lean 4, while leaving the 4-dimensional part of Question 9 open.",
+    "if_scaled": "If extended to dimension 4 via higher-rank derived-subalgebra classification and invariant pencil analysis, this first-principles resultant and W_0-automorphism method could help classify 4D idempotent-free non-solvable evolution algebras.",
+    "limits": "Resolves the 3D part of Question 9 (arXiv:2610.22248, disjoint from PRs #2287, #3542, #3615, #3617, #4215, #4962); the 4-dimensional classification in Question 9 remains open."
+  }
+}
