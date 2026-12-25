@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -101,6 +102,14 @@ class Matching(unittest.TestCase):
         js_ids = json.loads(out)
         py_ids = [[lib["id"] for lib in leanlib.matches(p)] for p in sample]
         self.assertEqual(js_ids, py_ids)
+
+
+class RequiredKernelRecheck(unittest.TestCase):
+    def test_missing_lean_toolchain(self) -> None:
+        proof = ROOT / "formal" / "examples" / "CoreExample.lean"
+        with patch.object(lean_check, "lean_bin", return_value=None), patch("builtins.print"):
+            self.assertEqual(lean_check.main([str(proof)]), 0)
+            self.assertEqual(lean_check.main(["--require-kernel-recheck", str(proof)]), 1)
 
 
 class StaticGate(unittest.TestCase):

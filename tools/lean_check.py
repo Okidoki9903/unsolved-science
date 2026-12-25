@@ -525,6 +525,9 @@ def check_file(
         return res
     lake = lean_bin()
     if not lake:
+        if require_kernel_recheck and not is_reference:
+            res.fail("independent kernel recheck did not run: Lean toolchain not installed")
+            return res
         res.notes.append("Lean toolchain not installed: static scan passed, full compile + axiom audit runs in lean-verify CI "
                          "(install elan: https://lean-lang.org/install)")
         res.compiled = None
