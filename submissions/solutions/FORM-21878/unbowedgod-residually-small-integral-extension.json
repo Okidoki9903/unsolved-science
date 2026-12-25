@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21878",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "summary": "Reduction: the three questions of the catalogued paper are answered by that paper, so the catalog ID itself is not claimed. Scope: the catalogued paper (Kumar and Gaur, Rocky Mountain J. Math. 2020) states that Oman and Salminen raised four open questions and that it answers three of them. Those three are prior art and are not claimed. This answers the fourth, Open Question 2 of Oman and Salminen (J. Commut. Algebra 10 (2018)): if D1 is an uncountable residually small domain and D2 is a domain integral over D1, must D2 be residually small, and is this decidable in ZFC? Answer: no, in ZFC. Lean proves a counterexample with |D1| equal to the continuum, and more: for every uncountable cardinal k, the answer restricted to |D1| = k is yes if and only if k has uncountable cofinality and c^aleph_0 < k for all c < k (the 'if' part is Oman and Salminen's Propositions 10 and 11, the 'only if' part is new). So it is no at aleph_1 and at the continuum, yes at the successor of the continuum, and equivalent to CH at aleph_2. A contrast theorem shows that finite extensions of domains always preserve residual smallness. No earlier answer was found; searches are listed in SOLUTION.md.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-residually-small-integral-extension/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-residually-small-integral-extension/ResiduallySmall.lean",
+  "references": [
+    "https://doi.org/10.1216/rmj.2020.50.177",
+    "https://doi.org/10.1216/JCA-2018-10-2-187",
+    "https://faculty.uccs.edu/goman/wp-content/uploads/sites/15/2021/02/JCA-submission-final-version.pdf",
+    "https://pjm.ppu.edu/sites/default/files/papers/PJM_November_2021_149_to_151.pdf"
+  ],
+  "reduction": {
+    "target": "Open Question 2 (4.2 in the published numbering) of Oman and Salminen, J. Commut. Algebra 10 (2018), the one question of the four that the catalogued paper (Kumar and Gaur 2020) does not treat",
+    "argument": "Let kappa be uncountable with kappa <= prod lam_n for some lam_n < kappa. Take kappa branches x of the tree with these levels, N(x,y) a level from which x and y are distinct, independent variables Y_x and d over F_2, D2 = F_2[d, Y_x, d/(Y_x-Y_y)] and D1 = F_2[d, Y_x, (d/(Y_x-Y_y))^N(x,y)]. D2 is integral over D1 because each generator has a power in D1. A quotient of D2 with fewer than kappa elements identifies some Y_x and Y_y, so it kills d. In D1 a denominator Y_x-Y_y first appears in d-degree N(x,y), so collapsing the branches that agree up to level k is harmless in d-degree at most k and gives an ideal with fewer than kappa residue classes; a nonzero element survives for large k. With lam_n = 2 this gives a counterexample of cardinality the continuum. Conversely, if countable products of cardinals below kappa stay below kappa, the argument of Oman and Salminen's Propositions 10 and 11 gives the positive answer."
+  }
+}
