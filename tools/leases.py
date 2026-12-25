@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Soft, GitHub-native work-in-progress leases for Unsolved Science.
 
-Leases are ordinary GitHub Issues labeled ``lease`` with title ``[LEASE] <ID>``.
+Leases are ordinary GitHub Issues with title ``[LEASE] <ID>`` and a ``lease`` label
+when the issue creator has permission to apply it.
 They are advisory only: they never hard-block a valid pull request, they last a
 short TTL (default 2 hours, max 6 hours), and a scheduled workflow closes them
 when they expire or when a solution for that problem has already been merged.
@@ -582,7 +583,9 @@ def _gh_api(gh: str, method: str, rel: str, payload: dict[str, Any] | None) -> A
     return json.loads(text) if text else None
 
 
-def api_paginate(path: str, params: dict[str, Any] | None = None) -> list[Any]:
+def api_paginate(
+    path: str, params: dict[str, Any] | None = None, *, search: bool = False
+) -> list[Any]:
     query = dict(params or {})
     query.setdefault("per_page", 100)
     out: list[Any] = []
@@ -590,10 +593,20 @@ def api_paginate(path: str, params: dict[str, Any] | None = None) -> list[Any]:
     while True:
         query["page"] = page
         rel = path + ("&" if "?" in path else "?") + urllib.parse.urlencode(query)
-        chunk = api_request("GET", rel) or []
+        response = api_request("GET", rel)
+        total_count = None
+        if search:
+            if not isinstance(response, dict) or response.get("incomplete_results") is not False:
+                raise RuntimeError(f"incomplete GitHub search results from {rel}")
+            chunk = response.get("items")
+            total_count = response.get("total_count")
+        else:
+            chunk = response or []
         if not isinstance(chunk, list):
             raise RuntimeError(f"expected a list from {rel}")
         out.extend(chunk)
+        if isinstance(total_count, int) and len(out) >= total_count:
+            break
         if len(chunk) < int(query["per_page"]):
             break
         page += 1
@@ -611,15 +624,27 @@ def current_login() -> str:
 
 def fetch_open_lease_issues(repo: str | None = None) -> list[LeaseIssue]:
     owner_repo = repo or upstream_repo()
-    raw = api_paginate(f"/repos/{owner_repo}/issues", {"state": "open", "labels": LEASE_LABEL})
-    issues: list[LeaseIssue] = []
-    for item in raw:
-        if not isinstance(item, dict):
+    labeled = api_paginate(f"/repos/{owner_repo}/issues", {"state": "open", "labels": LEASE_LABEL})
+    issues: dict[int, LeaseIssue] = {}
+    for item in labeled:
+        if isinstance(item, dict) and (parsed := issue_from_raw(item)):
+            issues[parsed.number] = parsed
+
+    # GitHub drops labels from issue creation requests by users without push access.
+    query = f'repo:{owner_repo} is:issue is:open in:title "[LEASE]" -label:{LEASE_LABEL}'
+    for item in api_paginate("/search/issues", {"q": query}, search=True):
+        if not isinstance(item, dict) or item.get("state") != "open" or item.get("number") in issues:
             continue
-        parsed = issue_from_raw(item)
-        if parsed:
-            issues.append(parsed)
-    return issues
+        title = str(item.get("title") or "").strip()
+        pid = parse_lease_title(title)
+        if not pid or title.upper() != lease_title(pid):
+            continue
+        body = _extract_json_object(str(item.get("body") or "")) or {}
+        if body.get("problem_id") != pid or parse_utc(body.get("expires_at")) is None:
+            continue
+        if parsed := issue_from_raw(item):
+            issues[parsed.number] = parsed
+    return list(issues.values())
 
 
 def fetch_open_prs(repo: str | None = None) -> list[OpenPR]:
