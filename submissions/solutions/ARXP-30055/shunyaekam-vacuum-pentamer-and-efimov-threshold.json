@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30055",
+  "contribution_type": "spec_audit",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "GPT-6.2"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "The 2014 Fermi-impurity survey asks whether a universal non-Efimovian vacuum pentamer can exist and uses 13.384 as a provisional lower Efimov threshold. Bazak and Petrov's peer-reviewed zero-range calculations find the 4+1 pentamer and locate its own lower Efimov onset. The catalog can retire the already answered existence question and specify the spectrum and breakup threshold for higher clusters.",
+  "spec_issue": {
+    "loophole": "Lan and Lobo (arXiv:1404.3220v1, p. 5, Some open problems) explicitly ask whether one light impurity and four or more identical heavy fermions support a stable non-Efimovian bound state in three-dimensional vacuum, under the provisional assumption that the first Efimov threshold is the 3+1 value 13.384. Bazak and Petrov (PRL 118, 083002, 2017, Fig. 1 and discussion of the 0− channel) solve the zero-range Skorniakov–Ter-Martirosian equation numerically. The 4+1 state crosses the tetramer-plus-atom threshold at heavy/light mass ratio 9.672(6) and remains bound up to its own Efimov onset at 13.279(2). These values are numerical estimates with the authors' quoted uncertainty. The four-fermion state thus answers the pentamer existence question in the original vacuum model. For example, a contribution at mass ratio 10 that reproduces the published 4+1 bound state would meet the existence wording as extracted from the old survey. Conversely, 13.30 lies below the survey's 13.384 cutoff but above the published 4+1 onset, so the old cutoff cannot certify that the relevant subsystems are non-Efimovian.",
+    "proposed_fix": "Add a dated status to the vacuum few-body branch: 'Universal 4+1 pentamer established numerically in the 3D zero-range model at positive scattering length (Bazak–Petrov, PRL 118, 083002). In the L^π=0− channel, the heavy/light mass-ratio estimates are 9.672(6) for binding relative to tetramer plus atom and 13.279(2) for Efimov onset.' Treat reproductions of that finding as known results. For a higher-cluster target, specify N≥5 identical heavy fermions plus one light particle in 3D vacuum, zero-range heavy–light interactions with positive scattering length a, and the heavy/light mass ratio and symmetry sector. A stability claim must establish an energy strictly below the lowest allowed breakup threshold in the same model, with exact bounds or an error estimate that resolves the binding gap. A universality claim must control the zero-range limit and exclude any need for a new short-range parameter in the stated interval, checking the relevant subclusters. Qualify any discussion of a Fermi sea, a trap, or unitarity as a separate question."
+  },
+  "references": [
+    "https://arxiv.org/pdf/1404.3220v1#page=5",
+    "https://doi.org/10.1103/PhysRevLett.118.083002",
+    "https://arxiv.org/pdf/1612.09341v2",
+    "https://github.com/Okidoki9903/unsolved-science/pull/435"
+  ]
+}
