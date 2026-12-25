@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10330",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10330 by stating the Lander-Parkin-Selfridge conjecture in Lean 4.36.0: if two nonempty sequences of positive natural numbers have equal sums of k-th powers, and no value on the left equals a value on the right, then k is at most the total number of terms. The attached file proves that a common term on both sides violates the distinctness hypothesis, proves that a counterexample is exactly an equality with no common term and fewer than k terms in total, and checks 59^4 + 158^4 = 133^4 + 134^4 and 3^3 + 4^3 + 5^3 = 6^3; it does not prove the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-lander-parkin-selfridge-statement/LanderParkinSelfridge.lean",
+  "spec_issue": {
+    "loophole": "The catalog says that if the sum of m k-th powers of positive integers equals a different sum of n k-th powers, then m + n >= k, without defining 'different sum'. It is unstated whether this means the two sides are not the same multiset, or the stronger condition that no term occurs on both sides, and whether repeated terms on one side or empty sides are allowed.",
+    "proposed_fix": "Use nonempty finite sequences of positive natural numbers, and interpret 'different' as: no term on the left equals any term on the right, matching the standard statement. Allow repetitions within one side. State the conclusion as k <= n + m. Prove that a shared term breaks distinctness, characterize counterexamples, and check Euler's fourth-power identity, which has four terms. The file does not prove the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Lander,_Parkin,_and_Selfridge_conjecture",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/LanderParkinAndSelfridgeConjecture.lean"
+  ]
+}
