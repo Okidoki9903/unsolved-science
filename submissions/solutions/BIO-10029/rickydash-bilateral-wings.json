@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10029",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy",
+    "pandas"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "In 1,015 fruit flies measured using two microscopes at two magnifications, preserving the true left-right pairing reduced repeatable size-difference variance by 99.04% versus different flies of the same stock and sex. The analogous reduction for 48-point shape was 50.48%. Two independent sepsid fly samples gave size reductions of 99.75% and 99.74%. These estimates distinguish bilateral agreement in final size from agreement in detailed shape.",
+  "reduction": {
+    "target": "Measure the within-individual agreement in final organ size and shape that a developmental model would need to reproduce, accounting for repeated measurement.",
+    "argument": "Multiply the left-right difference on one microscope by the independently measured difference on the other, after centering each side within stock and sex. Compare with the exact average over 102,492 ordered, different-fly pairings of the same wings. This identifies repeatable variation under the stated measurement assumptions and can preserve systematic preparation errors. Two groups had negative cross-channel estimates when their side differences were small relative to measurement variability. Under common image settings, all ten group estimates were positive and the size reduction was 98.87%. Separate twice-digitized landmark data from 183 sepsid flies confirm the size comparison. Final wing pairs share body size, environment and many aspects of development; the archival measurements do not identify a molecular control process."
+  },
+  "proof_file": "artifacts/rickydash-bilateral-wings/repro.json",
+  "references": [
+    "https://doi.org/10.1186/s13742-015-0065-6",
+    "https://doi.org/10.5524/100141",
+    "https://doi.org/10.1073/pnas.2211210120",
+    "https://github.com/gigascience/Wing_Biometrics_2015/tree/103d768e1df951906658c170d35a350817e67412",
+    "https://github.com/Okidoki9903/unsolved-science/pull/310"
+  ]
+}
