@@ -125,6 +125,25 @@ class MultiTierRankingTests(unittest.TestCase):
         )
         self.assertTrue(ok_match)
 
+    def test_doi_cache_uses_the_full_expected_title(self) -> None:
+        prefix = "A short note about this work and a test of "
+        titles = [(prefix + "hexagonal tilings", True), (prefix + "sphere packing", False)]
+        metadata = json.dumps({"title": "Hexagonal Tilings", "author": [{"family": "Bob"}]})
+
+        for order in (titles, titles[::-1]):
+            cache = {}
+            for title, expected in order:
+                with self.subTest(first_title=order[0][0], title=title):
+                    ok, reason = ct.check_doi(
+                        "10.5281/zenodo.24686487",
+                        expected_title=title,
+                        expected_author="alice",
+                        offline=False,
+                        cache=cache,
+                        fetcher=lambda _u, _a: (200, metadata),
+                    )
+                    self.assertEqual(ok, expected, reason)
+
     def test_overclaim_blocks_t2_but_never_lowers_below_t1(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             sub_dir = pathlib.Path(td)
