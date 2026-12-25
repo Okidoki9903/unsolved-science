@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10062",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy",
+    "SciPy"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "In 437 modern Aleutian Paleodictyon traces on 385 photographs, opening count scaled with width to an exponent of 0.88 after adjustment for station and shape class. A spatial-block interval was 0.69–1.07. Across four held-out stations, squared-width predictions had log-count RMSE 0.314, compared with 0.232 for a fixed linear rule. The smallest station favored the squared-width model.",
+  "reduction": {
+    "target": "Constrain geometric models of the modern surface traces by testing how the number of visible openings changes with measured width and whether that relationship transfers across sites.",
+    "argument": "Estimate the log–log slope within station and visual shape class. Hold each occupied station out and test constant, linear, squared-width and fitted powers, adding two finite-hexagonal lattice controls in the class with an inner hexagon. Refit on contiguous groups of images to assess spatial sampling. Width error could attenuate the observed slope. These are modern surface measurements, and the identity of the maker and the geometry of the buried structures remain open."
+  },
+  "proof_file": "artifacts/rickydash-surface-geometry/repro.json",
+  "references": [
+    "https://doi.org/10.1038/s41598-023-34050-w",
+    "https://doi.org/10.1007/s12526-017-0636-0",
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC10167698.1/41598_2023_34050_MOESM1_ESM.csv"
+  ]
+}
