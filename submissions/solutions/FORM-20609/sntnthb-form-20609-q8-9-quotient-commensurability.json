@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20609",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Negative resolution of Question 8.9 in Emilio A. Lauret and Benjamin Linowitz, 'The spectral geometry of hyperbolic and spherical manifolds: analogies and open problems' (arXiv:2305.10950 / New York J. Math. 30 (2024), 682-721, Subsection 8.4, lines 2224-2228). Proves that the 5-dimensional spherical space forms M1 = L(11; 1, 2, 3) = S^5/Gamma1 and M2 = L(11; 1, 2, 4) = S^5/Gamma2 are non-isometric (and gamma1 is not O(6)-conjugate to any power of gamma2), share the identical geodesic length spectrum {2*pi*k/11 : k >= 1} with identical multiplicities (6 oriented / 3 unoriented closed geodesics when 11 does not divide k, and all unit tangent vectors when 11 divides k) and identical Laplace spectra for all eigenspace degrees k >= 0 (via Ikeda's cyclotomic Poincare series), yet are not quotient commensurable (via Sylow I & II for p = 11, odd p-group cyclicity vs (Z/11Z)^2, and a cyclic-shift fixed-point obstruction on S^5). Formalized in 10,243 lines of standalone pure Lean 4.36.0 (zero external imports, standard axioms [propext, Classical.choice, Quot.sound]) and verified in Python.",
+  "date": "2026-12-04",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Provides the first proof and pure Lean 4.36.0 formalization showing that Ikeda's non-isometric Laplace-isospectral lens spaces L(11; 1, 2, 3) and L(11; 1, 2, 4) have identical length spectra (set and multiplicities) while failing quotient commensurability, refuting Question 8.9 of arXiv:2305.10950."
+  },
+  "impact": {
+    "what": "Constructs and formally verifies a complete counterexample L(11; 1, 2, 3) and L(11; 1, 2, 4) proving that equal closed geodesic length spectra do not force quotient commensurability for spherical space forms.",
+    "why_it_matters": "Resolves Question 8.9 of arXiv:2305.10950 in the negative and shows the spherical analogue of Reid's hyperbolic length-commensurability question fails even for Laplace-isospectral 5-dimensional lens spaces.",
+    "honest_size": "wall",
+    "honest_size_reason": "Settles Question 8.9 of arXiv:2305.10950 via a self-contained 10,243-line zero-import Lean 4.36.0 proof covering constructive reals, geodesic closure, Ikeda's series, Sylow theory, and O(6) fixed points.",
+    "if_scaled": "If extended to higher-dimensional lens families or non-cyclic finite spherical space forms, similar Sylow p-group and free-action obstructions could map which length-isospectral space forms fail quotient commensurability.",
+    "limits": "Lean theorem question_8_9_counterexample refutes Question 8.9 unconditionally for L(11;1,2,3) and L(11;1,2,4) using an explicit algebraic and O(6) model of S^5, geodesic closure multiplicities, Ikeda's cyclotomic series, and finite free O(6)-overgroups."
+  },
+  "proof_file": "artifacts/sntnthb-form-20609-q8-9-quotient-commensurability/QuotientCommensurabilityCounterexample.lean",
+  "artifact_file": "artifacts/sntnthb-form-20609-q8-9-quotient-commensurability/README.md",
+  "references": [
+    "https://arxiv.org/abs/2305.10950",
+    "https://github.com/sntntHb/lauret-linowitz-q8-9-quotient-commensurability-lean4"
+  ],
+  "payload": {
+    "problem_id": "FORM-20609",
+    "subproblem": "Question 8.9 (Subsection 8.4, lines 2224-2228)",
+    "status": "SOLVED_COMPLETE",
+    "lean4_formalization": {
+      "file": "QuotientCommensurabilityCounterexample.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "SpectralCounterexample.gamma1_free",
+        "SpectralCounterexample.gamma2_free",
+        "SpectralCounterexample.prop_2_3_lens_nonisometric",
+        "SpectralCounterexample.gamma_not_conjugate_O6",
+        "SpectralCounterexample.same_length_spectrum_set",
+        "SpectralCounterexample.same_length_spectrum_multiplicity",
+        "SpectralCounterexample.laplace_isospectral_all_k",
+        "SpectralCounterexample.Part6A.sylow_max_exists",
+        "SpectralCounterexample.Part6A.conj_into_sylow",
+        "SpectralCounterexample.Part6A.pgroup_cyclic_or_z11sq",
+        "SpectralCounterexample.Part6B.free_action_no_Z11Sq",
+        "SpectralCounterexample.not_quotient_commensurable",
+        "SpectralCounterexample.question_8_9_counterexample"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-form-20609-q8-9-quotient-commensurability/verify_all.py"
+  }
+}

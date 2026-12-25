@@ -1,0 +1,55 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{Negative Resolution of Lauret--Linowitz Question~8.9 on Length Spectra and Quotient Commensurability of Spherical Space Forms}
+\author{sntntHb}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve in the negative \textbf{Question~8.9} from Emilio~A.~Lauret and Benjamin~Linowitz, \emph{The spectral geometry of hyperbolic and spherical manifolds: analogies and open problems} (\texttt{arXiv:2305.10950}; \emph{New York J.\ Math.} 30 (2024), 682--721, Subsection~8.4, lines~2224--2228):
+\emph{``If two spherical space forms have the same length spectrum, must they be quotient commensurable?''}
+We prove that the $5$-dimensional lens spaces $M_1 = L(11; 1, 2, 3) = S^5/\Gamma_1$ and $M_2 = L(11; 1, 2, 4) = S^5/\Gamma_2$ have the exact same closed geodesic length spectrum $\{2\pi k/11 : k \ge 1\}$ (both as a set and with identical multiplicities at every length) as well as identical Laplace--Beltrami eigenspace dimensions in every degree $k \ge 0$, are non-isometric, and are \textbf{not quotient commensurable}: no finite subgroup $\Gamma \le \mathrm{O}(6)$ acting freely on $S^5$ contains $\mathrm{O}(6)$-conjugates of both $\Gamma_1$ and $\Gamma_2$. Every step of the counterexample—constructive real and cyclotomic arithmetic, free $\mathrm{O}(6)$-actions, non-isometry, length spectrum equality with multiplicities, Laplace isospectrality, finite group Sylow theory ($p = 11$), and the cyclic-shift $(\mathbb{Z}/11\mathbb{Z})^2$ fixed-point obstruction on $S^5$—is formalized unconditionally in 10,243 lines of standalone Lean~4 (\texttt{v4.36.0}, zero external imports, zero custom axioms).
+\end{abstract}
+
+\section{Counterexample Statement}
+For $q = 11$, let $\Gamma_1 = \langle \gamma_1 \rangle$ and $\Gamma_2 = \langle \gamma_2 \rangle$ inside $\mathrm{SO}(6) \le \mathrm{O}(6)$ act on $\mathbb{R}^6 \cong \mathbb{C}^3$ via block-diagonal rotations
+\[
+\gamma_1 = R(2\pi/11) \oplus R(4\pi/11) \oplus R(6\pi/11), \qquad
+\gamma_2 = R(2\pi/11) \oplus R(4\pi/11) \oplus R(8\pi/11),
+\]
+so $M_1 = L(11; 1, 2, 3) = S^5/\Gamma_1$ and $M_2 = L(11; 1, 2, 4) = S^5/\Gamma_2$.
+
+\begin{theorem}[Counterexample to Question~8.9]
+\label{thm:q8-9}
+The $5$-dimensional lens spaces $M_1$ and $M_2$ satisfy:
+\begin{enumerate}
+\item $M_1$ and $M_2$ are smooth non-isometric spherical space forms; in fact, $\gamma_1$ is not $\mathrm{O}(6)$-conjugate to $\gamma_2^t$ for any $t \in \mathbb{N}$.
+\item $M_1$ and $M_2$ have the identical geodesic length spectrum $\{2\pi k / 11 : k \ge 1\}$ with identical multiplicities ($6$ oriented / $3$ unoriented closed geodesics for $11 \nmid k$, and the full unit tangent bundle $U S^5$ for $11 \mid k$).
+\item $M_1$ and $M_2$ are Laplace-isospectral: $\dim \mathcal{H}_k^{\Gamma_1} = \dim \mathcal{H}_k^{\Gamma_2}$ for all $k \ge 0$.
+\item $M_1$ and $M_2$ are \textbf{not quotient commensurable}: no finite subgroup $\Gamma \le \mathrm{O}(6)$ acting freely on $S^5$ contains $\mathrm{O}(6)$-conjugates of both $\Gamma_1$ and $\Gamma_2$.
+\end{enumerate}
+\end{theorem}
+
+\section{Proof Summary}
+\subsection{Free action and non-isometry}
+Since $11 \nmid h s_j$ for $1 \le h \le 10$ and $(s_1, s_2, s_3) \in \{(1,2,3), (1,2,4)\}$, no nontrivial element $\gamma_i^h$ has eigenvalue $1$, so $\Gamma_1$ and $\Gamma_2$ act freely on $S^5$. Two lens spaces $L(11; s)$ and $L(11; s')$ are isometric if and only if $\{\pm s'_1, \pm s'_2, \pm s'_3\} \equiv \{\pm h s_1, \pm h s_2, \pm h s_3\} \pmod{11}$ for some $h \in (\mathbb{Z}/11\mathbb{Z})^\times$. Exhaustion over $h \in \{1,\dots,10\}$ separates $(1,2,3)$ and $(1,2,4)$. Moreover, using the minimal polynomial $y^5 + y^4 - 4y^3 - 3y^2 + 3y + 1$ of $2\cos(2\pi/11)$ (proved irreducible mod $2$), $\operatorname{tr}(\gamma_1) \neq \operatorname{tr}(\gamma_2^t)$ for all $t \in \mathbb{N}$, so $\gamma_1$ is not $\mathrm{O}(6)$-conjugate to any power of $\gamma_2$.
+
+\subsection{Length spectrum and Laplace spectrum}
+Any great circle $\alpha(t) = (\cos t)x + (\sin t)v$ ($(x,v) \in U S^5$) closes on $S^5/\Gamma_i$ at length $L > 0$ via $\gamma_i^m$ if and only if $\gamma_i^m x = \alpha(L)$ and $\gamma_i^m v = \alpha'(L)$. For $11 \mid m$, every $(x,v) \in U S^5$ closes at $L = 2\pi k$ ($k \ge 1$). For $11 \nmid m$, the six rotation angles $\pm 2\pi m s_j/11 \pmod{2\pi}$ are six pairwise distinct nontrivial residues mod $11$ for both $(1,2,3)$ and $(1,2,4)$ ($\{\pm 1, \pm 2, \pm 3\} \equiv \{1,2,3,8,9,10\}$ and $\{\pm 1, \pm 2, \pm 4\} \equiv \{1,2,4,7,9,10\} \pmod{11}$). Thus closure forces $(x,v)$ to lie in a single coordinate plane $\mathbb{R}^2_j$ with $v = \pm J_2 x$ and $L = 2\pi k/11$ ($11 \nmid k$), yielding exactly $6$ oriented ($3$ unoriented) closed geodesics at each length $2\pi k/11$ ($11 \nmid k$) on both $M_1$ and $M_2$.
+
+By Ikeda's Poincaré series formula over $\mathbb{Z}[\zeta_{11}]$, dividing out $\Phi_{11}(z)$ yields the identical cleared numerator $10 + 4z + 16z^2 + 4z^3 + 10z^4$ for both $\Gamma_1$ and $\Gamma_2$, proving $\dim \mathcal{H}_k^{\Gamma_1} = \dim \mathcal{H}_k^{\Gamma_2}$ for every $k \ge 0$.
+
+\subsection{Obstruction to quotient commensurability}
+If $M_1$ and $M_2$ shared a common finite-degree quotient manifold $N = S^5/\Gamma$ with $\Gamma \le \mathrm{O}(6)$ finite and acting freely on $S^5$, covering lifts would place $\mathrm{O}(6)$-conjugates $Q_1, Q_2 \le \Gamma$ of order $11$. By Sylow's First and Second Theorems ($p = 11$), $\Gamma$-conjugates $p_1, p_2$ of their generators lie inside a single Sylow $11$-subgroup $P \le \Gamma$. Any finite $11$-group $P$ is either cyclic or contains an elementary abelian subgroup isomorphic to $(\mathbb{Z}/11\mathbb{Z})^2$. However, no $(\mathbb{Z}/11\mathbb{Z})^2$ inside $\mathrm{O}(6)$ can act freely on $S^5$: for commuting order-$11$ elements $a, b \in \mathrm{O}(6)$, cyclic-shift projectors $\Pi_{j,k} = \sum_{r,s \in \mathbb{Z}/11\mathbb{Z}} a^r b^s \otimes \mathrm{shift}^{jr+ks}$ on $\mathbb{R}^{6 \times 11}$ sum to a strictly positive operator diagonal at $(r,s)=(0,0)$, so some $\Pi_{j,k} \neq 0$, producing a nonzero fixed vector for some nontrivial $a^{r_0} b^{s_0}$ with $r_0 j + s_0 k \equiv 0 \pmod{11}$. Thus $P$ must be cyclic of order $11^k$, which has a unique subgroup of order $11$, forcing $p_1 = p_2^t$ and hence $\mathrm{O}(6)$-conjugacy of $\gamma_1$ with $\gamma_2^t$, a contradiction.
+
+\section{Lean~4 Formalization}
+All claims above—constructive real field \texttt{CReal}, Chebyshev trigonometry for $2\pi/11$, $\mathrm{O}(6)$ trace obstruction, geodesic closure multiplicities, Ikeda cyclotomic series, finite group Sylow I/II, odd $p$-group dichotomy, cyclic-shift fixed-point theorem, and \texttt{question\_8\_9\_counterexample}—are proved in 10,243 lines of standalone Lean~4 (\texttt{v4.36.0}, zero external imports, zero custom axioms, \texttt{[propext, Classical.choice, Quot.sound]}).
+\end{document}
