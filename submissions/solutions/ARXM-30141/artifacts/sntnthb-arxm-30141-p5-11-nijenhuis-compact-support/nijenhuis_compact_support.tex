@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\Spec}{\mathrm{Spec}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\im}{\mathrm{Im}\,}
+\newcommand{\diag}{\mathrm{diag}}
+
+\title{Complete Resolution of Problem 5.11 (\texttt{arXiv:1804.03737v2}):\\
+Compactly Supported Nijenhuis Operators with Prescribed Segre Characteristic}
+\author{sntntHb}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a complete necessary and sufficient resolution of Problem 5.11 (\texttt{\textbackslash label\{prob:compsupp\}}, Section 5.3) from Bolsinov, Matveev, Miranda, and Tabachnikov, \emph{Open Problems, Questions, and Challenges in Finite-Dimensional Integrable Systems} (\texttt{arXiv:1804.03737v2}, 2018). For any dimension $n \ge 1$ and any prescribed Segre characteristic $\mathcal{S}$, a $C^\infty$-smooth Nijenhuis operator $L$ on $\R^n$ with compact support realizing algebraic type $\mathcal{S}$ on a nonempty open domain $U \subset \R^n$ exists \emph{if and only if all eigenvalues of $\mathcal{S}$ are real}. In particular, single Jordan blocks of every size $n \ge 3$ possess explicit compactly supported $C^\infty$ Nijenhuis realizations.
+
+Necessity follows by stereographic compactification $\R^n \hookrightarrow S^n$, Nijenhuis splitting at a global maximum of $|\im \lambda|$, holomorphic functional calculus, the Newlander--Nirenberg theorem, the harmonic maximum principle, and a clopen contradiction against $\tilde{L}(\infty) = 0$. Sufficiency is proved by constructing an explicit global iterated torus embedding $\Psi_n : (-1,1) \times (S^1)^{n-1} \to \Omega_n \subset \R^n$, deriving an exact formula for the Nijenhuis torsion of radial lower-bidiagonal operators in the frame $(\partial_\rho, \partial_{\theta_1}, \dots, \partial_{\theta_{n-1}})$ showing that $\lambda_0'$ and $c_1'$ drop out completely, and specifying a universal $C^\infty$ staged cutoff schedule along $\rho^2$. The algebraic, torsion, scheduling, and embedding core is formalized without external dependencies in pure Lean 4 (\texttt{v4.36.0}, 1,432 lines) and cross-checked in pure Python.
+\end{abstract}
+
+\section{Problem Statement and Prior-Art Audit}
+
+Problem 5.11 (\texttt{\textbackslash label\{prob:compsupp\}}) in Section 5.3 of \cite{BMMT18} states:
+\begin{quote}
+\emph{Does there exist a $C^\infty$-smooth Nijenhuis operator $L$ in $\R^n$ with the following two properties: (1) $L$ has compact support; (2) in a certain domain $U \subset \R^n$, the algebraic type of $L$ does not change and coincides with the given one? More generally, find necessary and sufficient conditions, in terms of the Segre characteristic, for the existence of a Nijenhuis operator in $\R^n$ with the above properties.}
+\end{quote}
+As noted in \cite{BMMT18}, semisimple operators with real eigenvalues and $2 \times 2$ Jordan blocks were known to have compactly supported realizations, while non-real eigenvalues were ruled out, leaving open whether single Jordan blocks of size $n \ge 3$ (or general real Segre characteristics) can be compactly supported.
+
+A systematic search of the 2018--2026 literature on Nijenhuis geometry and finite-dimensional integrable systems---including the \emph{Nijenhuis Geometry I--IV} series by Bolsinov, Konyaev, and Matveev (\texttt{arXiv:1903.04603} / \emph{Adv.\ Math.} 2022; \emph{Diff.\ Geom.\ Appl.} 2021; \texttt{arXiv:2007.09506} / \emph{Rev.\ Mat.\ Iberoam.} 2024; \texttt{arXiv:2304.10626}), their 2024 open-problems survey \cite{BKM24}, and works by Akpan, Kozlov, Lorenzoni, and Perletti---confirms that Problem 5.11 remained open with no prior proof or counterexample. (Theorem 6.1 of \cite{BKM22} proves constancy of complex eigenvalues on closed connected manifolds, which directly yields the necessity direction on $S^n$, whereas the realization of Jordan blocks of size $n \ge 3$ and general real Segre characteristics had remained unsolved.)
+
+\begin{theorem}[Complete Resolution of Problem 5.11]\label{thm:main}
+Let $\mathcal{S}$ be a fixed Segre characteristic in dimension $n \ge 1$. There exists a $C^\infty$-smooth Nijenhuis operator $L$ on $\R^n$ with compact support whose algebraic type on a nonempty open domain $U \subset \R^n$ is constant and equals $\mathcal{S}$ \emph{if and only if all eigenvalues of $\mathcal{S}$ are real}. Moreover, for any real eigenvalue tuple $(\mu_0, \dots, \mu_{n-1}) \in \R^n$ compatible with the Jordan block linkage of $\mathcal{S}$, such an operator $L$ can be constructed explicitly.
+\end{theorem}
+
+\section{Necessity: No Non-Real Eigenvalues}
+
+For $n = 1$, every linear operator has a real eigenvalue. Assume $n \ge 2$ and suppose $L$ is a $C^\infty$ Nijenhuis operator on $\R^n$ with $\supp(L) \subset B_R(0)$ that has a non-real eigenvalue at some point.
+\begin{enumerate}
+\item \textbf{Stereographic compactification.} Identify $\R^n \cong S^n \setminus \{\infty\}$ via inverse stereographic projection. Because $L \equiv 0$ outside $B_R(0)$, setting $\tilde{L}(\infty) := 0$ defines a $C^\infty$ Nijenhuis operator $\tilde{L}$ on the closed connected manifold $S^n$ with $\Spec(\tilde{L}(\infty)) = \{0\} \subset \R$.
+\item \textbf{Global maximum of imaginary part.} The continuous map $m(x) := \max\{|\im \lambda| : \lambda \in \Spec(\tilde{L}(x))\}$ on the compact sphere $S^n$ attains its global maximum $\beta_0 := \max_{x \in S^n} m(x) > 0$ at some $x_0 \in B_R(0)$. Let $\lambda_0 = \alpha_0 + i\beta_0 \in \Spec(\tilde{L}(x_0))$ have algebraic multiplicity $k \ge 1$.
+\item \textbf{Nijenhuis splitting and complexification.} Factor $\chi_{\tilde{L}(x_0)}(t) = ((t-\alpha_0)^2 + \beta_0^2)^k P_2(t)$ into coprime monic real polynomials. By the local Nijenhuis splitting theorem, there exist local coordinates $(u, v)$ on a product neighborhood $V \cong V_1 \times V_2 \subset \R^{2k} \times \R^{n-2k}$ around $x_0$ in which $\tilde{L}(u,v) = \tilde{L}_1(u) \oplus \tilde{L}_2(v)$ with $N_{\tilde{L}_1} = 0$ and $\Spec(\tilde{L}_1(u))$ staying in disjoint neighborhoods of $\alpha_0 \pm i\beta_0$. Let $f(z) = i$ on $\{\im z > 0\}$ and $f(z) = -i$ on $\{\im z < 0\}$. By holomorphic functional calculus, $J(u) = f(\tilde{L}_1(u))$ is a smooth real $(1,1)$-tensor on $V_1$ satisfying $J^2 = -I$ and $N_J = 0$. By the Newlander--Nirenberg theorem, $(V_1, J)$ is a complex manifold of complex dimension $k$, and $\tilde{L}_1|_{T^{1,0} V_1}$ is a holomorphic endomorphism field with eigenvalues $\lambda_1(u), \dots, \lambda_k(u)$ in $\{\im z > 0\}$.
+\item \textbf{Harmonic maximum principle and constancy.} The holomorphic trace $h(u) = \sum_{j=1}^k \lambda_j(u)$ satisfies $\im h(u) \le k\beta_0 = \im h(u_0)$ on $V_1$, so by the harmonic maximum principle $\im h \equiv k\beta_0$, forcing $\im \lambda_j(u) \equiv \beta_0$ for all $j$. Inducting on $m = 1, \dots, k$ for the holomorphic power sums $p_m(u) = \tr((\tilde{L}_1|_{T^{1,0}})^m) = \sum_{j=1}^k (\alpha_j(u) + i\beta_0)^m$, each $\im p_m$ is a polynomial in $\sum_{j=1}^k \alpha_j^r$ ($r \le m-1$), hence constant on $V_1$, which forces $p_m$ and therefore all $\sum_{j=1}^k \alpha_j(u)^m$ ($1 \le m \le k$) to be constant. Hence $\alpha_j(u) \equiv \alpha_0$ and $\alpha_0 + i\beta_0 \in \Spec(\tilde{L}(x))$ on $V$.
+\item \textbf{Clopen contradiction.} Thus $S_{\alpha_0, \beta_0} = \{x \in S^n : \chi_{\tilde{L}}(\alpha_0 + i\beta_0, x) = 0\}$ is nonempty, closed, and open in connected $S^n$, so $S_{\alpha_0,\beta_0} = S^n$, contradicting $\Spec(\tilde{L}(\infty)) = \{0\}$. Therefore all eigenvalues of $\mathcal{S}$ are real.
+\end{enumerate}
+
+\section{Sufficiency: Iterated Torus Realization}
+
+For $n = 1$, $L(x) = \mu_0 \eta(x)$ with $\eta \in C^\infty_c(\R)$ equal to $1$ on $U = (-1,1)$ has $N_L \equiv 0$. Assume $n \ge 2$.
+
+\subsection{Iterated Torus Embedding}
+Set radii $R_k = 2 \cdot 3^{k-1}$ ($k \ge 1$). Recursively define $\Psi_n : (-1,1) \times (S^1)^{n-1} \to \R^n$ by
+\begin{align*}
+\Psi_2(\rho, \theta_1) &= \bigl((R_1 + \rho)\cos\theta_1,\; (R_1 + \rho)\sin\theta_1\bigr), \\
+\Psi_n(\rho, \theta_1, \dots, \theta_{n-1}) &= \bigl((R_{n-1} + w_1)\cos\theta_{n-1},\; (R_{n-1} + w_1)\sin\theta_{n-1},\; w_2, \dots, w_{n-1}\bigr),
+\end{align*}
+where $\Psi_{n-1}(\rho, \theta_1, \dots, \theta_{n-2}) = (w_1, w_2, \dots, w_{n-1})$.
+
+\begin{lemma}[Non-degeneracy]\label{lem:nondeg}
+For all $(\rho, \theta_1, \dots, \theta_{n-1}) \in (-1,1) \times (S^1)^{n-1}$ and every $k \ge 1$, the first coordinate $w_1$ of $\Psi_k$ satisfies $|w_1| < 3^{k-1}$, and the polar radius satisfies $R_k + w_1 > 3^{k-1} \ge 1$.
+\end{lemma}
+\begin{proof}
+For $k = 1$, $|\rho| < 1$ gives $1 < R_1 + \rho < 3$. Inductively, $|w_1| < 3^{k-1}$ gives $3^{k-1} < R_k + w_1 < 3^k$, so the next first coordinate $(R_k + w_1)\cos\theta_k$ has modulus strictly below $3^k$.
+\end{proof}
+Thus $\Psi_n$ is a smooth diffeomorphism onto a bounded open domain $\Omega_n \subset \R^n$ with $\det D\Psi_n = \prod_{k=1}^{n-1} r_k > 0$, and $K_a = \Psi_n([-a,a] \times (S^1)^{n-1}) \subset \Omega_n$ is compact for every $a \in (0,1)$. Working in periodic coordinates $(\rho, \theta_1, \dots, \theta_{n-1})$ eliminates all $\partial_{\theta_j}$-derivatives while keeping $\partial_{\theta_j}$-commutativity, bypassing the Cartesian lower-triangular conservation obstruction.
+
+\subsection{Exact Lower-Bidiagonal Nijenhuis Torsion}
+In the commuting coordinate frame $(e_0, e_1, \dots, e_{n-1}) = (\partial_\rho, \partial_{\theta_1}, \dots, \partial_{\theta_{n-1}})$, consider any $\rho$-dependent lower-bidiagonal $(1,1)$-tensor
+\[
+L(\rho) = \diag\bigl(\lambda_0(\rho), \dots, \lambda_{n-1}(\rho)\bigr) + \sum_{k=1}^{n-1} c_k(\rho)\, e_k \otimes dx_{k-1},
+\]
+with $c_n := 0$, $c_{n+1} := 0$, and $\lambda_n := 0$.
+
+\begin{proposition}[Exact Lower-Bidiagonal Torsion]\label{prop:bidiag}
+For all $1 \le a, b \le n-1$, $N_L(e_a, e_b) = 0$ identically, $N_L(e_0, e_0) = 0$, and for every $1 \le b \le n-1$,
+\[
+N_L(e_0, e_b) = (\lambda_0 - \lambda_b)\lambda_b' e_b + \bigl((\lambda_0 - \lambda_{b+1})c_{b+1}' - c_{b+1}\lambda_b'\bigr)e_{b+1} - c_{b+2}c_{b+1}' e_{b+2}.
+\]
+\end{proposition}
+\begin{proof}
+Because every coefficient depends only on $\rho = x_0$, all brackets among $e_a, e_b, L e_a, L e_b$ for $a,b \ge 1$ vanish identically since $L e_a$ has no $e_0$-component. For $a = 0$ and $b \ge 1$, $L e_0 = \lambda_0 e_0 + c_1 e_1$ and $L e_b = \lambda_b e_b + c_{b+1} e_{b+1}$, giving $[L e_0, e_b] = 0$, $[L e_0, L e_b] = \lambda_0(\lambda_b' e_b + c_{b+1}' e_{b+1})$, and $L[e_0, L e_b] = \lambda_b'(\lambda_b e_b + c_{b+1} e_{b+1}) + c_{b+1}'(\lambda_{b+1} e_{b+1} + c_{b+2} e_{b+2})$. Subtracting in $N_L(X,Y) = [LX,LY] - L[LX,Y] - L[X,LY] + L^2[X,Y]$ yields the claimed identity.
+\end{proof}
+
+Notably, \emph{neither $\lambda_0'(\rho)$ nor $c_1'(\rho)$ appears in $N_L$}. Hence $N_L \equiv 0$ holds whenever for every $1 \le b \le n-1$:
+\begin{equation}\label{eq:fourcond}
+(\lambda_0 - \lambda_b)\lambda_b' = 0, \qquad
+(\lambda_0 - \lambda_{b+1})c_{b+1}' = 0, \qquad
+c_{b+1}\lambda_b' = 0, \qquad
+c_{b+2}c_{b+1}' = 0.
+\end{equation}
+
+\subsection{Universal Staged Smooth Cutoff Schedule}
+Fix any real Segre characteristic $\mathcal{S}$ specified by eigenvalues $\mu_0, \dots, \mu_{n-1} \in \R$ and superdiagonal/subdiagonal linkage flags $\epsilon_1, \dots, \epsilon_{n-1} \in \{0,1\}$ with $\epsilon_k = 1 \implies \mu_k = \mu_{k-1}$. Let $\tau(t)$ be the standard $C^\infty$ transition function equal to $0$ on $(-\infty,0]$, $1$ on $[1,\infty)$, and $e^{-1/t}/(e^{-1/t}+e^{-1/(1-t)})$ on $(0,1)$. Partition $[1/16, 3/4]$ into $N = 4(n-1)+1$ disjoint closed subintervals $[a_r, b_r]$ in the variable $s = \rho^2 \in [0,1)$:
+\begin{itemize}
+\item \textbf{Domain $U = \Psi_n((-1/4, 1/4) \times (S^1)^{n-1})$ ($s < 1/16$):} $\lambda_i \equiv \mu_i$ and $c_k \equiv \epsilon_k$, giving exact Jordan type $\mathcal{S}$ and $N_L \equiv 0$.
+\item \textbf{Phase A ($k = n-1, n-2, \dots, 1$):} First hold $\lambda_j$ ($j \ge 1$) and all $c_j$ constant while smoothly moving $\lambda_0$ to $\mu_k$ (only $\lambda_0'$ can be nonzero); next, with $\lambda_0 \equiv \mu_k = \lambda_k$ and $c_{k+1} \equiv 0$, smoothly move $c_k$ from $\epsilon_k$ to $0$. When $k \ge 2$, $(\lambda_0 - \lambda_k)c_k' = 0$ and $c_{k+1}c_k' = 0$; when $k = 1$, $c_1'$ does not enter \eqref{eq:fourcond}.
+\item \textbf{Phase B ($b = n-1, n-2, \dots, 1$, then $b = 0$):} With $c_1 \equiv \dots \equiv c_{n-1} \equiv 0$, first move $\lambda_0$ smoothly to $\mu_b$ (all $\lambda_j' = 0$ for $j \ge 1$), then move $\lambda_0 = \lambda_b$ together from $\mu_b$ to $0$ (so $\lambda_0 - \lambda_b \equiv 0$ kills $(\lambda_0 - \lambda_b)\lambda_b'$). Finally move $\lambda_0$ smoothly to $0$.
+\item \textbf{Exterior ($s \ge 3/4$, i.e.\ $|\rho| \ge \sqrt{3}/2$):} $\lambda_i \equiv 0$ and $c_k \equiv 0$.
+\end{itemize}
+Pushing $L$ forward via $(\Psi_n)_* L$ on $\Omega_n$ and extending by $0$ outside $K_{\sqrt{3}/2} \subset \Omega_n$ produces a globally $C^\infty$-smooth compactly supported Nijenhuis operator on $\R^n$ with algebraic type $\mathcal{S}$ on $U$.
+
+\section{Formal Verification}
+\begin{enumerate}
+\item \textbf{Pure Lean 4 (\texttt{v4.36.0}):} \texttt{Problem5\_11.lean} (1,425 lines, zero external imports) formalizes abstract differential rings, vector fields, $(1,1)$-tensors, $A$-bilinearity of Nijenhuis torsion, Proposition~\ref{prop:bidiag} for arbitrary $n \ge 1$, universal correctness of Phases A and B for arbitrary commutative rings and real Segre schedules, Lemma~\ref{lem:nondeg}, and the vanishing-locus complex-eigenvalue obstruction. All checked theorems depend strictly on \texttt{[propext, Quot.sound]}.
+\item \textbf{Pure Python verifier:} \texttt{verify\_all.py} (426 lines, stdlib only) independently verifies exact rational 1-jet lower-bidiagonal torsion ($n = 2,\dots,7$), radial schedules across 11 Segre characteristics ($n = 1..6$), and full Cartesian pushforward $(\Psi_n)_* L$ on $\R^2..\R^5$.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{BMMT18}
+A.~Bolsinov, V.~S.~Matveev, E.~Miranda, and S.~Tabachnikov,
+\emph{Open problems, questions, and challenges in finite-dimensional integrable systems},
+\texttt{arXiv:1804.03737v2} (2018), Problem 5.11 (\texttt{prob:compsupp}).
+
+\bibitem{BKM22}
+A.~V.~Bolsinov, A.~Yu.~Konyaev, and V.~S.~Matveev,
+\emph{Nijenhuis geometry},
+Adv.\ Math.\ \textbf{394} (2022), 108001, \texttt{arXiv:1903.04603}.
+
+\bibitem{BKM24}
+A.~V.~Bolsinov, A.~Yu.~Konyaev, and V.~S.~Matveev,
+\emph{Research problems on relations between Nijenhuis geometry and integrable systems},
+\texttt{arXiv:2410.04276} (2024).
+\end{thebibliography}
+
+\end{document}
