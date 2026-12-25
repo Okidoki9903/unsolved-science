@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10302",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10302 by stating Grimm's conjecture in Lean 4.36.0: if n + 1, …, n + k (n ≥ 1, k ≥ 1) are all composite, there is an assignment p of distinct primes with p i ∣ n + i. The attached file proves this is equivalent to the injective matching formulation, proves that it implies the weak form (the product of the run has at least k distinct prime divisors), proves the cases k = 1 and k = 2, and checks the run 8, 9, 10 with primes 2, 3, 5; it does not prove the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-grimm-conjecture-statement/Grimm.lean",
+  "spec_issue": {
+    "loophole": "The catalog says each element of a set of consecutive composite numbers \"can be assigned a distinct prime number that divides it\" without fixing the indexing of the run, whether the run may be empty, or what composite means (whether 1 is excluded). It also does not distinguish the conjecture from its weak form, which only counts distinct prime divisors of the product, so a submission could formalize the weaker statement.",
+    "proposed_fix": "Define a run as n + 1, …, n + k with n ≥ 1 and k ≥ 1, and composite as 1 < m ∧ ¬ m.Prime. State the conjecture as an assignment p : ℕ → ℕ that is injective on 1..k with p i prime and p i ∣ n + i, and prove it equivalent to an injective map from the positions into the primes. State the weak form separately and prove the strong form implies it. Prove k = 1 and k = 2 (consecutive composites are coprime) and check 8, 9, 10 ↦ 2, 3, 5. The file does not prove the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Grimm%27s_conjecture",
+    "https://www.erdosproblems.com/375",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/Grimm.lean"
+  ]
+}
