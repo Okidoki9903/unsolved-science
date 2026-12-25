@@ -160,6 +160,19 @@ class CellResponsePredictionTests(unittest.TestCase):
         self.assertTrue(res.ok, res.errors)
         self.assertTrue(any("computational prediction, not a lab result" in h.lower() for h in res.human_review))
 
+    def test_rejects_whitespace_only_environment_fields(self) -> None:
+        sub_path, entry = self._write_fixture("blank-environment")
+        environment = entry["cell_response_prediction"]["environment"]
+        for field in ("python_version", "requirements", "hardware"):
+            with self.subTest(field=field):
+                original = environment[field]
+                environment[field] = " \t\n "
+                sub_path.write_text(json.dumps(entry), encoding="utf-8")
+                environment[field] = original
+                result = sl.check_submission(sub_path, lambda _pid: None)
+                self.assertFalse(result.ok)
+                self.assertTrue(any(f".environment.{field}:" in error for error in result.errors), result.errors)
+
     def test_rejects_mutable_revision_missing_seed_missing_smiles_bad_hash_and_prose(self) -> None:
         # 1. Mutable revision ("main")
         p1, _ = self._write_fixture("bad-rev", override_crp={"revision": "main"})
