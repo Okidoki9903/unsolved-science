@@ -5,7 +5,11 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
+import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -17,6 +21,24 @@ import validate_problems as vp  # noqa: E402
 
 
 class CatalogStatementStatusTests(unittest.TestCase):
+    def test_verification_criteria_requires_nonblank_text(self) -> None:
+        problem = sl.catalog()["CS-0001"]
+        with tempfile.TemporaryDirectory() as tmp:
+            web = pathlib.Path(tmp)
+            manifest = web / "manifest.json"
+            manifest.write_text(json.dumps({"shards": [{"slug": "test", "path": "test.json"}]}), encoding="utf-8")
+            shard = web / "test.json"
+            cases = (("Check the result exactly.", 0), ("   ", 1), (["check"], 1), (42, 1))
+            with patch.multiple(vp, WEB_DIR=web, MANIFEST_PATH=manifest):
+                for criteria, expected in cases:
+                    with self.subTest(criteria=criteria):
+                        verification = dict(problem["verification"], criteria=criteria)
+                        shard.write_text(json.dumps([dict(problem, verification=verification)]), encoding="utf-8")
+                        with redirect_stdout(StringIO()) as output:
+                            self.assertEqual(vp.main(), expected)
+                        if expected == 1:
+                            self.assertIn("[CS-0001] Critère invalide", output.getvalue())
+
     def test_every_template_entry_is_marked_missing(self) -> None:
         cat = sl.catalog()
         manifest = json.loads((ROOT / "web/data/catalog_manifest.json").read_text(encoding="utf-8"))

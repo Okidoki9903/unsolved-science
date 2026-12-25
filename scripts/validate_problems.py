@@ -84,8 +84,9 @@ def main() -> int:
                 errors.append(f"[{pid}] Tier invalide : {verif.get('tier')}")
             if verif.get("adapter") not in VALID_ADAPTERS:
                 errors.append(f"[{pid}] Adaptateur invalide : {verif.get('adapter')}")
-            if not verif.get("criteria"):
-                errors.append(f"[{pid}] Critère vide")
+            criteria = verif.get("criteria")
+            if not isinstance(criteria, str) or not criteria.strip():
+                errors.append(f"[{pid}] Critère invalide : texte non vide attendu")
 
             stmt_status = p.get("statement_status")
             if stmt_status is not None and stmt_status not in VALID_STATEMENT_STATUSES:
