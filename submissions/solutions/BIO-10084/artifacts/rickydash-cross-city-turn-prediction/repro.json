@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10084",
+  "title": "Companion motion improves cross-city prediction of pigeon turns",
+  "entrypoint": {
+    "script": "analyze.py",
+    "command": "python tracks.py data && python analyze.py data replay && python verify.py data replay && python display.py replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "Deterministic common grid, entire-campaign test split, equal flight weights and fixed ridge penalty. Input coordinates are preprocessed by the primary data authors.",
+  "datasets": [
+    {
+      "name": "D1 free-flight trajectory archive",
+      "url": "https://coordinatedflock.elte.hu/data/trajectoriesD1.zip",
+      "version": "Nagy et al. 2010, Yomosa et al. public archive",
+      "license": "Authors permit free use with citation; see coordinatedflock.elte.hu",
+      "sha256": "7b7f6636c0d8eba49dfb788a86da841216018cddf579984d974682e8affe7d2d"
+    },
+    {
+      "name": "D2 free-flight trajectory archive",
+      "url": "https://coordinatedflock.elte.hu/data/trajectoriesD2.zip",
+      "version": "Nagy et al. 2013, Yomosa et al. public archive",
+      "license": "Authors permit free use with citation; see coordinatedflock.elte.hu",
+      "sha256": "715a3b91d31c0678be8ab5170ce824d25480ce061c1665b1f71733bc52384f34"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "0f85b8820ec9590f7b7513b98a5dc73c88565d505a6ea14ecf3d6daa4bb001b3"
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "e527a7a6947381bb654c01226144abf38c634cefc7b2de58d0961b5a9dfc7f9c"
+    },
+    {
+      "path": "display.py",
+      "sha256": "d552cde0807769c3a8a9629a41f10a2ea6114131d0be70fa6ed3585de9bb8fd1"
+    },
+    {
+      "path": "features.py",
+      "sha256": "00240a0dc83deabe3aff1d4e1520e03a76f7114525d2a5247c19c94c47808a2e"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "75deade95b04cafbabd91d35ae626eeb7ab2fd92e8b5b70192f80b866656b970"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "df1f13dd5785765383f8adc6bd8ad341ab88a7d51b4c902ba7d8fc2ebb784fb5"
+    },
+    {
+      "path": "results/held-out-flight-gains.png",
+      "sha256": "e7114af0690c5b37ee50a8fa212d42af530a9dafece910e2098d1e8bbadcdf99"
+    },
+    {
+      "path": "results/per-flight.csv",
+      "sha256": "a27923bb924d85d4c774a14e7788bf1837b2e4899ebbac84161bd30ff3347960"
+    },
+    {
+      "path": "results/source-audit.csv",
+      "sha256": "87d8f96efbd8ed9167feb869039dbcdd3a348b145eade11abaae9f7fbf1b7ac1"
+    },
+    {
+      "path": "results/summary.json",
+      "sha256": "c8159556e6a46d786b2be5e53b54cc51a6356000a3ac7d0c9f2bcdde59b64f63"
+    },
+    {
+      "path": "results/verification.json",
+      "sha256": "b1a7c42df06266ccce71811258beb0e168953d78159aed8d061fd8087a65e6a1"
+    },
+    {
+      "path": "tracks.py",
+      "sha256": "90c2bb3e4b770cf05f481ad9e42cb8c8b48b670c2be2aecee3151cd12289baaf"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "4d79c152e6bfb060d9e16fd08c3d6c2292ad1ee9a5ab0134979ec26dc10b3ccb"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Eligible bird-time windows",
+      "value": 99784,
+      "output_file": "results/summary.json"
+    },
+    {
+      "metric": "Oxford two-second reduction in average flight error, degrees",
+      "value": 2.0067659168064367,
+      "output_file": "results/summary.json"
+    },
+    {
+      "metric": "Budapest two-second reduction in average flight error, degrees",
+      "value": 1.069924149042829,
+      "output_file": "results/summary.json"
+    },
+    {
+      "metric": "Independent QR flight scores verified",
+      "value": 240,
+      "output_file": "results/verification.json"
+    }
+  ]
+}
