@@ -1,0 +1,165 @@
+{
+ "claim": "ARXM-30178 / s66lem-ruzhansky-affine-fibration-singularities-resolution (PR #2925, merged 2026-11-30): complete unconditional resolution of Ruzhansky arXiv:0711.0605v1 conjecture and dimension questions, plus refutation and sharp correction of Theorem 1",
+ "verbatim_rerun": {
+  "pass": true,
+  "detail": "Author verify.py run verbatim: ALL VERIFICATIONS PASSED SUCCESSFULLY in 0.16s (6 psi_(m,r) families, parabolic cylinder, 4 exponential families, 7D example audit, Theorem B bounds for n<=30)"
+ },
+ "independent_engine": "SymPy 1.12 (different engine from the author hand-rolled Fraction polynomial class); written only from SOLUTION.md",
+ "total_checks": 99,
+ "all_pass": true,
+ "sections": {
+  "A1": {
+   "count": 44,
+   "pass": true,
+   "checks": [
+    "(3,1) H*v==0 symbolic, n=9",
+    "(3,1) det formula exact at rational point, u=-11, det=9977431552",
+    "(3,1) det formula exact at rational point, u=23, det=-1743270628864",
+    "(3,1) det formula exact at rational point, u=12, det=-18345885696",
+    "(3,1) det(H)==0 follows from H*v==0 with v != 0",
+    "(2,2) H*v==0 symbolic, n=8",
+    "(2,2) det formula exact at rational point, u=17, det=12358435328",
+    "(2,2) det formula exact at rational point, u=-9, det=272097792",
+    "(2,2) det formula exact at rational point, u=27, det=198359290368",
+    "(2,2) det(H)==0 follows from H*v==0 with v != 0",
+    "(4,0) H*v==0 symbolic, n=10",
+    "(4,0) det formula exact at rational point, u=-3, det=3359232",
+    "(4,0) det formula exact at rational point, u=-14, det=755603996672",
+    "(4,0) det formula exact at rational point, u=9, det=22039921152",
+    "(4,0) det(H)==0 follows from H*v==0 with v != 0",
+    "(1,3) H*v==0 symbolic, n=7",
+    "(1,3) det formula exact at rational point, u=33, det=-20037321216",
+    "(1,3) det formula exact at rational point, u=1, det=-512",
+    "(1,3) det formula exact at rational point, u=10, det=-51200000",
+    "(1,3) det(H)==0 follows from H*v==0 with v != 0",
+    "(3,2) H*v==0 symbolic, n=10",
+    "(3,2) det formula exact at rational point, u=17, det=-14286351239168",
+    "(3,2) det formula exact at rational point, u=19, det=-34782337107968",
+    "(3,2) det formula exact at rational point, u=23, det=-160380897855488",
+    "(3,2) det(H)==0 follows from H*v==0 with v != 0",
+    "(2,3) H*v==0 symbolic, n=9",
+    "(2,3) det formula exact at rational point, u=9, det=9795520512",
+    "(2,3) det formula exact at rational point, u=38, det=234323113148416",
+    "(2,3) det formula exact at rational point, u=20, det=2621440000000",
+    "(2,3) det(H)==0 follows from H*v==0 with v != 0",
+    "(1,0) H*v==0 symbolic, n=4",
+    "(1,0) det formula exact at rational point, u=-5, det=-200",
+    "(1,0) det formula exact at rational point, u=-1, det=-8",
+    "(1,0) det formula exact at rational point, u=4, det=-128",
+    "(1,0) det(H)==0 follows from H*v==0 with v != 0",
+    "(2,0) H*v==0 symbolic, n=6",
+    "(2,0) det formula exact at rational point, u=-3, det=2592",
+    "(2,0) det formula exact at rational point, u=-5, det=20000",
+    "(2,0) det formula exact at rational point, u=-8, det=131072",
+    "(2,0) det(H)==0 follows from H*v==0 with v != 0",
+    "(1,1) H*v==0 symbolic, n=5",
+    "(1,1) det formula exact at rational point, u=16, det=-131072",
+    "(1,1) det formula exact at rational point, u=14, det=-87808",
+    "(1,1) det(H)==0 follows from H*v==0 with v != 0"
+   ]
+  },
+  "A2": {
+   "count": 18,
+   "pass": true,
+   "checks": [
+    "(3,1) rank n-1 at u!=0 rational point",
+    "(3,1) rank 5 <= n-(m+r)=5 at u=0 point",
+    "(2,2) rank n-1 at u!=0 rational point",
+    "(2,2) rank 4 <= n-(m+r)=4 at u=0 point",
+    "(4,0) rank n-1 at u!=0 rational point",
+    "(4,0) rank 6 <= n-(m+r)=6 at u=0 point",
+    "(1,3) rank n-1 at u!=0 rational point",
+    "(1,3) rank 3 <= n-(m+r)=3 at u=0 point",
+    "(3,2) rank n-1 at u!=0 rational point",
+    "(3,2) rank 5 <= n-(m+r)=5 at u=0 point",
+    "(2,3) rank n-1 at u!=0 rational point",
+    "(2,3) rank 4 <= n-(m+r)=4 at u=0 point",
+    "(1,0) rank n-1 at u!=0 rational point",
+    "(1,0) rank 3 <= n-1 at u=0 point (m+r=1)",
+    "(2,0) rank n-1 at u!=0 rational point",
+    "(2,0) rank 4 <= n-(m+r)=4 at u=0 point",
+    "(1,1) rank n-1 at u!=0 rational point",
+    "(1,1) rank 3 <= n-(m+r)=3 at u=0 point"
+   ]
+  },
+  "A3": {
+   "count": 9,
+   "pass": true,
+   "checks": [
+    "(3,1) global (A2): level set = xi + t*v, t=7/5, u=22",
+    "(2,2) global (A2): level set = xi + t*v, t=7/5, u=21",
+    "(4,0) global (A2): level set = xi + t*v, t=7/5, u=-23",
+    "(1,3) global (A2): level set = xi + t*v, t=7/5, u=-2",
+    "(3,2) global (A2): level set = xi + t*v, t=7/5, u=11",
+    "(2,3) global (A2): level set = xi + t*v, t=7/5, u=26",
+    "(1,0) global (A2): level set = xi + t*v, t=7/5, u=1",
+    "(2,0) global (A2): level set = xi + t*v, t=7/5, u=-8",
+    "(1,1) global (A2): level set = xi + t*v, t=7/5, u=-7"
+   ]
+  },
+  "A4": {
+   "count": 18,
+   "pass": true,
+   "checks": [
+    "(3,1) Omega_sing locus = {y=0, z+sum s^2=0}",
+    "(3,1) two approaches give distinct limits in P^n-1 (minor -4), so kappa not extendible",
+    "(2,2) Omega_sing locus = {y=0, z+sum s^2=0}",
+    "(2,2) two approaches give distinct limits in P^n-1 (minor -4), so kappa not extendible",
+    "(4,0) Omega_sing locus = {y=0, z+sum s^2=0}",
+    "(4,0) two approaches give distinct limits in P^n-1 (minor -4), so kappa not extendible",
+    "(1,3) Omega_sing locus = {y=0, z+sum s^2=0}",
+    "(1,3) two approaches give distinct limits in P^n-1 (minor -4), so kappa not extendible",
+    "(3,2) Omega_sing locus = {y=0, z+sum s^2=0}",
+    "(3,2) two approaches give distinct limits in P^n-1 (minor -4), so kappa not extendible",
+    "(2,3) Omega_sing locus = {y=0, z+sum s^2=0}",
+    "(2,3) two approaches give distinct limits in P^n-1 (minor -4), so kappa not extendible",
+    "(1,0) Omega_sing locus = {y=0, z+sum s^2=0}",
+    "(1,0) two approaches give distinct limits in P^n-1 (minor -4), so kappa not extendible",
+    "(2,0) Omega_sing locus = {y=0, z+sum s^2=0}",
+    "(2,0) two approaches give distinct limits in P^n-1 (minor -4), so kappa not extendible",
+    "(1,1) Omega_sing locus = {y=0, z+sum s^2=0}",
+    "(1,1) two approaches give distinct limits in P^n-1 (minor -4), so kappa not extendible"
+   ]
+  },
+  "A5": {
+   "count": 2,
+   "pass": true,
+   "checks": [
+    "Theorem B bound + Corollary 1 + n=4 rigidity + k=n-1 sharpness for n<=60, all k",
+    "Grassmannian dimension inequality rearrangement verified symbolically"
+   ]
+  },
+  "A6": {
+   "count": 1,
+   "pass": true,
+   "checks": [
+    "psi_{1,1}: Omega_sing={x2=0, x3+x5^2=0} contains no 3D affine space; every affine subspace has dim <= 2"
+   ]
+  },
+  "A7": {
+   "count": 5,
+   "pass": true,
+   "checks": [
+    "(1,1)^exp H*v==0 and det formula (rel err 3.87e-16) at fresh complex point",
+    "(2,1)^exp H*v==0 and det formula (rel err 5.15e-16) at fresh complex point",
+    "(1,2)^exp H*v==0 and det formula (rel err 4.22e-16) at fresh complex point",
+    "(2,3)^exp H*v==0 and det formula (rel err 5.72e-16) at fresh complex point",
+    "(3,1)^exp H*v==0 and det formula (rel err 4.69e-16) at fresh complex point"
+   ]
+  },
+  "A8": {
+   "count": 1,
+   "pass": true,
+   "checks": [
+    "7D example: printed vectors NOT in kernel (typo confirmed), corrected vectors in kernel, grad constant on 2-plane, rank 5 at fresh point [-3, 2, 5, 4, 1, -2, -2]"
+   ]
+  },
+  "A9": {
+   "count": 1,
+   "pass": true,
+   "checks": [
+    "dummy-variable construction stays inside Theorem B bounds for 5<=n<=40, 5<=k<n"
+   ]
+  }
+ }
+}
