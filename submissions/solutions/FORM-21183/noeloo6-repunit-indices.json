@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21183",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an independent Python checker"
+  ],
+  "summary": "The repunit (4^m−1)/3 has a base-two pseudoprime divisor exactly for m outside {1,2,3,4,6}. Give a necessary and sufficient index test at all bases and widths, solve Coman’s Conjectures 3 and 9, and determine the least width giving infinitely many pseudoprimes congruent to 1 modulo any prescribed modulus.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-repunit-indices/README.md",
+  "proof_file": "artifacts/noeloo6-repunit-indices/RepunitOrders.lean",
+  "reduction": {
+    "target": "A modular exponentiation at modulus Lm(a^L−1), together with three exceptional divisor seeds and the prime-index Cipolla family",
+    "argument": "The order of a modulo the repunit in base a^L with m blocks is exactly Lm. This converts the Fermat condition to one congruence with small modulus. Repunit divisibility reduces the divisor question to prime indices and three witnesses at 8, 9 and 12; the remaining five exceptions are checked exhaustively."
+  },
+  "references": [
+    "https://fs.unm.edu/Coman3.pdf",
+    "https://vixra.org/pdf/1703.0174v1.pdf",
+    "https://cs.uwaterloo.ca/journals/JIS/VOL10/Hamahata2/hamahata44.pdf",
+    "https://www.fq.math.ca/Papers1/54-1/Witno11122015.pdf",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1254",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21183/repunit-indices",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46598465850"
+  ]
+}
