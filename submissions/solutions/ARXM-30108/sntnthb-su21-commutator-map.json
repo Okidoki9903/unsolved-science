@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30108",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Question 9 of Karl H. Hofmann and Sidney A. Morris, Pro-Lie Groups: A Survey with Open Problems (Axioms 4(3), 2015, arXiv:1506.06852v2, line 1509): whether every element in an arbitrary real semisimple Lie algebra is a single Lie bracket [X, Y]. The answer is NO. In the 8-dimensional real simple (hence semisimple) Lie algebra su(2, 1) = { X in M_3(C) : X* J + J X = 0, tr(X) = 0 } with J = diag(1, 1, -1), we prove that for every element Z in the nonempty open cone where -i J Z is strictly positive definite, Z cannot be written as [X, Y] for any X, Y in su(2, 1) (ProLieQ9.su21_posDef_not_bracket), and in particular Z_0 = diag(i, i, -2i) is not a single bracket (ProLieQ9.su21_Z0_not_bracket). The proof shows that for any X in su(2, 1), A = i X has a real monic cubic characteristic polynomial, hence a real eigenvalue s and nonzero eigenvector w; the rank-1 centralizer witness W = i (w* J w) I_3 - 3 i w w* J lies in su(2, 1), commutes with X, and satisfies tr(Z W) = 3 w* (-i J Z) w > 0, contradicting tr([X, Y] W) = 0. Semisimplicity of su(2, 1) is verified directly via K(X, Y) = 6 tr(X Y) (ProLieQ9.killingForm_nondegenerate). Questions 5, 7, and 8 (PR #2623) are excluded. Formalized in 1,454 lines of Init-only Lean 4.36.0 over any Dedekind-complete ordered field (standard axioms [propext, Classical.choice, Quot.sound]) and cross-checked in Python.",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Gives a negative resolution of Hofmann-Morris (2015) Question 9 and settles Akhiezer's (2015) open su(2, 1) case via a 5-line rank-1 centralizer obstruction, formalized in Init-only Lean 4.36.0."
+  },
+  "impact": {
+    "what": "Disproves surjectivity of the Lie bracket map for real semisimple Lie algebras by showing that an explicit open cone in su(2, 1) (including Z_0 = diag(i, i, -2i)) contains no single brackets, formalized in Lean 4.",
+    "why_it_matters": "Answers Question 9 of Hofmann & Morris (2015) and resolves the lowest-dimensional real simple algebra su(2, 1) left open by Akhiezer's (2015) classification of commutator-map surjectivity.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 1,454-line standalone Init-only Lean 4.36.0 formalization of cubic IVT from Dedekind completeness, 3x3 determinant kernels, Killing form nondegeneracy, and the open-cone bracket obstruction in su(2, 1).",
+    "if_scaled": "The same real-eigenvalue rank-1 centralizer construction extends to su(p, q) for odd p + q and could be investigated on the remaining non-compact real simple families in Akhiezer's list.",
+    "limits": "Resolves Question 9 of arXiv:1506.06852v2 via su(2, 1); Questions 5, 7, and 8 are excluded. Exact bracket-image characterization for all remaining Akhiezer families (so(p,p+2), u*(2m+1,H), EIII) is follow-up."
+  },
+  "proof_file": "artifacts/sntnthb-su21-commutator-map/ProLieQ9.lean",
+  "artifact_file": "artifacts/sntnthb-su21-commutator-map/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1506.06852v2",
+    "https://arxiv.org/abs/1501.02934",
+    "https://github.com/sntntHb/su21-commutator-map-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30108",
+    "subproblem": "Question 9 of Hofmann & Morris (2015, arXiv:1506.06852v2 line 1509): Is every element in an arbitrary real semisimple Lie algebra a bracket? (excludes Q5, Q7, Q8)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "ProLieQ9.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "ProLieQ9.cubic_has_root",
+        "ProLieQ9.det_zero_exists_nonzero_kernel",
+        "ProLieQ9.su21_comm",
+        "ProLieQ9.mComm_jacobi",
+        "ProLieQ9.killingForm_eq_six_tr",
+        "ProLieQ9.killingForm_nondegenerate",
+        "ProLieQ9.su21_posDef_not_bracket",
+        "ProLieQ9.su21_Z0_not_bracket"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-su21-commutator-map/verify_all.py"
+  }
+}
