@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20199",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Problem 7 (Conjecture 2, p. 106) of A. I. Bandura and O. B. Skaskiv, Open problems for entire functions of bounded index in direction (Matematychni Studii 43(1), 2015, pp. 103-109) for every dimension d >= 1, and simultaneously resolves Skaskiv (2018) Problem 6 (Mat. Stud. 49(1), p. 111 = Bandura & Skaskiv, Ukr. Math. J. 69(3), 2017, Problem 3) in the affirmative. Strictly disjoint from PRs #4891 (Problems 8 & 9), #4904 (Problem 11 / Conjecture 3), #4912 (Problem 16 / Conjecture 4), and #4916 (Problem 14). Using the theta-type entire function Phi(z) = sum_{m>=0} (-1)^m exp(-3m(m+1)) (exp(-mz) - exp((m+1)z)), F(z) = Phi(z)/z, F_d(z_0,...,z_{d-1}) = F(z_0), with b = e_0, L = 1, and r = 5, we prove from first principles via the q-binomial theorem / Jacobi Triple Product that Z(F) = {6n + 2*pi*i*k : (n,k) != (0,0)} (all simple), C^d \\ G_5(F_d) is nonempty and contained in {|z_0| <= 10}, |d_b F_d / F_d| <= P uniformly on C^d \\ G_5(F_d), and every radius-5 disc has <= 4 zeros, yet F_d has unbounded 1-index in direction e_0 (via L^2-Gronwall exponential-type bound vs. super-exponential growth at 3 + 6k). Formalized in 10,413 lines of standalone Init-only Lean 4 v4.36.0 (standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-12",
+  "proof_file": "artifacts/sntnthb-bounded-index-conjecture2/Conjecture2Disproof.lean",
+  "artifact_file": "artifacts/sntnthb-bounded-index-conjecture2/README.md",
+  "references": [
+    "https://github.com/sntntHb/bounded-index-conjecture2-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Bandura Skaskiv 2015 Problem 7 Conjecture 2 G_r",
+      "Skaskiv 2018 Problem 6 bounded index logarithmic",
+      "Bandura Skaskiv 2017 Ukr Math J Problem 3 single r"
+    ],
+    "claim_delta": "Bandura & Skaskiv (Mat. Stud. 43(1), 2015, Problem 7 / Conjecture 2) asked whether a single radius r > 0 suffices for the directional logarithmic-derivative criterion; this submission refutes it for all d >= 1 via F(z) = Phi(z)/z and Jacobi Triple Product in 10,413 lines of Init-only Lean 4, also proving Skaskiv (2018) Problem 6."
+  },
+  "impact": {
+    "what": "Disproves Bandura & Skaskiv (2015) Problem 7 (Conjecture 2) for all d >= 1 and affirms Skaskiv (2018) Problem 6 via a theta-function counterexample F(z) = Phi(z)/z with Jacobi Triple Product and L^2-Gronwall bound in 10,413 lines of Init-only Lean 4.36.0.",
+    "why_it_matters": "Shows that Fricke's universal-radius quantifier ('for all r > 0') in the logarithmic-derivative criterion for bounded directional index cannot be weakened to a single radius r > 0 without small-radius coupling.",
+    "honest_size": "wall",
+    "honest_size_reason": "Refutes named open Problem 7 (Conjecture 2) of Bandura & Skaskiv (2015) for every d >= 1 and settles Skaskiv (2018) Problem 6 in 10,413 lines of Init-only Lean 4.36.0, strictly disjoint from prior FORM-20199 PRs.",
+    "if_scaled": "If combined with sharp small-radius zero-separation bounds, this theta-lattice construction could help identify the exact threshold constant in the Bandura-Skaskiv (2017) coupling inequality.",
+    "limits": "Refutes Conjecture 2 at r = 5 with L = 1 and confirms essentiality of small-radius coupling; determining the sharp optimal constant in 2*r1*n(r2) < r2/lambda_b(r2) remains open."
+  },
+  "payload": {
+    "problem_id": "FORM-20199",
+    "paper": "A. I. Bandura and O. B. Skaskiv, Open problems for entire functions of bounded index in direction, Matematychni Studii 43(1), 2015, pp. 103-109 (Problem 7 / Conjecture 2, p. 106); O. B. Skaskiv, Mat. Stud. 49(1), 2018, Problem 6",
+    "resolved_problem": "Problem 7 / Conjecture 2 (Disproved for all d >= 1) + Skaskiv 2018 Problem 6 (Affirmative), strictly disjoint from PRs #4891, #4904, #4912, #4916",
+    "lean4_formal_verification": {
+      "file": "Conjecture2Disproof.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "BanduraSkaskivDisproof.disproof_bandura_skaskiv_2015_conjecture_2",
+        "BanduraSkaskivDisproof.affirmative_skaskiv_2018_problem_6"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-bounded-index-conjecture2/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/bounded-index-conjecture2-lean4"
+  }
+}
