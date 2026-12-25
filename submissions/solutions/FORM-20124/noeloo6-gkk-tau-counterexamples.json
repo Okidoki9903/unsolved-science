@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20124",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Resolves Open Problems 1a, 3a(ii-iv), 3b(ii-iv), 3c(ii-iv, n=5), and 5/5b of Holtz & Schneider (2002, LAA 345:263-267) via structured matrices with diagonally symmetrizable leading blocks: proves Newton's inequalities for all real GKK matrices of order n<=3, and exhibits explicit integer strict GKK tau-matrix counterexamples B4 (n>=4, positively stable, violates Newton), B5 (n>=5, unstable, settling exact max n=4 for stability and Varga), and S5 (n=5, positively stable, violates Varga).",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-gkk-tau-counterexamples/README.md",
+  "proof_file": "artifacts/noeloo6-gkk-tau-counterexamples/GKKTauCounterexamples.lean",
+  "paper": "artifacts/noeloo6-gkk-tau-counterexamples/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-20124/gkk-tau-counterexamples"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Settles Open Problems 1a, 3a-3c, and 5/5b of Holtz & Schneider (2002): proves Newton's inequalities for all real GKK matrices of order n <= 3, and exhibits explicit integer strict GKK tau-matrix counterexamples at n=4 and n=5 pinning the exact stability/Varga threshold at n=4.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "Holtz & Schneider 2002 LAA 345:263-267",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Finds exact integer matrix counterexamples of sizes 4 and 5 that refute several long-standing conjectures on GKK tau-matrices, and proves Newton's inequalities up to size 3.",
+    "why_it_matters": "Pinpoints the exact matrix size where stability, Newton, and Varga inequalities break down for linear algebra researchers.",
+    "honest_size": "wall",
+    "honest_size_reason": "Settles multiple named open problems from Holtz & Schneider (2002) with exact integer witnesses checked in Lean 4.",
+    "if_scaled": "If extended to the remaining minor inequalities in the same paper, this structured-block method could map the full boundary of tau-matrix stability.",
+    "limits": "Addresses Problems 1a, 3a-3c, and 5/5b, leaving other open items in Holtz & Schneider (2002) open; external peer review is pending."
+  }
+}
