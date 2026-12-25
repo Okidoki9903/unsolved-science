@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30134",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3.12",
+    "Lean 4.36.0"
+  ],
+  "date": "2026-12-12",
+  "summary": "A uniform algorithm computes both fractional list and fractional correspondence packing on graphs of bounded treedepth. It picks a bounded induced subgraph before the lists or matchings are chosen. A second reduction works when each block has few vertices of degree at least three and allows unbounded treedepth. Both algorithms use exact rational feasibility. This treats the treedepth variant mentioned after Question 7.3. The workshop's general fractional treewidth case remains open.",
+  "artifact_file": "artifacts/flash631-fractional-treedepth/README.md",
+  "proof_file": "artifacts/flash631-fractional-treedepth/Packing.lean",
+  "reduction": {
+    "target": "Universal fractional packing reduces to exact rational feasibility on induced subgraphs of size bounded by treedepth or by the number of branch vertices per block.",
+    "argument": "Fix an assignment and project each piece's balanced distributions to the joint law on t shared vertices. Conditional sampling glues distributions exactly when the projected sets intersect. Their ambient affine dimension is k^t-1-t(k-1). Helly's theorem gives a witness of failure involving at most k^t-t(k-1) sets. Move these witness pieces to fixed retained positions within an isomorphic sibling group. Apply this deletion bottom-up in a depth-first forest, preserving edges to individual ancestors. A bounded palette and exact rational linear feasibility decide the remaining bounded graph. In the block reduction, glue at cutvertices and remove paths with two or more internal degree-two vertices. At k=3, Hall inequalities give one ordinary representative per neighbour pair. Four correspondence representatives suffice since all middle constraints share the independent endpoint law. At larger sizes every such middle vertex extends."
+  },
+  "references": [
+    "https://arxiv.org/abs/2411.10046",
+    "https://doi.org/10.1002/jgt.70048",
+    "https://arxiv.org/abs/2603.26187",
+    "https://orbit.dtu.dk/files/5275033/195.Fellows%20et%20al.pdf",
+    "https://arxiv.org/abs/0904.2521",
+    "https://iti.mff.cuni.cz/series/2004/179.pdf",
+    "https://arxiv.org/abs/2312.17233"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "The common-boundary law gives a copy bound independent of piece size and a bound of d*k^(d(d-1)/2) vertices for every minimal obstruction at depth d. The block reduction uses one list or four correspondence representatives per pair at size three. Earlier coloured-core arguments yield another bounded-obstruction search after palette compression.",
+    "searched": [
+      "Source and its note added after acceptance",
+      "Kashima, Maezawa and Zhu's integral packing algorithm",
+      "Bounded-treedepth kernel and list-colouring literature",
+      "Catalog submissions and online prior-art index",
+      "Coloured cores, block gluing and path extension lemmas"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1002/jgt.70048",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2603.26187",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/0904.2521",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Computes the two fractional packing numbers at bounded treedepth and on blocks with few branch vertices, using explicit graph reductions.",
+    "why_it_matters": "The same small graph preserves the universal answer for all choices of lists or edge matchings, but the restriction of an individual assignment need not preserve its answer. A second reduction also applies to long paths joining branch vertices.",
+    "honest_size": "brick",
+    "honest_size_reason": "The restricted depth parameter has a full constructive proof. The finite bounds grow rapidly.",
+    "if_scaled": "A bound depending only on treewidth would address the wider workshop question.",
+    "limits": "The size bounds grow rapidly. General bounded treewidth and pathwidth remain open. Lean covers the alternative pattern-copying reduction and list renaming. The Helly bound and algorithmic consequences have written proofs."
+  },
+  "paper": "artifacts/flash631-fractional-treedepth/README.md"
+}
