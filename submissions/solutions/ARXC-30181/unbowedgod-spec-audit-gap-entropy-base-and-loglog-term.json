@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "problem_id": "ARXC-30181",
+  "summary": "Spec audit of ARXC-30181 (Chen and Li, COLT 2016 open problem, arXiv:1605.08481). Proofs of both conjectures are claimed in arXiv:2609.10529 and arXiv:2609.13703 (September 2026, the latter with a Lean development), so the entry should not be marked open without a pinned statement. Lean also shows that the source contains two false statements. Remark 3.4, that replacing the base 2 of the gap groups changes Ent(I) only by a constant factor, fails: changing the base can turn entropy zero into a positive number and back; the file proves the correct additive bound log m. And the additive term of Conjecture 3.2 tends to minus infinity as the gap tends to 1, so the printed bound cannot hold for any algorithm. The optimal-allocation identity behind the entropy term is proved as well. No open problem is claimed solved.",
+  "proof_file": "artifacts/unbowedgod-gap-entropy-base-and-loglog-term/GapEntropyAudit.lean",
+  "spec_issue": {
+    "loophole": "(1) Remark 3.4 of the source: 'We choose to partition the arms based on the powers of 2. There is nothing special about 2 and replacing it by any other constant only changes Ent(I) by a constant factor.' False in both directions (remark_3_4_false, no_constant_factor): with three arms and gaps 1/2, 9/10 the entropy is 0 in base 2 and positive in base 3/2; with gaps 1/2, 3/10 it is positive in base 2 and 0 in base 4. A formal statement that fixes another base, or that uses 'Ent up to a constant factor' as a hypothesis or as the conclusion, is therefore a different and partly false statement. The factor ln(1/delta) >= ln 10 in Conjecture 3.5 hides the problem there, because the change is additive: if every cell of one partition meets at most m cells of the other, the entropies differ by at most log m (ent_le_add_log, abs_ent_sub_le). (2) Conjecture 3.2 asks for sample complexity O(L(I, delta) + D^-2 ln ln D^-1), D the smallest gap, for any instance. Means lie in [0,1], so D ranges over (0,1]; the term is negative for 1/e < D < 1, undefined at D = 1, and tends to minus infinity as D -> 1 (term_neg, term_tendsto). On two-arm instances L stays bounded there, by the upper bounds quoted in the source, so no constants make the printed bound true (literal_false). A 'disproof' of the catalog problem could thus be filed that says nothing about bandits. This second defect is also noted in arXiv:2609.13703 (Section 2 and H.7) and arXiv:2609.10529 (A.2); we have not found the first one noted elsewhere. (3) Status: the entry is marked open with a truncated abstract, although both papers claim the conjectures with a positive convention for the iterated logarithm.",
+    "proposed_fix": "Link arXiv:2609.10529 and arXiv:2609.13703 and mark the entry as claimed solved, pending review, or turn it into a formalization target. Pin the statement: unit-variance Gaussian arms with means in [0,1] and a unique best arm; delta-correct algorithms with a stated measurability and stopping convention; L(I, delta) as in Definition 3.1; Ent(I) with base exactly 2 and half-open groups [2^-k, 2^-k+1), the group k = 0 for gap 1 included; delta < 0.1. In Conjecture 3.2 replace ln ln D^-1 by g(D) = max(1, ln ln D^-1) with g(1) = 1, which agrees with the source for D <= e^-e (repaired_eq). Replace Remark 3.4 by: changing the base changes Ent(I) by at most an additive constant depending only on the two bases, which is absorbed by ln(1/delta) in Conjecture 3.5. State that refutations that use only gaps near 1, or only the choice of base, do not count."
+  },
+  "references": [
+    "http://arxiv.org/abs/1605.08481v1",
+    "https://arxiv.org/abs/2609.10529",
+    "https://arxiv.org/abs/2609.13703",
+    "https://arxiv.org/abs/1511.03774"
+  ]
+}
