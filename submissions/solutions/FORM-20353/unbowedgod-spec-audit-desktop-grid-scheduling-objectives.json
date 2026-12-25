@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20353",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "date": "2026-11-30",
+  "summary": "Source-verified audit. The full text (Open Engineering 7, 2017, 343-351) is a survey of eight research areas in BOINC scheduling. It states no conjecture, instance or bound, so nothing in it can be proved or refuted as written. Two statements that look like targets are already results, and the objectives conflict. The audit proposes two exact, finite replacement targets.",
+  "references": [
+    "https://doi.org/10.1515/eng-2017-0038",
+    "https://web.archive.org/web/2022/https://www.degruyter.com/document/doi/10.1515/eng-2017-0038/html"
+  ],
+  "spec_issue": {
+    "loophole": "The paper lists areas: task parcels (Sect. 2), search for rare answers (3), mean cost of an answer (4), domain-imposed criteria (5), games (6), Enterprise Desktop Grids (7), the tail stage (8) and black-box schedulers (9). None has a fixed task set, node model, failure law, information model or objective. Section 10 says the criteria often contradict each other, are hard to formalize, and that makespan and throughput are not exactly reciprocals. So any policy can be declared optimal by choosing a convenient objective, and an exact_numeric_verifier has nothing to check. Two sentences invite false claims. The growth of critical penalties like p^(-nu) in the quorum nu (Sect. 4) is reported as the authors' own earlier result, and the statement that replication can be useless for makespan in the first stage (Sect. 8) is attributed to prior work. Re-proving either in a convenient model would not settle an open problem. The only explicit gap is in Sect. 3: processing a parcel until its first good answer is said to be unstudied. It is introduced with the words 'it seems effective' and has no quantitative claim, so a trivial instance, such as a hit in the first task, 'confirms' it.",
+    "proposed_fix": "Replace the entry by two exact targets and keep the rest as survey topics. (A) Rare-answer parcels: N tasks, each a hit independently with rational probability q; compute cost 1 per task; request cost c per parcel; a node abandons after each task with rational probability r and the whole parcel is then reissued; a computed hit is reported with rational probability 1-e. A policy maps the number of remaining tasks to a parcel size, with and without stopping at the first hit. Objective: expected total cost until the first reported hit or exhaustion, subject to a stated bound on the probability of missing a hit. A submission gives a policy and a proof of optimality in all parameters, or in a stated parameter region; the verifier recomputes expectations exactly over the rationals by dynamic programming and compares with exhaustive search for small N. (B) Tail stage: n tasks, m > n nodes, integer completion times with given finite rational distributions and an abandonment probability; non-anticipating replication policies; objective: expected makespan. A submission proves a policy optimal, or gives an instance where a named rule (for example, replicate the oldest task on the fastest free node) is not optimal; the verifier solves the finite Markov decision process exactly. Every claim must state the objective, the information available to the server, and whether deadlines are included, and must not cite the Sect. 4 and Sect. 8 results as new."
+  }
+}
