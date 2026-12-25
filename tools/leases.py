@@ -171,8 +171,8 @@ def _extract_json_object(body: str) -> dict[str, Any] | None:
 def parse_lease_body(body: str | None, *, title: str = "", created_at: str = "") -> dict[str, Any] | None:
     """Parse lease metadata from an issue body.
 
-    Missing ``expires_at`` falls back to ``claimed_at`` (or the issue
-    ``created_at``) plus the default TTL so a malformed issue cannot squat.
+    The TTL starts at ``claimed_at``, capped at the GitHub issue creation time
+    when available. An explicit ``expires_at`` may shorten the lease.
     Returns None only when no problem id can be recovered at all.
     """
     data = _extract_json_object(str(body or "")) or {}
@@ -180,8 +180,13 @@ def parse_lease_body(body: str | None, *, title: str = "", created_at: str = "")
     if not pid:
         return None
     ttl = clamp_ttl(data.get("ttl_minutes", DEFAULT_TTL_MINUTES))
-    claimed = parse_utc(data.get("claimed_at")) or parse_utc(created_at) or utcnow()
-    expires = parse_utc(data.get("expires_at")) or compute_expiry(claimed, ttl)
+    issue_created = parse_utc(created_at)
+    claimed = parse_utc(data.get("claimed_at")) or issue_created or utcnow()
+    if issue_created is not None:
+        claimed = min(claimed, issue_created)
+    expires = parse_utc(data.get("expires_at"))
+    if expires is None or expires - claimed > timedelta(minutes=ttl):
+        expires = compute_expiry(claimed, ttl)
     note = str(data.get("note") or "").strip()
     return {
         "problem_id": pid,
@@ -837,7 +842,11 @@ def cmd_claim(args: argparse.Namespace) -> int:
         print(f"failed to open the lease issue: {exc}", file=sys.stderr)
         return 1
     url = created.get("html_url") or created.get("url") or ""
-    meta = parse_lease_body(created.get("body") or "", title=created.get("title") or "")
+    meta = parse_lease_body(
+        created.get("body") or "",
+        title=created.get("title") or "",
+        created_at=created.get("created_at") or "",
+    )
     expires = (meta or {}).get("expires_at") or ""
     print(f"Claimed {pid} for {ttl} minutes (soft lease, advisory only).")
     if url:
