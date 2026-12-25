@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20218",
+  "contribution_type": "spec_audit",
+  "models_or_engines": ["claude-opus-5-5", "Lean 4.36.0", "Mathlib v4.36.0"],
+  "summary": "Full-text audit of Oleshchuk and Zadorozhny, Telektronikk 103(2), 2007, pp. 20-26 (read in the open issue PDF on telenor.com). Despite its title, the article states no formal open problem: its conclusion only calls it 'an important problem whether practical solutions exist that are based on an ideal security model'. Its printed definitions also cannot serve as a specification. Lean proves: two neighbours in the secure sum protocol recover a party's input exactly; the printed private matching protocol accepts a wrong element for exactly |A| of Bob's |F| random choices, and the zero polynomial reveals Bob's whole set; the surveillance requirement is vacuous under the printed assumption U ⊆ S; the identity E(yx) = E(x)⊕...⊕E(x) fails for the RSA example. No open problem is claimed as solved; these protocol facts are elementary or known.",
+  "spec_issue": {
+    "loophole": "The catalog asks for a formal proof about this source, but the source contains no formal question, so any theorem about secure computation could be claimed. Its definitions leave the gaps that decide truth or falsity: (1) security is stated per participant with no adversary model, so the secure sum protocol is private against one semi-honest party and insecure against two neighbours (collusion_recovers), and is meaningless for two parties (two_party_output). (2) No correctness requirement: the printed private matching protocol says Alice learns whether b_k is in A, but for b_k outside A exactly |A| of the |F| choices of r give a false match (false_matches), and a dishonest Alice learns everything (zero_polynomial_reveals). (3) In the electronic surveillance problem the article assumes that the identities U are a subset of the authorized set S; then 'Alice learns about p in U if and only if p in S' is met by revealing everything (surveillance_vacuous). (4) E(yx) = E(x)⊕...⊕E(x) is illustrated with RSA, where the product of y ciphertexts encrypts x^y and not yx (rsa_power, rsa_not_mul). (5) 'Practical', 'efficient' and 'acceptable security level' have no measure.",
+    "proposed_fix": "Replace the statement by one of the named problems with all parameters fixed. Each target must give: the function f; the number of parties n and the corruption bound t; semi-honest or malicious adversary; perfect, statistical (with error) or computational security in the simulation paradigm; a correctness error; and a cost measure with an explicit bound. Example: 'For f(A, B) = A ∩ B with |A|, |B| ≤ k over a field F, give a two-party protocol with semi-honest simulation security, correctness error at most 2^-40 and communication at most c·k field elements, or prove that none exists in the stated model.' For private matching the domain of inputs must be a subset D of the plaintext field with k·|A|/|F| ≤ 2^-40. For surveillance, correct the printed inclusion to S ⊆ U or drop it. For the homomorphic identity, require that the plaintext operation is addition."
+  },
+  "proof_file": "artifacts/unbowedgod-smc-survey-spec-audit/SMCAudit.lean",
+  "references": [
+    "https://openalex.org/W2518804694",
+    "https://www.telenor.com/wp-content/uploads/2012/05/T07_2.pdf",
+    "https://hdl.handle.net/11250/4739461"
+  ],
+  "payload": {
+    "theorems": [
+      "SMCAudit.collusion_recovers",
+      "SMCAudit.view_single",
+      "SMCAudit.false_matches",
+      "SMCAudit.zero_polynomial_reveals",
+      "SMCAudit.surveillance_vacuous",
+      "SMCAudit.surveillance_nontrivial",
+      "SMCAudit.rsa_power",
+      "SMCAudit.rsa_not_mul"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20218/artifacts/unbowedgod-smc-survey-spec-audit/SMCAudit.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
