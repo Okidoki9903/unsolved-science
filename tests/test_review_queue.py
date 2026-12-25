@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -18,6 +19,22 @@ QUEUE_PATH = ROOT / "audits" / "2026-11-30-verified-review-queue.json"
 
 
 class ReviewQueueTests(unittest.TestCase):
+    def test_lean_inspection_counts_attributed_declarations_and_skips_examples_in_comments(self) -> None:
+        source = """\
+/-! Example of a declaration in the documentation:
+theorem documented : 0 + 0 = 0 := rfl
+-/
+@[simp] theorem add_zero_example (n : Nat) : n + 0 = n := Nat.add_zero n
+theorem zero_add_example (n : Nat) : 0 + n = n := Nat.zero_add n
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            proof = pathlib.Path(directory) / "Example.lean"
+            proof.write_text(source, encoding="utf-8")
+            lines, names = rq.inspect_lean_file(proof)
+
+        self.assertEqual(lines, len(source.splitlines()))
+        self.assertEqual(names, ["add_zero_example", "zero_add_example"])
+
     def test_short_lean_and_broad_claim_flagged(self) -> None:
         entry = {
             "problem_id": "ARXM-99999",
