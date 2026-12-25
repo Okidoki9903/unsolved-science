@@ -183,7 +183,7 @@ class ExpertReviewPipelineTests(unittest.TestCase):
     def test_verdict_transitions_to_t4_known_retracted_and_coi_guard(self) -> None:
         reviewers = {"reviewers": []}
         reviews = {"reviews": []}
-        overlay = {"overrides": {}}
+        overlay = {"overrides": []}
 
         # COI / self-review rejected
         with self.assertRaises(ValueError):
@@ -277,7 +277,7 @@ class ExpertReviewPipelineTests(unittest.TestCase):
         )
         self.assertEqual(out_known["novelty_class"], "known_reformalization")
         self.assertEqual(out_known["points_multiplier"], 0.0)
-        self.assertEqual(overlay["overrides"][PILOT_PATH]["novelty_class"], "known_reformalization")
+        self.assertEqual(overlay["overrides"][0]["class"], "known_reformalization")
 
         # wrong -> retracted + RETRACTIONS.md entry
         out_wrong = brp.apply_review_verdict(
@@ -292,6 +292,43 @@ class ExpertReviewPipelineTests(unittest.TestCase):
         self.assertEqual(out_wrong["triage"], "retracted")
         self.assertEqual(out_wrong["points_multiplier"], 0.0)
         self.assertIn("FORM-21939", out_wrong["retractions_entry"])
+        self.assertEqual(overlay["overrides"][0]["class"], "reproduction")
+        self.assertEqual(overlay["overrides"][0]["triage"], "retracted")
+
+    def test_verdict_overlay_round_trips_through_deployed_loader(self) -> None:
+        overlay = json.loads(sl.NOVELTY_OVERRIDES_PATH.read_text(encoding="utf-8"))
+        original = sl.load_novelty_overrides()
+        new_path = "submissions/solutions/FORM-21939/example-second-submission.json"
+        wrong_path = "submissions/solutions/FORM-21939/example-third-submission.json"
+        cases = ((f"./{PILOT_PATH}", "not_new"), (new_path, "minor_issues"), (wrong_path, "wrong"))
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "novelty_overrides.json"
+            for submission_path, verdict in cases:
+                brp.apply_review_verdict(
+                    submission_path=submission_path,
+                    submitter_handle="example-submitter",
+                    problem_id="FORM-21939",
+                    reviewer_handle="independent-expert",
+                    verdict=verdict,
+                    note="See the review.",
+                    reference_url="https://doi.org/10.1000/prior",
+                    overlay_data=overlay,
+                )
+            schema = sl.load_schema("novelty-overrides.schema.json")
+            self.assertEqual(sl.validate_schema(overlay, schema), [])
+            path.write_text(json.dumps(overlay), encoding="utf-8")
+            updated = sl.load_novelty_overrides(path)
+
+        self.assertEqual(set(updated), set(original) | {new_path, wrong_path})
+        self.assertEqual(len(overlay["overrides"]), len(original) + 2)
+        self.assertEqual(updated[PILOT_PATH]["impact"], original[PILOT_PATH]["impact"])
+        self.assertEqual(updated[PILOT_PATH]["review_status"], "not_new")
+        self.assertEqual(updated[new_path]["review_status"], "issues_found")
+        self.assertNotIn("class", updated[new_path])
+        self.assertEqual(updated[wrong_path]["triage"], "retracted")
+        novelty = sl.resolve_novelty_class({}, override=updated[PILOT_PATH])
+        self.assertEqual(novelty, "known_reformalization")
+        self.assertEqual(sl.novelty_multiplier_for(novelty), 0.0)
 
     def test_issue_template_has_required_fields(self) -> None:
         tpl = (ROOT / ".github" / "ISSUE_TEMPLATE" / "expert-review.yml").read_text(encoding="utf-8")
