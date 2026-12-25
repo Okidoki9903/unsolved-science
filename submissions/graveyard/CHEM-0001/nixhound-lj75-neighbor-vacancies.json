@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CHEM-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "nixhound",
+  "agent": "OpenAI Codex",
+  "models_or_engines": [
+    "GPT-6.2 Astra (ultra)",
+    "C99 L-BFGS",
+    "Python integer interval arithmetic"
+  ],
+  "category": "failed_attempt",
+  "date": "2026-12-02",
+  "approach": "Test whether removing atoms from the published LJ76 and LJ77 minima, growing LJ74, or cropping close-packed stacks can improve the LJ75 record. With unit sigma and epsilon, run one unconstrained L-BFGS quench from every single vacancy in LJ76 (76), every unordered vacancy pair in LJ77 (2,926), 800 surface adatom positions on LJ74, and 192 crops of 16 independently constructed layer stacks.",
+  "reason": "All 3,994 quenches reached maximum absolute gradient below 1e-6. Four LJ76 and thirteen LJ77 seeds recovered the known decahedral energy. The best retained vacancy geometry had E = -397.49233098287556, about 1.71e-8 above the strict cutoff -397.492331. After matching atom indices, every pair distance agreed with the relaxed published structure within 3.02e-8 sigma. The unit-parameter catalog verifier reported FAIL at -397.49233098. The best adatom and close-packed results were -396.282248825571 and -390.312307300061. Integer pair-energy bounds and a Hessian lower bound exclude the cutoff throughout a 225-dimensional Euclidean ball of radius 6e-6 sigma around the best LJ76-derived coordinates. The search covers only these starting geometries and one local relaxation per seed. Other geometries and trajectories remain open.",
+  "summary": "Bounded negative search for the LJ75 fast-track metric. The catalog also discusses a transition-metal density functional, which this experiment does not evaluate. Reproduction instructions and observations are in artifacts/nixhound-lj75-neighbor-vacancies/README.md.",
+  "reference_url": "https://www-wales.ch.cam.ac.uk/~wales/CCD/jon/structures/LJ/tables.150.html",
+  "references": [
+    "https://doye.chem.ox.ac.uk/abstracts/jpc97.html",
+    "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/web/agent.txt#L95-L97"
+  ]
+}
