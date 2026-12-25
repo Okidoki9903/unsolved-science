@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20515",
+  "contribution_type": "wet_lab_prediction",
+  "github_handle": "ifeigen",
+  "orcid": "0009-0007-9210-6599",
+  "doi": "10.5281/zenodo.24869680",
+  "models_or_engines": [
+    "google/cellgemma-e4b (commit 6212145e)"
+  ],
+  "date": "2026-12-06",
+  "paper": "artifacts/hlth20515_cellgemma.pdf",
+  "summary": "End-to-end calibration benchmark, mechanistic failure-mode audit (3,369 A100-80GB runs), and dual-organ safety repurposing screen of google/cellgemma-e4b for small-molecule ERBB2 upregulation in HER2-low breast cancer (HLTH-20515). On a locked 400-compound Murcko-scaffold-disjoint LINCS L1000 MCF-7 benchmark, ERBB2 emission shows 78.5% sparsity (Stage 2 AUROC 0.557 vs 0.661 ECFP4 Ridge), while non-zero emissions (n=86) retain significant partial concordance controlling for total DEG count (Stage 1 partial Spearman rho=0.2798, p=0.0095; Stage 2 partial Pearson r=0.2563, p=0.0179). Auditing raw streams identifies 36.7% pooled token repetition, cross-seed instability (MCF-7 Jaccard mean 0.313), and 52.0% primary cardiomyocyte premature-EOS collapse (length-cardiotoxicity rho=0.8124, p=7.54e-43). Screening 2,251 launched drugs under Gate V3 yields 4 caveated exploratory candidates (dyphylline, doravirine, cenobamate, conivaptan), with dyphylline as the sole cardiomyocyte-evaluable survivor (accompanied by a lung ILD marker signal) and a minimal wet-lab falsification protocol. Code and raw logs: https://github.com/ifeigen/hlth-20515-cellgemma",
+  "prediction_card": {
+    "prediction": "Among 2,251 launched drugs screened in silico with google/cellgemma-e4b under Gate V3 multi-seed, L1000-concordance, organic medchem, and cardiomyocyte evaluability filters, four caveated exploratory candidates (dyphylline, doravirine, cenobamate, conivaptan) are nominated for wet-lab testing to upregulate tumor ERBB2/surface HER2 in HER2-low breast cancer (MCF-7, T-47D) and sensitize cells to trastuzumab deruxtecan (T-DXd) without inducing cardiomyocyte ERBB2 dysregulation or cardiotoxicity. Only dyphylline achieved cardiomyocyte evaluability (2/3 non-collapsed seeds, carrying an elevated alveolar ILD marker signal); doravirine, cenobamate, and conivaptan (99% protein-bound, unbound Cmax,u ~0.012 uM) remain cardiomyocyte-unassessed.",
+    "falsification_criterion": "A candidate is refuted if: (a) plasma-membrane HER2 MFI increases by <1.5-fold (or fails to lower T-DXd IC50 by >=2-fold) at concentrations <=3x human clinical unbound Cmax,u; (b) EdU S-phase fraction drops by >50%, causing G1-arrest antagonism of the topoisomerase I DXd payload; or (c) human iPSC-derived cardiomyocyte (hiPSC-CM) viability or contractility decreases by >20%, or cardiomyocyte ERBB2 mRNA rises by >1.3-fold (or drops by >30%).",
+    "minimal_protocol": "1) Tumor ERBB2 & surface HER2 assay: Treat HER2-low MCF-7 and T-47D plus HER2-zero MDA-MB-231 in biological triplicate at 0.3, 1, 3, and 10 uM (plus 0.003-0.1 uM sub-micromolar arms for conivaptan) vs DMSO vehicle and positive controls (fulvestrant 1 uM, lapatinib 1 uM) for 24 h and 72 h; measure ERBB2/ERBB3 mRNA (RT-qPCR), surface HER2 MFI (non-permeabilized trastuzumab-APC flow cytometry), and S-phase fraction (EdU/PI). 2) T-DXd sensitization: Pre-treat 24-48 h followed by a 72 h T-DXd CellTiter-Glo dose-response curve to measure IC50 fold-sensitization and Bliss synergy. 3) Dual-organ counter-screen: Treat beating hiPSC-CMs and primary human alveolar epithelial/macrophage co-cultures across the same dose grid for 48 h; measure beat-rate/contractility impedance, ATP viability, and RT-qPCR of ERBB2, ERBB4, NPPA, NPPB, GDF15, and CTSB."
+  }
+}
