@@ -420,7 +420,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("--root", type=Path, default=ROOT_DEFAULT)
     parser.add_argument("--limit", type=int, default=0, help="Optional cap on ready candidates (0 = no cap)")
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if args.limit < 0:
+        parser.error("--limit must be 0 or greater")
+    return args
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -435,7 +438,7 @@ def main(argv: list[str] | None = None) -> int:
             if not entries:
                 raise MathlibPrepError(f"{wanted} is not a Lean 4 entry in the verified showcase.")
         reports = evaluate_candidates(root, entries)
-        if args.limit and args.limit > 0:
+        if args.limit > 0:
             kept = 0
             trimmed = []
             for report in reports:
