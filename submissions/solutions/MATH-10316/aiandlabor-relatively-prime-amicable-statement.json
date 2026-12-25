@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10316",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10316 by defining proper divisor sums, amicable pairs (positive, distinct, mutually equal proper divisor sums), and relatively prime amicable pairs in Lean 4.36.0. The attached file proves symmetry, proves equivalence with an ordered formulation a < b, checks that (220, 284) is an amicable pair that is not coprime, and checks that (6, 6) is excluded by distinctness; it does not settle the question.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-relatively-prime-amicable-statement/RelativelyPrimeAmicable.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether any pairs of relatively prime amicable numbers exist without specifying the positivity and distinctness conditions of an amicable pair. Omitting distinctness would admit perfect numbers such as (6, 6) as degenerate pairs, and omitting positivity would admit (0, 0). A formalization should also fix whether pairs are ordered or unordered.",
+    "proposed_fix": "Define properDivisorSum n as the sum over n.properDivisors, IsAmicablePair a b as 0 < a, 0 < b, a ≠ b, properDivisorSum a = b, and properDivisorSum b = a, and state ExistsCoprimeAmicablePair as the existence of a, b with IsAmicablePair a b and Nat.Coprime a b. Prove symmetry and equivalence with the ordered version a < b, and check (220, 284) and (6, 6). The file does not settle the question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Amicable_numbers",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
