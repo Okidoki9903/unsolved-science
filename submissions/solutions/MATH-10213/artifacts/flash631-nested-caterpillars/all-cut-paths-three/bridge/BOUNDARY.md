@@ -1,0 +1,31 @@
+# Exact matching across a cut in the row list
+
+A nested table represents each triangle by two rail endpoints and one private label. After the endpoints have been assigned, each ordinary row has two candidate private labels. A unit turn may use just one. All private labels must be different and avoid the rails and the missing hooked label. The following reduction separates the two halves of a prescribed move word.
+
+## Eliminating labels internal to one part
+
+Make a multigraph whose vertices are integer labels. Each triangle with two available choices contributes an edge between them. A triangle with a single choice contributes a loop. A row with no choice makes the layout fail. A label reserved by a rail or a previously attached triangle contributes a loop as well. Reserved labels are included only once per distinct label. Equivalently, exclude them from all tip choices on their own side and keep their reservation loops for the comparison to the other side.
+
+Assigning each edge to one of its endpoints, with no endpoint used twice, is precisely the required selection of labels. A connected component with more edges than vertices cannot be assigned. If it is a tree, choose any vertex to remain free and assign each edge to its endpoint farther from that vertex. This uses every other vertex once. If it has as many edges as vertices, it has one cycle, counting a loop and a two-edge parallel cycle as cycles. Assign the cycle cyclically and each remaining tree edge outward. This uses every vertex exactly once. These cases exhaust connected components.
+
+Let $S$ consist of the labels that can occur in both parts. A feasible tree component meeting $S$ in $J$ can be replaced by any tree on $J$. If $|J|$ is zero or one, no edge is needed. The replacement permits one arbitrary member of $J$ to remain free. An original assignment that leaves only an internal label free may occupy all of $J$; freeing a chosen member of $J$ instead never makes a conflict worse. Conversely each reduced tree assignment extends by rooting the original component at its chosen free boundary vertex. A unicyclic component meeting $S$ in $J$ can be replaced by one reservation loop at every member of $J$. A component with no shared labels can be solved independently. Therefore joining the two reduced graphs is feasible exactly when the original joint selection is feasible.
+
+For a whole family of possible partners it suffices to take the intersection of the two *unions* of active labels as $S$. This can retain extra labels, which is harmless. If a label is occupied in every feasible partial assignment of every word on one side, it may be excluded from the other side in advance. We use this only for vertices lying in unicyclic components in every individually feasible local graph. If both sides necessarily occupy a shared vertex, the entire Cartesian product fails for this particular layout.
+
+## Splitting a word and moving the terminal triangle
+
+Read an opposite-center word of length $2c$, $c=2s-1$, as a first half followed by the reverse-complement of the second normalized half. The original central moves are R then L. In a plain table, the first part owns rows 0 through $c$. Its last row has a right rail shared with the first row of the second part. Strict nesting ensures that this is the only rail vertex shared by the two parts. Exclude this joint from all tip choices on both sides, then omit it from the comparison graph.
+
+Fix the left coordinate of the final row of the first part. Its width gives the right coordinate as well. Every rail and candidate in the second part is then determined by its own normalized half and the specified starting coordinates. For a given table, words in the first bank are separated according to that left coordinate. Both reading directions are checked.
+
+One can also delete a movement from an adjacent equal pair in the first normalized half. The shortened row list withholds its terminal unit triangle. The first part then ends at index $c-1$. The surviving center move is still L, so the same unique right seam applies. The first part knows both rail endpoints at the selected joint and the six placements of the missing triangle there. Its two new vertices may be installed as reservations in the first local graph. Reject the placement if a tip hits a first-part rail, the missing hooked label, or lies outside the allowed interval. Cross-half conflicts are then exactly the ones the reduction detects. The laboratory checker uses the first and last long run of either letter, where “long” means at least two consecutive moves. It can use the opposite reading for a donation in the other half.
+
+A failed layout excludes only that labeling recipe. The checker combines all the successful rectangles from the available pairings and placements. Any residual word receives a direct whole-word matching test. One extra finite option replaces a normal pair $(W,g)$ by $(W-g,-g)$ and sorts the rows again by decreasing width. A signed row can choose the third vertex outside either endpoint. Its three absolute differences remain $g,W-g,W$, and the input generator checks all three differences in every table. The maximum unchanged width and distinct row widths are also checked.
+
+## Verification
+
+As a differential control, **verify.py control** compares the reduced component test with direct matching on 49,980 fixed table-and-joint placements. Both methods accept 16,592 and reject 33,388.
+
+At $s=16$, one symmetric record pair $(1,3,3,1)^2$ retains 643,890,625 ordered word pairs after the earlier half tests. A single shifted pairing needs 4,174 reduced class comparisons and covers 486,171,875 of those pairs. In the full portfolio, 227,098 reduced-class comparisons leave 256 actual words, all handled by direct terminal placement. This example demonstrates compression; the complete order-16 audit also covers every other surviving record.
+
+The published inventory specifies the solver intervals and 123 order-16 cells requiring the native check. For each residual cell, **ExtraHalf.cs** checks every pair left by the successful rectangles. The verifier compares the number of enumerated half words with its binomial formula and rejects every untested or unmatched word. The replay command is **python -I -B -O verify.py boundary**.

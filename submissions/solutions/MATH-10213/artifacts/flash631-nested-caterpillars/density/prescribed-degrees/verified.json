@@ -1,0 +1,743 @@
+{
+  "python": "3.12.14",
+  "command": "python -I -B -O check.py",
+  "wall_seconds": 28.235,
+  "sha256": {
+    "README.md": "a59d980850cd37537316451d3bb8109522445a58abcc32f458f4dc3628cc7e99",
+    "construct.py": "84eba414a1a7bc159d92fe41a9ce3140b9cd3bb69dddcced2295a4bc86f32dc7",
+    "check.py": "8b82cf67fafa0e12a6b0df1c051d6afbfd25bf77c73f6b4a811ed0dcb3a201c1",
+    "../relocated_two.py": "095b034e80c4d8990e1f83716aec879f4faa43992c3baec7e0349ce761c995c4",
+    "../density_one_two.py": "c7e3e0f34183cd9e85558fd87fead00d65b91e222b9b29d915ba9e77d5174318",
+    "../path_density.py": "d84703426381e0fc87513c4cdde423b29cdd163034d669a0b4cd667e9c5acf4d",
+    "../okee2.py": "4a0d6a8e20bdde45caf795e501b0e4eb7d26182e4d15a06c59090729a064f3bb"
+  },
+  "results": {
+    "layouts": {
+      "H-high / cases": 4,
+      "H-high / early_switches": 0,
+      "H-high / late_switches": 32,
+      "H-high / reflect False": 2,
+      "H-high / reflect True": 2,
+      "H-high / tip_rejections": 152,
+      "H-low / cases": 4,
+      "H-low / early_switches": 15,
+      "H-low / late_switches": 0,
+      "H-low / reflect False": 2,
+      "H-low / reflect True": 2,
+      "H-low / tip_rejections": 152,
+      "O-high / cases": 4,
+      "O-high / early_switches": 0,
+      "O-high / late_switches": 0,
+      "O-high / reflect False": 2,
+      "O-high / reflect True": 2,
+      "O-high / tip_rejections": 0,
+      "O-low / cases": 4,
+      "O-low / early_switches": 21,
+      "O-low / late_switches": 66,
+      "O-low / reflect False": 2,
+      "O-low / reflect True": 2,
+      "O-low / tip_rejections": 0
+    },
+    "near_uniform": {
+      "O-high": 4,
+      "O-low": 2
+    },
+    "near_uniform_profiles": [
+      {
+        "m": 17600,
+        "r": 2,
+        "E": 17,
+        "runs": 35200,
+        "reverse": false,
+        "branches": [
+          "O-high"
+        ]
+      },
+      {
+        "m": 17600,
+        "r": 2,
+        "E": 17,
+        "runs": 35200,
+        "reverse": true,
+        "branches": [
+          "O-low"
+        ]
+      },
+      {
+        "m": 26000,
+        "r": 3,
+        "E": 12,
+        "runs": 34667,
+        "reverse": false,
+        "branches": [
+          "O-low"
+        ]
+      },
+      {
+        "m": 26000,
+        "r": 3,
+        "E": 12,
+        "runs": 34667,
+        "reverse": true,
+        "branches": [
+          "O-high"
+        ]
+      },
+      {
+        "m": 40001,
+        "r": 5,
+        "E": 0,
+        "runs": 32001,
+        "reverse": false,
+        "branches": [
+          "O-high"
+        ]
+      },
+      {
+        "m": 40001,
+        "r": 5,
+        "E": 0,
+        "runs": 32001,
+        "reverse": true,
+        "branches": [
+          "O-high"
+        ]
+      }
+    ],
+    "fallback": {
+      "m": 18000,
+      "first_blocked": [
+        [
+          11999
+        ],
+        [
+          11998
+        ]
+      ],
+      "attempted": [
+        "O-low",
+        "H-low",
+        "O-high"
+      ],
+      "negative_controls": 4
+    },
+    "exact_counts": {
+      "deterministic prefix checks": 40205,
+      "indexed permutations": 5883,
+      "conditional sign families": 157,
+      "exact moment controls": 42,
+      "reversal census multisets": 5,
+      "parity hypergeometric controls": 105
+    },
+    "branch_evidence": {
+      "O-high d=12 reverse=False": {
+        "branch": "O-high",
+        "blocked": [],
+        "d": 12,
+        "anchors": [
+          200279,
+          200273,
+          200267,
+          200261,
+          200255,
+          200249,
+          200243,
+          200237,
+          200231,
+          200225,
+          200219,
+          200213
+        ],
+        "donor_rows": [
+          52201,
+          52202,
+          52203,
+          52204,
+          52205,
+          52206,
+          52207,
+          52208,
+          52209,
+          52210,
+          52211,
+          52212
+        ],
+        "tip_rejections": 0,
+        "reflected": true,
+        "late_switches": 0,
+        "early_switches": 0
+      },
+      "O-low d=12 reverse=False": {
+        "branch": "O-low",
+        "blocked": [],
+        "d": 12,
+        "anchors": [
+          8529,
+          8531,
+          8533,
+          8535,
+          8537,
+          8539,
+          8541,
+          8543,
+          8545,
+          8547,
+          8549,
+          8551
+        ],
+        "donor_rows": [
+          52201,
+          52202,
+          52203,
+          52204,
+          52205,
+          52206,
+          52207,
+          52208,
+          52209,
+          52210,
+          52211,
+          52212
+        ],
+        "tip_rejections": 0,
+        "reflected": true,
+        "late_switches": 14,
+        "early_switches": 6
+      },
+      "H-high d=12 reverse=False": {
+        "branch": "H-high",
+        "blocked": [],
+        "d": 12,
+        "anchors": [
+          200279,
+          200273,
+          200267,
+          200261,
+          200255,
+          200249,
+          200243,
+          200237,
+          200231,
+          200225,
+          200219,
+          200213
+        ],
+        "donor_rows": [
+          52202,
+          52205,
+          52208,
+          52211,
+          52214,
+          52217,
+          52220,
+          52229,
+          52232,
+          52244,
+          52253,
+          52265
+        ],
+        "tip_rejections": 38,
+        "reflected": true,
+        "late_switches": 6,
+        "early_switches": 0
+      },
+      "H-low d=12 reverse=False": {
+        "branch": "H-low",
+        "blocked": [],
+        "d": 12,
+        "anchors": [
+          8530,
+          8532,
+          8534,
+          8536,
+          8538,
+          8540,
+          8542,
+          8544,
+          8546,
+          8548,
+          8550,
+          8552
+        ],
+        "donor_rows": [
+          49302,
+          49303,
+          49304,
+          49305,
+          49306,
+          49307,
+          49308,
+          49311,
+          49312,
+          49316,
+          49319,
+          49323
+        ],
+        "tip_rejections": 38,
+        "reflected": true,
+        "late_switches": 0,
+        "early_switches": 4
+      },
+      "O-high d=13 reverse=False": {
+        "branch": "O-high",
+        "blocked": [],
+        "d": 13,
+        "anchors": [
+          200279,
+          200273,
+          200267,
+          200261,
+          200255,
+          200249,
+          200243,
+          200237,
+          200231,
+          200225,
+          200219,
+          200213,
+          200207
+        ],
+        "donor_rows": [
+          52201,
+          52202,
+          52203,
+          52204,
+          52205,
+          52206,
+          52207,
+          52208,
+          52209,
+          52210,
+          52211,
+          52212,
+          52213
+        ],
+        "tip_rejections": 0,
+        "reflected": true,
+        "late_switches": 0,
+        "early_switches": 0
+      },
+      "O-low d=13 reverse=False": {
+        "branch": "O-low",
+        "blocked": [],
+        "d": 13,
+        "anchors": [
+          8529,
+          8531,
+          8533,
+          8535,
+          8537,
+          8539,
+          8541,
+          8543,
+          8545,
+          8547,
+          8549,
+          8551,
+          8553
+        ],
+        "donor_rows": [
+          52201,
+          52202,
+          52203,
+          52204,
+          52205,
+          52206,
+          52207,
+          52208,
+          52209,
+          52210,
+          52211,
+          52212,
+          52213
+        ],
+        "tip_rejections": 0,
+        "reflected": true,
+        "late_switches": 22,
+        "early_switches": 4
+      },
+      "H-high d=13 reverse=False": {
+        "branch": "H-high",
+        "blocked": [],
+        "d": 13,
+        "anchors": [
+          200279,
+          200273,
+          200267,
+          200261,
+          200255,
+          200249,
+          200243,
+          200237,
+          200231,
+          200225,
+          200219,
+          200213,
+          200207
+        ],
+        "donor_rows": [
+          52202,
+          52205,
+          52208,
+          52211,
+          52214,
+          52217,
+          52220,
+          52223,
+          52229,
+          52232,
+          52244,
+          52253,
+          52265
+        ],
+        "tip_rejections": 38,
+        "reflected": true,
+        "late_switches": 13,
+        "early_switches": 0
+      },
+      "H-low d=13 reverse=False": {
+        "branch": "H-low",
+        "blocked": [],
+        "d": 13,
+        "anchors": [
+          8530,
+          8532,
+          8534,
+          8536,
+          8538,
+          8540,
+          8542,
+          8544,
+          8546,
+          8548,
+          8550,
+          8552,
+          8554
+        ],
+        "donor_rows": [
+          49302,
+          49303,
+          49304,
+          49305,
+          49306,
+          49307,
+          49308,
+          49309,
+          49311,
+          49312,
+          49316,
+          49319,
+          49323
+        ],
+        "tip_rejections": 38,
+        "reflected": true,
+        "late_switches": 0,
+        "early_switches": 4
+      },
+      "O-high d=12 reverse=True": {
+        "branch": "O-high",
+        "blocked": [],
+        "d": 12,
+        "anchors": [
+          207185,
+          207179,
+          207173,
+          207167,
+          207161,
+          207155,
+          207149,
+          207143,
+          207137,
+          207131,
+          207125,
+          207119
+        ],
+        "donor_rows": [
+          54001,
+          54002,
+          54003,
+          54004,
+          54005,
+          54006,
+          54007,
+          54008,
+          54009,
+          54010,
+          54011,
+          54012
+        ],
+        "tip_rejections": 0,
+        "reflected": false,
+        "late_switches": 0,
+        "early_switches": 0
+      },
+      "O-low d=12 reverse=True": {
+        "branch": "O-low",
+        "blocked": [],
+        "d": 12,
+        "anchors": [
+          8822,
+          8824,
+          8826,
+          8828,
+          8830,
+          8832,
+          8834,
+          8836,
+          8838,
+          8840,
+          8842,
+          8844
+        ],
+        "donor_rows": [
+          54001,
+          54002,
+          54003,
+          54004,
+          54005,
+          54006,
+          54007,
+          54008,
+          54009,
+          54010,
+          54011,
+          54012
+        ],
+        "tip_rejections": 0,
+        "reflected": false,
+        "late_switches": 14,
+        "early_switches": 6
+      },
+      "H-high d=12 reverse=True": {
+        "branch": "H-high",
+        "blocked": [],
+        "d": 12,
+        "anchors": [
+          207184,
+          207178,
+          207172,
+          207166,
+          207160,
+          207154,
+          207148,
+          207142,
+          207136,
+          207130,
+          207124,
+          207118
+        ],
+        "donor_rows": [
+          54002,
+          54005,
+          54008,
+          54011,
+          54014,
+          54017,
+          54020,
+          54029,
+          54032,
+          54044,
+          54053,
+          54065
+        ],
+        "tip_rejections": 38,
+        "reflected": false,
+        "late_switches": 6,
+        "early_switches": 0
+      },
+      "H-low d=12 reverse=True": {
+        "branch": "H-low",
+        "blocked": [],
+        "d": 12,
+        "anchors": [
+          8822,
+          8824,
+          8826,
+          8828,
+          8830,
+          8832,
+          8834,
+          8836,
+          8838,
+          8840,
+          8842,
+          8844
+        ],
+        "donor_rows": [
+          51002,
+          51003,
+          51004,
+          51005,
+          51006,
+          51007,
+          51008,
+          51011,
+          51012,
+          51016,
+          51019,
+          51023
+        ],
+        "tip_rejections": 38,
+        "reflected": false,
+        "late_switches": 0,
+        "early_switches": 3
+      },
+      "O-high d=13 reverse=True": {
+        "branch": "O-high",
+        "blocked": [],
+        "d": 13,
+        "anchors": [
+          207185,
+          207179,
+          207173,
+          207167,
+          207161,
+          207155,
+          207149,
+          207143,
+          207137,
+          207131,
+          207125,
+          207119,
+          207113
+        ],
+        "donor_rows": [
+          54001,
+          54002,
+          54003,
+          54004,
+          54005,
+          54006,
+          54007,
+          54008,
+          54009,
+          54010,
+          54011,
+          54012,
+          54013
+        ],
+        "tip_rejections": 0,
+        "reflected": false,
+        "late_switches": 0,
+        "early_switches": 0
+      },
+      "O-low d=13 reverse=True": {
+        "branch": "O-low",
+        "blocked": [],
+        "d": 13,
+        "anchors": [
+          8822,
+          8824,
+          8826,
+          8828,
+          8830,
+          8832,
+          8834,
+          8836,
+          8838,
+          8840,
+          8842,
+          8844,
+          8846
+        ],
+        "donor_rows": [
+          54001,
+          54002,
+          54003,
+          54004,
+          54005,
+          54006,
+          54007,
+          54008,
+          54009,
+          54010,
+          54011,
+          54012,
+          54013
+        ],
+        "tip_rejections": 0,
+        "reflected": false,
+        "late_switches": 16,
+        "early_switches": 5
+      },
+      "H-high d=13 reverse=True": {
+        "branch": "H-high",
+        "blocked": [],
+        "d": 13,
+        "anchors": [
+          207184,
+          207178,
+          207172,
+          207166,
+          207160,
+          207154,
+          207148,
+          207142,
+          207136,
+          207130,
+          207124,
+          207118,
+          207112
+        ],
+        "donor_rows": [
+          54002,
+          54005,
+          54008,
+          54011,
+          54014,
+          54017,
+          54020,
+          54023,
+          54029,
+          54032,
+          54044,
+          54053,
+          54065
+        ],
+        "tip_rejections": 38,
+        "reflected": false,
+        "late_switches": 7,
+        "early_switches": 0
+      },
+      "H-low d=13 reverse=True": {
+        "branch": "H-low",
+        "blocked": [],
+        "d": 13,
+        "anchors": [
+          8822,
+          8824,
+          8826,
+          8828,
+          8830,
+          8832,
+          8834,
+          8836,
+          8838,
+          8840,
+          8842,
+          8844,
+          8846
+        ],
+        "donor_rows": [
+          51002,
+          51003,
+          51004,
+          51005,
+          51006,
+          51007,
+          51008,
+          51009,
+          51011,
+          51012,
+          51016,
+          51019,
+          51023
+        ],
+        "tip_rejections": 38,
+        "reflected": false,
+        "late_switches": 0,
+        "early_switches": 4
+      }
+    }
+  }
+}

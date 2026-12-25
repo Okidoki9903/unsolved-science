@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10213",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3.12",
+    "Lean 4.36.0",
+    "Z3 4.13.3",
+    "C# (.NET Framework or Mono)"
+  ],
+  "date": "2026-12-02",
+  "novelty": {
+    "class": "special_case",
+    "searched": [
+      "Australasian Journal of Combinatorics",
+      "Alkasasbeh's thesis",
+      "Unsolved Science submissions and open PRs"
+    ],
+    "claim_delta": "Moulton established labeling existence for pure triangular snakes. We give the Skolem construction requested in 2025 and cover all cacti whose cut vertices induce a path, at every order and with unrestricted degrees.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/2160",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Every triangular cactus whose cut vertices form a path has the required labeling, at every order and for arbitrary numbers of triangles meeting at each joint.",
+    "why_it_matters": "The result treats a whole class in Rosa’s conjecture at its original graph sizes, including paths of unbounded length and vertices of unbounded degree.",
+    "honest_size": "brick",
+    "honest_size_reason": "The explicit construction also answers a published question about pure snakes and gives a method for larger path families. The general conjecture is open.",
+    "if_scaled": "Constructions that also preserve intersections around branching triangles could extend the result to more tree shapes.",
+    "limits": "Arbitrary branching among the cut vertices remains open. Lean proves selected lemmas. The full result also depends on the written constructions, native enumeration and fixed-order integer checks."
+  },
+  "summary": "Every triangular cactus whose cut vertices induce a path has a Skolem labeling at every positive order, with no degree bound. The labeling is graceful at orders zero or one modulo four and almost graceful at the other orders. The construction also gives the Skolem method asked for in 2025 for pure triangular snakes. The general cactus conjecture remains open.",
+  "artifact_file": "artifacts/flash631-nested-caterpillars/README.md",
+  "proof_file": "artifacts/flash631-nested-caterpillars/NestedBounds.lean",
+  "reduction": {
+    "target": "Reduce any remaining counterexample to Rosa’s conjecture to a triangular cactus whose cut vertices do not induce a path. Give explicit Skolem constructions for the path class.",
+    "argument": "For n=4s-1 the opposite-center bridge covers s≤17 and s≥32. Its 1,464 intermediate count cases cover s=18 through 31. For n=4m+2, seven fixed-order coverage certificates settle the remaining isolated middle cases, with 197 certified choices and 876 checked literal grafts. Each Skolem pair prescribes one short and two long differences. Alternating or prescribed endpoint moves control the cut path. In the fourth order class the early and late rows have one side of private labels that avoids the other stream. Fixing the special labels reduces the remaining two-joint cases to 24 exact integer checks. For three attachments, one or two withheld rows can fill the end blocks and a 124-case integer replay covers every placement, including coincident sites. Terminal alternatives and an exact integer check accommodate arbitrary loads at one joint. For order 4m a central run permits a terminal Davies graft. An isolated center uses both frame readings and a fixed donor or a turned row at the critical multiples of twelve. Finite residual inventories close the small orders. At order 4s-1 eight quarter counts control the complementary frames, and a central graft separates donor tips by parity. For order 4m+1, splitting the move words by their two central letters gives constructions that relocate one or more late triangles at a prescribed joint. For two unrestricted loads at order 4s-1, one parity uses a direct shifted construction and opposite parities use 64 unbounded integer checks plus finite startup labelings. For unrestricted runs, collision estimates in random endpoint words yield the stated fractions of unlabelled cut-path shapes. At order 4m, reversing the word fixes the one possible collision after changing a middle private label and gives a pair of binomial count conditions. At order 4m+2 a three-pair exchange in Hilton's table and comparison with O'Keefe's table reduce any failure to a fixed set of crossing indices near each end. An independent eight-layout proof also gives a rational Gaussian probability bound. At order 4m+3 complementary exchanges in the Bang and O'Keefe pairings label every interval-balanced word. When the two extreme labels coincide, moving one into a skipped terminal position resolves the collision. At multiples of twelve, a late row can replace a prescribed pendant at a repeated joint. At order 4m+2, deleting repeated moves of either type gives incompatible critical counts. Four placements restore the original graph. For degree at most six, the move word has no run of three. At order 4m+2, exact matching and integer certificates cover m through 21, and an adaptive relocation covers every m from 22. The repeat count controls all joint-pendant distributions within the deterministic bound. Withheld rows can share one private vertex at every ordinary order. Disjoint residue classes also allow many simultaneous branches."
+  },
+  "references": [
+    "https://doi.org/10.7146/math.scand.a-10490",
+    "https://doi.org/10.7146/math.scand.a-10624",
+    "https://doi.org/10.7146/math.scand.a-10931",
+    "https://doi.org/10.61091/ars159-11",
+    "https://combinatorialpress.com/ars/vol28/",
+    "https://files01.core.ac.uk/download/491343147.pdf#page=69",
+    "https://files01.core.ac.uk/download/491343147.pdf#page=143",
+    "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf#page=22",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3783"
+  ]
+}

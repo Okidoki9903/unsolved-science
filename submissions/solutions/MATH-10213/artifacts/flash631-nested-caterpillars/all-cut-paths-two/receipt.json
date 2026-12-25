@@ -1,0 +1,204 @@
+{
+  "scope": "Cut paths at n=4m+2 for m=0..12, m=18 or m>=21. Every repeated middle is covered at every hooked order. Remaining unrestricted isolated cases are m=13,14,15,16,17,19,20.",
+  "hash rule": "SHA-256 of repository LF text bytes; compressed inputs are hashed as stored.",
+  "replay": "python -I -B -O check.py all",
+  "dependencies": "Python 3.12, z3-solver 4.13.3, .NET Framework C# compiler on Windows or Mono mcs/mono on Linux.",
+  "large order": {
+    "minimum m": 39,
+    "unbounded integer exclusions": 7,
+    "non-isolated minimum m": 30,
+    "nonzero-donor checks": 1452,
+    "periodic base checks": 6,
+    "window representatives": [
+      39,
+      40,
+      41
+    ],
+    "extended half masks": [
+      720896,
+      2670592,
+      1400832
+    ],
+    "unresolved half states": [
+      0,
+      5,
+      8
+    ],
+    "compatible residual pairs": [
+      0,
+      4,
+      33
+    ]
+  },
+  "finite counts": "finite-counts.json",
+  "independent checks": {
+    "isolated donor graphs": 1280,
+    "original Hilton fallbacks": 2,
+    "forced F/G switches": 316,
+    "consequent early switches": 160,
+    "rejected corrupt controls": 1
+  },
+  "sha256": {
+    "check.py": "6adb2160301f6918cfa20e6b029e7dfb42682a412ef785d35a0d22ea2e42f4c6",
+    "direct-fixtures.json.gz": "f6ce58eab7686c2f5abad2e0e14f86242dc224685f7761aa1195d7451fa5b298",
+    "direct.py": "6ab710e5d71ec59f5c0883eaf9b141da6ae833c6e5d93e8d5557bcfe982aecd3",
+    "finite-counts.json": "7e45b0ddff52cec453852607253bb9955276ffc28b2f9b2e7d0e8a6600f745e9",
+    "finite_controls.py": "37559f3075c681b202d7f534a7058e317c588ca70ff4e0d27c95832943864254",
+    "HALF-ADVANCED.md": "c6955ef4a28bee40a9cd1d14e76764721045dd036cf19a1e9563b846c5662b4d",
+    "HALF-BRIDGE.md": "677bd19a7d28cf689886e0f998a364fc686e54d56b8d11ac2516b929ac943aa6",
+    "HalfAdvanced.cs": "02b6f481c6b390863b5c03abe46441d359fab1e579d25515f4c92cf483a27db2",
+    "HalfBridge.cs": "7c3bbd9020c81c19631ed7cbb5f4feb9719fa17df7f69a022f53a2080cd43753",
+    "INTEGER-BRIDGE.md": "4449b0c778cf57292ae07858e7b610e0e25706f85103741155943d451f1fb1f9",
+    "intervals.py": "8dd76d92ec054cd53404aeb2728e1dea7387bbeeec50dae4b6ee62642ab3bd52",
+    "ISOLATED.md": "689ecb799279ad9d252edf04bbad4c216114f9c4d56ff49d9b3c03a9470027cf",
+    "PORTFOLIO.md": "6ea8f5232356ea3f0219a5b47920d34c4e24057ca162b02065ec927acb6e26c2",
+    "PortfolioAudit.cs": "e05617872e1a9c009f5901539fe65498f4572dde7aecf8b3b57141b9c87755c4",
+    "README.md": "f5323528651f9dac571e5794da71538ab94f4152e909b29785c98ab3e912cecb",
+    "REPEATED.md": "16501fe9b0d322ed4433114eb0dbef7e0fc4236ed30d49ae208d0275c8af4ac5",
+    "repeated.py": "72984ca66059aac3e83e6f9e554db11455d49ff5bce5ac7f5ee5b6359105088a",
+    "repeated_controls.py": "0bdebb2952abf2109747cfe5c20f1a72e26f4da9d906a1c6b3b4dd9d93af466e",
+    "RESTRICTED-PORTFOLIO.md": "f5459ab8180133fc84bab5419cf2272aebe5a9365592b1dae165f98db2fe47d5",
+    "small_grafts.py": "5b1b33f775efe64f1734558c5a38d9aa52e3472399cbe2508c0fc114bbbc31d6",
+    "SmallWide.cs": "7788ed08b07d80c8e22969d7bb3aab254397a427201ee05ca59ddff18195ed2b",
+    "startup-witnesses.json.gz": "b0527dd948b4108e304ad8ebf07042891b141a6c937125794313712c619f4821",
+    "transport_bounds.py": "404081def60cf16244860183cee5cb238809b5efc020be63742bed35a6fc5fd4",
+    "../density/density_one_two.py": "c7e3e0f34183cd9e85558fd87fead00d65b91e222b9b29d915ba9e77d5174318",
+    "../density/okee2.py": "4a0d6a8e20bdde45caf795e501b0e4eb7d26182e4d15a06c59090729a064f3bb",
+    "../density/path_density.py": "d84703426381e0fc87513c4cdde423b29cdd163034d669a0b4cd667e9c5acf4d",
+    "../density/relocated_two.py": "095b034e80c4d8990e1f83716aec879f4faa43992c3baec7e0349ce761c995c4",
+    "../density/degree-six-two/pairings.py": "dbce181bbeec5e5b5da7a89f3aedf9de30787786882b7b1daccad72eb2aeef7c",
+    "Front39.cs": "360a4ddc0ff29cd5c35aac06c46e39a7e05f4f775ef3f7f10aa0db5624c9344f",
+    "proof39.py": "887a002b4cbca37878d5daef0651bc3f2cf3570da1b4365058416b5f35dd6d37",
+    "THIRTY-NINE.md": "ed7f516234410ce4dcd7981c15e8da1dca3da801592a5cbda2af2670fdf801cc",
+    "HALF-LOW-K.md": "058bcdac40b8e20682a09ff15b792ef0c2838482351b83add399d19a444373a7",
+    "direct/central_runs.py": "e4945b6d9dee7bf1bb9f95b96038635b2ec6000d676506f73edffcf9a09f35bf",
+    "direct/controls.py": "24852298c97a306c77f2d1d7562465bc3e3d6a3f262429117f2dbba7fc3c6b1f",
+    "direct/ISOLATED.md": "56ba430e827188de73e3edb679ce29b94044e13b82e47e265c1649029da32aee",
+    "direct/isolated.py": "b3ad6cd342efb76b68fba04957a8aa250fece12d4dc2616149307c71fee82121",
+    "direct/REPEATED.md": "43a1721ce92f67c1125c315645ec7c540c77facccb38574fd49eaa910f041c65",
+    "direct/FIVE-ORDERS.md": "13a12ef2e9d049f77b4cce2ed227a99a163cce3f3cbab98eb438f5fabaddcb0f",
+    "direct/supplement.py": "184f8f8d4fc81043c42c6c227bc82f76eb023877eb8784b3edd97c7bc5c88f53",
+    "direct/THREE-ORDERS.md": "f44bd377d5e92c5cf35cc6dca16b10f43aa884eca692c5e45b176915c681bb56",
+    "direct/candidate-recipes.json": "c9785135680e1601de29b83a78ebf75dcd5597894306706678c83144c831e291",
+    "direct/recipes.py": "0c972f73938f16df9daddb42c26d81c8f77691903b71517eb9358552e7bf0cb7"
+  },
+  "earlier large order": {
+    "minimum m": 72,
+    "unbounded integer exclusions": 6,
+    "extended half masks": [
+      720896,
+      2670592,
+      1400832
+    ],
+    "unresolved half states": [
+      0,
+      2,
+      5
+    ],
+    "compatible residual pairs": [
+      0,
+      0,
+      9
+    ]
+  },
+  "order 50 replay": {
+    "isolated native candidates": 36443409,
+    "non-isolated native candidates": 18121510,
+    "literal residual graphs": 9,
+    "unlabelled residual graphs": 0,
+    "native table SHA-256": "3187dd1295b54e218e4a6706729e2b2ebdf42f017958fceac4d679959e30a2ca",
+    "literal graph stream SHA-256": "c07dcfd4fc6f6f4e8af617e57d133368038e4df49d9cd352a895d9587ba5ce74",
+    "reference native wall seconds": 511.912,
+    "scope": "The one-processor reference replay reproduced the nine residual words. The bundled native driver uses the same guards, row table and matching routine. The index-sourced package reconstructed and verified the residual graph stream separately."
+  },
+  "bridge": {
+    "command": "python -I -B -O check.py bridge",
+    "fixed unrestricted m": [
+      27,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "unrestricted from m": 29,
+    "repeated middle": "all hooked orders",
+    "direct run-size cases at m=13..20": [
+      48,
+      55,
+      63,
+      71,
+      80,
+      89,
+      99,
+      109
+    ],
+    "row comparisons": 54376,
+    "late hits": 455,
+    "complete literal donor placements": 628
+  },
+  "additional fixed orders": {
+    "m": [
+      18,
+      21,
+      24,
+      25,
+      28
+    ],
+    "unresolved half types": [
+      2,
+      2,
+      2,
+      7,
+      7
+    ],
+    "compatible pairs dispatched": [
+      0,
+      0,
+      0,
+      4,
+      4
+    ],
+    "paired central unit checks": [
+      25,
+      28
+    ],
+    "raw crossing localization": [
+      18
+    ],
+    "replay": "python -I -B -O check.py supplement"
+  },
+  "fixed donor choices": {
+    "m": [
+      22,
+      23,
+      26
+    ],
+    "unresolved half types": [
+      7,
+      10,
+      10
+    ],
+    "compatible ordered pairs": [
+      4,
+      49,
+      49
+    ],
+    "whole graph samples": 118,
+    "crossed mark pairs": 14,
+    "m23 double left joint displacements": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "replay": "python -I -B -O check.py recipes"
+  }
+}
