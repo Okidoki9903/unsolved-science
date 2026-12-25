@@ -314,6 +314,35 @@ class ArxivInvariantHunterTests(unittest.TestCase):
         self.assertEqual([c["paper_id"] for c in kept], ["2612.00504"])
         self.assertEqual(dropped, 3)
 
+    def test_catalog_papers_do_not_consume_extraction_slots(self) -> None:
+        known_ids = [f"2612.{i:05d}" for i in range(1, 26)]
+        catalog = {
+            f"ARXM-{i}": {"sources": [f"https://arxiv.org/abs/{paper_id}v1"]}
+            for i, paper_id in enumerate(known_ids)
+        }
+        entries = [
+            _entry_xml(
+                paper_id,
+                "Tight Worst-Case Schedulability Bound for Bus Arbitration",
+                "We prove a tight worst-case lemma and algorithm bound for bus arbitration with exact invariant analysis.",
+            )
+            for paper_id in known_ids
+        ]
+        new_id = "2612.00026"
+        entries.append(_entry_xml(
+            new_id,
+            "Upper Bound for Colorings of Planar Graphs",
+            "We prove a lemma giving an upper bound for the number of colorings of planar graphs.",
+            category="math.CO",
+        ))
+
+        batch = hunter.run_hunt(
+            xml_text=_feed_xml(entries), catalog=catalog, now=REF_NOW, offline=True, out_path=None
+        )
+        self.assertEqual(batch["stats"]["signal_matched"], 26)
+        self.assertEqual([candidate["paper_id"] for candidate in batch["candidates"]], [new_id])
+        self.assertEqual(batch["stats"]["extracted"], 1)
+
     def test_dry_run_end_to_end_enforces_top_10_cap_and_writes_nothing(self) -> None:
         topics = [
             ("cs.DS", "Schedulability Lemma for Partitioned Multi-Core Bus Arbitration"),
