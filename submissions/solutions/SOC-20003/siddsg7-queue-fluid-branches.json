@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20003",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "models_or_engines": [
+    "GPT-6",
+    "Python"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Checks exact draining and diverging trajectories with identical two-station priority fluid equations and initial conditions. Physical loads are 7/8 and 1/2, while one allowed path drains by time 1 and another expands by factor 9/5 per cycle.",
+  "proof_file": "artifacts/siddsg7-queue-fluid-branches.py",
+  "artifact_file": "artifacts/siddsg7-queue-fluid-branches-results.json",
+  "spec_issue": {
+    "loophole": "The generic queueing benchmark leaves the meaning of a simulation-based stability pass unspecified. At subcritical physical loads, selecting just one admissible boundary trajectory can give a draining example while the same model and start admit divergence. The attached exact controls reproduce the branch ambiguity in a rational Rybko–Stolyar instance and check capacity, conservation, priority, and nonnegativity on every interval.",
+    "proposed_fix": "Specify the microscopic service discipline and limiting-path claim, or require a stability argument covering every admissible path of the fluid model. Include both branches of this exact control and report which boundary restrictions, if any, rule out the unstable one."
+  },
+  "references": [
+    "https://doi.org/10.1109/TASE.2007.906348",
+    "https://spnbook.org/book/dhbook.pdf",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1920"
+  ]
+}
