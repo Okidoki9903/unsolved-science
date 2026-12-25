@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10396",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10396 by stating the Goormaghtigh conjecture in Lean 4.36.0: the only natural numbers x, m, y, n with x > y > 1 and m, n > 2 satisfying (x^m - 1)(y - 1) = (y^n - 1)(x - 1) are (x, m, y, n) = (5, 3, 2, 5) and (90, 3, 2, 13). The attached file proves that this division-free equation is equivalent to equality of the repunits with m digits in base x and n digits in base y, and checks both known solutions; it does not prove the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-goormaghtigh-conjecture-statement/Goormaghtigh.lean",
+  "spec_issue": {
+    "loophole": "The catalog states the equation with divisions (x^m - 1)/(x - 1) = (y^n - 1)/(y - 1) and the range x > y > 1 and m, n > 2, but does not list the two known solutions that the conjecture says are the only ones, and does not say whether the bases and exponents are positive integers. Natural-number division is truncating, so the equation should be cleared of denominators.",
+    "proposed_fix": "Take x, m, y, n to be natural numbers with 1 < y < x, 2 < m and 2 < n, and write the equation as (x^m - 1) * (y - 1) = (y^n - 1) * (x - 1). State the conjecture as: every such solution is (5, 3, 2, 5) or (90, 3, 2, 13). Prove the equivalence with repunit x m = repunit y n, and check both known solutions. The file does not prove the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Goormaghtigh_conjecture",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/Goormaghtigh.lean"
+  ]
+}
