@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10451",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10451 by defining a Wilson prime in Lean 4.36.0 as a prime p such that p^2 divides (p-1)! + 1, and stating the question as infinitude of the set of Wilson primes. The attached file proves that every Wilson prime is prime, proves that infinitude is equivalent to the existence of a Wilson prime above every bound, and checks that 5 and 13 are Wilson primes while 1, 2, 3, 7 and 11 are not; it does not settle the question.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-wilson-primes-statement/WilsonPrime.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many Wilson primes without defining a Wilson prime. The primality condition matters: 1 satisfies 1^2 dividing 0! + 1, so dropping primality would add a non-prime. Infinitude can also be read as unboundedness, and a formalization should fix the set whose infinitude is asserted.",
+    "proposed_fix": "Define IsWilsonPrime p as p.Prime and p^2 dividing (p-1)! + 1, and state the question as Set.Infinite of the set of Wilson primes. Prove that this is equivalent to: for every N there is a Wilson prime p > N. Check 5 and 13 are Wilson primes and 1, 2, 3, 7, 11 are not. The file does not settle the question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Wilson_prime",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/WilsonPrime.lean"
+  ]
+}
