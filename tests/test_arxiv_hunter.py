@@ -8,7 +8,9 @@ import pathlib
 import subprocess
 import sys
 import tempfile
+import textwrap
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -417,6 +419,32 @@ class ArxivInvariantHunterTests(unittest.TestCase):
         self.assertIn("https://unsolvedscience.org", hunter.USER_AGENT)
         self.assertIn("https://github.com/Okidoki9903/unsolved-science", hunter.USER_AGENT)
         self.assertGreaterEqual(hunter.ARXIV_MIN_DELAY_SECONDS, 3.0)
+
+    def test_nightly_preview_preserves_pipes_in_table_cells(self) -> None:
+        workflow = ROOT / ".github" / "workflows" / "arxiv-invariant-hunter.yml"
+        python_block = workflow.read_text(encoding="utf-8").split("python - <<'PY'\n", 1)[1]
+        renderer = textwrap.dedent(python_block.split("\n          PY\n", 1)[0])
+        batch = {
+            "generated_at": "2026-12-04T04:55:11Z",
+            "window_hours": 48,
+            "model": "offline-heuristic",
+            "max_candidates": 10,
+            "stats": dict(fetched=1, signal_matched=1, extracted=1, deduplicated=0, staged=1),
+            "candidates": [{
+                "paper_id": "2612.05587",
+                "domain": "Formal Sciences",
+                "suggested_verifier_plugin": "cs_algorithms",
+                "claim_or_lemma": r"Running time is $2^{o(n)}\mathrm{poly}(|I|)$.",
+                "testable_edge_case_hint": "Compare n | m\nand test " + r"$\|x\|$.",
+            }],
+        }
+        with patch.object(pathlib.Path, "read_text", return_value=json.dumps(batch)):
+            with patch.object(pathlib.Path, "write_text") as write_text:
+                exec(compile(renderer, str(workflow), "exec"), {})
+        row = next(line for line in write_text.call_args.args[0].splitlines() if "2612.05587" in line)
+        self.assertTrue(row.endswith(
+            r"| Running time is $2^{o(n)}\mathrm{poly}(\|I\|)$. | Compare n \| m and test $\\\|x\\\|$. |"
+        ), row)
 
 
 if __name__ == "__main__":
