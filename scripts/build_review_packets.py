@@ -416,6 +416,14 @@ def render_review_index_html(packets: list[dict[str, Any]]) -> str:
 """
 
 
+def _atom_date(value: str) -> str:
+    try:
+        date = dt.date.fromisoformat(value)
+    except ValueError:
+        return ""
+    return f"{value}T00:00:00Z" if date.isoformat() == value else ""
+
+
 def render_atom_feed(
     packets: list[dict[str, Any]],
     *,
@@ -423,18 +431,11 @@ def render_atom_feed(
     feed_path: str = "/feeds/review.xml",
 ) -> str:
     """Render an Atom 1.0 XML feed for the review queue."""
-    updated = (
-        f"{packets[0]['date']}T00:00:00Z"
-        if packets and re.match(r"^\d{4}-\d{2}-\d{2}$", str(packets[0].get("date") or ""))
-        else dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    )
+    dates = [_atom_date(str(p.get("date") or "")) for p in packets]
+    updated = max(dates, default="") or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     entries_xml: list[str] = []
-    for p in packets:
-        date_iso = (
-            f"{p['date']}T00:00:00Z"
-            if re.match(r"^\d{4}-\d{2}-\d{2}$", str(p.get("date") or ""))
-            else updated
-        )
+    for p, date in zip(packets, dates):
+        date_iso = date or updated
         imp = p.get("impact") or {}
         summary = imp.get("in_plain_words") or p["technical_statement"]["submission_summary"]
         entries_xml.append(
