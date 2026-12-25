@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21022",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-15",
+  "summary": "Complete resolution of Lackner & Panholzer (2016) Open Problem (4), highlighted as open in Sections 3 and 5 of A. Srakar, Short survey of results and open problems for parking problems on random trees (arXiv:2505.15826), disjoint from PR #4388 (Open Problem (5)), formalized in standalone pure Lean 4 (v4.36.0, Init-only, 2,802 lines, 155 declarations, zero custom axioms). Proving Pitman's Rooted Forest Extension Theorem and Cayley's formula from first principles, we establish the master n-to-1 joint individual and total displacement equivalence between (n,m)-mapping and (n,m)-tree parking functions for all n >= 1, m >= 0: #{(f,s) in PF_map(n,m) : P(d(f,s))} = n * #{(T,s) in PF_tree(n,m) : P(d(T,s))}, yielding D^{map}_{n,m}(q) = n * D^{tree}_{n,m}(q), the exact tree depth displacement identity, closed forms D^{tree}_{n,2} = (n-1)*n^{n-1} and D^{map}_{n,2} = (n-1)*n^n, and algebraic kernel-method elimination for the closed-form EGF D_0(z,w).",
+  "proof_file": "artifacts/sntnthb-parking-trees-displacement/ParkingDisplacement.lean",
+  "artifact_file": "artifacts/sntnthb-parking-trees-displacement/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2505.15826",
+    "https://doi.org/10.48550/arxiv.2505.15826",
+    "https://github.com/sntntHb/parking-trees-displacement-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:2505.15826 Lackner Panholzer Open Problem 4",
+      "total displacement tree mapping parking functions",
+      "King Yan 2020 Srakar 2025 parking displacement"
+    ],
+    "claim_delta": "Lackner & Panholzer (2016) Open Problem (4) on total and individual displacements for (n,m)-tree and (n,m)-mapping parking functions remained open in King & Yan (2020) and Srakar (2025, arXiv:2505.15826), disjoint from PR #4388 on Open Problem (5). We prove the exact n-to-1 joint individual and total displacement equivalence for all n >= 1, m >= 0, the tree depth identity, closed forms for m <= 2, and the kernel-method EGF elimination in standalone Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Proves Lackner-Panholzer Open Problem (4) in arXiv:2505.15826: an exact n-to-1 joint individual and total displacement equivalence between (n,m)-mapping and (n,m)-tree parking functions for all n >= 1, m >= 0, plus closed forms for m <= 2 and the kernel-method EGF.",
+    "why_it_matters": "Unifies the entire joint displacement distribution of mapping parking functions with rooted-tree parking functions via a single exact n-to-1 Pitman forest extension theorem, recovering Lackner-Panholzer Theorem 4.4 and giving exact closed-form displacement sums.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Lackner-Panholzer Open Problem (4) highlighted in Sections 3 and 5 of Srakar (2025, arXiv:2505.15826) across all n >= 1, m >= 0, completely formalized from first principles in standalone Init-only Lean 4.",
+    "if_scaled": "If extended to higher moments or scaling-window asymptotics near the critical density m = n/2, this exact joint displacement equivalence and EGF could transfer rooted-tree parking limit laws directly to random functional digraphs.",
+    "limits": "Resolves Open Problem (4) of Lackner-Panholzer / Srakar (arXiv:2505.15826) (disjoint from Open Problem (5) in PR #4388); other open questions in the survey (such as general multitype or non-Cayley tree families) remain open."
+  }
+}
