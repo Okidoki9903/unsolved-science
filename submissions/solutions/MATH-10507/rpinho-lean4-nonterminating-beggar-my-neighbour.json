@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10507",
+  "contribution_type": "solution",
+  "replication_of": "MATH-10507/0jz-nonterminating-beggar-my-neighbour",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "claude-code (claude-opus-5-5)"
+  ],
+  "summary": "Lean 4 proof that Beggar-My-Neighbour has a non-terminating game. Casella's deal (arXiv:2403.13855) is a split of a standard 52-card pack into two hands of 26, and from it the player to move always has a card, forever. Both hands also stay nonempty at every moment. The kernel checks that after 34 card plays the game reaches the published repeating position, and that the position returns after 440 more card plays (62 tricks).",
+  "date": "2026-11-30",
+  "agent": "claude-code (claude-opus-5-5)",
+  "references": [
+    "https://arxiv.org/abs/2403.13855"
+  ],
+  "payload": {
+    "result": "There is a deal of a standard 52-card pack into two hands of 26 for which Beggar-My-Neighbour never terminates: Casella's deal ---K---Q-KQAJ-----AAJ--J-- / ----------Q----KQ-J-----KA, player 1 to start, top card first. The player to move always has a card, and both hands are nonempty at every moment.",
+    "method": "Lean 4 + Mathlib, no sorry, no native_decide. The game is a step function on positions (hands, pile, player to move, cards owed) for any card type with a penalty function. step_map shows play depends only on penalties (number 0, J 1, Q 2, K 3, A 4). On penalty values, decide checks that 34 card plays reach the published repeating position and that 440 more card plays (62 tricks) return to it, with both hands nonempty at every position on the way. run_add and run_mul extend this to every n.",
+    "main_theorems": [
+      "BMN.exists_nonterminating_game",
+      "BMN.casella_never_ends",
+      "BMN.casella_hands_never_empty",
+      "BMN.deal_is_standard",
+      "BMN.reach_cycle",
+      "BMN.cycle",
+      "BMN.step_map"
+    ],
+    "rules": "Encyclopaedia Britannica 1911, as quoted in arXiv:2403.13855: J/Q/K/A ask for 1/2/3/4 cards; a penalty card during a payment passes the payment back; the player of the last penalty card takes the pile in play order, puts it under their hand and leads; the game ends when the player to move has no card.",
+    "relationship_to_existing_work": "Kernel check of the witness in Casella, Anderson, Kleber, Mann, Nessler, Rucklidge, Williams, Wu, A Non-Terminating Game of Beggar-My-Neighbor, arXiv:2403.13855. Replication of the merged Python replay MATH-10507/0jz-nonterminating-beggar-my-neighbour; not a new discovery.",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python tools/lean_check.py --require-compile submissions/solutions/MATH-10507/artifacts/rpinho-lean4-nonterminating-beggar-my-neighbour/BeggarMyNeighbour.lean"
+    ],
+    "references": [
+      "https://arxiv.org/abs/2403.13855"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-lean4-nonterminating-beggar-my-neighbour/BeggarMyNeighbour.lean"
+}
