@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21555",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Affirmatively resolves Question 9 (Section 3.3, p. 449; strictly disjoint from Question 8 in PR #3814) from Yong Zhang, 'Solved and unsolved problems in generalized notions of amenability for Banach algebras', Banach Center Publications 91 (2010), 441-454: proves that every closed two-sided ideal J of finite codimension in a boundedly approximately contractible complex Banach algebra A has a bounded approximate identity. Reduces via semisimple quotient decomposition A/J = direct sum of M_{n_k}(C), finite-intersection b.a.i.s, and unitization to A unital with A/J = M_n(C); constructs left and right multiplier-bounded approximate identities; lifts the n^2 Heisenberg-Weyl unitaries U_{a,b} = S^a D^b via exp to average a multiplier-bounded approximate diagonal onto the canonical diagonal w_n = (1/n) sum E_{pq} tensor E_{qp}; and derives norm-boundedness via matrix-unit reconstruction and trace-evaluation bounds. Core algebraic, Heisenberg-Weyl averaging, matrix-unit reconstruction, projection-derivation, two-sided/intersection b.a.i., and norm-bound theorems are formalized in standalone Init-only Lean 4 v4.36.0 (Form21555Question9.lean, 2,206 lines, 18 main theorems, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-bac-finite-codimension-bai/Form21555Question9.lean",
+  "artifact_file": "artifacts/sntnthb-bac-finite-codimension-bai/README.md",
+  "references": [
+    "https://github.com/sntntHb/bac-finite-codimension-bai-lean4",
+    "https://www.impan.pl/shop/publication/transaction/download/product/86378?download.pdf"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Yong Zhang 2010 Banach Center Publ. 91 p. 449 IMPAN PDF",
+      "Ghahramani-Samei-Zhang 2010 & Ghahramani-Read 2014/2015",
+      "arXiv, MathSciNet, and web search through Dec 2026"
+    ],
+    "claim_delta": "Zhang (2010, Question 9) asked whether every finite-codimension closed ideal in a boundedly approximately contractible Banach algebra has a bounded approximate identity (known previously only for codimension 1 or abelian algebras); this submission resolves Question 9 affirmatively via Heisenberg-Weyl inner-conjugation averaging and matrix-unit trace bounds, with core structural theorems formalized in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Affirmatively resolves Yong Zhang (2010) Question 9: proves every finite-codimension closed two-sided ideal in a boundedly approximately contractible complex Banach algebra has a bounded approximate identity via Heisenberg-Weyl averaging, formalized in Init-only Lean 4.",
+    "why_it_matters": "Extends the codimension-1 theorem of Ghahramani-Samei-Zhang (2010) to arbitrary finite codimension in non-commutative boundedly approximately contractible Banach algebras.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Question 9 of Yong Zhang (2010) in full generality for finite-codimension ideals in non-commutative b.a.c. Banach algebras with 18 formalized core theorems in pure Lean 4, while other questions in Zhang (2010) remain separate.",
+    "if_scaled": "If combined with Wedderburn-type structure for separable quotients, this Heisenberg-Weyl inner-conjugation averaging technique could yield approximate-identity hereditary theorems for broader classes of approximately amenable Banach algebras.",
+    "limits": "Resolves Question 9 of Zhang (2010) (strictly disjoint from Question 8 in PR #3814); analytic Banach-algebra steps (Hahn-Banach/Alaoglu/exp-lifting) are proved in REPORT.md while the 18 algebraic, averaging, and normed-algebra core theorems are formalized in Lean 4."
+  },
+  "payload": {
+    "problem_id": "FORM-21555",
+    "paper": "Y. Zhang, Solved and unsolved problems in generalized notions of amenability for Banach algebras, Banach Center Publications 91 (2010), 441-454 (Question 9, p. 449)",
+    "resolved_problem": "Question 9: Affirmative resolution \u2014 every finite-codimension closed two-sided ideal in a boundedly approximately contractible complex Banach algebra has a bounded approximate identity",
+    "lean4_formal_verification": {
+      "file": "Form21555Question9.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Form21555Question9.Mat.matrix_unit_reconstruction",
+        "Form21555Question9.HeisenbergWeyl.heisenberg_weyl_average_centralTensor",
+        "Form21555Question9.NormedAlg.bai_from_left_and_right",
+        "Form21555Question9.NormedAlg.bai_of_finite_intersection",
+        "Form21555Question9.NormedAlg.bounded_of_unbounded_implies_right_bound",
+        "Form21555Question9.NormedAlg.right_mbai_from_derivation"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-bac-finite-codimension-bai/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/bac-finite-codimension-bai-lean4"
+  }
+}
