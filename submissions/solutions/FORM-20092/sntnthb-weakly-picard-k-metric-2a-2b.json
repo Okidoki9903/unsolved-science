@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20092",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Open questions 2A (p. 18, Bessaga converse in K-metric spaces) and 2B (p. 19, Weakly Picard converse in K-metric spaces) from I. A. Rus, A. Petrusel, and M. A. Serban, Weakly Picard operators: equivalent definitions, applications and open problems (Fixed Point Theory 7(1), 2006, pp. 3-22), strictly disjoint from PR #2369 (Open question 2D on compact square remetrization). For any ordered normed space Y over an Archimedean ordered field R with normal cone K and e in K \\ {0}: (1) for any Bessaga operator A (F_A = F_{A^n} = {x*}) and any positive linear Q with Q^n -> 0 and alpha*e <= Q(e), constructs a complete K-metric d_psi and Schroder pair (A, psi) making A a Q-contraction and Picard operator (open_question_2A_general_Q, open_question_2A_resolution); (2) for any A with F_A = F_{A^n} != empty and positive linear S with S^n -> 0 and alpha*e <= S(e), constructs a complete partitioned K-metric d_psi making A cone-nonexpansive, globally continuous, orbitally continuous, a Weakly Picard operator, and an orbital S-contraction d_psi(A^2 x, A x) <= S(d_psi(A x, x)) (open_question_2B_general_S, open_question_2B_resolution), plus concrete instantiations on (R^2, R_+^2). Formalized in 1,967 lines of standalone Init-only Lean 4 v4.36.0 (standard axioms only) and verified via verify_all.py.",
+  "date": "2026-12-12",
+  "proof_file": "artifacts/sntnthb-weakly-picard-k-metric-2a-2b/WeaklyPicardKMetricConverse.lean",
+  "artifact_file": "artifacts/sntnthb-weakly-picard-k-metric-2a-2b/README.md",
+  "references": [
+    "https://github.com/sntntHb/weakly-picard-k-metric-converse-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Rus Petrusel Serban 2006 Open question 2A 2B K-metric",
+      "Weakly Picard operators K-metric Bessaga converse",
+      "Bessaga converse cone metric space contraction 2026"
+    ],
+    "claim_delta": "Rus, Petrusel & Serban (Fixed Point Theory 7(1), 2006, Section 11) asked Open questions 2A and 2B on constructing K-metrics making Bessaga and weakly Bessaga operators into Q-contractions / orbital S-contractions; this submission resolves both unconditionally in 1,967 lines of Init-only Lean 4, disjoint from PR #2369."
+  },
+  "impact": {
+    "what": "Resolves Open questions 2A and 2B of Rus-Petrusel-Serban (Fixed Point Theory 2006): constructs complete K-metrics making Bessaga and weakly Bessaga operators into Q-contractions and orbitally continuous orbital S-contractions in 1,967 lines of Init-only Lean 4.36.0.",
+    "why_it_matters": "Extends Bessaga's converse theorem and Rus's weakly Picard metrization theorem from real-valued metrics to arbitrary normal-cone K-metric spaces with general linear positive contraction operators Q and S.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named Open questions 2A and 2B of Rus-Petrusel-Serban (2006) unconditionally for arbitrary normal-cone K-metric spaces in 1,967 lines of Init-only Lean 4.36.0, strictly disjoint from PR #2369.",
+    "if_scaled": "If extended to non-normal cones or multivalued weakly Picard operators, this orbit-component functional and partitioned K-metric construction could help address remaining cone-metric converse questions.",
+    "limits": "Resolves Open questions 2A and 2B for arbitrary normal cones K with nonzero element e; Open question 2C (generalized contractions in topological settings) remains separate."
+  },
+  "payload": {
+    "problem_id": "FORM-20092",
+    "paper": "I. A. Rus, A. Petrusel, and M. A. Serban, Weakly Picard operators: equivalent definitions, applications and open problems, Fixed Point Theory 7(1) (2006), pp. 3-22, Section 11 (Open questions 2A & 2B, pp. 18-19)",
+    "resolved_problem": "Open questions 2A & 2B (Bessaga and Weakly Picard converses in normal-cone K-metric spaces, strictly disjoint from PR #2369 on Open question 2D)",
+    "lean4_formal_verification": {
+      "file": "WeaklyPicardKMetricConverse.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "WeaklyPicardKMetric.open_question_2A_general_Q",
+        "WeaklyPicardKMetric.open_question_2A_resolution",
+        "WeaklyPicardKMetric.open_question_2B_general_S",
+        "WeaklyPicardKMetric.open_question_2B_resolution",
+        "WeaklyPicardKMetric.open_question_2A_on_R2",
+        "WeaklyPicardKMetric.open_question_2B_on_R2"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-weakly-picard-k-metric-2a-2b/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/weakly-picard-k-metric-converse-lean4"
+  }
+}
