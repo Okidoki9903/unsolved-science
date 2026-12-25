@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20227",
+  "contribution_type": "reduction",
+  "github_handle": "shunyaekam",
+  "models_or_engines": [
+    "GPT-6.2 Sol"
+  ],
+  "summary": "For every dimension N ≥ 2 and prescribed partition of N, construct a rank-one projector Hamiltonian with that exact permutation of the simple theta zeros after one period. Every resulting closed path has zero torus winding. This settles the inverse realizability question for variable inputs.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "reduction": {
+    "target": "Tabuni Problem 1, inverse case: which return-cycle partitions are attainable as the Hamiltonian and initial state vary, assuming a periodic orbit with simple zeros?",
+    "argument": "Choose distinct lifted torus points p_j whose multiplicity-weighted sum equals N(1+i)/2. Build a degree-N theta section A with zeros of orders d_j at those points. Subtract the projection onto A from a theta basis section nonzero at every p_j to get an orthogonal section B still nonzero there. The projector onto B evolves the normalized state through A + epsilon exp(it)B. In disjoint local coordinates, -A/B equals the d_j-th power, so each circle of sufficiently small radius permutes exactly d_j simple roots cyclically without leaving its disk. The argument principle counts N zeros in total. This attains every partition and each closed path has both winding numbers zero. The known monodromy interpretation in #2110 is credited. A bounded search leaves priority unresolved."
+  },
+  "references": [
+    "https://publications.waset.org/16157/open-problems-on-zeros-of-analytic-functions-in-finite-quantum-systems",
+    "https://arxiv.org/abs/1601.06586",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2110",
+    "https://github.com/shunyaekam/oo-research/blob/a04a6ae5c10d157b05ff8b560d6c8783b0eb7730/campaign/quantum-zeros/return-cycles/README.md"
+  ]
+}
