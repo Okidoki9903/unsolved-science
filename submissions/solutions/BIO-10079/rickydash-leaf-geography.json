@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10079",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": ["OpenAI Codex", "NumPy", "SciPy"],
+  "agent": "Codex",
+  "summary": "At 63 sites in the Wright et al. leaf compilation, increasing a uniform sample from 10 to 40 species raised the geometric expected maximum area 2.21-fold while every measured area stayed fixed. A separate spatial forecast evaluated site 90th percentiles at 351 sites in 37 regions, each over 500 km from the nearest training site. A model based on coldest-month temperature and annual moisture had RMSE 0.522 log10 units versus 0.485 for latitude, with substantial uncertainty. The result quantifies sampling and geographic transfer limits when testing proposed upper-size mechanisms.",
+  "date": "2026-12-02",
+  "reduction": {
+    "target": "Separate finite survey-effort effects on observed maxima from the regional predictability of an upper leaf-area quantile.",
+    "argument": "For n observed species ordered by leaf area, the probability that rank k is the largest in a uniform sample of m species without replacement is C(k−1,m−1)/C(n,m). This identifies the expected log-maximum at two effort levels within the same real assemblage. A 90th-percentile endpoint then allows a distinct comparison across sampled sites using a geographic holdout and a 500-km exclusion buffer. The two CSV distributions agree across all 164,460 shared fields and the observed count of 13,461 nonmissing areas agrees with Supplementary Table S2. The estimated survey effect and the independently refitted geographic forecasts provide tests an upper-limit claim must accommodate. Neither quantity is a direct measurement of a physiological maximum."
+  },
+  "proof_file": "artifacts/rickydash-leaf-geography/repro.json",
+  "references": [
+    "https://doi.org/10.1126/science.aal4760",
+    "https://cpb-us-w2.wpmucdn.com/blog.smu.edu/dist/2/155/files/2017/09/2017-Wright-et-al-Science-leaf-size.pdf",
+    "https://github.com/KarinaGuo/Machine_Learning_in_Computer_Vision_for_Leaf_Traits/blob/8992f28a2795d878ccc848bce63aeea845b4fd18/Data/Wrights_data_v2.csv",
+    "https://github.com/uhm-biostats/biol220-labs/blob/f6e4a46286f4c33669c88a42e375d6bb6f91c358/data/wright_etal_2017.csv",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3568"
+  ]
+}
