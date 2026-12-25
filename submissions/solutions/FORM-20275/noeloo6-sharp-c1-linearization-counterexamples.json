@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20275",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Completely resolves Problem 1 (exact r=0 with |sigma(A)|=[b^2,b], and two-band |sigma(A)|=[ab,b] U {a} for all 0<b<a<1) and the exact r=0 refinement of Problem 4/Theorem 9 (|sigma(A)|=[b^(1+eta),b]) of Rodrigues & Sola-Morales (2012, SPJMS 6(2), 375-384) via an explicit conformal map onto a circular segment, analytic Toeplitz operators on real Hardy space, a Parseval-convolution Hardy uniqueness theorem and a division-free defect recurrence; Problems 2 and 3 remain open.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-sharp-c1-linearization-counterexamples/README.md",
+  "proof_file": "artifacts/noeloo6-sharp-c1-linearization-counterexamples/SharpC1Linearization.lean",
+  "paper": "artifacts/noeloo6-sharp-c1-linearization-counterexamples/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-20275/sharp-c1-linearization-counterexamples"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Settles Problem 1 and gives a sharp r=0 refinement of Problem 4 of Rodrigues & Sola-Morales (2012) via conformal maps and analytic Toeplitz operators on real Hardy space, refuting C^1 linearization at exact spectral band boundaries.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "Rodrigues & Sola-Morales 2012 SPJMS 6(2):375-384",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Builds sharp counterexamples in Hilbert spaces showing when smooth C^1 linearization fails at exact spectral band edges, answering Problem 1 and refining Problem 4.",
+    "why_it_matters": "Clarifies the exact spectral gap needed for smooth linearization in infinite-dimensional dynamical systems.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Problem 1 completely and sharpens Problem 4 of Rodrigues & Sola-Morales (2012) in Lean 4.",
+    "if_scaled": "If combined with higher-regularity bounds, these Hardy-space constructions could help pin down the remaining C^k linearization thresholds.",
+    "limits": "Problems 2 and 3 of Rodrigues & Sola-Morales (2012) remain open; independent external peer review is pending."
+  }
+}
