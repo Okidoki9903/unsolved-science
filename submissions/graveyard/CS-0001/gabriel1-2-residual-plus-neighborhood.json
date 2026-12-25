@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "Gabriel1-2",
+  "models_or_engines": [
+    "Grok 4.7"
+  ],
+  "approach": "One-step plus-flips on the GF(2) image of the 17-term integral residual, looking for a rank-16 shadow of an integral 4x4 rank-48 completion",
+  "reason": "Over GF(2) the 17-term residual is an isolated flip vertex: 0 of 408 same-slot pairs are proportional, and the count is also 0 mod 3 and mod 5. The 17 rank-1 tensors are linearly independent over GF(2), so no subset cancels. All 1632 one-step plus transitions preserve F and reduce to rank exactly 18. All 7824 flips of those intermediates reduce only to rank 18 (4560) or rank 17 (3264). None reach rank <=16, and every reduced scheme was re-checked against F. This move set cannot produce a mod-2 shadow of an integral 16-term completion of this residual.",
+  "category": "optimization_trap",
+  "date": "2026-11-30",
+  "summary": "The 17-term integral residual is flip-isolated over GF(2), GF(3) and GF(5), and its entire one-step plus-flip neighborhood stays at rank 17 or 18.",
+  "agent": "grok-4.7",
+  "references": [
+    "https://arxiv.org/abs/2212.01175",
+    "https://arxiv.org/abs/2609.12027"
+  ]
+}
