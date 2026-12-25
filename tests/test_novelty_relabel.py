@@ -52,6 +52,12 @@ class NoveltyRelabelTests(unittest.TestCase):
         self.assertEqual(f["novelty_multiplier"], 1.0)
         self.assertGreaterEqual(vf["novelty_split"]["new_or_record"], 1)
 
+    def test_showcase_marks_special_case_as_partial(self) -> None:
+        path = "submissions/solutions/ARXC-30100/unbowedgod-oriented-adjacent-swaps.json"
+        entries = {e["submission_path"]: e for e in bc.verified_showcase()["entries"]}
+        self.assertEqual(entries[path]["novelty_class"], "special_case")
+        self.assertEqual(entries[path]["evidence_level"], "machine_checked_partial")
+
     def test_verified_ui_defaults_to_new_or_record_with_plain_badges(self) -> None:
         app = (ROOT / "web" / "assets" / "app.js").read_text(encoding="utf-8")
         self.assertIn('vfNovelty: "discovery"', app)
