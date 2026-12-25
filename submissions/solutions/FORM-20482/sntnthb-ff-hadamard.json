@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20482",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Complete resolution of Hadamard-type (H-type) matrix existence and structural classification over arbitrary finite fields F_q (q = p^k) for both zero-allowing and nowhere-zero variants (Kojima 2019, OpenAlex W2988051409; going beyond the zero-allowing odd-prime-field p !| n results of Kodama-Kojima 2024-2026). Proves unconditional nowhere-zero existence for n=1 and even n>=2 over all F_q; exact odd-characteristic odd-order iff criterion n in (F_q)^2 via full Laplace determinant/Jordan elimination (det H)^2 = n^n; complete characteristic-2 dichotomy (F_2 odd n>=3 impossible, F_4 odd n=3,5 impossible via exhaustive orthogonal clique proof & odd n>=7 always possible via bordered construction, F_{2^k} k>=3 odd n>=3 always possible via char-2 Householder); and 5 structural non-cyclic families (cyclic, 2x2 block-circulant, Kronecker closure, generalized Householder/skew-Paley, and finite-field Hartley/DFT). Formalized in pure Lean 4.36.0 core (FiniteFieldHadamard.lean, 5,308 lines, 815 declarations audited to standard axioms only, zero imports, zero sorry) and verified via pure-stdlib Python checks (verify_all.py).",
+  "date": "2026-12-01",
+  "proof_file": "artifacts/sntnthb-ff-hadamard/FiniteFieldHadamard.lean",
+  "artifact_file": "artifacts/sntnthb-ff-hadamard/SOLUTION.md",
+  "references": [
+    "https://openalex.org/W2988051409"
+  ],
+  "payload": {
+    "problem_id": "FORM-20482",
+    "status": "SOLVED_COMPLETE",
+    "zero_allowing_iff": "Always in char 2 or even n; iff n in (F_q)^2 for odd n in odd char (including p | n via J_n)",
+    "nowhere_zero_iff": "Always for n=1 or even n; iff n in (F_q)^2 for odd n in odd char; never over F_2 (odd n>=3) or F_4 (n=3,5); always over F_4 (odd n>=7) and F_{2^k} (k>=3, odd n>=3)",
+    "lean4_formal_verification": {
+      "file": "FiniteFieldHadamard.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "declarations_audited": 815,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "order_one_htype",
+        "order_two_htype",
+        "char_divides_n_all_ones",
+        "even_nowhere_zero_htype_over_finite_field",
+        "odd_htype_implies_square",
+        "odd_square_implies_nowhere_zero_htype",
+        "char2_even_all_ones",
+        "char2_odd_id",
+        "char2_gt4_nowhere_zero",
+        "gf2_odd_ge3_no_nowhere_zero",
+        "gf4_n3_no_nowhere_zero",
+        "gf4_n5_no_nowhere_zero",
+        "gf4_odd_ge7_nowhere_zero",
+        "blockCircEven_isHType",
+        "kron_isHType",
+        "householder_isHType",
+        "skewConference_isHType",
+        "hartley_isHType",
+        "hartley_nowhere_zero"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-ff-hadamard/verify_all.py"
+  }
+}
