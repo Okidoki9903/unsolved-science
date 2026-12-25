@@ -212,19 +212,22 @@ def imports_of(code: str) -> list[str]:
 
 def static_scan(path: pathlib.Path, res: LeanResult, audit_only: bool = False,
                 *, allow_sorry: bool = False) -> str | None:
-    if not path.is_file():
-        res.fail("file not found")
-        return None
-    if path.suffix != ".lean":
-        res.fail("not a .lean file")
-        return None
-    if path.stat().st_size > MAX_BYTES:
-        res.fail("file larger than 2 MB")
-        return None
     try:
+        if not path.is_file():
+            res.fail("file not found")
+            return None
+        if path.suffix != ".lean":
+            res.fail("not a .lean file")
+            return None
+        if path.stat().st_size > MAX_BYTES:
+            res.fail("file larger than 2 MB")
+            return None
         src = path.read_text(encoding="utf-8")
     except UnicodeDecodeError:
         res.fail("file is not UTF-8 text")
+        return None
+    except OSError as exc:
+        res.fail(f"could not read Lean source: {exc}")
         return None
     code = strip_comments_and_strings(src)
     src_sha256 = hashlib.sha256(src.replace("\r\n", "\n").encode("utf-8")).hexdigest()
