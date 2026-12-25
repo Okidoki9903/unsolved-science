@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10213",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3",
+    "C#",
+    "Lean 4.36.0"
+  ],
+  "agent": "Codex",
+  "summary": "At orders 14–18 one difference table per order labels every triangular cactus. We also give size bounds under which windmills with rooted attachments work with every input table, or with a table fixed before the graph is chosen. Rosa’s general conjecture remains open.",
+  "date": "2026-12-02",
+  "reduction": {
+    "target": "Reduce the unrestricted counterexample search beyond the complete finite orders, and reduce arbitrary-table labeling of rooted windmill attachments to a finite incidence-family degree bound.",
+    "argument": "At orders 14, 15 and 18 each record gives triangles and distinct vertex labels excluding 3n, with edge differences exactly {1,...,3n-1,3n+1}. At orders 16 and 17 labels lie in {0,...,3n}, with edge differences exactly {1,...,3n}. A Python checker verifies the triangle-vertex incidence tree, canonical type-preserving diameter-centered tree codes, distinct shapes and literal labels. Rooted multiset enumeration and tree dissymmetry give 98,473, 321,572, 1,063,146, 3,552,563 and 11,982,142 shapes, respectively. Matching counts of distinct valid records exhaust each class, subject to review. For each order a separate stream uses one fixed partition of differences into triangle triples; Python checks the partition. Lean proves the individual labeling checks, and its native checker accepted the original streams for orders 14–16 and the fixed streams for orders 15–18. The fixed-partition property, topology and completeness are outside the Lean proof. The earlier open PR #2160 reports checks through order 13 under the usual near-graceful vertex convention. Taken together and subject to review, any counterexample has at least 19 blocks. A reflected row attaches at a high mark and leaves two free low marks. Cut and sliding-window counts supply two eligible tips on many vanes. For arbitrary pieces at one tip per vane, the reflected triples form a dense family in which two marks determine at most one row placement. Pruning low-degree marks and protecting previously used rows allow a prescribed forest to grow. Flipping an untouched hub triangle can free a new high mark. For rooted pieces at both tips, an explicit table chosen solely by the order works once n ≥ 1024(K+1), where K counts off-hub triangles. A sparse set of prescribed pairs also suffices for any valid completion. Translating an ordinary seed into larger tables keeps the short edge on one side of the label split. Independent choices in a Langford block give exponentially many complete tables that each accept every shape in the specified hub family. The order-18 native Lean driver accepted exactly the same witness bytes and ordered graph bytes as the Python audit. Every supplied table also admits arbitrary pieces on one tip with leaves on the other at n ≥ 24,000(K+1), and an asymptotic two-tip result allows certain deeper branching pieces."
+  },
+  "artifact_file": "artifacts/flash631-finite-census/FiniteCactus.lean",
+  "paper": "artifacts/flash631-finite-census/README.md",
+  "references": [
+    "https://github.com/Okidoki9903/unsolved-science/pull/2160",
+    "https://github.com/borisalmonacid/unsolved-science/commit/c1b1110c7138807ecf854a61034f34d81fa0cb66",
+    "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v11i1r32/pdf/0#page=20",
+    "https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf",
+    "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
+    "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3754",
+    "https://doi.org/10.1016/0012-365X(83)90008-0",
+    "https://arxiv.org/abs/1411.7657"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "One table covers every shape at each audited order. For large hub families, we prove when every supplied table works and give a graph-independent table for arbitrary attachments on both tips. The earlier one-hub construction chooses a prefix for the supplied graph.",
+    "searched": [
+      "GitHub unsolved-science pull requests",
+      "Electronic Journal of Combinatorics survey",
+      "web search",
+      "prior_art.py online (partial API failures)",
+      "Dyer, Payne, Shalaby and Wicks (2012)",
+      "Alkasasbeh, Dyer and Shalaby (2025)"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/2160",
+        "relation": "weaker"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3765",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3754",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "One partition works for every shape of each audited order. Every supplied Skolem table also labels windmills with rooted attachments under explicit linear bounds.",
+    "why_it_matters": "The finite certificates narrow the orders needing search. The construction explains when choosing the table is unnecessary, and how many distinct vertex-label sets the same table can give.",
+    "honest_size": "brick",
+    "honest_size_reason": "It covers whole unbounded families for any input table, with a size bound and independent checks.",
+    "if_scaled": "A comparable construction for arbitrary trees of triangles at their unpadded orders would extend the result toward Rosa’s conjecture.",
+    "limits": "The census covers finite orders. The infinite theorems have size and attachment restrictions. Lean checks stated ingredients. The written proofs establish global completeness and the construction on whole forests."
+  },
+  "proof_file": "artifacts/flash631-finite-census/every-table/EveryTable.lean"
+}
