@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30003",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3.12 and 3.13 with NetworkX 3.6.1",
+    "Clang 23.1.1 and GCC 13 (C11)"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-12",
+  "summary": "For a strongly connected synchronizing automaton with n >= 16, every set of n-6 states can be compressed within 20 letters. This gives an upper bound of min(n-|A|,20) for avoiding a member of A or compressing at defect six.",
+  "reduction": {
+    "target": "Reduce a delay of at least 21 letters for a set missing six states to tests on at most twelve nonisolated states of the graph of pairs merged in at most fourteen letters.",
+    "argument": "Wang and Dong's compression bound for five missing states forces cover number six at distance fourteen. The images through depth six cover every state and span rank at least seven. A spanning family of edges and odd cycles bounds the nonisolated support by twelve. At twelve, analyze how letters act on six matched pairs, allowing for a state first reached at depth six. For eight to eleven states, treat partitions into cliques by the ranks of the block choices. On the other graphs generate the possible letter actions and test their common short images and merge distances. A separate search enumerates distance layers where the rank search reaches a limit. No branch remains."
+  },
+  "artifact_file": "artifacts/flash631-defect6/check.py",
+  "paper": "artifacts/flash631-defect6/README.md",
+  "payload": {
+    "scope": "Open Problem 4 in the survey, restricted to |S|=n-6. The compression bound assumes n >= 16. The avoid-or-compress consequence holds for all admissible n and nonempty A properly contained in S.",
+    "reproduction": "Compile replayf.c, block.c and letters.c as shared libraries as described in README.md. Run python -I -B check.py with NetworkX 3.6.1. The driver generates its own inputs. It checks two twelve-state cases, nine block patterns and 55,031 graphs without a clique partition.",
+    "dependencies": "Wang and Dong, arXiv:2610.39833v2, Section 6.2, including the computer-assisted argument. Andrásfai's theorem as stated in Dong and Luo, Theorem 8."
+  },
+  "references": [
+    "https://arxiv.org/abs/2608.24245",
+    "https://arxiv.org/abs/2610.39833",
+    "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v32i4p45/pdf/#page=5"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "Lower the Frankl–Pin upper term at defect six from 28 to 20. This improves the 21-letter version of the same PR by treating twelve nonisolated states, handling clique partitions by block choices and checking common merge layers on the remaining graphs.",
+    "searched": [
+      "Szykuła Open Problem 4 and follow-up preprints",
+      "Wang and Dong v2, Section 7 and appendices",
+      "Catalog submissions, open PRs and known dead ends",
+      "Formal Conjectures and Mathlib",
+      "Offline and online prior art with incomplete coverage"
+    ],
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2608.24245",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2610.39833",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v32i4p45/pdf/#page=5",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Every set missing six states compresses within 20 letters when n >= 16 in a strongly connected synchronizing automaton.",
+    "why_it_matters": "This lowers the general upper bound when n-|A| >= 21 for the first defect beyond Wang and Dong's exact formulas for four and five missing states.",
+    "honest_size": "brick",
+    "honest_size_reason": "A uniform bound for one defect leaves a gap of up to three letters to the binary examples.",
+    "if_scaled": "For a delay of 20 the images through depth six need only survive thirteen further steps. At that distance the cover number may be five. Treating both cover numbers could narrow the gap to 17.",
+    "limits": "The proof uses a written graph argument and an exact finite search outside a proof assistant. It leaves the exact value open for n-|A| >= 18."
+  }
+}
