@@ -198,6 +198,33 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
+    if not args.assemble_prompt_only and args.weights_dir is None:
+        print(
+            "error: --weights-dir is required for inference (weights are not stored in this repo).\n"
+            f"Download pinned revision {args.revision} via:\n"
+            f"  huggingface-cli download {args.model_id} --revision {args.revision} --local-dir ./cellgemma-weights\n"
+            "Or pass --assemble-prompt-only to test prompt formatting without a GPU.",
+            file=sys.stderr,
+        )
+        return 2
+
+    if not args.assemble_prompt_only:
+        try:
+            weight_hashes = compute_weight_hashes(args.weights_dir, args.decoder)
+            raw_stage1 = run_local_inference(
+                args.weights_dir,
+                prompt,
+                seed=args.seed,
+                temperature=args.temperature,
+                max_new_tokens=args.max_new_tokens,
+                do_sample=not args.greedy,
+                dtype=args.dtype,
+            )
+            tokens = pu.parse_stage1_output(raw_stage1)
+        except (FileNotFoundError, RuntimeError, ValueError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+
     out_dir = args.output_dir
     out_dir.mkdir(parents=True, exist_ok=True)
     prompt_path = out_dir / "prompt.txt"
@@ -209,32 +236,6 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Wrote prompt ({len(prompt)} chars) to {prompt_path} [sha256={pu.sha256_file(prompt_path)}]")
         print(pu.HONESTY_LABEL)
         return 0
-
-    if args.weights_dir is None:
-        print(
-            "error: --weights-dir is required for inference (weights are not stored in this repo).\n"
-            f"Download pinned revision {args.revision} via:\n"
-            f"  huggingface-cli download {args.model_id} --revision {args.revision} --local-dir ./cellgemma-weights\n"
-            "Or pass --assemble-prompt-only to test prompt formatting without a GPU.",
-            file=sys.stderr,
-        )
-        return 2
-
-    try:
-        weight_hashes = compute_weight_hashes(args.weights_dir, args.decoder)
-        raw_stage1 = run_local_inference(
-            args.weights_dir,
-            prompt,
-            seed=args.seed,
-            temperature=args.temperature,
-            max_new_tokens=args.max_new_tokens,
-            do_sample=not args.greedy,
-            dtype=args.dtype,
-        )
-        tokens = pu.parse_stage1_output(raw_stage1)
-    except (FileNotFoundError, RuntimeError, ValueError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 2
 
     s1_path = out_dir / "stage1_residual_genes.txt"
     s1_path.write_text(" ".join(tokens) + "\n", encoding="utf-8")

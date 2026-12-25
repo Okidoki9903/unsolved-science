@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KIT_DIR = ROOT / "scripts" / "cellgemma"
@@ -120,6 +121,38 @@ class CellGemmaKitTests(unittest.TestCase):
             self.assertEqual(no_w.returncode, 2)
             self.assertIn("--weights-dir", no_w.stderr)
             self.assertIn("huggingface-cli download", no_w.stderr)
+
+
+    def test_failed_inference_preserves_previous_run_bundle(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            baseline = root / "baseline.txt"
+            mean_global = root / "mean.txt"
+            baseline.write_text("GENEA\n", encoding="utf-8")
+            mean_global.write_text("GENEB\n", encoding="utf-8")
+            out_dir = root / "out"
+            args = [
+                "--perturbation-kind", "clinical_treatment", "--treatment-name", "Test input",
+                "--baseline-genes-file", str(baseline),
+                "--mean-global-genes-file", str(mean_global),
+                "--seed", "42", "--output-dir", str(out_dir),
+            ]
+            with_weights = args + ["--weights-dir", str(root / "weights")]
+
+            with patch.object(rp, "compute_weight_hashes", return_value=[]):
+                with patch.object(rp, "run_local_inference", return_value="+GENEC"):
+                    self.assertEqual(rp.main(with_weights), 0)
+                previous = {p.name: p.read_bytes() for p in out_dir.iterdir()}
+                baseline.write_text("GENED\n", encoding="utf-8")
+
+                with self.subTest("missing weights"):
+                    self.assertEqual(rp.main(args), 2)
+                    self.assertEqual({p.name: p.read_bytes() for p in out_dir.iterdir()}, previous)
+
+                with self.subTest("inference error"):
+                    with patch.object(rp, "run_local_inference", side_effect=RuntimeError("inference failed")):
+                        self.assertEqual(rp.main(with_weights), 2)
+                    self.assertEqual({p.name: p.read_bytes() for p in out_dir.iterdir()}, previous)
 
 
 if __name__ == "__main__":
