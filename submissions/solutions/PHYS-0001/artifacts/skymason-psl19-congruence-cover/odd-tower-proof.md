@@ -1,0 +1,21 @@
+# An odd logical cycle rules out square-root distance in this tower
+
+This is a negative result about the particular regular congruence tower in this submission, not a claim about all weight-six codes. The finite rank, distance lower bounds, and extraction-calendar checks remain valid.
+
+Make a graph whose vertices are Z checks. The qubit types appearing in exactly two Z-row types define graph edges, with each lifted qubit joining its two incident Z checks. A closed walk on this graph gives a zero-syndrome X support by keeping edges traversed an odd number of times. The support has the same parity as the length of the walk. Each X-stabilizer check has even weight (six), so any odd closed walk gives a nontrivial logical.
+
+The accompanying 39-step closed walk at level one is specified by the sequence (current Z type, next Z type, qubit type), all zero-based. The verifier regenerates the archived incidence labels, checks that each selected qubit has exactly the two indicated Z-check incidences, and multiplies the corresponding voltage along the walk. For a step on qubit type q from a to b, the check coordinate is multiplied on the right by e_(a,q) e_(b,q)^-1. Its first-level voltage is the projective identity. Direct reconstruction verifies a weight-39 logical at level one, a weight-39 logical in the intermediate coset cover, and a weight-741 logical in the regular second level. These are upper bounds, not claims of exact distance.
+
+At level r, the same walk has voltage V_r reducing to the projective identity modulo 19. Choose its SL(2) sign so its reduction is I. If a matrix is I modulo 19^j, raising it to the 19th power makes it I modulo 19^(j+1), by the binomial expansion. Hence V_r^(19^(r-1)) = I modulo 19^r. Repeat the base walk 19^(r-1) times. It closes and its length is odd, so the mod-two support remains a nontrivial logical of weight at most 39·19^(r-1). This proof requires only the fixed base labels and compatible lifts, not the particular higher digits. The script checks the archived higher-level voltages without materializing their graphs.
+
+The regular level-r code has n_r = 64,980·19^(3(r-1)). Consequently d_r ≤ 39·(n_r/64,980)^(1/3), and d_r / sqrt(n_r) tends to zero. No decoder or circuit optimization can change this static distance obstruction for the specified regular tower. The argument does not rule out different templates, different first-level voltages or other families whose size grows more slowly.
+
+## Why an additional two-sheet incidence lift does not fix it
+
+The character sending generator 95 to 1 and the other three remaining generators to 0 modulo two satisfies all pair relators. It makes both degree-two graphs bipartite, so the shortest direct odd-cycle test alone would miss the obstruction. The transferred logical is still nontrivial for a different reason.
+
+Write b for the sheet of a qubit and e_(r,q) for its incidence sheet shift. Choose one bit h_q per qubit type. The linear functional on X supports that sums b+h_q annihilates every lifted X stabilizer provided the type incidence matrix sends h to the vector of row shift parities. This is because every row has six terms, so its starting sheet cancels. The eight-by-19 X type incidence matrix has rank eight; the verifier checks this by exact binary elimination. Thus a correction exists for any type-dependent two-sheet shifts. For the character above, h is explicitly supported on qubit types 3 and 6.
+
+Transfer a base odd logical to the two-sheet lift by including both sheets of each site in its support. Its syndrome still vanishes, because above each check a selected base incidence contributes the unique qubit on the appropriate sheet. The corrected sheet functional evaluates to one: each transferred pair contributes (0+h_q)+(1+h_q)=1, and the original support has odd weight. The transferred X support cannot be a stabilizer. At level r this yields an upper bound 78·19^(r−1) on the doubled regular code. It therefore still grows too slowly for square-root distance. This argument is restricted to type-dependent two-sheet lifts of the specified family; it does not rule out different templates or arbitrary new constructions.
+
+Run `python verify_double_fix.py` to verify the explicit character, type rank, corrected sheet functional and bipartite colorings.
