@@ -1,0 +1,7 @@
+# Exploratory extension on noise in small plate means
+
+The original analysis found a positive between-plate component and a slightly larger held-out error using same-plate peers than using same-scanner peers. This extension was specified after those results were known and before computing the extension. It addresses whether a fitted weight on plate peers transfers across scanners.
+
+For each target specimen with a plate peer, calculate the leave-one-out mean of its scanner peers and the leave-one-out mean of its plate peers. Mix these two predictions with a plate weight between zero and one. Fit that single weight only in the other nine scanners, minimizing squared error with each training scanner equally weighted. Then apply it to all eligible specimens in the completely excluded scanner, using the peer means at that site. Report combined RMSE, all ten held-out gains, weights and count of scanners with reduced error. All observed peer lifespans may be used regardless of calendar order. This is an endpoint-reconstruction test with known peers, not a prospective prognosis.
+
+As a separate descriptive check, report the pooled within-plate sample variance with its residual degrees of freedom (number of primary events minus occupied plates), the total sample variance with N−1 degrees of freedom, and their ratio. Finite-group mean estimation can depress the empirical within-plate share. This correction assumes a common within-plate variance for interpreting the pooled estimator as a population component.
