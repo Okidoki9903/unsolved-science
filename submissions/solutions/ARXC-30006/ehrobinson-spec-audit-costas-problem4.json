@@ -1,0 +1,24 @@
+{
+ "schema_version": "1.0",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "problem_id": "ARXC-30006",
+ "acknowledges": [
+  "ARXC-30006/jakeybakeypants-spec-audit-costas-arrays"
+ ],
+ "summary": "The first part of Problem 4 in Drakakis's 'Open problems in Costas arrays' (arXiv:1102.5727v1) was solved in 2023. Warnke, Correll and Swanson ('The Density of Costas Arrays Decays Exponentially', IEEE Trans. Inform. Theory 69(1), 2023) prove C(n)/n! <= e^{-cn} for all n >= 3, and their paper says that this 'solves the first part of Problem 4 of Drakakis'. The card and the merged audit do not record this. The second part of the problem, whether C(n)/n! decreases monotonically, is still open.",
+ "spec_issue": {
+  "loophole": "ARXC-30006 bundles the 26 problems of Drakakis, 'Open problems in Costas arrays' (arXiv:1102.5727v1), under one open card. The merged audit (jakeybakeypants) deals with classification, vagueness and small-n loopholes, and does not record any later resolution. Problem 4, one of the survey's 'core theoretical problems', reads: 'Determine a bound for C(n) that reflects more closely the actual rate of decay of C(n)/n! observed in practice. Furthermore, prove or disprove that C(n)/n! converges to 0 monotonically.' When the survey was written, the only rigorous bound was polynomial decay of the density. Lutz Warnke, Bill Correll Jr. and Christopher N. Swanson, 'The Density of Costas Arrays Decays Exponentially', IEEE Transactions on Information Theory 69(1) (2023), prove in Theorem I.1 that there is a constant c > 0 with C(n)/n! <= e^{-cn} for all n >= 3. This confirms the folklore expectation from the 1980s of exponential decay, and with the trivial bound C(n)/n! >= e^{-n log n} for infinitely many n it is nearly best possible. Their introduction says: 'Theorem I.1 below solves the first part of Problem 4 of Drakakis [40]', where [40] is this survey. A submission that only proves an exponential (or weaker) upper bound on C(n)/n! would restate their theorem and should be scored as known_reformalization. Open PR #2495 (noeloo6) cites the Warnke-Correll-Swanson bound as prior work and claims only a sharper rate, so maintainers can judge it against this baseline. The monotonicity half of Problem 4 is not settled.",
+  "proposed_fix": "Split ARXC-30006 into its 26 numbered problems. Record the first part of Problem 4 (a rigorous bound matching the observed decay rate) as answered by exponential decay, Theorem I.1 of Warnke, Correll and Swanson (IEEE Trans. Inform. Theory 69(1), 2023). Leave open the exact exponential rate (their Problem V.1) and the monotonicity of C(n)/n!, which is the second half of Drakakis's Problem 4."
+ },
+ "references": [
+  "https://arxiv.org/abs/1102.5727v1",
+  "https://math.ucsd.edu/~lwarnke/CostasArrayExponentialDecay.pdf",
+  "https://doi.org/10.1109/TIT.2022.3202507"
+ ]
+}
