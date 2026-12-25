@@ -1,0 +1,15 @@
+{
+  "purpose": "Pre-outcome secondary control for total unique training-curve count",
+  "reason": "Equal curves per prediction do not imply equal unique curves across all reference templates; level templates can be reused across slopes.",
+  "data_inspection_status": "No joint-angle arrays or prediction outcomes inspected; original source download in progress",
+  "thin_context_models": {
+    "incline_linear_thin": "Same participant/incline exclusions and weights as primary incline_linear; use one earliest valid stride per leg per neighbor (four curves/person/prediction instead of twenty)",
+    "condition_matched_thin": "Same participant exclusion as condition_matched; one earliest valid stride per leg at target condition (two curves/person/prediction)"
+  },
+  "global_curve_accounting_per_training_participant": {
+    "level_speed_matched": "Three level conditions times 20 strides = 60 unique selected source curves",
+    "incline_linear_thin": "At most fifteen neighbor conditions times 2 strides = 30 unique curves, over all twelve target conditions",
+    "condition_matched_thin": "Twelve nonzero-incline target conditions times 2 strides = 24 unique curves"
+  },
+  "interpretation": "Thin controls use fewer source curves globally and per prediction than the level baseline. They require more distinct acquisition conditions; stride count does not equal acquisition time. These are prespecified descriptive sensitivity controls, not additional primary tests."
+}
