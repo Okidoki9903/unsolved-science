@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "problem_id": "ARXC-30153",
+  "summary": "Spec audit of ARXC-30153 (Hanneke, COLT 2021 open problem, arXiv:2107.09542). Both open problems of the source were answered yes, in the weak and the strong sense, by Blanchard (COLT 2022, arXiv:2201.05947), so the entry should not be marked open. The truncated catalog text also admits three easy formalizations. Lean proves: for deterministic sequences, on any space with measurable points and against randomized learners, memorization is optimistically universal and Hanneke's visit condition characterises learnability; with the quantifiers 'for all target concepts' and 'such a learning algorithm can exist' swapped, the answer is trivially no; and memorization errs at every step on a path without repetitions, so the random uncountable case is the whole problem. No open problem is claimed solved.",
+  "proof_file": "artifacts/unbowedgod-deterministic-and-swapped-readings/UniversalOnlineAudit.lean",
+  "spec_issue": {
+    "loophole": "(1) Status. The entry is marked open, but Theorems 3 and 4 of Blanchard, arXiv:2201.05947, give an optimistically universal learner in both the strong and the weak setting and prove SUOL = SMV and WUOL = WSMV, for separable Borel instance spaces and bounded losses; the paper names these as Hanneke's two prize problems. (2) The text is a cut-off abstract with no definitions, so a Lean submission can choose an easy model. (a) Deterministic sequences: possible_iff_distinct, memo_optimistically_universal and possible_iff_visits prove, on every measurable space with measurable singletons and for learners that output probabilities, that learning is possible iff the number of distinct points is o(T), iff every disjoint sequence of measurable sets is visited o(T) times, and that memorization then succeeds. These are Problems 1 and 2 for deterministic sequences, which the source itself calls an easy exercise; it says the same of countable spaces. (b) Swapped quantifiers: the text says the learner must succeed 'for all target concepts' when 'such a learning algorithm can exist for that sequence'. Read as 'for each concept some learner exists', the hypothesis holds for every sequence (swapped_hypothesis_always, zero mistakes) and no learner meets the conclusion (swapped_reading_no), so the answer is a two-line 'no'. Definition 2 of the source has the other order. (c) Neither reading touches the difficulty: on any path without repeated points memorization errs at every step for a constant concept (memo_fails), and i.i.d. sampling from a non-atomic law gives such paths almost surely although it is learnable. Either (a) or (b) could be filed as a solution of the catalog problem.",
+    "proposed_fix": "Mark the entry as solved by arXiv:2201.05947, or replace it by a formalization target with a pinned statement: X a standard Borel (or separable metrizable Borel) space including R^d; the process a random sequence on a probability space, independent of the learner's randomness; learners f_t jointly measurable; the weak sense (expected mistakes o(T)) and the strong sense (mistakes o(T) almost surely) as separate theorems; 'universal online learning is possible under the process' meaning that there is one learner, possibly depending on the law of the process, that is consistent for every measurable concept; and 'optimistically universal' meaning one learner that works for every such process. Ask for the two equalities with the sublinear-visits conditions of Definition 5 in that generality. State that proofs restricted to deterministic sequences or to countable X, and proofs of the swapped-quantifier version, do not count; the attached file already contains them."
+  },
+  "references": [
+    "http://arxiv.org/abs/2107.09542v1",
+    "https://arxiv.org/abs/2201.05947",
+    "https://proceedings.mlr.press/v178/blanchard22b.html"
+  ]
+}
