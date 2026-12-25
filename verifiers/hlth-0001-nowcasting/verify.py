@@ -81,6 +81,8 @@ def verify_nowcast(payload: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
             return False, {"problem_id": "HLTH-0001", "error": f"bad quantiles for {w}: {exc}", "verified": False}
         if not (q05 <= q25 <= med <= q75 <= q95):
             return False, {"problem_id": "HLTH-0001", "error": f"non-monotone quantiles for {w}", "verified": False}
+        if q05 < 0:
+            return False, {"problem_id": "HLTH-0001", "error": f"case quantiles for {w} must be nonnegative", "verified": False}
         if q95 - q05 <= 0:
             return False, {"problem_id": "HLTH-0001", "error": f"degenerate 90% interval for {w} (point forecast)", "verified": False}
         y = float(gt["cases"])
