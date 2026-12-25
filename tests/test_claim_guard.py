@@ -58,6 +58,13 @@ def main() -> int:
     check(not err and rev and "replication" in rev[0], "replication_of an existing claim passes, flagged for review")
     err, rev = cg.check(P + "bob-better.json", ms("bob", supersedes="alice-first"), existing)
     check(not err and rev and "supersede" in rev[0], "supersedes an existing claim passes, maintainer compares metrics")
+    two_holders = existing + [(P + "bob-better.json", ms("bob", supersedes="TST-0001/alice-first"))]
+    err, rev = cg.check(P + "carol-rep.json", ms("carol", replication_of="TST-0001/bob-better"), two_holders)
+    check(not err and rev and rev[0].startswith("independent replication of TST-0001/bob-better:"),
+          "replication review names the referenced claim when several claims are merged")
+    err, rev = cg.check(P + "dan-better.json", ms("dan", supersedes="TST-0001/bob-better"), two_holders)
+    check(not err and rev and rev[0].startswith("claims to supersede TST-0001/bob-better for "),
+          "supersession review names the referenced claim when several claims are merged")
     err, _ = cg.check(P + "bob-x.json", ms("bob", supersedes="TST-0001/nobody-here"), existing)
     check(any("does not match a merged submission" in e for e in err), "supersedes pointing at nothing fails clearly")
     err, _ = cg.check(P + "carol.json", ms("carol"), existing + [(P + "bob-rep.json", ms("bob", replication_of="TST-0001/alice-first"))])
