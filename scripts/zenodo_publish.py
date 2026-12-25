@@ -93,7 +93,7 @@ def select_entries(payload: dict[str, Any], problem_id: str | None, all_verified
     if not matched:
         known = ", ".join(sorted({str(e.get("problem_id")) for e in entries}))
         raise ZenodoPublishError(
-            f"{wanted} is not in web/data/verified.json. Only machine-verified "
+            f"{wanted} is not in the verified showcase. Only machine-verified "
             f"Lean 4 / registered-verifier results can be packaged. See {VERIFIED_URL}. "
             f"Known IDs include: {known}."
         )
@@ -980,7 +980,7 @@ def format_console_report(result: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def verified_entries_for_sync(root: Path) -> list[dict[str, Any]]:
+def verified_entries_for_checkout(root: Path) -> list[dict[str, Any]]:
     """Prefer a live showcase scan when `root` is this repository; else the committed feed."""
     try:
         import build_community as bc
@@ -1191,7 +1191,7 @@ def sync_missing_dois(
     if max_per_run < 1:
         raise ZenodoPublishError("--max-per-run must be at least 1")
     registry = dois.load_doi_registry(root)
-    entries = verified_entries_for_sync(root)
+    entries = verified_entries_for_checkout(root)
     missing = dois.missing_problem_ids(entries, registry)
     planned = missing[:max_per_run]
     leftover = missing[max_per_run:]
@@ -1529,7 +1529,10 @@ def main(argv: list[str] | None = None, *, http_request: HttpRequest | None = No
                 return 1
             return 0
 
-        payload = load_verified(root)
+        if args.problem_id is not None:
+            payload = {"entries": verified_entries_for_checkout(root)}
+        else:
+            payload = load_verified(root)
         entries = select_entries(payload, args.problem_id, args.all_verified_release)
         bundle = build_bundle(
             root,
