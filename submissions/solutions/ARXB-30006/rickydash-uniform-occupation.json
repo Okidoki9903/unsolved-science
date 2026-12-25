@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "summary": "Bound the finite clade-occupation error and apply its residue expansion to the two bud-extension probabilities. Their finite gap is positive, completely monotone and asymptotic to a constant times t^(-1.567354...).",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "references": [
+    "https://arxiv.org/html/2303.02529v3#S4.SS7",
+    "https://arxiv.org/abs/2412.12319",
+    "https://arxiv.org/abs/2611.00347",
+    "https://arxiv.org/abs/2505.24821v3",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3836",
+    "https://arxiv.org/html/2303.02529v3#A4",
+    "https://arxiv.org/html/2412.09655v1#S5"
+  ],
+  "artifact_file": "artifacts/rickydash-uniform-occupation/proof.md",
+  "reduction": {
+    "target": "Reduce the finite two-size occupation error in Open Problem 8 to a positive residue series with an explicit upper bound. Apply the same series to the finite-size symmetry question in Appendix D.",
+    "argument": "A finite-pair contour argument produces a positive series. Adjacent digamma poles and a geometric majorant bound the series uniformly. Beta concentration and the endpoint expansion give the stated boundary comparisons. Reading a marked cherry and its parent in the final shape expresses the growth difference as a linear combination of two occupation probabilities. The combination has a positive beta integral."
+  },
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "primary_source_papers",
+      "upstream_pull_requests",
+      "site_claims",
+      "site_verified",
+      "site_graveyard",
+      "mathlib",
+      "formal_conjectures"
+    ],
+    "claim_delta": "Earlier sources give monotonicity and a residue asymptotic for smaller clades. The report obtains a finite-pair bound with a constant and compares the occupation error when the clade and tree sizes grow together. This yields a completely monotone finite difference between branch and side-bud extension and identifies its leading constant."
+  },
+  "impact": {
+    "what": "An explicit bound shows how the chance of visiting a clade size changes with the starting tree size. It also shows which of the two bud extensions is more likely at any finite size and how quickly the probabilities equalize.",
+    "why_it_matters": "It lets researchers estimate the error when they use the large-tree approximation for a finite tree.",
+    "honest_size": "brick",
+    "honest_size_reason": "It gives an explicit bound for all finite index pairs in the critical beta-splitting model and several limits.",
+    "if_scaled": "The bound could help control approximation errors for other tree statistics.",
+    "limits": "The result concerns clade-size visits in one tree model. The contour and limit arguments are written mathematics, with finite numerical checks. The event-exchanging symmetry acts on a sampler of the limiting fringe. An intrinsic automorphism of unmarked trees remains open."
+  }
+}
