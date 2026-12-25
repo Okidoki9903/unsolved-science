@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21135",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Codex",
+  "summary": "Answers Problem 5.3 negatively. An explicit coefficient norm has unique monic Chebyshev polynomials in every degree, yet no compactly supported probability measure makes even the positive-degree minimizers pairwise orthogonal.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/aghilliotti-chebyshev-orthogonality/SOLUTION.md",
+  "proof_file": "artifacts/aghilliotti-chebyshev-orthogonality/Counterexample.lean",
+  "references": [
+    "https://drna.padovauniversitypress.it/system/files/papers/BaranCiezEgginkKowalskaNagyPierzcha%25C5%2582a_DRNA2017.pdf",
+    "https://drna.padovauniversitypress.it/issue/10/2"
+  ],
+  "payload": {
+    "source_question": "Baran et al. (2017), Problem 5.3, page 165, on existence of an orthogonality measure for the Chebyshev polynomials of a given norm on C[z].",
+    "result": "For monomial coefficients a_j, the norm is |a_0+a_1+a_2| plus the sum of |a_j| over j≥1. The two modified minimizers are z−1 and z²−1. Orthogonality of monomials in degrees ≥3 forces vanishing angular moments and then inner product 1 for these modified degrees.",
+    "formal_scope": "Pinned Lean checks the norm axioms, the unique monic minimizer and its norm in every degree, and the nonexistence of a compactly supported probability measure orthogonalizing the positive-degree minimizers via complex integrals and dominated convergence.",
+    "theorems": [
+      "ChebyshevOrthogonality.q_triangle",
+      "ChebyshevOrthogonality.q_monic_minimum",
+      "ChebyshevOrthogonality.angular_moments",
+      "ChebyshevOrthogonality.no_measure_for_minimizers"
+    ],
+    "reproduction": "Run python tools/lean_check.py --require-compile on Counterexample.lean."
+  }
+}
