@@ -1,0 +1,46 @@
+{
+ "checks": {
+  "B1-model": {
+   "passed": true,
+   "detail": "42,708 unordered pairs over L=1..12, counts 12L-4 / 16L-8, strict overlap on edges, disjoint non-edges, no covered centers"
+  },
+  "B9-graph": {
+   "passed": true,
+   "detail": "bipartite, max degree 4, connected, for L=1..12"
+  },
+  "B2-maxnorm": {
+   "passed": true,
+   "detail": "min |c|_inf - r = 29u (spokes, exact), max |c|_inf + r = 300u (corners, exact); layer gap 300u/100 = 3u < 29u, so layers with index difference >= 2 are disjoint"
+  },
+  "B3-area-step": {
+   "passed": true,
+   "detail": "256*inner <= 255*outer on the full rational grid; radius factor (256/255)^(j/2): j=12 -> 1.0238, j=24 -> 1.0481"
+  },
+  "B3-bit-count": {
+   "passed": true,
+   "detail": "sum of per-layer max-coordinate bit lengths: L=3:34, L=4:52, L=5:73, L=6:98, L=7:126, L=8:157, L=9:192, L=10:230, L=11:271, L=12:316 (ratios track (L/(L-1))^2 within 15%: quadratic growth)"
+  },
+  "B4-contact-gap": {
+   "passed": true,
+   "detail": "(s+2r/3)^2 - (s^2+2rs) = (2r/3)(2r/3 - s) <= 0 for r <= s, exact on a rational grid; third disk stays >= 2r/3 from P"
+  },
+  "B5-shield-segment": {
+   "passed": true,
+   "detail": "max(t, 2r/3 - t) >= r/3 for t in [0, 2r/3], exact on a grid; segment clearance >= r/3"
+  },
+  "B6-rounding-margins": {
+   "passed": true,
+   "detail": "edge: 2r/100 < 2r/50 (strict overlap kept); nonedge: r/10 + r/50 = 6r/50 < 2r/3 (disjointness kept); center moves r/100 < r <= (a+b)/2 (no covered center)"
+  },
+  "B7-no-triple": {
+   "passed": true,
+   "detail": "strict inequality holds on the rational grid (min gap 37/100); sufficient condition at a=b=r: 1 > 0.63, exact"
+  },
+  "B8-templates": {
+   "passed": true,
+   "detail": "210 template decisions at scales 1 and 10 over the 12-disk base list, reproduced from the README values"
+  }
+ },
+ "method": "independent re-implementation from README.md / UPPER.md only (exact integer and rational arithmetic); no author code reused",
+ "verbatim": "author check.py: 42,708 unordered disk pairs checked exactly over 12 cylinders"
+}
