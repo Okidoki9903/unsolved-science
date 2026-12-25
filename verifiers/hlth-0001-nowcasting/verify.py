@@ -26,6 +26,7 @@ Usage :
 from __future__ import annotations
 
 import json
+import math
 import pathlib
 import sys
 from typing import Any
@@ -95,6 +96,9 @@ def verify_nowcast(payload: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
     split_wis = {name: round(sum(week_wis[w] for w in weeks) / len(weeks), 4) for name, weeks in SPLITS.items()}
     lo, hi = min(split_wis.values()), max(split_wis.values())
     split_ratio = round(hi / lo, 4) if lo > 0 else None
+    scores = (mean_wis, *split_wis.values(), split_ratio)
+    if any(score is not None and not math.isfinite(score) for score in scores):
+        return False, {"problem_id": "HLTH-0001", "error": "weighted interval score statistics overflowed", "verified": False}
     cross_split_ok = hi <= BASELINE_WIS_THRESHOLD and (split_ratio is None or split_ratio <= SPLIT_RATIO_MAX)
     suspected_overfit = mean_wis < OVERFIT_WIS_FLOOR or exact_medians > EXACT_MEDIAN_WEEKS_MAX
     ok = mean_wis <= BASELINE_WIS_THRESHOLD and cov90 >= 0.80 and cross_split_ok and not suspected_overfit
