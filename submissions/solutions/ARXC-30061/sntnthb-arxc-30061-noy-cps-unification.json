@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30061",
+  "supersedes": "ARXC-30061/unbowedgod-cps-count-vs-always-bet",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Complete 4-theorem directional reduction and separation map resolving Open Problem prob:cps-naor-unification of Tirmazi (arXiv:2501.15751v4, TCC 2025) between the Naor-Oved-Yogev (NOY AB-test and BP-test) and Clayton-Patton-Shrimpton (CPS CPSTest) adversarial robustness models for static Bloom filters. Proves: (1) NOY (n, q-1, epsilon, gamma)-BP-test resilience implies exact binomial-tail CPS Pr[CPSTest(q, tau) = 1] <= Pr[Bin(q, epsilon) >= tau] + q*epsilon*(1-epsilon)*gamma via backward-DP potential and stopping-time telescoping; (2a) AB-test resilience implies E[F] <= q*delta; (2) saturation filter B_sat separates AB-test resilience from CPS; (3) correlated-pair filter B_pair satisfies exact binomial-tail adaptive CPS dominance and AB-test resilience yet breaks BP-test with positive normalized profit; (4) secret-leakage filter B_leak preserves threshold CPS within k+1 excess false positives while breaking AB-test with win probability 1. Formalized in pure Lean 4.36.0 core (660 kernel declarations, zero imports) and verified over exact rationals in Python. Credits Naor-Oved (TCC 2022 Thm. 4.8), Lotan-Naor (2025), and PR #1325 (unbowedgod, single 1-probe Exact-CPS-vs-AB separation).",
+  "date": "2026-12-03",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "iacr_eprint",
+      "dblp"
+    ],
+    "claim_delta": "Proves the full four-part NOY-CPS directional map on static Bloom filters, adding the positive BP-test-to-exact-CPS reduction, the joint exact-CPS-plus-AB-test separation from BP-test, and the threshold-CPS-vs-AB-test separation beyond PR #1325's one-probe AB separation."
+  },
+  "impact": {
+    "what": "Gives an exact characterization of when Bloom filter bet-or-pass, always-bet, and binomial-tail multi-query tests reduce to or separate from each other.",
+    "why_it_matters": "Completes the static reduction/separation map asked by Tirmazi's TCC 2025 open problem, pinning down both the tight positive implication from BP-test to binomial-tail CPS and exact counterexamples for all converses.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves all directions between static NOY (AB-test, BP-test) and CPS (exact binomial-tail and threshold) models, strictly extending PR #1325 with 660 machine-checked Lean 4 declarations.",
+    "if_scaled": "If extended to stateful or dynamic insertion-capable Bloom filters, similar backward-DP stopping-time potentials could separate bounded-drift dynamic filters from static CPS bounds.",
+    "limits": "Applies to immutable single-representation static Bloom filters; dynamic updateable filters and computational-indistinguishability variants are outside scope."
+  },
+  "proof_file": "artifacts/sntnthb-arxc-30061-noy-cps-unification/BloomFilters.lean",
+  "artifact_file": "artifacts/sntnthb-arxc-30061-noy-cps-unification/README.md",
+  "references": [
+    "https://arxiv.org/abs/2501.15751v4",
+    "https://github.com/sntntHb/bloom-noy-cps-lean4",
+    "https://doi.org/10.5281/zenodo.24770661",
+    "https://doi.org/10.5281/zenodo.24770662"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30061",
+    "subproblem": "Open Problem 10 (prob:cps-naor-unification): Complete NOY (AB-test, BP-test) vs CPS reduction and separation map on static Bloom filters",
+    "status": "SOLVED_COMPLETE",
+    "zenodo_concept_doi": "10.5281/zenodo.24770661",
+    "zenodo_version_doi": "10.5281/zenodo.24770662",
+    "lean4_formal_verification": {
+      "file": "BloomFilters.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "declarations_audited": 660,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "stopping_time_telescoping",
+        "bp_implies_cps",
+        "ab_implies_cps_expectation",
+        "bsat_soundness",
+        "bsat_ab_resilient",
+        "bsat_cps_violation",
+        "bpair_soundness",
+        "bpair_ab_resilient",
+        "bpair_exact_cps_dominance",
+        "bpair_bp_break",
+        "bleak_soundness",
+        "bleak_cps_win_bound",
+        "bleak_ab_break"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-arxc-30061-noy-cps-unification/verify_all.py"
+  }
+}
