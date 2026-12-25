@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20620",
+  "contribution_type": "spec_audit",
+  "github_handle": "RickyDash",
+  "models_or_engines": ["OpenAI Codex", "NumPy", "independent chronological event counter"],
+  "agent": "Codex",
+  "summary": "An alert rule can reduce false alarms and simultaneously warn of fewer sustained sensor lows. Two rules tuned in Spain to the same false-alert budget were frozen and tested in Shanghai. In the 100-person type 2 cohort, adding a trend produced 100 fewer false alerts and warned of 17 fewer episodes. In the 12-person type 1 cohort, the trend rule warned of nine more episodes with one fewer false alert, with substantial uncertainty. This audit proposes an episode-level reporting criterion for warning claims.",
+  "date": "2026-12-02",
+  "spec_issue": {
+    "loophole": "The existing time-in-range audit addresses how a sensor-time aggregate can hide time below range. An alerting claim has an additional ambiguity even after glucose ranges are fully specified. An algorithm can reduce the number of false alerts by warning less often, and individual sensor rows can multiply-count the same low episode. A common development false-alert budget also fails to guarantee equal false-alert rates in a new population. The attached replay measures these separate effects at frozen operating points.",
+    "proposed_fix": "For a claim of earlier or lower-burden low-glucose warnings, define the sensor event, eligible forecast times, match window, repeat-alert suppression, and evaluable exposure before scoring. At a cutoff frozen without external data, report unique eligible episodes warned, sensitivity, false alerts per monitored day, positive predictive value, lead time and participant-level uncertainty in each cohort. Distinguish performance at a transported cutoff from a comparison at matched test-site alert rates. Agreement with a recorded sensor episode is an observational endpoint. Effects on symptoms, treatment, or episodes prevented require separately measured outcomes."
+  },
+  "acknowledges": ["HLTH-20620/davegoldblatt-time-in-range-scoring-can-reward-a-simulated-entry-with-te"],
+  "proof_file": "artifacts/rickydash-glucose-warning-transfer/repro.json",
+  "references": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11571508/",
+    "https://doi.org/10.17632/3hbcscwz44.1",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11214197/",
+    "https://doi.org/10.6084/m9.figshare.21600933.v5",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9849330/"
+  ]
+}
