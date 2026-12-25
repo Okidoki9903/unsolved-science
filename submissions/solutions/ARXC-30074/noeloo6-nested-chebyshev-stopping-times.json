@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30074",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and independent exact rational polynomial division"
+  ],
+  "summary": "On positive semidefinite quadratics the exact minimax horizons n<m can share one positive schedule exactly when 2n+1 divides 2m+1. A tripling construction is exactly optimal infinitely often and within a factor nine at every stopping time. A second schedule simultaneously realizes the optimal order for every spectral power, including gradient norm O(t^-2). The general smooth convex existence result is due to Zhang, Lee, Du and Chen (2025).",
+  "date": "2026-11-30",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-nested-chebyshev-stopping-times/README.md",
+  "proof_file": "artifacts/noeloo6-nested-chebyshev-stopping-times/NestedSteps.lean",
+  "reduction": {
+    "target": "Divisibility chains of odd integers for exactly optimal stopping times, and scalar residual bounds for last-iterate spectral rates on all positive semidefinite quadratics.",
+    "argument": "Uniqueness follows from alternating Lagrange interpolation. Prefix inclusion of the minimax Chebyshev roots forces integer divisibility, which conversely constructs each refinement. Increasing reciprocal roots bounds every prefix by its endpoint envelope. Ordered dyadic blocks give the full range of spectral powers, and exterior Chebyshev extrapolation proves a matching lower bound."
+  },
+  "references": [
+    "https://proceedings.mlr.press/v247/kornowski24a.html",
+    "https://proceedings.mlr.press/v291/zhang25a.html",
+    "https://arxiv.org/abs/2607.02053",
+    "https://proceedings.mlr.press/v139/agarwal21a.html",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXC-30074/nested-chebyshev",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46510579205"
+  ]
+}
