@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21795",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit: FORM-21795 is listed as open, but its only source is the paper that announces the answer ('An Answer to the Open Question of the Unmanned Optimization of FSMs'). The question was raised by the same authors with two coauthors in FITEE 22(12) (2021), p. 1606: 'does the relation Tnew=g(T) between Tnew and T exist? If yes, what is it?'. It has an elementary answer, which the attached Lean file proves: Tnew = P T (S ⊗ I), where P merges states with identical blocks and S picks representatives, both determined by T. The Lean file is evidence for the audit, not a claim of a new result.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/unbowedgod-spec-audit-fsm-update-law/UpdateLaw.lean",
+  "spec_issue": {
+    "loophole": "The entry is marked open with the single source doi 10.1109/TCSII.2021.3095144 (Yue and Yan, IEEE Trans. Circuits Syst. II 69 (2022) 1164-1167). Title: 'Update Law of Simplifying Finite State Machines (FSMs): An Answer to the Open Question of the Unmanned Optimization of FSMs'. Its abstract, as recorded by OpenAlex: 'This brief gives an answer to the open problem on the unmanned optimization of finite state machines by designing an update law of simplifying finite state machines in the framework of semi-tensor product of matrices (STP).' So the source reports the question as answered and names no remaining one (the full text is behind a paywall; I read only the abstract). I read the paper that raised the question: Yue, Yan, Chen, Deng, State space optimization of finite state machines from the viewpoint of control theory, FITEE 22(12) (2021) 1598-1609, Section 4, p. 1606. There T and Tnew are the dynamical matrices of an FSM before and after merging the states with identical blocks Blk_i(T), and the text says: 'An open question: does the relation Tnew=g(T) between Tnew and T exist? If yes, what is it? This problem is under our study.' As stated the question is also elementary, so it cannot serve as an open target: with P the 0-1 matrix of the quotient map that identifies states with identical blocks, and S the 0-1 matrix of a choice of representatives, Tnew = P T (S ⊗ I_m). Both P and S are functions of T. The attached Lean file proves this identity (FSM.update_law) and that the merged machine is well defined and simulates the original one (FSM.merged_mk). I do not claim that this formula is the one in the 2022 brief, which I could not read.",
+    "proposed_fix": "Mark FORM-21795 as solved externally (Yue and Yan, IEEE TCAS-II 69 (2022) 1164-1167, doi 10.1109/TCSII.2021.3095144), add doi 10.1631/FITEE.2000608 as the source of the question, and quote the question in the statement. Alternatively remove the entry, since no open question is named in its source."
+  },
+  "references": [
+    "https://doi.org/10.1109/TCSII.2021.3095144",
+    "https://doi.org/10.1631/FITEE.2000608",
+    "https://jzus.zju.edu.cn/opentxt.php?doi=10.1631/FITEE.2000608"
+  ]
+}
