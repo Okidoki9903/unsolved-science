@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "date": "2026-11-30",
+  "problem_id": "FORM-20759",
+  "summary": "Partial result using the classical Sherman-Morrison-Woodbury formula, labelled as such. For Zhao's oligopoly matrix B of eq. (1) (LAA 437 (2012) 294-306), any partition into h coalitions and all parameters with a_k + b_i nonzero, Lean proves det B = prod(d_k) det G with an explicit h x h matrix G, invertibility of B iff det G is nonzero, an explicit inverse using only h x h determinants, and an h x h secular equation for eigenvalues other than the d_k. It also proves a fully closed-form inverse when the cross terms are products c_ij = gamma u_i u_j with arbitrary a, b, u, gamma, and recovers Zhao's Theorem 1 as a special case. Not claimed as a solution: when h = n the general formula is only Cramer's rule, the paper does not define 'analytical expression', and later papers by the same author were read only in abstract or excerpt.",
+  "reduction": {
+    "target": "Zhao's open problem: analytical inverse of B in eq. (1)",
+    "argument": "B = diag(d) - Z C Z^T with Z the coalition indicator matrix and C the h x h matrix with diagonal b and off-diagonal c. Any solution M of M = C + C S M, S = diag(sum over coalition of 1/d), gives B^-1 = D^-1 + D^-1 Z M Z^T D^-1. M = G^-1 C with G = I - C S in general; M is explicit when c_ij = gamma u_i u_j."
+  },
+  "artifact_file": "artifacts/unbowedgod-coalition-core-inverse/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-coalition-core-inverse/CoalitionCoreInverse.lean",
+  "references": [
+    "https://doi.org/10.1016/j.laa.2012.02.019",
+    "https://www.sciencedirect.com/science/article/pii/S0024379512001632",
+    "https://doi.org/10.1016/j.mathsocsci.2022.09.002"
+  ]
+}
