@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20572",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["GPT-6", "Python standard library exact rational arithmetic"],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "For two agents and four goods the sharp weighted EFX factor is min(1,max(1/r,r/phi)) at entitlement ratio r >= 1. A strictly common ranking with positive integer values can still fail exact weighted EFX.",
+  "reduction": {
+    "target": "Exact fixed-entitlement benchmark for two agents and up to four indivisible goods.",
+    "argument": "Equal-weight EFX gives 1/r. If the smaller-weight agent's normalized second and third values sum to at most phi, a favorite singleton gives r/phi; otherwise a two-two partition where the larger-weight agent gets its favorites gives that factor. The published four-item upper-bound family matches both branches for every ratio. Exact allocation scores furnish a strict common-order counterexample to Theorem 6 of arXiv:2305.16081v2."
+  },
+  "acknowledges": ["SOC-20572/davegoldblatt-ef1-welfare-enumeration"],
+  "artifact_file": "artifacts/siddsg7-four-good-wefx/README.md",
+  "proof_file": "artifacts/siddsg7-four-good-wefx/verify.py",
+  "references": [
+    "https://doi.org/10.1016/j.artint.2023.103965",
+    "https://arxiv.org/abs/2305.16081v2",
+    "https://arxiv.org/abs/2504.03951"
+  ]
+}
