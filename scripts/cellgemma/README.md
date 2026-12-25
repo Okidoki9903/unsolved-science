@@ -87,7 +87,13 @@ python scripts/cellgemma/run_prediction.py \
   --output-dir ./out-bundle
 ```
 
-The CLI writes `baseline_genes.txt`, `prompt.txt`, `stage1_residual_genes.txt`, and `cell_response_prediction.json` (with computed SHA-256 hashes and the exact reproducing `command`) ready for:
+The CLI writes `baseline_genes.txt`, `mean_global_genes.txt`, `prompt.txt`,
+`stage1_residual_genes.txt`, and `cell_response_prediction.json`. The record
+includes the path and SHA-256 of the normalized mean-global list. To rebuild the
+prompt from the bundle, point `--baseline-genes-file` and
+`--mean-global-genes-file` at the packaged lists and keep the recorded
+perturbation arguments. When sharing a bundle, use public inputs and place its
+files under the recorded `--artifact-prefix` before submitting:
 
 ```bash
 python tools/unsolved.py submit <PROBLEM-ID> \
