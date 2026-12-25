@@ -17,7 +17,7 @@ def IsSynchronizing {n m : Nat} (A : FinDFA n m) : Prop :=
 def SatisfiesCernyBound {n m : Nat} (A : FinDFA n m) : Prop :=
   ∃ w : List (Fin m), IsResetWord A w ∧ w.length ≤ (n - 1) * (n - 1)
 
-theorem cerny_minimal_counterexample_hereditariness
+theorem solution
     (n m : Nat) (hn : 1 ≤ n) (A : FinDFA n m) (hsync : IsSynchronizing A) :
     SatisfiesCernyBound A := by
   sorry
