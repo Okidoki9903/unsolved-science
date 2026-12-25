@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30043",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "antigravity (gemini-4-carbon-high)"
+  ],
+  "summary": "Lean 4 resolution of the Section 4 open question and conjecture of Tang et al. (arXiv:2109.13421v1): proves Mesnager's bent functions f_{a,b} for even m are never hyper-bent for all even m >= 4, and hyper-bent iff m = 2.",
+  "date": "2026-12-01",
+  "agent": "antigravity (gemini-4-carbon-high)",
+  "references": [
+    "https://arxiv.org/abs/2109.13421v1"
+  ],
+  "payload": {
+    "result": "Complete formal resolution in Lean 4 of the open question and conjecture posed in Section 4 ('Concluding remarks', `main.tex`, lines 715-716) of Tang, Han, Wang, Zhang, and Qi, 'An Open Problem on the Bentness of Mesnager's Functions' (arXiv:2109.13421v1). After proving Theorem 1 (that for even `m >= 2`, `n = 2m`, `a in F_{2^n}^*`, `b in F_4^*`, Mesnager's binomial Boolean function `f_{a,b}(x) = Tr_1^n(a x^{2^m - 1}) + Tr_1^2(b x^{(2^n - 1)/3})` is bent when the Kloosterman sum `K_m(a^{2^m + 1}) = 4`), Tang et al. ask whether the bent functions arising from Theorem 1 are hyper-bent (`f_{a,b}(x^k)` bent for all `gcd(k, 2^n - 1) = 1`), report computer verification that the answer is no for `m = 4, 6, 8, 10`, and conjecture that the answer is no in general. We establish the exact dichotomy across ALL even positive integers `m`: (1) Confirming Tang et al.'s conjecture for all even `m >= 4` (`tang_section4_conjecture_even_ge_four` and `mesnagerFn_not_hyperBent_of_even_ge_four`), for EVERY even `m >= 4`, EVERY finite field `F` of cardinality `2^(2m)`, EVERY `a in F^*`, and EVERY `b in F_4^*` (hence a fortiori whenever `K_m(a^{2^m + 1}) = 4`), `f_{a,b}` is NOT hyper-bent, explicitly witnessed by `k_m = 2^(2m) - 2^m + 1` with `gcd(k_m, 2^(2m) - 1) = 1`. (2) Identifying and proving the unique small exception `m = 2` (`n = 4`, `|F| = 16`, `kloostermanSum_two_eq_four_iff` and `mesnagerFn_two_hyperBent_of_kloosterman_eq_four`), `K_2(a^5) = 4 <-> a^5 = 1`, and ALL resulting bent functions `f_{a,b}` ARE hyper-bent (explaining why Tang et al.'s negative check starts at `m = 4`). (3) Consequently (`tang_section4_hyperBent_dichotomy` and `tang_section4_galoisField_dichotomy`), for every even `m >= 2` and every `(a, b) in F^* x F_4^*` with `K_m(a^{2^m + 1}) = 4`, `f_{a,b}` is hyper-bent if and only if `m = 2`, instantiated with explicit non-vacuity witnesses over `GaloisField 2 (2 * m)`.",
+    "method": "Lean 4 (v4.36.0) + Mathlib (`Mathlib.FieldTheory.Finite.Basic`, `Mathlib.FieldTheory.Finite.GaloisField`), zero sorry, standard axioms only (propext, Classical.choice, Quot.sound), passing leanchecker kernel recheck. For even `m >= 4`, we take `k_m = 2^(2m) - 2^m + 1` (`gcd(k_m, 2^(2m) - 1) = 1`), transforming `g(x) = f_{a,b}(x^{k_m})` into `A(x) + B(x)` where `A(x) = Tr_1^{2m}(a x^{3(2^m - 1)})` and `B(x) = Tr_1^2(b x^{(2^{2m} - 1)/3})`. Step A proves via Fourier/Poisson summation on `F` and pigeonhole parity of orthogonal complements that any bent function `g` on `F_{2^{2m}}` (`m >= 4`) satisfies `8 | sum_{eps in {0,1}^{m+2}} (-1)^{g(linComb w eps)}` for every `(m+2)`-tuple `w`. Step B proves via Frobenius hypercube cancellation that both `A` and `B` have binary exponent weight `m < m + 2`, so their `F_2`-cube sums vanish and `4 | sum (-1)^A`, `4 | sum (-1)^B`, yielding `iota_A(w) + iota_B(w) + sum_{eps} A(w eps) B(w eps) = 0` in `F` where `iota(S) = ((S / 4) : F)`. Step D proves by univariate polynomial degree/leading-coefficient induction that for `D_m = (2^{2m} - 1)/3 - 3(2^m - 1)` (binary weight `m - 2`) and `E_m = (2^{2m} - 1) - D_m` (binary weight `m + 2`), there exists `v_0 : Fin (m+2) -> F` with `sum_{eps} (linComb v_0 eps)^{E_m} != 0`. Step C projects `iota_g(t v_0) = 0` against `t^{D_m}` over `t in F^*`, annihilating `iota_A` (since `(2^m - 1) nmid D_m`) and `iota_B` (since `(2^m + 1) nmid D_m`) via subgroup invariance and isolating the unique `(j, ell) = (0, 2)` resonant cross term `a b^2 != 0` via `FiniteField.sum_pow_units`, yielding a contradiction. For `m = 2` (`|F| = 16`), quadratic polarization of `Q = f_{1,1}`, scalar transport `z |-> a^3 b z`, and `(Z/15Z)^*` Frobenius orbit reduction prove hyper-bentness.",
+    "main_theorems": [
+      "ARXC30043.mesnagerFn_not_hyperBent_of_even_ge_four",
+      "ARXC30043.kloostermanSum_two_eq_four_iff",
+      "ARXC30043.mesnagerFn_two_hyperBent_of_kloosterman_eq_four",
+      "ARXC30043.tang_section4_conjecture_even_ge_four",
+      "ARXC30043.tang_section4_hyperBent_dichotomy",
+      "ARXC30043.tang_section4_galoisField_dichotomy"
+    ],
+    "scope": "Note that the titled Mesnager open problem (`K_m(a^{2^m + 1}) = 4` implies bentness for even `m`) is already settled in Theorem 1 of `arXiv:2109.13421v1` itself; this submission completely resolves the genuinely open follow-up question and conjecture posed by Tang et al. in Section 4 (`main.tex`, lines 715-716) on whether the bent functions arising from Theorem 1 are hyper-bent, proving the conjecture for all even `m >= 4` and characterizing the complete dichotomy (`hyper-bent <-> m = 2`) across all even `m >= 2`.",
+    "relationship_to_existing_work": "Resolves the open question and conjecture in Section 4 of Tang, Han, Wang, Zhang, and Qi (arXiv:2109.13421v1, 2021), extending their finite computer checks at `m = 4, 6, 8, 10` to an unconditional proof for all even `m >= 4` (without requiring Stickelberger's theorem) together with a complete proof of the `m = 2` exception.",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python3 tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/ARXC-30043/artifacts/rpinho-mesnager-hyperbent-dichotomy/MesnagerHyperBentDisproof.lean"
+    ],
+    "references": [
+      "https://arxiv.org/abs/2109.13421v1"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-mesnager-hyperbent-dichotomy/MesnagerHyperBentDisproof.lean"
+}
