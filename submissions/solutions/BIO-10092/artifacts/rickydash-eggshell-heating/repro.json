@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10092",
+  "title": "Held-out temperature prediction from eggshell appearance",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py cache/wisocki.zip rerun",
+    "expected_runtime_minutes": 2
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 20261202,
+  "deterministic_notes": "Paired egg control, frozen held-out coefficients, 5,000 colour-stratified whole-egg bootstrap draws and independent scalar/XML verification.",
+  "datasets": [
+    {
+      "name": "Wisocki et al., original Figshare measurement archive v1",
+      "url": "https://api.figshare.com/v2/file/download/17453237",
+      "sha256": "3d79120fbd6f2f40c002ce9985d64e8c35bf48f1e8649a3e7592139e32f82801",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "fd20f2a3532a3caaccd5a7054c1c5832e14696c62597d9ef411a69c737072016"
+    },
+    {
+      "path": "analysis_protocol.json",
+      "sha256": "d8588aea67e760ccb7c393f7b2eb93f27f37d26cab1c7b1d7ac81eed53dbb465"
+    },
+    {
+      "path": "analyze_thermal.py",
+      "sha256": "48648eabdc0c6556707b604224c0ff24618d146cc56e2dee59a2e119ea548614"
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "a2110c0d489663775188d415925236a004268abfe0b5e3892bbc66ecdfe0e684"
+    },
+    {
+      "path": "figure.py",
+      "sha256": "35c7eae999e6cf4ef73c72cd301252525c2a51920d27925c9b96064eed88047f"
+    },
+    {
+      "path": "prepare_data.py",
+      "sha256": "3538482aed0698481c57354c9a9d38fd237c988c4390c7c423dc9f277aac4b4e"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "a0fcb287ed3794fe4ae77b419b0406803801dc880537bea01c17e26043b1fc22"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "1292ec7cb4bf0b7a65b5770cb1ee26895a8a8b6b3868ddef5cb1a46d0a00fb02"
+    },
+    {
+      "path": "thermal_benchmark.png",
+      "sha256": "2db53ee27242171d48540a8ea77b2af48eff4ae8f4ba07e14e339eba05c430e6"
+    },
+    {
+      "path": "verify_thermal.py",
+      "sha256": "392ed2a1e7675a4c58db6ec4587c5d2e62bb7e26bb7efc4a610213a93bb5078c"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "training_eggs",
+      "value": 48,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "heldout_eggs",
+      "value": 44,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "mass_only_rmse_c",
+      "value": 1.4333129709515693,
+      "tolerance": 1e-09,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "mass_brightness_rmse_c",
+      "value": 0.5737617457529758,
+      "tolerance": 1e-09,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "colour_class_only_rmse_c",
+      "value": 0.7191421534852701,
+      "tolerance": 1e-09,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "gain_over_colour_class_lower",
+      "value": -0.0977220318088786,
+      "tolerance": 1e-09,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "gain_over_colour_class_upper",
+      "value": 0.3445587738581441,
+      "tolerance": 1e-09,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "separate_core_eggs",
+      "value": 24,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "surface_excess_contrast_c",
+      "value": 2.941666666666661,
+      "tolerance": 1e-09,
+      "output_file": "benchmark.json"
+    }
+  ]
+}
