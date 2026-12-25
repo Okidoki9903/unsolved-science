@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked resolution of Open Problem 31 from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, 'On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory' (JNFS 3(2), 2022, pp. 37-42, DOI 10.54216/jnfs.030204): 'How can we represent an n-cyclic refined neutrosophic matrix by n-cyclic refined neutrosophic linear transformations?' Formalized in standalone pure Lean 4 (v4.36.0, Init-only, 2,164 lines, 16 audited theorems, 15 constructive [propext, Quot.sound] and spectral_invertible_iff standard [propext, Classical.choice, Quot.sound]) for every commutative ring with unity R, every cyclic index n >= 1, and all matrix dimensions p, q >= 0: (1) Exact Matrix-Linear Isomorphism (Theorem 1): functorial R_n(I)-module/algebra isomorphism M_{q x p}(R_n(I)) ~ Hom_{R_n(I)}((R_n(I))^p, (R_n(I))^q); (2) Cyclic AH-Linear Representation (Theorem 2): unique cyclic-convolution AH-form L(f_0, f_1, ..., f_n) corresponding bijectively to M = A_0 + sum_{k=1}^n A_k I_k; (3) Single-Shift Commutation Criterion (Theorem 3): a weak R-linear map T is representable by an n-cyclic matrix iff T commutes with the single cyclic shift operator S_1(x) = I_1 * x; (4) Naive Componentwise AH-Map Obstruction (Theorem 4): a naive componentwise map is R_n(I)-linear iff f_k = f_0 for all k, so no non-classical n-cyclic matrix is representable by a naive componentwise AH-map; (5) Universal Block-Circulant Splitting & Invertibility (Theorems 5-6): M_{q x p}(R_n(I)) ~ M_{q x p}(R) x BCirc_n(M_{q x p}(R)) with exact invertibility criterion; (6) DFT Spectral Diagonalization & Invertibility (Theorem 7): over any ring with primitive n-th root of unity and n^{-1}, M_{q x p}(R_n(I)) ~ M_{q x p}(R)^{n+1}; (7) Change-of-Basis & n = 1 Recovery of Abobala (2021) (Theorems 8-9).",
+  "proof_file": "artifacts/sntnthb-neutrosophic-matrix-linear-op31/OpenProblem31.lean",
+  "artifact_file": "artifacts/sntnthb-neutrosophic-matrix-linear-op31/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-matrix-linear-op31-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "n-cyclic refined neutrosophic matrix linear transformation",
+      "Basheer Ahmad Ali Open Problem 31 neutrosophic matrix",
+      "representation of n-cyclic refined neutrosophic matrices"
+    ],
+    "claim_delta": "First complete resolution of Open Problem 31 of Basheer-Ahmad-Ali (2022) for arbitrary commutative rings R, all n >= 1, and all dimensions p, q >= 0, extending Abobala's (2021) n = 1 result via cyclic-convolution AH-maps, single-shift commutation, naive AH-map obstruction, block-circulant splitting, and DFT spectral diagonalization in 2,164 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Establishes the exact representation theory of n-cyclic refined neutrosophic matrices via strong R_n(I)-linear transformations, cyclic AH-maps, single-shift commutation, block-circulant splitting, and DFT diagonalization for all commutative rings R and all n >= 1.",
+    "why_it_matters": "Resolves Open Problem 31 of Basheer-Ahmad-Ali (2022) in full generality, refutes naive componentwise AH-map representations for non-classical matrices, and reduces n-cyclic matrix algebra and invertibility to classical and circulant/spectral components.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves 9 representation theorems (isomorphism, cyclic AH-form, shift commutation, naive obstruction, block-circulant splitting, DFT diagonalization, change-of-basis, n=1 recovery) across 2,164 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to non-commutative base rings R or infinite-dimensional n-cyclic refined neutrosophic modules, the single-shift commutation criterion and R x R[C_n] splitting generalize directly to bimodule endomorphism representations.",
+    "limits": "Settles Open Problem 31 completely for all finite-dimensional free modules over R_n(I) for any commutative ring R with unity and all n >= 1; DFT spectral diagonalization requires a primitive n-th root of unity and invertible n in R, whereas the block-circulant splitting holds unconditionally."
+  }
+}
