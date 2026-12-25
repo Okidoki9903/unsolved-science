@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21168",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Question 4.1 of Pingzhi Yuan, Zilong He, and Lihua You, 'New result and some open problems on the primitive degree of nonnegative tensors' (arXiv:1408.3457), strictly disjoint from PR #2284 (Conjecture 4.5, Question 4.2, and Questions 4.11/4.12 for n in {2, 3}) and matching the exact target pinned by PR #1846 (spec_audit). We prove the exact necessary and sufficient characterization of all nonnegative primitive tensors A of order m = k + 1 >= 2 and dimension n >= 2 attaining the maximal Wielandt primitive degree gamma(A) = (n - 1)^2 + 1: up to simultaneous permutation similarity, (1) the zero-nonzero pattern of the majorization matrix M(A) equals the Wielandt matrix M_1 (0 -> 1 -> ... -> n-1 -> {0, 1}), and (2) every positive off-diagonal entry a_{u, i_2, ..., i_m} > 0 satisfies either u in N^+({i_2, ..., i_m}) or (n >= 3, u = 2, and 0 in {i_2, ..., i_m}). As a corollary, the extremal zero-nonzero patterns form the exact Boolean interval [Z(A_0), Z(A_max)], recovering Wielandt's uniqueness theorem for m = 2 and explaining the paper's non-isomorphic example A_{n^2 - 3n + 2}. Formalized from first principles in standalone Init-only Lean 4 v4.36.0 (Solution.lean, 2,082 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-extremal-primitive-tensors/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-extremal-primitive-tensors/README.md",
+  "references": [
+    "https://github.com/sntntHb/extremal-primitive-tensors-lean4",
+    "https://doi.org/10.48550/arxiv.1408.3457"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Yuan, He, You arXiv:1408.3457 verbatim TeX (Question 4.1)",
+      "PR #2284 & PR #1846 scope audit on FORM-21168",
+      "Nonnegative tensor Wielandt bound papers through Dec 2026"
+    ],
+    "claim_delta": "Yuan, He, and You (arXiv:1408.3457, Question 4.1) asked to characterize all nonnegative primitive tensors of order m and dimension n attaining gamma(A) = (n-1)^2 + 1 (PR #2284 explicitly left Question 4.1 open); this submission proves the exact necessary and sufficient Boolean-interval characterization for all m >= 2, n >= 2 in standalone Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Proves the exact necessary and sufficient characterization of all nonnegative primitive tensors of order m >= 2 and dimension n >= 2 attaining maximal primitive degree (n-1)^2 + 1 (Question 4.1 of Yuan-He-You, arXiv:1408.3457), verified in Init-only Lean 4.36.0.",
+    "why_it_matters": "Generalizes Wielandt's classical extremal matrix uniqueness theorem to all higher-order nonnegative tensors by identifying the exact Boolean interval [Z(A_0), Z(A_max)] of extremal zero-nonzero patterns up to permutation similarity.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Question 4.1 of Yuan, He, and You (2014) for all orders m >= 2 and dimensions n >= 2 in 2,082 lines of Init-only Lean 4.36.0, strictly disjoint from PR #2284.",
+    "if_scaled": "If extended to near-extremal primitive degrees below (n-1)^2 + 1, this Boolean-interval support analysis could help determine the exact exponent set gaps and sharp bounds for r(m, n) in higher dimensions.",
+    "limits": "Resolves Question 4.1 of Yuan, He, and You (arXiv:1408.3457); exact values of r(m, n) and R_j(m, n) for n >= 4 (Questions 4.11/4.12) and strongly primitive theory (Question 4.16) remain outside this scope."
+  },
+  "payload": {
+    "problem_id": "FORM-21168",
+    "paper": "Pingzhi Yuan, Zilong He, and Lihua You, New result and some open problems on the primitive degree of nonnegative tensors, arXiv:1408.3457 (Question 4.1)",
+    "resolved_problem": "Question 4.1: Exact necessary and sufficient characterization (Boolean interval [Z(A_0), Z(A_max)] up to permutation similarity) of all nonnegative primitive tensors of order m >= 2, dimension n >= 2 with gamma(A) = (n-1)^2 + 1 (strictly disjoint from PR #2284)",
+    "lean4_formal_verification": {
+      "file": "Solution.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "ExtremalPrimitiveTensors.primDegree_le_wielandt",
+        "ExtremalPrimitiveTensors.question_4_1_characterization",
+        "ExtremalPrimitiveTensors.boolean_interval_characterization"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-extremal-primitive-tensors/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/extremal-primitive-tensors-lean4"
+  }
+}
