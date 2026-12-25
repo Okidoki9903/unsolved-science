@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30010",
+  "title": "ARXB-30010 (arXiv:2201.09150): travelling waves have speed zero for (2.9), (2.10) in detailed balance, and fronts/one-signed pulses of (2.20), (2.28), (2.11); OP50 logistic front speeds",
+  "entrypoint": {
+    "script": "tw_speed_zero.py",
+    "command": "python tw_speed_zero.py",
+    "expected_runtime_minutes": 2
+  },
+  "environment": {
+    "python": "3.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU, under 1 GB RAM"
+  },
+  "random_seed": 2201091,
+  "deterministic_notes": "The proof is in proof.md. tw_speed_zero.py checks the identities the OP49 proof uses (FFT convolution, top-hat, Gaussian and exponential kernels; fails for a non-even kernel), runs the gradient flow (2.9) to a standing pulse, and checks the (2.10) pairing identity; random draws in its steps 1 and 5 are seeded. op50_51_53_check.py (python op50_51_53_check.py op50_51_53_results.json, about 75 s, no randomness) checks the OP51 kernel reductions by quadrature and measures (2.20) front speeds with explicit finite differences; exit 0 iff the checks pass. The dataset entry is the source paper, which defines the models; the scripts read no data.",
+  "datasets": [
+    {
+      "name": "Wang & Salmaniw, Open problems in PDE models for knowledge-based animal movement via nonlocal perception and cognitive mapping, arXiv:2201.09150v3 (PDF)",
+      "url": "https://arxiv.org/pdf/2201.09150v3",
+      "sha256": "5c85fd8c36dc493086dab0d797f964421fd494ef1f65fdd4b9a54a54e323cd7e",
+      "version": "v3",
+      "license": "arXiv-nonexclusive-distrib-1.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "tw_speed_zero.py",
+      "sha256": "ee99d533af7d45de7dc29df3b9797b427360385ee589b3f7ec9e83d1cb0667f6"
+    },
+    {
+      "path": "proof.md",
+      "sha256": "93711823e11f61c6c05b543a14f20a2a8d544909123cb0547de6fa3170ec4c34"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "eddeb127d782d82b5731d774bf6ebeec49c64e4665bfadf5a02d715902304367"
+    },
+    {
+      "path": "results.json",
+      "sha256": "059b455a30bfbbc1170e4c873690f0354d0b2d02ef711b22e3701183898d3129"
+    },
+    {
+      "path": "front_speed.py",
+      "sha256": "4a22af51ef84f37016534f74bfa0943aeff335f8869b591f3c1b532042aa5af5"
+    },
+    {
+      "path": "op50_51_53_check.py",
+      "sha256": "5b330bf481b2b31565c18d46591e7a43f61dfd3211aa2453fa4abd6c46b5fdf8"
+    },
+    {
+      "path": "op50_51_53_results.json",
+      "sha256": "6ae5c87e0870f784359dbc9a9e0ea19aa8c325c3d2fd4c6f1df78aff7e8e6601"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "max relative |int v'(g*v)| over even kernels (top-hat, Gaussian, exponential)",
+      "value": 5.589927925980566e-17,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "same quantity for a non-even kernel (top-hat on [0, 2R])",
+      "value": 0.5507156235161458,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "standing pulse, top-hat kernel, gamma=1.1: relative zero-flux residual",
+      "value": 8.686414746027086e-10,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "standing pulse, exponential kernel, gamma=1.1: relative zero-flux residual",
+      "value": 1.0215007239506718e-10,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "standing pulse, Gaussian kernel, gamma=1.1: relative zero-flux residual",
+      "value": 2.0442219580708612e-14,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "system (2.10): max relative pairing sum under detailed balance (all three kernels)",
+      "value": 7.135716516969602e-15,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "OP50 (2.20), f=u(1-u), |gamma|<d, tau in {0,1,5}: min front speed (pulled value 1.9792)",
+      "value": 1.9770024687711225,
+      "output_file": "op50_51_53_results.json"
+    },
+    {
+      "metric": "same: max front speed",
+      "value": 1.979989436873642,
+      "output_file": "op50_51_53_results.json"
+    },
+    {
+      "metric": "OP50 tau=0, gamma=-6: pushed front speed",
+      "value": 2.3092825297890944,
+      "output_file": "op50_51_53_results.json"
+    },
+    {
+      "metric": "OP51 kernel reduction: max quadrature error (weak and strong Gamma kernels)",
+      "value": 1.1904921493055554e-12,
+      "output_file": "op50_51_53_results.json"
+    }
+  ]
+}
