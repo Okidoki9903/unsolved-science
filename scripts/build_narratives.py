@@ -6,7 +6,7 @@ Enrichit le catalogue Unsolved avec :
    - "Technique / Chercheurs & Agents" : énoncé rigoureux + métriques + vérificateur
 2. Support complet des 6 langues les plus parlées : EN, FR, ES, ZH, AR, HI
    (stocké de manière compacte dans web/data/field_narratives.json pour garder un chargement instantané).
-3. Enrichissement sur mesure des 9 problèmes phares en 6 langues dans problems.json.
+3. Enrichissement sur mesure des problèmes phares en 6 langues dans les shards du catalogue.
 """
 
 from __future__ import annotations
@@ -16,9 +16,10 @@ import pathlib
 from typing import Any
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PROBLEMS_PATH = ROOT / "web" / "data" / "problems.json"
-SEED_PATH = ROOT / "seed" / "curated_problems.json"
-NARRATIVES_PATH = ROOT / "web" / "data" / "field_narratives.json"
+WEB_DIR = ROOT / "web"
+MANIFEST_PATH = WEB_DIR / "data" / "catalog_manifest.json"
+PROBLEMS_PATH = WEB_DIR / "data" / "problems.json"
+NARRATIVES_PATH = WEB_DIR / "data" / "field_narratives.json"
 
 # Récits "Pour tous" + Cascades d'Impact (6 langues : en, fr, es, zh, ar, hi) par grand domaine & champs clés
 DOMAIN_TEMPLATES: dict[str, dict[str, dict[str, str]]] = {
@@ -439,30 +440,20 @@ FLAGSHIP_ENRICHMENTS: dict[str, dict[str, Any]] = {
 }
 
 
-def main() -> None:
-    problems = json.loads(PROBLEMS_PATH.read_text(encoding="utf-8"))
-
-    # Écrire le fichier compact des récits 6 langues par domaine
-    NARRATIVES_PATH.write_text(
-        json.dumps(DOMAIN_TEMPLATES, separators=(",", ":"), ensure_ascii=False),
-        encoding="utf-8",
-    )
-
-    updated = []
+def update_problems(path: pathlib.Path, *, legacy: bool = False) -> None:
+    problems = json.loads(path.read_text(encoding="utf-8"))
+    changed = False
     for p in problems:
         pid = p["id"]
         if pid in FLAGSHIP_ENRICHMENTS:
-            # Seed wins: only fill languages missing from seed/curated_problems.json
+            # The catalog already carries curated translations copied from the seed.
             fe = FLAGSHIP_ENRICHMENTS[pid]
-            ph = p.get("plain_hook") or {}
-            for lang, txt in fe["plain_hook"].items():
-                ph.setdefault(lang, txt)
-            p["plain_hook"] = ph
-            ic = p.get("impact_cascade") or {}
-            for lang, val in fe["impact_extra"].items():
-                ic.setdefault(lang, val)
-            p["impact_cascade"] = ic
-        else:
+            for field, fallback in (("plain_hook", "plain_hook"), ("impact_cascade", "impact_extra")):
+                translations = {**fe[fallback], **(p.get(field) or {})}
+                if translations != p.get(field):
+                    p[field] = translations
+                    changed = True
+        elif legacy:
             # Alléger le JSON (les récits 6 langues sont servis dynamiquement depuis field_narratives.json)
             p.pop("impact_cascade", None)
             # Rendre les énoncés OpenAlex plus clairs et lisibles côté technique
@@ -473,15 +464,28 @@ def main() -> None:
                     f"Active research frontier identified in peer-reviewed literature ({year}, {cites:,} citations) "
                     f"within {p['field']} › {p['subfield']}. Open for formalization, reproducible benchmarking, or verifiable breakthroughs."
                 )
-        updated.append(p)
+    if changed or legacy:
+        path.write_text(
+            json.dumps(problems, separators=(",", ":"), ensure_ascii=False),
+            encoding="utf-8",
+        )
+        print(f"Catalogue enrichi : {path} ({path.stat().st_size:,} bytes, {len(problems)} problèmes)")
 
-    PROBLEMS_PATH.write_text(
-        json.dumps(updated, separators=(",", ":"), ensure_ascii=False),
+
+def main() -> None:
+    if MANIFEST_PATH.is_file():
+        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        paths = [manifest.get("flagship_path"), *(shard["path"] for shard in manifest["shards"])]
+        for rel in dict.fromkeys(filter(None, paths)):
+            update_problems(WEB_DIR / rel)
+    else:
+        update_problems(PROBLEMS_PATH, legacy=True)
+
+    NARRATIVES_PATH.write_text(
+        json.dumps(DOMAIN_TEMPLATES, separators=(",", ":"), ensure_ascii=False),
         encoding="utf-8",
     )
-
     print(f"Narratives 6 langues générées : {NARRATIVES_PATH} ({NARRATIVES_PATH.stat().st_size:,} bytes)")
-    print(f"Catalogue compacté & enrichi : {PROBLEMS_PATH} ({PROBLEMS_PATH.stat().st_size:,} bytes, {len(updated)} problèmes)")
 
 
 if __name__ == "__main__":
