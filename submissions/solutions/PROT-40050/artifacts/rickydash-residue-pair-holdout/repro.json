@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PROT-40050",
+  "title": "Residue-pair overlap in mitochondrial crosslink holdouts",
+  "entrypoint": {
+    "script": "audit.py",
+    "command": "python audit.py --data-dir cache --out run && python verify.py cache run",
+    "expected_runtime_minutes": 2
+  },
+  "environment": {
+    "python": "3.12.14",
+    "requirements": "requirements.txt",
+    "hardware": "CPU and curl for archive downloads"
+  },
+  "random_seed": 20261202,
+  "deterministic_notes": "Exact design expectations. The illustrative fivefold split hashes the declared seed and unit key with SHA-256.",
+  "datasets": [
+    {
+      "name": "human-tables.xlsx",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7010328.1/pr9b00541_si_002.xlsx",
+      "version": "PXD014675, PMC7010328 version 1, Supporting Information tables S2B and S2C",
+      "sha256": "42b029b855160db5f9d7e27b87e8d93a700f4932d02120a024f436a1dac70aeb",
+      "license": "ACS Figshare supporting data, CC BY-NC 4.0, DOI 10.1021/acs.jproteome.9b00541.s002"
+    },
+    {
+      "name": "yeast-tables.zip",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7338081.1/159397_1_supp_517733_q93g1m.zip",
+      "version": "PXD017620, PMC7338081 version 1, Supplemental Table 3 sheets A to D",
+      "sha256": "c908dcdd5d57a775cc8e3818f74f15e7aef32eb3f8f3f7ccc7355dcbaf641ada",
+      "license": "PMC article record CC BY, files retrieved from the NCBI Open Data archive"
+    },
+    {
+      "name": "chain-split.txt",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13718726.1/PMC13718726.1.txt",
+      "version": "PMC13718726 author manuscript version 1, published design for PXD080124",
+      "sha256": "06d6b3fb66f8b01efd8716259e0dc4fc2e103ad8fc91b895a970424b123002a0",
+      "license": "Public author manuscript, publisher copyright applies. Only design parameters used."
+    },
+    {
+      "name": "chain-split-si.pdf",
+      "url": "https://ndownloader.figshare.com/files/68316341",
+      "version": "ACS Supporting Information version 1, Table S6, DOI 10.1021/acs.biochem.6c00511.s001",
+      "sha256": "cc524a6da09ef86d52b3ab6e511eb55733ba0b807ab7bf2a130f35d0abbbaaca",
+      "license": "ACS Figshare Supporting Information, CC BY-NC 4.0, DOI 10.1021/acs.biochem.6c00511.s001"
+    }
+  ],
+  "files": [
+    {
+      "path": "audit.py",
+      "sha256": "33533da96271fa802267e504a9730392d66b93edb02262c9d46317beaa781ce0"
+    },
+    {
+      "path": "chain_mapping.tsv",
+      "sha256": "4bfa662a463be1151bfda836dd803e69fb269a8c8614ba4efc94221156d6c258"
+    },
+    {
+      "path": "exclusions.tsv",
+      "sha256": "0e1e3f4e7c83ffe86e4a56524b25216d3cd0a8f6235d7e4b4ab631cd43700e5e"
+    },
+    {
+      "path": "folds.tsv",
+      "sha256": "1e99edd87a2981e04cfb5ae5ef65d02db2368d4bba84da373f40b8ec56276308"
+    },
+    {
+      "path": "frequencies.tsv",
+      "sha256": "9fc5242a37940d7a1b756990da1c70b8397b44c5259e214f9a627e77e013d370"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "bb5fd8d2296d77183c94e3c811f6a2a111690991aef4d794303211a80c929663"
+    },
+    {
+      "path": "published_bounds.tsv",
+      "sha256": "6e731160e74395abb9d8f64b5ae8d4d44dac529175e5226fef0ca72aaf4122ea"
+    },
+    {
+      "path": "report.md",
+      "sha256": "0af57beb82af7153d5a19edba394c8ef50b3dfe831528fe29c5fc431fcadfeda"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "e406e1d4f1d085de4cffee59499e136a714a213fda470e9758224a12684e5f23"
+    },
+    {
+      "path": "summary.tsv",
+      "sha256": "ae4d2b15638300a61712ad8eb252d78a78f7b1d0203e923e81cc5f917b93db55"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "7714138815b28b5e6b6204dae98047a7fbadc50c4dc0c3604ecffe3b5dc5f7b1"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Filtered yeast expected fraction of held-out spectra with same pair in training",
+      "value": 0.9939571587,
+      "tolerance": 1e-09,
+      "output_file": "summary.tsv"
+    },
+    {
+      "metric": "Human expected fraction of held-out spectra with same pair in training",
+      "value": 0.7857580529,
+      "tolerance": 1e-09,
+      "output_file": "summary.tsv"
+    },
+    {
+      "metric": "Filtered yeast observed repeated-pair spectra in deterministic spectrum folds",
+      "value": 44084,
+      "tolerance": 0,
+      "output_file": "summary.tsv"
+    },
+    {
+      "metric": "Human observed repeated-pair spectra in deterministic spectrum folds",
+      "value": 12155,
+      "tolerance": 0,
+      "output_file": "summary.tsv"
+    },
+    {
+      "metric": "Fixed-size published design probability at least one pair is fully unseen",
+      "value": 0.1202412457,
+      "tolerance": 1e-09,
+      "output_file": "chain_mapping.tsv"
+    },
+    {
+      "metric": "Number of human spectra excluded for links to more than one residue pair",
+      "value": 118,
+      "tolerance": 0,
+      "output_file": "exclusions.tsv"
+    }
+  ]
+}
