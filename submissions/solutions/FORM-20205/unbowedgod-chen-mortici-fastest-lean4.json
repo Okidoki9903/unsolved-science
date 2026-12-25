@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20205",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "FORM-20205 is a solved problem: its source (Yang, J. Math. Anal. Appl. 396, 2012) is itself the solution of the Chen-Mortici question 'for a given positive integer s, find the constants a_i (i = 0, ..., s) such that sum_{k<=n} 1/k - log(n + sum a_i n^{-i}) is the fastest sequence which would converge to gamma'. This submission makes the question precise and gives a machine-checked proof that it is well posed for every s: exactly one choice of real constants gives a sequence that is faster than that of every other choice, its error is O(n^{-(s+2)}), and every other choice has error at least of the order n^{-(s+1)}. It claims no new mathematics and is filed as a reduction to the literature, not as a solution. The paper's full text was not accessible to automated tools; the question is quoted from its public abstract. The explicit recursion for the a_i (Yang uses logarithmic Bell polynomials) is not formalized.",
+  "date": "2026-11-30",
+  "reduction": {
+    "target": "Yang (2012), doi:10.1016/j.jmaa.2012.07.007: solution of the Chen-Mortici open problem",
+    "argument": "Definition. seq s a n = H_n - log(n + sum_{i<=s} a_i n^{-i}); a is fastest if seq s a tends to gamma and, for every b different from a, seq s a n - gamma = o(seq s b n - gamma). Theorem (Lean: ChenMortici.existsUnique_fastest): for every s there is exactly one fastest a. Theorem (fastest_error, other_error): its error is O(n^{-(s+2)}), and n^{-(s+1)} = O(seq s b n - gamma) for every other b. Proof. Put x = 1/n and E_n = H_n - log n - gamma, so E_n - E_{n+1} = g(x) with g(x) = log(1+x) - x/(1+x), analytic at 0 and O(x^2). (1) For every m there is P analytic at 0 with P(0) = 0 and P(x) - P(x/(1+x)) - g(x) = O(x^{m+2}): the defect has a Taylor expansion starting at C x^{m+2}, and adding a multiple of x^{m+1} to P removes that term because x^j - (x/(1+x))^j = j x^{j+1} + O(x^{j+2}). (2) Telescoping: E_n - P(1/n) tends to 0 and has increments O(n^{-(m+2)}), so it is O(n^{-(m+1)}). (3) exp(E_n) = 1 + a_0 x + ... + a_s x^{s+1} + O(x^{s+2}), with the Taylor coefficients of exp(P). Since H_n - log(n + sum a_i n^{-i}) - gamma = E_n - log(1 + x sum a_i x^i) and log is bi-Lipschitz near 1, these a_i give error O(x^{s+2}). (4) For two different choices the logarithms differ at least by the order x^{s+1}, because a nonzero polynomial of degree at most s is at least of the order x^s at 0. Hence every other choice is slower, and the fastest choice is unique. Consequence for the catalog: the entry should be marked solved (Yang 2012). Nothing in its title remains open."
+  },
+  "proof_file": "artifacts/unbowedgod-chen-mortici-fastest-lean4/ChenMorticiFastest.lean",
+  "references": [
+    "https://doi.org/10.1016/j.jmaa.2012.07.007",
+    "https://www.sciencedirect.com/science/article/pii/S0898122111002793",
+    "https://doi.org/10.1016/j.amc.2017.02.001"
+  ]
+}
