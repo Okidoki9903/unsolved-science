@@ -260,6 +260,12 @@ def render_packet_html(packet: dict[str, Any]) -> str:
     tech = packet.get("technical_statement") or {}
     fc = packet.get("formal_check") or {}
     pa_info = packet.get("prior_art") or {}
+    statement = _esc(tech.get("problem_statement"))
+    statement_html = (
+        "<h3>Catalog statement</h3>"
+        f'<p style="white-space:pre-wrap;overflow-wrap:anywhere;">{statement}</p>'
+        if statement else ""
+    )
     theorems_html = (
         "<ul>" + "".join(f"<li><code>{_esc(t)}</code></li>" for t in fc.get("theorems") or []) + "</ul>"
         if fc.get("theorems")
@@ -320,6 +326,8 @@ def render_packet_html(packet: dict[str, Any]) -> str:
 
     <section class="card" style="padding:1.25rem;margin-bottom:1rem;">
       <h2>Technical statement &amp; formal check</h2>
+      {statement_html}
+      <h3>Submission summary</h3>
       <p>{_esc(tech.get('submission_summary'))}</p>
       {f'<p><strong>Source question:</strong> {_esc(tech.get("source_question"))}</p>' if tech.get('source_question') else ''}
       {f'<p><strong>Claimed answer:</strong> {_esc(tech.get("claimed_answer"))}</p>' if tech.get('claimed_answer') else ''}
