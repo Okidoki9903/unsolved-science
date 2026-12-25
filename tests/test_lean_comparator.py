@@ -15,6 +15,30 @@ sys.path.insert(0, str(ROOT / "tools"))
 import lean_check  # noqa: E402
 
 
+class ToolchainDiscovery(unittest.TestCase):
+    def test_standalone_lake_wrapper_uses_lean_on_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            project = root / "formal"
+            project.mkdir()
+            lake = root / "wrappers" / "lake"
+            lake.parent.mkdir()
+            lake.touch()
+            lean = root / "bin" / "lean"
+            prefix = root / "toolchain"
+            with (
+                patch.object(lean_check, "PROJECT", project),
+                patch.object(lean_check.shutil, "which", return_value=str(lean)),
+                patch.object(
+                    lean_check.subprocess, "run",
+                    return_value=subprocess.CompletedProcess([], 0, stdout=f"{prefix}\n"),
+                ) as run,
+            ):
+                self.assertEqual(lean_check.lean_toolchain_prefix(str(lake)), prefix)
+                self.assertEqual(run.call_args.args[0], [str(lean), "--print-prefix"])
+                self.assertEqual(run.call_args.kwargs["cwd"], project)
+
+
 class Comparator(unittest.TestCase):
     def test_pinned_statement(self):
         sandbox = os.environ.get("UNSOLVED_LEAN_TEST_SANDBOX") == "1"

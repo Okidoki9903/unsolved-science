@@ -266,7 +266,10 @@ def needs_mathlib_src(src: str) -> bool:
 
 def lean_toolchain_prefix(lake: str) -> pathlib.Path | None:
     """Resolve the active Lean toolchain prefix directory (e.g. ~/.elan/toolchains/<tc>)."""
-    lean = str(pathlib.Path(lake).with_name("lean"))
+    sibling = pathlib.Path(lake).with_name("lean")
+    lean = str(sibling) if sibling.is_file() else shutil.which("lean")
+    if lean is None:
+        return None
     try:
         proc = subprocess.run([lean, "--print-prefix"], cwd=PROJECT, capture_output=True, text=True, timeout=30, check=False)
     except (OSError, subprocess.TimeoutExpired):
