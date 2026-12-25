@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30167",
+  "contribution_type": "spec_audit",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Theorem 2 of the source (nominal stability of event-triggered NMPC without terminal constraint, stated with a brief proof sketch) is false as printed, proved in Lean 4. It asks only that x = 0 can be reached in finite time. For every horizon T > 0 there is a plant with globally Lipschitz dynamics, no state constraints, compact convex inputs and exactly the cost design of Section III-A (quadratic stage cost, Riccati terminal penalty) that satisfies all terminal conditions; from one initial state the origin is reachable in time 3T+4, yet for every weight beta >= 0, all delays and all triggering thresholds, every nominal closed loop rests at that state forever. The missing hypothesis is reachability at the horizon; the companion reduction proves the repaired theorem in full. Theorem 1 as printed also admits the stage cost 0 and fails for it. Beyond these statements the source names no precise open problem, so nothing is claimed solved. If feasibility of the terminal-constrained OCP at the initial state (condition v) is read into Theorem 2, the counterexample does not apply; this is discussed in AUDIT.md. Different from the open audit #1671, which reports the truncated statement, the missing single problem and the subfield.",
+  "artifact_file": "artifacts/unbowedgod-theorem2-false-lean4/AUDIT.md",
+  "proof_file": "artifacts/unbowedgod-theorem2-false-lean4/Theorem2Counterexample.lean",
+  "spec_issue": {
+    "loophole": "The entry wraps an experimental paper (arXiv:2409.18589v2) whose outlook names no precise open problem; the only statements a 'formal proof' could address are Theorems 1 and 2 of Section II, and both are false as printed, so a submission could 'solve' the entry by refuting or by vacuously using them. Theorem 2: if stability is guaranteed by Theorem 1 for X_f = {V_f <= gamma}, then 'for any initial condition from which x = 0 can be reached in finite time, there exists beta < infinity' such that the OCP without terminal constraint and with terminal penalty beta*V_f guarantees convergence. Counterexample for every horizon T > 0: states (p,s), inputs |v|,|w| <= 1, dp/dt = c(p,s)*v, ds/dt = w, c = min(1, max(0,2-|p|) + max(0,|s|-T)), X = R^2, stage cost (|x|^2+|u|^2)/2, V_f = |x|^2/2 (the Riccati penalty of the linearization, as in Section III-A). All terminal conditions hold with gamma = 1/2 (ETNMPC.terminalConditions). From (T+2, 0) the origin is reached in time 3T+4 (reachable), but within T the state p cannot move (stuck), so for every beta >= 0 resting is the only optimal motion (optimal_is_rest) and every nominal closed loop, for all delays and triggering thresholds, rests there forever (closedLoop_rests, theorem2_false); such closed loops exist (exists_closedLoop). Theorem 1 as printed requires only a nonnegative stage cost and fails for the integrator with zero costs (theorem1_false).",
+    "proposed_fix": "State Theorem 2 with: positive definite stage cost, dynamics bounded on X x U (for example X, U compact), and an admissible pair on [0, T] from the initial state whose endpoint satisfies V_f < gamma (for example x(T) = 0); then beta >= max(1, cost of that pair / (gamma - V_f(endpoint))) suffices. The companion reduction in this folder proves exactly this in Lean 4, for all delays and triggering thresholds. In Theorem 1 add a positive definite stage cost. For the catalog entry: replace the abstract by a precise question with a criterion, for example (a) the same statement under bounded disturbances, with an explicit dependence of the ultimate bound on the triggering threshold and the delay error, or (b) a reproducible benchmark of closed-loop cost against communication demand on a fixed plant, channel trace and list of thresholds, with periodic NMPC as the named baseline. Otherwise archive the entry as an experimental study."
+  },
+  "acknowledges": [
+    "ARXC-30167/phase-shift-lab-spec-audit-arxc-30167"
+  ],
+  "references": [
+    "https://arxiv.org/abs/2409.18589"
+  ],
+  "payload": {
+    "theorems": [
+      "ETNMPC.theorem2_false",
+      "ETNMPC.closedLoop_rests",
+      "ETNMPC.no_closedLoop_converges",
+      "ETNMPC.exists_closedLoop",
+      "ETNMPC.terminalConditions",
+      "ETNMPC.reachable",
+      "ETNMPC.theorem1_false"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/ARXC-30167/artifacts/unbowedgod-theorem2-false-lean4/Theorem2Counterexample.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-12-01"
+}
