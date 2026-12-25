@@ -1,0 +1,81 @@
+{
+  "author": "NOELOO6",
+  "claim": {
+    "problem_14": "For n>=2 an open projection of an embedded closed ball onto S^n exists iff fiber dimension k>=2; S^1 admits none in any finite fiber dimension. Explicit quadratic openness modulus, sharp exponent for n>=3.",
+    "problem_5_cyclic": "Cyclic prime-power point group P of order p^a: sum_[F] p^floor(d(F)/(p-1)) <= p^floor(n/(p-1)) <= 2^n over conjugacy classes of maximal finite subgroups; sharp when n >= p-1.",
+    "problem_5_signed_perm": "Split signed-permutation point group: sum_[F] 2^d(F) <= 2^n."
+  },
+  "discrepancies": [],
+  "independent_verification": {
+    "failures": 0,
+    "result": "ALL INDEPENDENT CHECKS PASS",
+    "script": "verify_arxm30198.py (written only from README.md / CRYSTALS.md, exact rational arithmetic; no author code)",
+    "sections": {
+      "A1_householder": {
+        "checks": 246,
+        "what": "R_h involution, isometry, R_h(N)=h, denominator >= 2; n=2..6, random rational h"
+      },
+      "A2_cap_bound": {
+        "checks": 687,
+        "what": "max(p.h_+, p.h_-) >= -1/2 + rho^2/4, |h-h_pm| = rho, |z_pm - z| <= rho, h_pm on upper hemisphere"
+      },
+      "A3_sharpness": {
+        "checks": 9,
+        "what": "feasibility forces |z'|^2 >= 1-(1+2d)^-2 >= d (square-root displacement); base point moves O(d)"
+      },
+      "A4_minimum_height": {
+        "checks": 32,
+        "what": "open and closed sublevel set identities {y: height(s y) < a} = f''{x: height x < a} on finite models"
+      },
+      "A5_circle_obstruction": {
+        "checks": 3,
+        "what": "exp|[0,1] not open at the endpoint: point e^{-i pi eps} near 1 not in the image"
+      },
+      "B1_cyclotomic_block": {
+        "checks": 25,
+        "what": "det(I-B) = p, B^p = I, Phi_p(B) = 0, fixed-point count p; p = 2,3,5,7,11"
+      },
+      "B2_sharpness_construction": {
+        "checks": 48,
+        "what": "block-diagonal cyclotomic action: p^b fixed components, weighted sum = p^floor(n/(p-1)) (equality); fixed subspace dimension r"
+      },
+      "B3_weight_tree": {
+        "checks": 24,
+        "what": "quarter-turn actions on (R/Z)^3, grids 4/6/8: terminal weight <= 8, parents 4, children 0/2, orbits 3"
+      },
+      "B4_signed_permutation": {
+        "checks": 18,
+        "what": "sum_[F] 2^d(F) <= 2^n over maximal finite subgroups (n=2,3), disjoint projected flats, inversion attains 2^n"
+      },
+      "B5_comparisons": {
+        "checks": 86,
+        "what": "p <= 2^(p-1); p^floor(n/(p-1)) <= 2^n for p=2,3,5,7, n=1..20"
+      }
+    },
+    "total_checks": 1178
+  },
+  "lean": {
+    "local_full_compile": {
+      "axiom_audit": "56 declarations, only propext, Classical.choice, Quot.sound",
+      "notes": "no sorry/admit/axiom; file byte-identical to the merged artifact (copied via git show origin/main)",
+      "result": "PASS",
+      "tool": "tools/lean_check.py GalleryBounds.lean"
+    },
+    "local_static_only": "PASS",
+    "repo_lean_verify_on_pr_2932": {
+      "duration": "1m27s",
+      "result": "pass",
+      "run": 46533428680
+    }
+  },
+  "merged_pr": 2932,
+  "merged_pr_url": "https://github.com/Okidoki9903/unsolved-science/pull/2932",
+  "problem_id": "ARXM-30198",
+  "replication_of": "ARXM-30198/noeloo6-sharp-sphere-projection-dimension-and-crystal-bo",
+  "verbatim": {
+    "output": "1986 exact cap perturbations; six affine fixed-set trees; three cyclotomic blocks",
+    "result": "PASS",
+    "script": "author's check.py (copied verbatim from the merged submission)"
+  },
+  "verdict": "REPLICATES EXACTLY"
+}
