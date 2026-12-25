@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20486",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete ZFC machine-checked affirmative resolution of Problem 3 (Section 3: Does Corollary 5 -- if C is any class of separable abelian topological groups, then every metrizable group in the variety V(C) is separable -- remain valid if we drop the assumption that all groups in C are abelian?) from A. G. Leiderman and S. A. Morris, Separability of Topological Groups: A Survey with Open Problems, Axioms 8(1), Article 3 (2018/2019), DOI 10.3390/axioms8010003, strictly disjoint from Problem 7 and aligned with spec_audit PR #1976. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,246 lines, standard axioms [propext, Classical.choice, Quot.sound] only). Proves in ZFC (without any abelianness or Hausdorffness assumption): (1) every separable topological group is omega-narrow (Problem3.isOmegaNarrow_of_isSeparable); (2) the class of omega-narrow topological groups forms a variety of topological groups (Problem3.omegaNarrow_isVariety), closed under arbitrary subgroups, quotient groups / surjective continuous homomorphisms, arbitrary Tychonoff Cartesian products, and topological group isomorphisms; (3) every metrizable topological group (with genuine real-valued metric over constructed Dedekind reals Problem3.DedekindReal) is first-countable at 1, and every first-countable omega-narrow topological group is separable (Problem3.isSeparable_of_firstCountable_omegaNarrow); (4) hence for any class C of separable topological groups, every metrizable (indeed, every first-countable) group in V(C) is separable (Problem3.problem3_affirmative_resolution, Problem3.problem3_first_countable).",
+  "proof_file": "artifacts/sntnthb-leiderman-morris-problem3/Problem3.lean",
+  "artifact_file": "artifacts/sntnthb-leiderman-morris-problem3/verify_all.py",
+  "references": [
+    "https://doi.org/10.3390/axioms8010003",
+    "https://github.com/sntntHb/leiderman-morris-problem3-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Leiderman Morris 2018 Problem 3 Corollary 5",
+      "metrizable group variety separable non-abelian",
+      "axioms8010003 Problem 3 omega-narrow variety"
+    ],
+    "claim_delta": "Strictly disjoint from Problem 7 and aligned with spec_audit #1976, settles Problem 3 of Leiderman & Morris (2018) affirmatively in ZFC (in fact for all first-countable groups in V(C)) via omega-narrow variety closure and constructed Dedekind reals in 1,246 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 3 of Leiderman & Morris (2018, DOI 10.3390/axioms8010003) affirmatively in ZFC: for any class C of separable topological groups (dropping abelianness), every metrizable (and indeed every first-countable) group in the variety V(C) is separable.",
+    "why_it_matters": "Proves that omega-narrowness forms a variety of topological groups closed under arbitrary subgroups, quotients, and Tychonoff products, removing the abelian hypothesis from Corollary 5 and strengthening metrizability to first-countability.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes topological group varieties, omega-narrowness closure under subgroups/quotients/arbitrary Tychonoff products, constructed Dedekind reals, and first-countable separability in 1,246 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to higher cardinal invariants (kappa-narrowness and weight bounds), this variety-invariance framework could classify density bounds across non-abelian topological group varieties.",
+    "limits": "Settles Problem 3 of Leiderman & Morris (2018) completely in ZFC; non-first-countable groups in V(C) (such as uncountable products exceeding 2^c) remain separate questions."
+  }
+}
