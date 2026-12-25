@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10426",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10426 by defining the Fermat numbers as F_n = 2^(2^n) + 1 for n : ℕ (0-based, so F_0 = 3) and stating the question as ∀ n, Squarefree (Nat.fermatNumber n) in Lean 4.36.0, with the negated form ∃ n, ¬ Squarefree (Nat.fermatNumber n) used by formal-conjectures. The attached file proves that F_0, …, F_6 are square-free, including the composite cases F_5 = 641*6700417 and F_6 = 274177*67280421310721; it does not settle the question.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-fermat-squarefree-statement/FermatSquarefree.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement is only the seven-word question \"Are all Fermat numbers square-free?\" It never defines a Fermat number, so the indexing is left open: F_n = 2^(2^n) + 1 is standard, but some sources start at n = 1 and others at n = 0 (F_0 = 3). It also does not say what square-free means for the answer: a yes/no answer could be read as \"no Fermat number is a perfect square\" (true and easy, since F_n is never a square) instead of \"no square other than 1 divides any Fermat number\", which is the intended and open reading. The card is also misfiled under Analysis & PDEs rather than Number Theory.",
+    "proposed_fix": "Define the n-th Fermat number for n : ℕ as Nat.fermatNumber n = 2^(2^n) + 1, starting at n = 0, and state the question as ∀ n : ℕ, Squarefree (Nat.fermatNumber n), where Squarefree m means that no d with d*d ∣ m exists except d = 1. Equivalently, the negated form ∃ n, ¬ Squarefree (Nat.fermatNumber n) is the statement formal-conjectures records as exists_fermat_not_squarefree. Recategorize the entry under Number Theory. The attached Lean 4.36.0 / Mathlib v4.36.0 file records this statement, proves the equivalence of the two forms, and proves Squarefree (Nat.fermatNumber n) for n ≤ 6, including F_5 = 641*6700417 and F_6 = 274177*67280421310721 (the latter prime factor certified by a Lucas certificate). It does not settle the question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Fermat_number",
+    "https://oeis.org/A000215",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/Fermat.lean"
+  ]
+}
