@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10008",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Problem 2.9 (V. A. Makaridina) from The Lyapin's Notebook (arXiv:2604.04763, April 2026, Section 2; continuation of The Sverdlovsk Notebook), strictly disjoint from PR #4897 (Sverdlovsk T37) and PR #4901 (Lyapin Problem 5.3). Problem 2.9 asks to describe all varieties of ordered semigroups in which every semigroup has only the trivial order. We prove the exact necessary and sufficient characterization: a variety V(Sigma) of ordered semigroups has only the trivial (discrete) partial order on every member if and only if V(Sigma) is a variety of periodic groups (equivalently, there exists n >= 1 such that V(Sigma) satisfies x^n y = y and y x^n = y). Necessity is forced by just four 2-element ordered-semigroup obstructions (N_2, Y_2, L_2, R_2 with false < true), and in every such variety all defining identical inequalities collapse to semigroup identities. Formalized from first principles in standalone Init-only Lean 4 v4.36.0 (LyapinProblem2_9.lean, 807 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-lyapin-problem-2-9/LyapinProblem2_9.lean",
+  "artifact_file": "artifacts/sntnthb-lyapin-problem-2-9/README.md",
+  "references": [
+    "https://github.com/sntntHb/lyapin-problem-2-9-lean4",
+    "https://arxiv.org/abs/2604.04763"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Lyapin's Notebook arXiv:2604.04763 Section 2 Problem 2.9",
+      "Makaridina ordered semigroup varieties trivial order",
+      "Ordered semigroup varieties literature through Dec 2026"
+    ],
+    "claim_delta": "V. A. Makaridina (Lyapin's Notebook, arXiv:2604.04763, Problem 2.9) asked to describe all varieties of ordered semigroups in which every semigroup has only the trivial order; this submission proves the exact iff characterization (precisely varieties of periodic groups, forced by 4 two-element obstructions) in standalone Init-only Lean 4, strictly disjoint from PRs #4897 and #4901."
+  },
+  "impact": {
+    "what": "Resolves Problem 2.9 of V. A. Makaridina (Lyapin's Notebook, arXiv:2604.04763): proves that a variety of ordered semigroups has only trivial orders on all members iff it is a variety of periodic groups (x^n y = y, y x^n = y), verified in Init-only Lean 4.36.0.",
+    "why_it_matters": "Provides an exact equational classification of all trivially-ordered varieties of ordered semigroups via just four 2-element ordered-semigroup obstructions (N_2, Y_2, L_2, R_2).",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problem 2.9 of V. A. Makaridina (Lyapin's Notebook 2026) with an exact iff characterization in 807 lines of Init-only Lean 4.36.0, strictly disjoint from PRs #4897 and #4901.",
+    "if_scaled": "If applied to pseudovarieties of finite ordered semigroups or varieties with bounded order height, this 2-element obstruction method could classify ordered varieties with finite maximal chain length.",
+    "limits": "Characterizes varieties of ordered semigroups in which every member carries only the trivial order; classification of varieties with bounded non-trivial order height remains outside this scope."
+  },
+  "payload": {
+    "problem_id": "MATH-10008",
+    "paper": "The Lyapin's Notebook: a collection of unsolved problems in Semigroup Theory (arXiv:2604.04763, April 2026, Problem 2.9, V. A. Makaridina)",
+    "resolved_problem": "Problem 2.9 (Complete iff characterization): varieties of ordered semigroups with only trivial order are precisely varieties of periodic groups (strictly disjoint from PRs #4897 and #4901)",
+    "lean4_formal_verification": {
+      "file": "LyapinProblem2_9.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "LyapinProblem2_9.lyapin_problem_2_9",
+        "LyapinProblem2_9.lyapin_problem_2_9_structure",
+        "LyapinProblem2_9.allTrivial_implies_periodic_group",
+        "LyapinProblem2_9.periodic_group_implies_all_trivial"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-lyapin-problem-2-9/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/lyapin-problem-2-9-lean4"
+  }
+}
