@@ -9,6 +9,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.error
+from unittest.mock import MagicMock, patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -68,6 +70,33 @@ class _MockEmbedBackend:
 
 
 class ArxivInvariantHunterTests(unittest.TestCase):
+    def test_arxiv_fetch_falls_back_after_transport_errors(self) -> None:
+        xml = _feed_xml([])
+        primary_url = hunter.ARXIV_API_URL + "?max_results=1"
+        fallback_url = hunter.ARXIV_FALLBACK_API_URL + "?max_results=1"
+        stalled_response = MagicMock()
+        stalled_response.__enter__.return_value.read.side_effect = TimeoutError("read timed out")
+        fallback_response = MagicMock()
+        fallback_response.__enter__.return_value.read.return_value = xml.encode("utf-8")
+
+        cases = {
+            "connect timeout": urllib.error.URLError(TimeoutError("connect timed out")),
+            "read timeout": stalled_response,
+            "disconnected": ConnectionResetError("connection reset"),
+        }
+        for failure, primary_result in cases.items():
+            with (
+                self.subTest(failure=failure),
+                patch.object(
+                    hunter.urllib.request, "urlopen", side_effect=[primary_result, fallback_response]
+                ) as urlopen,
+                patch.object(hunter.time, "sleep") as sleep,
+            ):
+                self.assertEqual(hunter._default_http_get(primary_url), xml)
+                urls = [request.args[0].full_url for request in urlopen.call_args_list]
+                self.assertEqual(urls, [primary_url, fallback_url])
+                sleep.assert_called_once_with(hunter.ARXIV_MIN_DELAY_SECONDS)
+
     def test_xml_parsing_and_48h_window_filter(self) -> None:
         xml = _feed_xml(
             [
