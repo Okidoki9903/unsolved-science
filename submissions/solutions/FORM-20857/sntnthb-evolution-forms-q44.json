@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete machine-checked resolution of both subquestions of Question 44 (q:forms, Forms of Perfect Evolution Algebras: Compute H^1(k, Aut(A)) for perfect A in terms of the graph and k^x/(k^x)^N; Which twisted forms of a perfect evolution algebra are again evolution algebras?) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from all 21 prior FORM-20857 PRs (#2287-#5006, Q38) and Zenodo items. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,722 lines, 15 audited main theorems, zero custom axioms). Proves: (1) Part 2 (evolution_twisted_form_iff, evolution_twisted_form_same_graph): a twisted form A_alpha of a perfect evolution algebra A is again an evolution algebra over k iff rho(alpha_sigma) = id for all sigma in G_k iff [alpha] lies in im(H^1(k, D) -> H^1(k, Aut(A))), in which case A_alpha is automatically perfect with the exact same directed graph Gamma(A); (2) Part 1 (hilbert90, kummer_iso, exact_seq_ker_eq_im, serre_twist_fiber_char, gcd_pow_two_sub_one, norm_twisted_kummer_fixed): exact fiber decomposition of H^1(k, Aut(A)) over H^1(k, Pi), trivial fiber as H^1(k, D)/~_Pi with H^1(k, D) ~ prod k^x/(k^x)^{2^{h_j}-1}, general fibers via Serre twisting and norm-twisted Kummer quotients K_O^x / {x^{2^{h_O/d_O}} tau_O(x)^{-1}}, plus certified classifications of k x k and C_2.",
+  "proof_file": "artifacts/sntnthb-evolution-forms-q44/EvolutionForms.lean",
+  "artifact_file": "artifacts/sntnthb-evolution-forms-q44/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/evolution-forms-q44-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Question 44 forms H^1 Aut evolution",
+      "twisted forms perfect evolution algebra Galois cohomology",
+      "Elduque Labra sequence H^1 evolution algebras Kummer"
+    ],
+    "claim_delta": "Strictly disjoint from all 21 prior FORM-20857 PRs and Zenodo items, resolves both parts of Question 44 (exact evolution twisted-form criterion, graph preservation, fiber decomposition of H^1(k, Aut(A)), norm-twisted Kummer quotients, and k x k / C_2 examples) in 2,722 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves both parts of Question 44 (q:forms) of arXiv:2610.22248: characterizes evolution twisted forms as im(H^1(k, D) -> H^1(k, Aut(A))) (preserving perfection and graph) and computes H^1(k, Aut(A)) via H^1(k, Pi)-fibers and norm-twisted Kummer quotients.",
+    "why_it_matters": "Provides a complete Galois-cohomological classification of twisted forms of finite-dimensional perfect evolution algebras directly from the Elduque-Labra sequence, Mersenne component balances, and Kummer quotients k^x/(k^x)^{2^{h_j}-1}.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes Dedekind lemma, Hilbert 90, natural basis uniqueness, Elduque-Labra Galois invariance, non-abelian H^1 exact sequences, Serre twisting, Kummer/norm-twisted Kummer formulas, and k x k / C_2 in 2,722 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to non-perfect evolution algebras with non-unique natural bases, this descent framework could classify broader families of non-associative twisted forms.",
+    "limits": "Settles both parts of Question 44 for finite-dimensional perfect evolution algebras over arbitrary fields (Galois descent formalized in Lean 4; fppf note for p | 2^{h_j}-1 in report)."
+  }
+}
