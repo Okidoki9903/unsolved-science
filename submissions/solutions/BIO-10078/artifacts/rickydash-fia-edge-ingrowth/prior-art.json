@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-02",
+  "upstream": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+  "question": {
+    "problem_id": "BIO-10078",
+    "contribution_type": "wet_lab_prediction",
+    "novelty": {
+      "class": "special_case"
+    },
+    "summary": "Do fully forested microplots in persistently forest/nonforest edge subplots differ in observed sapling ingrowth per hectare-year from full-forest subplots of the same condition, plot and interval in the seven northeastern states? Use remeasured FIA field plots with 2019–2025 endpoints. Harris et al. excluded mixed subplots."
+  },
+  "project_commands": {
+    "offline": {
+      "online": false,
+      "local_index_entries": 0,
+      "checked_count": 1,
+      "needs_novelty_review": [],
+      "reports": [
+        {
+          "problem_id": "BIO-10078",
+          "declared_class": "special_case",
+          "status": "informational",
+          "action": "informational",
+          "auto_mergeable": true,
+          "points_hold": false,
+          "labels": [],
+          "suggested_class": null,
+          "checked_sources": [
+            "catalog_source",
+            "canonical_known"
+          ],
+          "strong_hit_count": 0,
+          "hits": [],
+          "api_errors": [],
+          "submission_path": "../fia/question.json"
+        }
+      ]
+    },
+    "online": {
+      "online": true,
+      "local_index_entries": 0,
+      "checked_count": 1,
+      "needs_novelty_review": [],
+      "reports": [
+        {
+          "problem_id": "BIO-10078",
+          "declared_class": "special_case",
+          "status": "informational",
+          "action": "informational",
+          "auto_mergeable": true,
+          "points_hold": false,
+          "labels": [],
+          "suggested_class": null,
+          "checked_sources": [
+            "catalog_source",
+            "canonical_known",
+            "arxiv",
+            "openalex",
+            "semantic_scholar",
+            "grokipedia",
+            "wikipedia"
+          ],
+          "strong_hit_count": 0,
+          "hits": [],
+          "api_errors": [
+            {
+              "source": "arxiv",
+              "error": "HTTP Error 403: Forbidden"
+            },
+            {
+              "source": "openalex",
+              "error": "HTTP Error 429: Too Many Requests"
+            },
+            {
+              "source": "semantic_scholar",
+              "error": "HTTP Error 429: Too Many Requests"
+            },
+            {
+              "source": "grokipedia",
+              "error": "HTTP Error 404: Not Found"
+            }
+          ],
+          "submission_path": "../fia/question.json"
+        }
+      ]
+    }
+  },
+  "upstream_searches": {
+    "is:pr \"BIO-10078\"": [
+      [
+        3892,
+        "BIO-10078: Test density feedback on later Soay sheep censuses"
+      ],
+      [
+        3496,
+        "spec_audit: 50 verified code-backed audits (ARXB-30007, ARXC-30180, ARXC-30185, ARXC-30190, ARXM-30009 +45 more)"
+      ],
+      [
+        3085,
+        "spec_audit: 10 verified code-backed audits (ARXC-30185, BIO-10078, FORM-20087, FORM-20210, FORM-20419 +5 more)"
+      ]
+    ],
+    "is:issue \"BIO-10078\"": [],
+    "is:pr \"sapling recruitment\"": [],
+    "is:pr \"Morreale\"": [],
+    "is:pr \"FIADB\"": [],
+    "is:pr \"Harris\" \"forest edge\"": []
+  },
+  "claims": {
+    "cli": "BIO-10078 is free to claim (no active lease, no open PR).",
+    "explicit_search": "Open PR #3892 is a Soay sheep density-feedback analysis. #3085 (closed unmerged) and #3496 (open) contain identification/specification audits. The direct PR query supersedes the claims CLI for PR status."
+  },
+  "registries": {
+    "verified": "No BIO-10078 entry in verified.json",
+    "graveyard": "No BIO-10078 entry in graveyard.json",
+    "milestones": "No registered BIO-10078 milestone found."
+  },
+  "primary_sources": [
+    {
+      "url": "https://doi.org/10.1002/eap.70288",
+      "relation": "Harris, Pastore and D’Amato measured regeneration in seven northeastern US states, excluded mixed subplots, and named their edge effects as open for future research."
+    },
+    {
+      "url": "https://doi.org/10.6084/m9.figshare.29341526.v2",
+      "relation": "Authors' processing code v2, raw file 60583646. Reproduces their original required diameter, reconciliation code and stem expansion; their main selection differs.",
+      "processing_R_sha256": "e31e2bae78375a517a38ba49cb0c7ab4d50bb021221233785e9be7f48a52cdfe"
+    },
+    {
+      "url": "https://doi.org/10.1038/s41467-021-27373-7",
+      "relation": "Morreale et al. quantified edge responses of growth, basal area and mortality in stems 12.7 cm and larger. Our upper diameter bound is strictly below that."
+    },
+    {
+      "url": "https://research.fs.usda.gov/sites/default/files/2023-11/wo-fiadb_user_guide_p2_9-1_final.pdf",
+      "relation": "FIADB Phase 2 manual 9.1, code meanings, subplot design and sampling area; specification checked against published code.",
+      "sha256": "38e43a75f321b732830ac674c04d3065f87fa46cf00b300c78132c2999ad5533"
+    },
+    {
+      "url": "https://research.fs.usda.gov/products/dataandtools/fia-datamart",
+      "relation": "USDA source, see per-state/table files and publication dates in sources.json."
+    }
+  ],
+  "external_searches": [
+    "FIA northeastern US forest edge sapling ingrowth recruitment microplot paired boundary subplots",
+    "Harris Pastore D’Amato regeneration northeastern forest mixed forest nonforest edge fully sampled microplot",
+    "Morreale forest edge FIA understory saplings recruitment diameter threshold"
+  ],
+  "assessment": "No matching paired microplot living-sapling contrast was found in the sources checked. External API failures and an empty local index limit coverage. No global priority claim."
+}
