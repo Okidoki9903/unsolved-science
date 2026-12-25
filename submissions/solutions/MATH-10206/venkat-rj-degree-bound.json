@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10206",
+  "contribution_type": "reduction",
+  "github_handle": "Venkat-RJ",
+  "models_or_engines": ["OpenAI Codex", "Lean 4.36.0"],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "For k ≥ 3, Alice wins from the empty board if at most two vertices have degree at least k. After any prescribed opening she wins with Bob next if all but one remaining vertex have residual degree at most k−2. Both results hold at every graph size.",
+  "proof_file": "artifacts/venkat-rj-degree-bound/DegreeReserve.lean",
+  "reduction": {
+    "target": "Any empty-board reversal from k−1 to k colors, for k ≥ 3, requires at least three vertices of degree at least k.",
+    "argument": "A vertex with more legal colors than uncolored neighbors stays safe after any move. A colored neighbor removes at most one legal color and also lowers the remaining degree by one. On an empty board Alice colors the first exceptional vertex immediately. The second still has a legal color after Bob's reply, so Alice colors it if it remains blank. Every other vertex stays safe throughout. After a prescribed opening, each remaining vertex has at least k−1 legal colors. All vertices of residual degree at most k−2 are therefore safe. Bob can remove at most one more color at the exception before Alice gets to play there. The file also specializes the result to a twelve-vertex residual star with every possible neighborhood of the opener."
+  },
+  "novelty": {
+    "class": "special_case",
+    "searched": ["Unsolved Science merged and pending MATH-10206 submissions", "published graph coloring game degree bounds"],
+    "claim_delta": "The merged degree bound requires every vertex to have degree below the palette size. This proof allows two exceptions from an empty board and arbitrary opener adjacency under the residual degree bound.",
+    "prior_art": [
+      {"source": "other", "ref": "https://github.com/Okidoki9903/unsolved-science/pull/1296", "relation": "related"},
+      {"source": "other", "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3691", "relation": "related"},
+      {"source": "other", "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3933", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "A three-to-four-color counterexample must have at least three vertices with four or more neighbors.",
+    "why_it_matters": "The bound rules out candidates directly from their degrees before any game search.",
+    "honest_size": "ant",
+    "honest_size_reason": "This is an elementary strategy for families defined by degree restrictions.",
+    "if_scaled": "Sharper conditions on the exceptional vertices could exclude more graphs.",
+    "limits": "Graphs outside these degree conditions and the full three-family census in PR 3933 remain beyond this proof."
+  },
+  "references": [
+    "https://doi.org/10.1006/jctb.1998.1878",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1296",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3691",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3933"
+  ]
+}
