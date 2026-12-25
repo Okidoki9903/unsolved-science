@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20821",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-17",
+  "summary": "Complete machine-checked negative resolution of the third and final part of Problem 11.5 (A Spectrum for Uniform S-Purity: whether there exists a topological space whose closed subsets correspond to classes of R-modules closed under direct products, direct limits, and u-S-pure submodules) from R. J. Pandey and A. K. Pandey, Purity in Module Theory and Its Relatives (SJPMS 13(10), 2026, DOI 10.36347/sjpms.2026.v13i10.002), strictly disjoint from all prior FORM-20821 PRs (#4975, #4984, #4985, #4990, #4992) and completing Problem 11.5 alongside PR #4992. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,839 lines, 7 audited main theorems, zero custom axioms). Over the characteristic-0 Noetherian UFD R = Z[x, y] with S = {1, x, x^2, ...} (all non-zero-divisors, 0 not in S), the poset (L_{uS}(R), <=) fails distributivity (not_distributive_USDefClass) via the u-S-pure (non-Cohn-pure) inclusion M_0 = R/(x^2,xy,y^2) -> R/(x,y^2) (+) R/(y,x^2) annihilated by x^2 in S, ruling out both order-isomorphic and order-anti-isomorphic topological spaces in any universe (no_topological_spectrum_for_uS_purity, no_anti_topological_spectrum_for_uS_purity), including closed subsets of the Ziegler spectrum.",
+  "proof_file": "artifacts/sntnthb-us-purity-spectrum-p11-5/USPuritySpectrum.lean",
+  "artifact_file": "artifacts/sntnthb-us-purity-spectrum-p11-5/verify_all.py",
+  "references": [
+    "https://doi.org/10.36347/sjpms.2026.v13i10.002",
+    "https://github.com/sntntHb/us-purity-spectrum-p11-5-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Pandey 2026 Problem 11.5 u-S-pure Ziegler spectrum",
+      "u-S-pure definable classes distributive lattice",
+      "topological space closed subsets u-S-pure submodules"
+    ],
+    "claim_delta": "Completes Problem 11.5 (disjoint from PR #4992 on the first two parts) by disproving the existence of any topological space (order-isomorphic or anti-isomorphic, in any universe) representing u-S-definable classes over R = Z[x,y], S = {x^n}, in 1,839 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Negatively resolves Problem 11.5 (third part) of Pandey & Pandey (2026): over R = Z[x,y] with S = {x^n}, the poset of classes closed under products, direct limits, and u-S-pure submodules is non-distributive, so no topological spectrum exists.",
+    "why_it_matters": "Shows why classical Ziegler-spectrum theory (including Schlegel's correspondence on closed subsets of Zg_R) cannot represent u-S-definable classes, using an explicit non-Cohn-pure yet uniformly x^2-pure inclusion over a characteristic-0 Noetherian UFD.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs CommRingData, DirectProd, DirectLimit, TensorProd, IsUSPureMono, TopSpace, ZPoly2, and proves all 7 main non-distributivity and non-existence theorems in 1,839 lines of Init-only Lean 4.",
+    "if_scaled": "If combined with non-distributive closure-operator invariants, this obstruction could help classify which relative-purity exact structures support a topological Ziegler-type spectrum.",
+    "limits": "Disproves a topological spectrum for general (R, S) via R = Z[x,y], S = {x^n}; special rings or multiplicative subsets where u-S-purity collapses to Cohn purity remain compatible with a topological spectrum."
+  }
+}
