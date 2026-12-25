@@ -20,7 +20,7 @@ A file PASSES only if all of these hold:
 Usage
   python tools/lean_check.py Proof.lean [more.lean ...]     check files (full compile when Lean is installed)
   python tools/lean_check.py --static-only Proof.lean        no toolchain needed (what verify-pr.yml runs)
-  python tools/lean_check.py --changed origin/main           every .lean added/changed vs a git ref
+  python tools/lean_check.py --changed origin/main           changed .lean files and updated challenge compatibility
   python tools/lean_check.py --all                           every .lean under submissions/ and formal/ (except formal/selftest)
   python tools/lean_check.py --expect-fail formal/selftest/should_fail/*.lean
                                                              self-test: each file MUST be rejected
@@ -558,6 +558,36 @@ def changed_lean(base: str) -> list[pathlib.Path]:
             and not SKIP_PARTS.intersection(pathlib.PurePosixPath(p).parts)]
 
 
+def challenge_proofs(changed: list[pathlib.Path], base: str) -> list[pathlib.Path]:
+    """Find existing full solutions to compare with a revised pinned challenge."""
+    proofs: set[pathlib.Path] = set()
+    for challenge in changed:
+        if challenge.parent != ROOT / "formal" / "challenges" or challenge.resolve() != challenge:
+            continue
+        problem = pathlib.PurePosixPath("submissions", "solutions", challenge.stem)
+        records = subprocess.check_output(
+            ["git", "ls-tree", "--name-only", "-z", base, "--", f"{problem}/"], cwd=ROOT, text=True,
+        )
+        for name in records.split("\0"):
+            if not name.endswith(".json"):
+                continue
+            try:
+                record = json.loads(read_reference(pathlib.PurePosixPath(name), base) or "null")
+            except ValueError:
+                continue
+            if not isinstance(record, dict) or record.get("contribution_type") != "solution":
+                continue
+            declared = record.get("proof_file")
+            if not isinstance(declared, str):
+                continue
+            proof = pathlib.PurePosixPath(declared)
+            if proof.suffix == ".lean" and proof.parts[:1] == ("artifacts",) and ".." not in proof.parts:
+                path = ROOT / problem / proof
+                if path.exists() or path.is_symlink():
+                    proofs.add(path)
+    return sorted(proofs)
+
+
 def all_lean() -> list[pathlib.Path]:
     files: list[pathlib.Path] = []
     for r in SCAN_ROOTS:
@@ -577,7 +607,7 @@ def print_result(r: LeanResult, expect_fail: bool = False) -> None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("files", nargs="*")
-    ap.add_argument("--changed", metavar="REF", help="check .lean files added/changed vs REF")
+    ap.add_argument("--changed", metavar="REF", help="check changed Lean files and revised challenge compatibility vs REF")
     ap.add_argument("--all", action="store_true", help="check every .lean under submissions/ and formal/")
     ap.add_argument("--static-only", action="store_true")
     ap.add_argument("--expect-fail", action="store_true", help="self-test: every file must be rejected")
@@ -597,44 +627,52 @@ def main(argv: list[str] | None = None) -> int:
             ["git", "-C", str(ROOT), "rev-parse", "--verify", f"{a.changed}^{{commit}}"], text=True,
         ).strip()
     paths = [pathlib.Path(os.path.abspath(f)) for f in a.files]
-    if a.changed:
-        paths += changed_lean(base)
+    compatibility = []
+    if base is not None:
+        changed = changed_lean(base)
+        paths += changed
+        compatibility = challenge_proofs(changed, base)
     if a.all:
         paths += all_lean()
-    paths = sorted(set(paths))
+    checks = [(path, base) for path in sorted(set(paths))]
+    checks.extend((path, None) for path in compatibility)
     if a.plan:
-        def needs_mathlib(path: pathlib.Path) -> bool:
+        def needs_mathlib(path: pathlib.Path, reference_base: str | None) -> bool:
             if path.is_relative_to(ROOT) and path.resolve() != path:
                 return False
             if path.is_file() and needs_mathlib_src(path.read_text(encoding="utf-8", errors="replace")):
                 return True
             ref = reference_path(path.relative_to(ROOT).as_posix()) if path.is_relative_to(ROOT) else None
-            return ref is not None and needs_mathlib_src(read_reference(ref, base) or "")
+            return ref is not None and needs_mathlib_src(read_reference(ref, reference_base) or "")
 
-        mathlib = any(needs_mathlib(p) for p in paths)
+        mathlib = any(needs_mathlib(path, reference_base) for path, reference_base in checks)
         with open(a.plan, "a", encoding="utf-8") as fh:
-            fh.write(f"files={len(paths)}\nmathlib={'true' if mathlib else 'false'}\n")
-        print(f"plan: {len(paths)} .lean file(s), Mathlib needed: {mathlib}")
-        for p in paths:
-            print("  " + (p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else str(p)))
+            fh.write(f"files={len(checks)}\nmathlib={'true' if mathlib else 'false'}\n")
+        print(f"plan: {len(checks)} Lean check(s), Mathlib needed: {mathlib}")
+        for path, reference_base in checks:
+            shown = path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
+            suffix = " (revised challenge)" if base is not None and reference_base is None else ""
+            print(f"  {shown}{suffix}")
         return 0
-    if not paths:
+    if not checks:
         print("No .lean files to check.")
         return 0
     if a.require_compile and not a.static_only and not lean_bin():
         print("Lean toolchain (lake) not found but --require-compile was given", file=sys.stderr)
         return 2
-    results = [
-        check_file(
-            p,
+    results = []
+    for path, reference_base in checks:
+        result = check_file(
+            path,
             static_only=a.static_only,
             audit_only=a.audit_only,
             sandbox=a.sandbox,
             require_kernel_recheck=a.require_kernel_recheck,
-            base=base,
+            base=reference_base,
         )
-        for p in paths
-    ]
+        if base is not None and reference_base is None:
+            result.notes.append("check uses the revised challenge")
+        results.append(result)
     if a.json:
         print(json.dumps([r.__dict__ for r in results], indent=2))
     else:
