@@ -434,9 +434,10 @@ def compile_and_audit(
             "lean", [f"--root={work}", "-o", f"{module}.olean", lean_file.name],
             work, base_lean_path, writable=True, formal=needs_mathlib,
         )
+        compiled = rc == 0 and (work / f"{module}.olean").is_file()
         if module == "Submission" or is_reference:
-            res.compiled = rc == 0
-        if rc or not (work / f"{module}.olean").is_file():
+            res.compiled = compiled
+        if not compiled:
             res.fail(f"{module} compilation failed (exit {rc}): {out[-1500:]}")
             return None
         if module == "Submission" and "declaration uses 'sorry'" in out:
@@ -580,7 +581,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--changed", metavar="REF", help="check .lean files added/changed vs REF")
     ap.add_argument("--all", action="store_true", help="check every .lean under submissions/ and formal/")
     ap.add_argument("--static-only", action="store_true")
-    ap.add_argument("--expect-fail", action="store_true", help="self-test: every file must be rejected")
+    ap.add_argument("--expect-fail", action="store_true",
+                    help="self-test: every file must be rejected (after compilation with --audit-only)")
     ap.add_argument("--require-compile", action="store_true", help="fail if the Lean toolchain is missing (CI)")
     ap.add_argument("--sandbox", action="store_true",
                     help="compile submission inside a network-isolated, read-only Docker container with no secrets")
@@ -635,15 +637,20 @@ def main(argv: list[str] | None = None) -> int:
         )
         for p in paths
     ]
+    uncompiled_fixtures = {
+        r.path for r in results if a.expect_fail and a.audit_only and r.compiled is not True
+    }
     if a.json:
         print(json.dumps([r.__dict__ for r in results], indent=2))
     else:
         for r in results:
-            print_result(r, a.expect_fail)
+            print_result(r, a.expect_fail and r.path not in uncompiled_fixtures)
     if a.expect_fail:
-        ok = all(not r.ok for r in results)
-        print(f"\nSelf-test: {sum(not r.ok for r in results)}/{len(results)} bad files rejected.")
-        return 0 if ok else 1
+        for path in sorted(uncompiled_fixtures):
+            print(f"Audit self-test fixture did not compile: {path}", file=sys.stderr)
+        rejected = sum(not r.ok and r.path not in uncompiled_fixtures for r in results)
+        print(f"\nSelf-test: {rejected}/{len(results)} bad files rejected.")
+        return 0 if rejected == len(results) else 1
     if a.require_compile and any(r.ok and r.compiled is not True for r in results):
         print("Some files were not compiled.", file=sys.stderr)
         return 1
