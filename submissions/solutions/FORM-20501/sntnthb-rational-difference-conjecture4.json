@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20501",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete machine-checked proof of Conjecture 4 (p. 314; originally Kulenovic-Ladas 2001) from G. Ladas, G. Lugo, and F. J. Palladino, Open problems and conjectures on rational systems in three dimensions, Sarajevo Journal of Mathematics 8(21), No. 2 (2012), 311-321, DOI 10.5644/SJM.08.2.11, strictly disjoint from PR #5002 (Conjecture 5) and PR #3807 (Conjecture 8). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 11,258 lines, zero external imports, standard axioms [propext, Classical.choice, Quot.sound] only). Proves Conjecture4.conjecture4_ladas_lugo_palladino_2012 over any complete Archimedean ordered field with square roots (RealField R): for all alpha, beta, gamma, A, B >= 0 with C > 0 and any equilibrium zbar >= 0 (with A + B*zbar + C*zbar > 0) that is locally attractive on positive orbits near zbar (strictly weaker than local asymptotic stability), every positive solution of z_{n+1} = (alpha + beta z_n + gamma z_{n-1}) / (A + B z_n + C z_{n-1}) converges globally to zbar. Covers zero equilibrium (hyperbolic and non-hyperbolic), algebraic LAS extraction, Quadrants 1, 3, and 4 (including non-hyperbolic period-2 boundary) via four-corner invariant-box contraction, Quadrant 2 Subcase II.1 via parametric Lyness functional V(r,s,x,y) + SOS + 2-step DensePoly4 certificates + 3-block telescoping LaSalle, and Quadrant 2 Subcase II.2 via classic Lyness functional L(x,y) + 4 kernel-verified DensePoly4 crossing certificates + 4-state crossing/monotone machine.",
+  "proof_file": "artifacts/sntnthb-rational-difference-conjecture4/Conjecture4.lean",
+  "artifact_file": "artifacts/sntnthb-rational-difference-conjecture4/verify_all.py",
+  "references": [
+    "https://doi.org/10.5644/SJM.08.2.11",
+    "https://github.com/sntntHb/rational-difference-conjecture4-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Ladas Lugo Palladino 2012 Conjecture 4 rational",
+      "Kulenovic Ladas second-order rational global attractor",
+      "locally asymptotically stable globally rational difference"
+    ],
+    "claim_delta": "Strictly disjoint from PR #5002 (Conjecture 5) and PR #3807 (Conjecture 8), proves Conjecture 4 of Ladas-Lugo-Palladino (2012) in full generality across all parameter regimes and boundary cases in 11,258 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Proves Conjecture 4 of Ladas, Lugo, and Palladino (2012, DOI 10.5644/SJM.08.2.11): for z_{n+1} = (alpha + beta z_n + gamma z_{n-1}) / (A + B z_n + C z_{n-1}) with alpha, beta, gamma, A, B >= 0, C > 0, every locally attractive equilibrium zbar >= 0 is a global attractor.",
+    "why_it_matters": "Settles the 25-year-old Kulenovic-Ladas (2001) / Ladas-Lugo-Palladino (2012) general second-order rational global attractivity conjecture across all four monotonicity quadrants and non-hyperbolic boundaries with kernel-verified Lyness polynomial certificates.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes all parameter regimes (zero equilibrium, LAS extraction, Quadrants 1/3/4 box contraction, Quadrant 2 parametric & classic Lyness functionals, and 6 kernel-verified DensePoly4 certificates) in 11,258 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to third-order rational equations and coupled 3D rational systems, this Lyness-functional and kernel-verified multivariate polynomial certificate methodology could settle higher-order global attractivity conjectures.",
+    "limits": "Settles Conjecture 4 completely for the general second-order rational difference equation with non-negative parameters and C > 0; higher-order and 3D coupled rational systems in Ladas-Lugo-Palladino (2012) remain separate problems."
+  }
+}
