@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ASTR-10004",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["openai-codex", "numpy", "pypdf"],
+  "date": "2026-12-01",
+  "summary": "A same-order Cassini ring-wave contrast leaves at least 0.578 deg/day of residual in the published differential Saturn model after any additive spin offset, while paired post-fit RMS improves substantially versus rigid rotation.",
+  "artifact_file": "artifacts/siddsg7-mode-residuals/results.json",
+  "proof_file": "artifacts/siddsg7-mode-residuals/README.md",
+  "reduction": {
+    "target": "Same-azimuthal-order pattern-speed differences in 24 matched Cassini ring modes",
+    "argument": "An additive spin correction shifts pattern speeds equally when co-rotating frequencies are fixed. Within each azimuthal order the largest and smallest model-minus-data residuals bound the optimum maximal absolute residual by half their separation, attainable at the midpoint. The 24 matched residuals from published Figures 2, 9 and 15 separate this invariant component from mean offsets. The independent order-ten pair W81.87 and W75.14 forces a residual of at least 0.578 degrees per day after a conservative extraction margin in the main differential model. This diagnostic targets mode-dependent discrepancies while retaining the paper's physical rotation estimates."
+  },
+  "references": [
+    "https://doi.org/10.3847/PSJ/acc253",
+    "https://arxiv.org/html/2303.16219v1",
+    "https://doi.org/10.1093/mnras/stac1957"
+  ]
+}
