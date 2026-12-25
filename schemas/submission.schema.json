@@ -81,11 +81,12 @@
         "cell": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["line_or_type", "source", "baseline_genes_file"],
+          "required": ["line_or_type", "source", "baseline_genes_file", "baseline_genes_sha256"],
           "properties": {
             "line_or_type": {"type": "string", "minLength": 2, "maxLength": 200},
             "source": {"type": "string", "minLength": 3, "maxLength": 300},
-            "baseline_genes_file": {"type": "string", "pattern": "^artifacts/[A-Za-z0-9._/-]+$"}
+            "baseline_genes_file": {"type": "string", "pattern": "^artifacts/[A-Za-z0-9._/-]+$"},
+            "baseline_genes_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
           }
         },
         "perturbation": {

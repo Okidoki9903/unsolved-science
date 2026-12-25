@@ -52,6 +52,8 @@ python scripts/cellgemma/run_prediction.py --hash-weights ./cellgemma-weights --
 
 ### 4. Assemble prompt & run prediction (reproducible seed required)
 
+The run record requires `cell.baseline_genes_sha256`. The checker compares it with the SHA-256 of the packaged `baseline_genes.txt` file.
+
 Official Getting Started defaults: `do_sample=True`, `temperature=0.7`, `max_new_tokens=8192`.
 Unsolved Science **requires an explicit integer `--seed`** for reproducibility:
 
