@@ -55,13 +55,23 @@ def compute_lennard_jones_energy(
     n = len(coords)
     if n < 2:
         return None, ["At least 2 atoms are required for Lennard-Jones energy calculation."]
+    positions = []
+    for i, row in enumerate(coords):
+        invalid = [f"Invalid 3D coordinate at atom {i}."]
+        if not isinstance(row, (list, tuple)) or len(row) != 3:
+            return None, invalid
+        try:
+            x, y, z = map(float, row)
+        except (TypeError, ValueError, OverflowError):
+            return None, invalid
+        if not all(map(math.isfinite, (x, y, z))):
+            return None, invalid
+        positions.append((x, y, z))
+
     energy = 0.0
-    for i in range(n):
-        if not isinstance(coords[i], (list, tuple)) or len(coords[i]) != 3 or any(not math.isfinite(float(v)) for v in coords[i]):
-            return None, [f"Invalid 3D coordinate at atom {i}."]
-        xi, yi, zi = float(coords[i][0]), float(coords[i][1]), float(coords[i][2])
+    for i, (xi, yi, zi) in enumerate(positions):
         for j in range(i + 1, n):
-            xj, yj, zj = float(coords[j][0]), float(coords[j][1]), float(coords[j][2])
+            xj, yj, zj = positions[j]
             r2 = (xi - xj) ** 2 + (yi - yj) ** 2 + (zi - zj) ** 2
             r = math.sqrt(r2)
             if r < min_dist_guard * sigma:
