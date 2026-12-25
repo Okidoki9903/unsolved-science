@@ -28,6 +28,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any, Iterable
 
+from submission_lib import load_novelty_overrides, resolve_novelty_class
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_REPO = "Okidoki9903/unsolved-science"
 
@@ -242,17 +244,24 @@ def extract_problem_id_from_pr(
 
 
 def merged_solution_ids(root: pathlib.Path | None = None) -> set[str]:
-    """Problem ids that already have a merged ``solution`` submission on disk."""
-    base = (root or ROOT) / "submissions" / "solutions"
+    """Return merged solution claim IDs, excluding special cases and assumed core steps."""
+    repo_root = root or ROOT
+    submissions = repo_root / "submissions"
+    base = submissions / "solutions"
     solved: set[str] = set()
     if not base.exists():
         return solved
+    overrides = load_novelty_overrides(submissions / "triage" / "novelty_overrides.json")
     for path in base.glob("*/*.json"):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, UnicodeDecodeError, json.JSONDecodeError):
             continue
         if isinstance(data, dict) and data.get("contribution_type") == "solution":
+            submission_path = path.relative_to(repo_root).as_posix()
+            novelty = resolve_novelty_class(data, override=overrides.get(submission_path))
+            if novelty in {"special_case", "assumed_core_step"}:
+                continue
             pid = normalize_problem_id(data.get("problem_id")) or normalize_problem_id(path.parent.name)
             if pid:
                 solved.add(pid)
