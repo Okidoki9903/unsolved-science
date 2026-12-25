@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10404",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10404 by defining consecutive primes and the number of primes strictly between p^2 and q^2, and stating Brocard's conjecture in Lean 4.36.0 with the pair (2, 3) excluded. The attached file checks that (4, 9) contains only 5 and 7, and checks the intervals starting at the squares of 3, 5, 7 and 11; it does not prove the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-brocard-statement/Brocard.lean",
+  "spec_issue": {
+    "loophole": "The catalog says there are always at least 4 prime numbers between consecutive squares of prime numbers, aside from 2^2 and 3^2. \"Between\" can be read as inclusive or strict, and \"consecutive squares of prime numbers\" can be read as consecutive prime squares or as squares of consecutive primes (these agree, but the wording does not say so). The exception names the squares 2^2 and 3^2 rather than the prime pair, so it is unclear whether every interval touching 4 or 9 is excluded or only the interval (4, 9). The interval (4, 9) contains only the primes 5 and 7, so dropping the exception makes the statement false, while excluding too much weakens it. The card is misfiled under Analysis & PDEs rather than Number Theory.",
+    "proposed_fix": "Say: for primes p < q such that no prime lies strictly between p and q, other than the pair (p, q) = (2, 3), at least four primes r satisfy p^2 < r < q^2. Equivalently, with p_n the n-th prime and p_1 = 2, π(p_(n+1)^2) - π(p_n^2) ≥ 4 for every n ≥ 2, the form used by formal-conjectures with 0-based indexing. Endpoints do not matter because a square greater than 1 is never prime. Recategorize the entry under Number Theory. The attached Lean 4.36.0 / Mathlib v4.36.0 file records both forms, proves that (4, 9) contains exactly two primes, and checks the intervals from 3^2 to 5^2, 5^2 to 7^2, 7^2 to 11^2 and 11^2 to 13^2. It does not prove the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Brocard%27s_conjecture",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/BrocardConjecture.lean"
+  ]
+}
