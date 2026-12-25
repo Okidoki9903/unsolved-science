@@ -1,0 +1,215 @@
+{
+  "problem_id": "LIFE-20059",
+  "source_version": "PhysioNet EEGMMIDB 1.0.0",
+  "seed": 20261202,
+  "eligible_train_subjects": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26,
+    28,
+    29,
+    31,
+    32,
+    34,
+    35,
+    37,
+    40,
+    41,
+    43,
+    44,
+    46,
+    47,
+    49,
+    50,
+    52,
+    53,
+    55,
+    56,
+    58,
+    59,
+    61,
+    62,
+    64,
+    65,
+    67,
+    68,
+    70,
+    71,
+    73,
+    74,
+    76,
+    77,
+    79,
+    80,
+    82,
+    83,
+    85,
+    86,
+    91,
+    94,
+    95,
+    97,
+    98,
+    101,
+    103,
+    106,
+    107,
+    109
+  ],
+  "eligible_test_subjects": [
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    42,
+    45,
+    48,
+    51,
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72,
+    75,
+    78,
+    81,
+    84,
+    87,
+    90,
+    93,
+    96,
+    99,
+    102,
+    105,
+    108
+  ],
+  "excluded": {
+    "38": "published recording-quality sensitivity",
+    "88": "published recording-quality sensitivity",
+    "89": "published recording-quality sensitivity",
+    "92": "published recording-quality sensitivity",
+    "100": "published recording-quality sensitivity",
+    "104": "published recording-quality sensitivity"
+  },
+  "train_trials": 2010,
+  "test_trials": 1080,
+  "accuracy": {
+    "uncalibrated": {
+      "mean": 0.6219907407407407,
+      "ci95": [
+        0.5774966931216932,
+        0.6672300760582011
+      ]
+    },
+    "eyes_open": {
+      "mean": 0.6310763888888888,
+      "ci95": [
+        0.5877717840608464,
+        0.6765631200396822
+      ]
+    },
+    "eyes_closed": {
+      "mean": 0.6128802910052911,
+      "ci95": [
+        0.5702296213624337,
+        0.6580609292328042
+      ]
+    },
+    "task_unlabeled": {
+      "mean": 0.6458664021164022,
+      "ci95": [
+        0.5946668320105821,
+        0.6989841683201057
+      ]
+    }
+  },
+  "paired_contrasts": {
+    "eyes_open_minus_uncalibrated": {
+      "mean": 0.009085648148148147,
+      "ci95": [
+        -0.020304232804232797,
+        0.03931072255291004
+      ],
+      "improved": 17,
+      "tied": 6,
+      "worsened": 13
+    },
+    "eyes_closed_minus_uncalibrated": {
+      "mean": -0.00911044973544974,
+      "ci95": [
+        -0.04270089285714286,
+        0.024776992394179884
+      ],
+      "improved": 16,
+      "tied": 3,
+      "worsened": 17
+    },
+    "task_unlabeled_minus_uncalibrated": {
+      "mean": 0.023875661375661366,
+      "ci95": [
+        -0.0075977595899471,
+        0.05568080357142846
+      ],
+      "improved": 16,
+      "tied": 6,
+      "worsened": 14
+    },
+    "task_unlabeled_minus_eyes_open": {
+      "mean": 0.014790013227513218,
+      "ci95": [
+        -0.009606481481481492,
+        0.03876529431216926
+      ],
+      "improved": 20,
+      "tied": 5,
+      "worsened": 11
+    },
+    "eyes_closed_minus_eyes_open": {
+      "mean": -0.018196097883597884,
+      "ci95": [
+        -0.04037698412698413,
+        0.00348069609788358
+      ],
+      "improved": 13,
+      "tied": 8,
+      "worsened": 15
+    }
+  },
+  "primary_sign_flip_p": 0.5567744322556775,
+  "shuffled_training_label_control": {
+    "permutations": 100,
+    "mean": 0.4989852017195767,
+    "central95": [
+      0.41242724867724867,
+      0.5956896908068783
+    ],
+    "minimum": 0.3760333994708995,
+    "maximum": 0.6078538359788361
+  }
+}
