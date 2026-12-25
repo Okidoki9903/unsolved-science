@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30010",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "For Wang and Salmaniw’s Open Problem 49, all three sensing rules admit localized stationary groups on a positive background near the attraction threshold. Every nonconstant bounded classical travelling profile with two finite density limits has equal positive endpoints and exactly zero speed. Exponential sensing has one pulse up to translation precisely when 0 < γa/d < 1.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/rickydash-whole-line-density-waves/repro.json",
+  "proof_file": "artifacts/rickydash-whole-line-density-waves/FrontBalance.lean",
+  "reduction": {
+    "target": "Open Problem 49 in section 4.5, for the one-dimensional scalar movement model (2.9), the uniform, Gaussian and exponential kernels (2.3), and classical localized, front or periodic profiles.",
+    "argument": "An odd-kernel boundary identity supplies two incompatible front balances and a sign-definite equal-background speed identity. A Fourier multiplier limit and invertibility on even profiles yield positive whole-line pulses for all three kernels, including the first kernel-specific peak correction. The exponential kernel reduces to an integrable ODE. Uniform detection under repulsion supports a periodic branch with explicit wavelength and parameter curvature."
+  },
+  "references": [
+    "https://arxiv.org/abs/2201.09150v3",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2236",
+    "https://doi.org/10.1088/0951-7715/12/6/311",
+    "https://doi.org/10.1007/s00033-010-0058-3",
+    "https://arxiv.org/abs/1806.01719"
+  ]
+}
