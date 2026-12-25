@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete machine-checked resolution of Open Problem 17 (How can we find algebraic/transcendental elements in the n-cyclic refined neutrosophic ring?) from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory, JNFS 3(2), 37-42 (2022), DOI 10.54216/jnfs.030204, strictly disjoint from PR #3749 (Open Problems 1-8, 11, 13, 15, 16) and Open Problem 19. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 5,375 lines, 6 audited main theorems, standard axioms [propext, Classical.choice, Quot.sound] only). Proves for any field extension K -> F and any n >= 1: (1) separable/coprime case (n*1_K != 0, including all char 0 fields): x in F_n(I) is algebraic over K iff every coefficient a_0, a_1, ..., a_n is algebraic over K (open_problem_17_coprime, open_problem_17_transcendental_coprime); (2) modular case (char(K) = p prime, n = p^e m with m*1_K != 0): x is algebraic over K iff a_0 and all m residue-class sums S_r(x) = sum_{j=0}^{p^e-1} a_{r+jm} are algebraic over K (open_problem_17_modular, open_problem_17_transcendental_modular); (3) explicit modular counterexample x = t*I_m - t*I_n with x^{p^e} = 0 despite transcendental coefficients t, -t (open_problem_17_modular_counterexample); (4) every x in F_n(I) is algebraic over F itself (open_problem_17_over_base_field).",
+  "proof_file": "artifacts/sntnthb-neutrosophic-algebraic-op17/NeutrosophicAlgebraic.lean",
+  "artifact_file": "artifacts/sntnthb-neutrosophic-algebraic-op17/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-algebraic-op17-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Basheer Ahmad Ali 2022 Open Problem 17 algebraic",
+      "n-cyclic refined neutrosophic algebraic transcendental",
+      "jnfs.030204 algebraic transcendental elements"
+    ],
+    "claim_delta": "Strictly disjoint from PR #3749 and Open Problem 19, resolves Open Problem 17 across all field extensions and all characteristics (separable coordinatewise criterion, modular residue-class-sum criterion, explicit nilpotent counterexample) in 5,375 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Problem 17 of Basheer, Ahmad, and Ali (2022, DOI 10.54216/jnfs.030204): characterizes algebraic and transcendental elements in F_n(I) over K in both separable (n*1_K != 0) and modular (char p | n) cases, with explicit modular counterexample x = t I_m - t I_n.",
+    "why_it_matters": "Shows that coordinatewise algebraicity holds iff char(K) does not divide n, whereas in modular characteristic p | n the Frobenius nilpotency of ker(F[C_{p^e m}] -> F[C_m]) collapses the criterion to residue-class sums S_r(x).",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes Frobenius endomorphism, irreducible quotient fields, zero-determinant trace-algebraicity via block upper triangular reduction, folding kernel nilpotency, and all 6 main theorems in 5,375 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to non-cyclic finite-abelian group rings F[G] over field extensions K -> F, this trace-extraction and Frobenius-folding method could characterize algebraic elements across general modular group algebras.",
+    "limits": "Settles Open Problem 17 completely for all field extensions K -> F and all n >= 1; integral-ring generalizations over non-field base domains remain separate extensions."
+  }
+}
