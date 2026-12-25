@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21771",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Complete affirmative resolution of Problem 3.9 (problem:gapfreelambda) and its rightmost-eigenvalue variant from Section 3.5 ('Largest / rightmost eigenvalue') of 'Linear Systems and Eigenvalue Problems: Open Questions from a Simons Workshop' (arXiv:2602.05394, February 2026). Constructs (1) a randomized matrix-vector query algorithm using O(eps^{-2} log(n kappa_V / (eps delta))) matvecs with A (via Krylov polynomial reuse across an (eps/8)-net on the unit circle; or O(eps^{-3} log(...)) direct shifted iterations) returning lambda in C such that |lambda - lambda'| <= eps |lambda_1| for an eigenvalue lambda' with |lambda'| >= (1 - eps)|lambda_1| with probability >= 1 - delta; (2) a companion O(eps^{-4} log(n kappa_V / (eps delta))) matvec algorithm for rightmost eigenvalues using real shift B + MI (M = 10/eps), spectral damping, and vertical quadratic shift 16 I + (B - (xhat + i s)I)^2; and (3) a deterministic lower bound requiring >= n matvecs even for rank-1 Hermitian matrices (kappa_V = 1, eps = 1/3). Formalized in pure Lean 4.36.0 core (2,828 lines, zero external imports, standard axioms only) and verified over exact rationals in Python.",
+  "date": "2026-12-03",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "semantic_scholar",
+      "dblp"
+    ],
+    "claim_delta": "Provides the first pure matrix-vector query algorithms with poly(log(n kappa_V), 1/eps) complexity for gap-free largest and rightmost eigenvalues of diagonalizable nonnormal matrices (FORM-21771 Problem 3.9), plus a deterministic n-query lower bound."
+  },
+  "impact": {
+    "what": "Constructs pure matrix-vector randomized algorithms that locate an approximate largest-magnitude or rightmost eigenvalue of any diagonalizable nonnormal matrix in poly(log(n kappa_V), 1/eps) queries without linear solves.",
+    "why_it_matters": "Answers Problem 3.9 (problem:gapfreelambda) and Lin Lin's rightmost-eigenvalue question from the 2025 Simons Workshop without needing shifted linear solves (A - zI)^{-1}v, showing randomization breaks the linear n-matvec barrier.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Problem 3.9 and its rightmost variant of arXiv:2602.05394 unconditionally in the matrix-vector query model, with 2,828 lines of Lean 4 formalization and exact-rational verification.",
+    "if_scaled": "If extended with simultaneous block Krylov or deflation steps, similar polynomial-shift plus parallelogram arguments could help recover all approximate extreme eigenvalues with multiplicity.",
+    "limits": "Applies to diagonalizable matrices with finite eigenvector condition number kappa_V and exact or high-precision arithmetic; defective matrices with nontrivial Jordan blocks are outside scope."
+  },
+  "proof_file": "artifacts/sntnthb-form-21771-p3-9-gapfree-eigenvalue/GapFreeEigenvalue.lean",
+  "artifact_file": "artifacts/sntnthb-form-21771-p3-9-gapfree-eigenvalue/README.md",
+  "references": [
+    "https://arxiv.org/abs/2602.05394",
+    "https://github.com/sntntHb/gapfree-eigenvalue-matvec-lean4"
+  ],
+  "payload": {
+    "problem_id": "FORM-21771",
+    "subproblem": "Section 3.5, Problem 3.9 (problem:gapfreelambda) and companion rightmost-eigenvalue matvec variant",
+    "status": "SOLVED_COMPLETE",
+    "lean4_formal_verification": {
+      "file": "GapFreeEigenvalue.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Cx.parallelogram",
+        "Cx.rev_triangle_sq",
+        "matPow_shift_diag",
+        "power_iter_upper",
+        "power_iter_lower",
+        "row_norm_lower",
+        "step1_radius_bounds",
+        "gapfree_largest_eigenvalue",
+        "RightmostTheorem.rightmost_real_part_bound",
+        "RightmostTheorem.rightmost_quadratic_separation",
+        "ConcreteInstance.instOrderedFieldMyRat"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-form-21771-p3-9-gapfree-eigenvalue/verify_all.py"
+  }
+}
