@@ -98,9 +98,14 @@ def validate_stage2_payload(raw_text: str) -> list[str]:
     if not isinstance(genes, list) or not genes or not all(isinstance(g, str) and g.strip() for g in genes):
         return ["stage2_expression_file must include a non-empty string list 'genes'"]
     n = len(genes)
-    vector_keys = [k for k in ("predicted_expression", "lfc", "residual_delta", "baseline_expression") if k in obj]
+    vector_keys = [k for k in ("predicted_expression", "lfc", "residual_delta") if k in obj]
     if not vector_keys:
-        return ["stage2_expression_file must include at least one numeric vector ('predicted_expression' or 'lfc')"]
+        return [
+            "stage2_expression_file must include at least one prediction vector "
+            "('predicted_expression', 'lfc', or 'residual_delta')"
+        ]
+    if "baseline_expression" in obj:
+        vector_keys.append("baseline_expression")
     for key in vector_keys:
         vec = obj[key]
         if not isinstance(vec, list):
