@@ -35,7 +35,10 @@ PREFIX_TO_PLUGIN: dict[str, str] = {
     "ARXP": "physics_quantum",
     "CS": "cs_algorithms",
     "INFO": "cs_algorithms",
-    "ARXC": "cs_algorithms",
+    # ARXC entries are arXiv computer-science open-problem papers: mostly theory, so
+    # they are verified with the Lean verifier (like ARXM) rather than with the
+    # matrix-multiplication and linear-code verifier, which cannot read a Lean proof.
+    "ARXC": "math_lean",
     "GEO": "climate_earth",
     "CLIM": "climate_earth",
     "ENV": "climate_earth",
