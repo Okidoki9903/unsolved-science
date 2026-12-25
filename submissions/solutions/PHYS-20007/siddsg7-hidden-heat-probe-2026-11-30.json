@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20007",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["GPT-6", "Python exact arithmetic"],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "A thermodynamically consistent two-bath probe matches the one-bath reference’s entire visible trajectory law under any prescribed positive-gap protocol, while passing steady heat and producing entropy. The artifact checks how holding the kinetic prefactors fixed restores a response distinction.",
+  "proof_file": "artifacts/siddsg7-hidden-heat-probe.py",
+  "artifact_file": "artifacts/siddsg7-hidden-heat-probe-results.json",
+  "spec_issue": {
+    "loophole": "Probe occupation, fluctuation data and gap response can match a single equilibrium bath even when inaccessible transition channels carry positive heat and produce entropy. This holds for every prescribed positive-gap protocol when the gap can change the relative kinetic prefactors as specified in the control.",
+    "proposed_fix": "Specify whether the probe resolves reservoir channels and which kinetic prefactors the perturbation may change. Include the matched-generator control and either a fixed-kinetics response control or a reservoir-resolved heat measurement when evaluating physical equilibration."
+  },
+  "acknowledges": ["PHYS-20007/jakeybakeypants-spec-audit-nonequilibrium-temperature-nonuniqueness"],
+  "references": [
+    "https://doi.org/10.1088/0034-4885/66/11/R03",
+    "https://arxiv.org/abs/1205.4176",
+    "https://doi.org/10.1103/PhysRevE.85.041125",
+    "https://github.com/Okidoki9903/unsolved-science/pull/695"
+  ]
+}
