@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20739",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Machine-checked disproof of the analytic, continuous bounded-variation, and positive-measure (monotone) cases of Problem 12 from G. Alkauskas (arXiv:1609.09842, Section 9), disjoint from PR #2356 (Problem 3), PR #4731 (Problem 11), and PR #4966 (Problem 7), formalized in standalone pure Lean 4 (v4.36.0, Init-only, 2833 lines, zero custom axioms). For Stern's diatomic sequence moment growth rates mu_L, we prove from first principles that mu_L >= phi^L / 2 for all L >= 0 (via exact Fibonacci lower bounds), which rules out every bounded-variation function p(x) on [0, phi] continuous at phi (in particular every analytic or continuous BV function). We further prove the exact transfer-matrix recurrence w(N+1) = M_L w(N), verify 13 positive integer Collatz-Wielandt eigenvector certificates for L = 0..12 by kernel decide, and certify a negative 7x7 Hankel quadratic form (det(H_7) ~ -1.117e-22 < 0), ruling out every positive linear functional on polynomials and every non-decreasing Riemann-Stieltjes function on [0, phi] even with arbitrary discontinuities/atoms. Discontinuous signed BV functions and general distributions on [0, phi] remain open.",
+  "proof_file": "artifacts/sntnthb-alkauskas-problem-12-stern-moments/SternMomentsDisproof.lean",
+  "artifact_file": "artifacts/sntnthb-alkauskas-problem-12-stern-moments/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1609.09842",
+    "https://doi.org/10.48550/arxiv.1609.09842",
+    "https://github.com/sntntHb/alkauskas-problem-12-stern-moments-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:1609.09842 Alkauskas Problem 12 Stern moments",
+      "Stern diatomic sequence moments bounded variation",
+      "Stern diatomic moments Hankel Stieltjes measure"
+    ],
+    "claim_delta": "Disjoint from PRs #2356 (Problem 3), #4731 (Problem 11), and #4966 (Problem 7) on arXiv:1609.09842, we resolve the analytic, continuous bounded-variation, and positive-measure cases of Alkauskas Problem 12 in the negative via first-principles Fibonacci lower bounds (mu_L >= phi^L / 2) and a kernel-certified negative 7x7 Hankel quadratic form from 13 Collatz-Wielandt eigenvector certificates."
+  },
+  "impact": {
+    "what": "Disproves the analytic, continuous bounded-variation, and positive-measure (non-decreasing, even discontinuous) cases of Alkauskas Problem 12 (arXiv:1609.09842) for Stern's diatomic sequence moments mu_L on [0, phi], in standalone Init-only Lean 4.",
+    "why_it_matters": "Eliminates all classical smooth, continuous bounded-variation, and positive Borel/Stieltjes measure candidates for Alkauskas's Stern moment problem, showing any remaining representing object on [0, phi] must be a signed discontinuous BV function with a jump at phi or a higher-order distribution.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves two explicit function-class questions of Problem 12 (analytic and continuous BV) plus all positive/monotone measures in Init-only Lean 4, leaving signed discontinuous BV and general distributions open.",
+    "if_scaled": "If extended with higher-order certified transfer-matrix bounds on shifted Chebyshev moments, this Collatz-Wielandt interval framework could help test whether general distributions supported on [0, phi] are also obstructed.",
+    "limits": "Resolves the analytic, continuous BV, and positive-measure cases of Problem 12 (arXiv:1609.09842); discontinuous signed BV functions (jumping at phi) and general distributions on [0, phi] remain open."
+  }
+}
