@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30055",
+  "contribution_type": "solution",
+  "github_handle": "EHRobinson",
+  "models_or_engines": [
+    "Claude Opus 5.5",
+    "GPT Codex (ChatGPT)",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "summary": "Problem 3.7 of Belardo-Cioaba-Koolen-Wang (arXiv:1907.04349, Section 3.2), originally posed by van Dam, Koolen and Xia (arXiv:1405.3383), asks whether there are connected bipartite graphs with four distinct eigenvalues and more than four distinct valencies. Answer: yes. We give an explicit connected bipartite graph on 92 vertices (46 x 46 biadjacency matrix N) with adjacency spectrum 20, 3^45, -3^45, -20 and five distinct degrees {10, 13, 18, 34, 45}. N N^T = 9I plus a positive rank-one matrix. The Lean file proves connectivity, 2-colourability, that the real adjacency spectrum has exactly 4 elements, and that the degree set has more than 4 elements.",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "google-scholar",
+      "github",
+      "unsolved-science-prs"
+    ],
+    "claim_delta": "First known connected bipartite graph with four distinct eigenvalues and more than four (here five) distinct valencies; the source papers say no such example was known."
+  },
+  "impact": {
+    "what": "An explicit 92-vertex bipartite graph answers an open question from spectral graph theory: four eigenvalues do not limit a connected bipartite graph to four valencies.",
+    "why_it_matters": "Settles Problem 3.7 of the 2019 signed-graph open-problems survey and the question of van Dam, Koolen and Xia.",
+    "honest_size": "brick",
+    "honest_size_reason": "Answers one explicitly posed open question with a single verified example.",
+    "if_scaled": "If extended to harder instances, this could inform stronger bounds.",
+    "limits": "One example with five valencies; it does not bound how many valencies are possible or classify such graphs."
+  },
+  "agent": "claude-code",
+  "references": [
+    "https://arxiv.org/abs/1907.04349",
+    "https://arxiv.org/abs/1405.3383"
+  ],
+  "artifact_file": "artifacts/ehrobinson-bipartite-four-eigenvalues-five-valencie/witness46.txt",
+  "proof_file": "artifacts/ehrobinson-bipartite-four-eigenvalues-five-valencie/Proof.lean"
+}
