@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21827",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Resolution of Section 4 Conclusion items 1, 2, 3, and 5 from K. A. Katalova (Dragunova), N. Nikbakht, and I. D. Remizov, Concrete examples of the rate of convergence of Chernoff approximations: numerical results for the heat semigroup and open questions on them (arXiv:2301.05284), strictly disjoint from PR #3326 (which covers non-smooth cusp/periodic Holder rates in items 4 and 6), formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,729 lines, 9 main theorems, zero custom axioms). We prove: (Item 1) translation_invariance_error, showing any commuting linear isometry preserves ||C(h)^n f - T(t) f|| and hence d_n^C(t; sin) = d_n^C(t; cos); (Item 2) explicit smooth non-monotonicity/oscillation witnesses oscillation_G_witness (cos(9x) at t=1) and oscillation_S_witness (cos(3x) at t=6) with d_4, d_16 << 1/2 < d_9; (Item 3) exact free_term_ordering_criterion C_S > C_G <-> (2t/5)||e^{tL} D_6 f|| > ||e^{tL} D_4 f|| and trig_free_term_sign_flip_at_half explaining why sin(x) has C_S/C_G = 1/5 < 1 while sin(3x) flips to 9/5 > 1; (Item 5) Banach-space telescoping theorems exact_leading_asymptotic and two_sided_rate_from_leading with exact rational single-step defect coefficients -1/6 (G) and -1/15 (S), proving universal smooth exponents alpha_G = -1 and alpha_S = -2 (with anomalous n in [4, 11] slopes for e^{-x^4}, e^{-x^6} verified in verify_all.py as pre-asymptotic lattice aliasing).",
+  "proof_file": "artifacts/sntnthb-chernoff-smooth-rates/ChernoffSmoothRates.lean",
+  "artifact_file": "artifacts/sntnthb-chernoff-smooth-rates/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2301.05284",
+    "https://github.com/sntntHb/chernoff-smooth-rates-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Remizov 2301.05284 Chernoff open questions oscillations",
+      "Chernoff approximation free term ordering sin cos equal",
+      "heat semigroup Chernoff smooth asymptotic rate -1 -2"
+    ],
+    "claim_delta": "Strictly disjoint from PR #3326 (non-smooth cusp/periodic Holder rates in items 4 and 6), we settle Section 4 Conclusion items 1, 2, 3, and 5 of arXiv:2301.05284 via 9 Init-only Lean 4 theorems (3,729 lines) covering translation invariance, smooth oscillation witnesses, the exact free-term ordering criterion, and universal smooth asymptotic rates alpha_G = -1, alpha_S = -2."
+  },
+  "impact": {
+    "what": "Resolves Section 4 Conclusion items 1, 2, 3, and 5 of Katalova-Nikbakht-Remizov (arXiv:2301.05284) on Chernoff approximations of the heat semigroup: sin/cos equality, smooth oscillations, free-term ordering criterion, and universal smooth rates.",
+    "why_it_matters": "Explains all four smooth-data numerical mysteries reported in arXiv:2301.05284 (including the sin(x) free-term exception and pre-asymptotic lattice aliasing for e^{-x^4}, e^{-x^6}) via general Banach-space telescoping and exact defect theorems.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes all 9 theorems from first principles in 3,729 lines of Init-only Lean 4 (constructive Real, zero custom axioms) alongside 6 numerical and exact-rational verification suites in verify_all.py.",
+    "if_scaled": "If combined with higher-order Chernoff stencils or variable-coefficient semigroups, this commuting-contraction telescoping and leading-defect criterion could quantify free-term crossovers and aliasing regimes for broader evolution PDEs.",
+    "limits": "Settles Section 4 Conclusion items 1, 2, 3, and 5 of arXiv:2301.05284 (disjoint from PR #3326 on items 4 and 6); variable-coefficient superfast approximations (Section 2.3, addressed by Vedenin-Remizov 2026) are outside scope."
+  }
+}
