@@ -11,10 +11,14 @@ Collecte des dizaines de milliers de VRAIS problèmes scientifiques ouverts (zé
 
 Sortie sharded par domaine (web/data/shards/*.json) pour garder un chargement instantané
 (< 300 ms) sur Cloudflare Pages même avec 15 000–50 000+ problèmes !
+
+A re-run adds only new problems: existing records, ids, statuses and audit fields are
+written back unchanged, and new ids continue after the highest id in use.
 """
 
 from __future__ import annotations
 
+import argparse
 import collections
 import csv
 import json
@@ -78,16 +82,107 @@ SKIP_SECTIONS = {
     "partial solutions", "books", "history",
 }
 
+_ADJ = r"(?:(?:simple|short|new|formal|complete|elementary|direct|unified|constructive|negative|positive|affirmative)\s+)?"
+_RESULT_NOUN = (
+    rf"(?:(?:a|an|the)\s+)?{_ADJ}"
+    r"(?:proofs?|disproofs?|solutions?|resolutions?|counter-?examples?|settlements?|refutations?)\s+"
+)
 SOLUTION_TITLE_RE = re.compile(
-    r"^(?:a\s+|an\s+|the\s+)?(?:proof|disproof|solution|resolution|counterexample|settlement|refutation)\s+(?:of|to|for)\b",
+    rf"^{_RESULT_NOUN}(?:of|to)\b"
+    rf"|^(?:(?:a|an|the)\s+)?{_ADJ}(?:proof|disproof|solutions?|resolutions?|counter-?example|settlement|refutation)\s+for\b"
+    rf"|(?:[:;\u2014\u2013]|\s-)\s*{_RESULT_NOUN}(?:of|to)\b"
+    rf"|\b(?:and|with)\s+(?:a|an|the)\s+{_ADJ}(?:proof|disproof|counter-?example|refutation)\s+(?:of|to)\b"
+    r"|\bconjecture\s+is\s+(?:true|false)\b"
+    r"|^(?:proving|disproving|settling)\s+(?:the|a|an)\b",
     re.IGNORECASE,
 )
-SOLUTION_TITLE_ALLOW_RE = re.compile(r"expert\s+council|committee|working\s+group|\?", re.IGNORECASE)
+SOLUTION_TITLE_ALLOW_RE = re.compile(
+    r"\b(?:expert\s+council|committee|working\s+group|grand\s+challenges?|towards?|attempts?|approach(?:es)?"
+    r"|partial|progress|if|assuming|whether|proofs?\s+of\s+(?:concept|principle))\b|\?",
+    re.IGNORECASE,
+)
+SURVEY_TITLE_RE = re.compile(r"\b(?:survey|review|overview|tutorial|primer|state[- ]of[- ]the[- ]art)\b", re.IGNORECASE)
 
 
 def is_solution_announcing_title(title: str) -> bool:
     """True when a paper or bullet title announces a proof/disproof/solution rather than an open problem."""
     return bool(SOLUTION_TITLE_RE.search(title.strip()) and not SOLUTION_TITLE_ALLOW_RE.search(title))
+
+
+REJECTED_AS_RESULT: list[str] = []
+
+
+def rejected_as_result(title: str) -> bool:
+    """is_solution_announcing_title, recording each rejected fetched title for the run summary."""
+    if is_solution_announcing_title(title):
+        REJECTED_AS_RESULT.append(title)
+        return True
+    return False
+
+
+def is_survey_title(title: str) -> bool:
+    """True for surveys, reviews and overviews; they are kept and tagged "survey"."""
+    return bool(SURVEY_TITLE_RE.search(title))
+
+
+def title_key(title: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", title.lower())[:85]
+
+
+def source_key(problem: dict[str, Any]) -> str | None:
+    """Stable key of the source paper (DOI, OpenAlex work or arXiv id); None for Wikipedia bullets."""
+    url = str(((problem.get("sources") or [{}])[0] or {}).get("url") or "").strip().lower().split("?")[0].rstrip("/")
+    if "doi.org/" in url:
+        doi = url.split("doi.org/", 1)[1]
+        m = re.match(r"10\.48550/arxiv\.(.+)", doi)
+        return f"arxiv:{re.sub(r'v[0-9]+$', '', m.group(1))}" if m else f"doi:{doi}"
+    if "openalex.org/" in url:
+        return "openalex:" + url.rsplit("/", 1)[-1]
+    m = re.search(r"arxiv\.org/(?:abs|pdf)/(.+?)(?:\.pdf)?$", url)
+    return "arxiv:" + re.sub(r"v[0-9]+$", "", m.group(1)) if m else None
+
+
+def new_records(existing: list[dict[str, Any]], fetched: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Fetched records whose title and source are not already in the catalog (or earlier in this run)."""
+    titles = {title_key(p["title"]) for p in existing}
+    sources = {k for p in existing if (k := source_key(p))}
+    out: list[dict[str, Any]] = []
+    for p in fetched:
+        t, k = title_key(p["title"]), source_key(p)
+        if not t or t in titles or (k and k in sources):
+            continue
+        titles.add(t)
+        if k:
+            sources.add(k)
+        if is_survey_title(p["title"]):
+            p["tags"] = sorted(set(p.get("tags") or []) | {"survey"})
+        out.append(p)
+    return out
+
+
+def assign_ids(added: list[dict[str, Any]], used: set[str]) -> None:
+    """Give each added record the next free id in its prefix and range (fetchers number from the range base)."""
+    top: dict[tuple[str, int], int] = {}
+    for pid in used:
+        m = re.fullmatch(r"([A-Z]+)-([0-9]+)", pid)
+        if m:
+            key = (m.group(1), int(m.group(2)) // 10000 * 10000)
+            top[key] = max(top.get(key, 0), int(m.group(2)))
+    for p in added:
+        old = p["id"]
+        prefix, num = old.rsplit("-", 1)
+        base = int(num) // 10000 * 10000
+        new = f"{prefix}-{max(top.get((prefix, base), base), base) + 1}"
+        if int(new.rsplit("-", 1)[1]) >= base + 10000:
+            raise SystemExit(f"Id range {prefix}-{base}..{base + 9999} is full; choose a new range before importing more.")
+        top[(prefix, base)] = int(new.rsplit("-", 1)[1])
+        p["id"] = new
+        for field in ("verifier_repo", "agent_prompt_hint"):
+            holder = p["verification"] if field == "verifier_repo" else p
+            if isinstance(holder.get(field), str):
+                for a, b in ((old, new), (old.lower(), new.lower())):
+                    holder[field] = re.sub(rf"\b{re.escape(a)}\b", b, holder[field])
+        used.add(new)
 
 
 def reconstruct_openalex_abstract(inv_index: dict[str, list[int]] | None, max_chars: int = 800) -> str:
@@ -357,7 +452,7 @@ def fetch_openalex_massive(
                 if not oa_id or oa_id in seen_oa:
                     continue
                 title = (w.get("display_name") or "").strip()
-                if len(title) < 18 or len(title) > 230 or is_solution_announcing_title(title):
+                if len(title) < 18 or len(title) > 230 or rejected_as_result(title):
                     continue
 
                 matched_sf_id = None
@@ -478,7 +573,7 @@ def fetch_arxiv_open_problems(
             summary = re.sub(r"\s+", " ", (entry.findtext("a:summary", "", ns) or "")).strip()
             link = (entry.findtext("a:id", "", ns) or "").strip()
             pub = (entry.findtext("a:published", "", ns) or "")[:4]
-            if len(title) < 15 or not link:
+            if len(title) < 15 or not link or rejected_as_result(title):
                 continue
             sf = pick_best_subfield(f"{title} {summary[:250]}", field_sfs, sf_tokens)
             tier = sf["tier"]
@@ -519,8 +614,88 @@ def fetch_arxiv_open_problems(
     return results
 
 
-def main() -> None:
+def load_catalog() -> tuple[list[dict[str, Any]], dict[str, list[dict[str, Any]]]]:
+    """Current flagship shard and domain shards; empty on a first run (no manifest)."""
+    if not MANIFEST_FILE.exists():
+        if any(SHARDS_DIR.glob("*.json")):
+            raise SystemExit(f"{MANIFEST_FILE} is missing but {SHARDS_DIR} has shards. Restore the manifest before importing.")
+        return [], {}
+    manifest = json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
+    paths = {"": SHARDS_DIR / "flagship.json"} | {s["domain"]: SHARDS_DIR / f"{s['slug']}.json" for s in manifest["shards"]}
+    missing = [str(p) for p in paths.values() if not p.exists()]
+    if missing:
+        raise SystemExit(f"Catalog shards are missing: {', '.join(missing)}. Restore them before importing.")
+    loaded = {dom: json.loads(p.read_text(encoding="utf-8")) for dom, p in paths.items()}
+    return loaded.pop(""), loaded
+
+
+def merge_and_write(seed: list[dict[str, Any]], fetched: list[dict[str, Any]], dry_run: bool = False) -> dict[str, Any]:
+    """Add new records to the catalog. Existing records, ids, statuses and audit fields are kept as they are."""
+    flagship, shards = load_catalog()
+    existing = flagship + [p for items in shards.values() for p in items]
+    used = {p["id"] for p in existing}
+    new_seed = [p for p in seed if p["id"] not in used]
+    titles_by_id = {p["id"]: title_key(p["title"]) for p in existing}
+    for p in seed:
+        if p["id"] in used and titles_by_id[p["id"]] != title_key(p["title"]):
+            print(f"Seed {p['id']} is a different problem from the catalog's {p['id']}: kept the catalog's")
+    added = new_records(existing + new_seed, fetched)
+    assign_ids(added, used | {p["id"] for p in new_seed})
+    flagship = flagship + new_seed
+    for p in new_seed + added:
+        shards.setdefault(p["domain"], []).append(p)
+
+    unknown = sorted(set(shards) - set(DOMAIN_SLUGS))
+    if unknown:
+        raise SystemExit(f"Domains not in DOMAIN_SLUGS, nothing written: {unknown}")
+    all_problems = [p for dom in DOMAIN_SLUGS for p in shards.get(dom, [])]
+    ids = [p["id"] for p in all_problems]
+    if len(ids) != len(set(ids)):
+        dupes = sorted({i for i in ids if ids.count(i) > 1})
+        raise SystemExit(f"Duplicate ids after merge, nothing written: {dupes[:10]}")
+    old = json.loads(MANIFEST_FILE.read_text(encoding="utf-8")) if MANIFEST_FILE.exists() else {}
+    manifest = {
+        **old,
+        "total_problems": len(all_problems),
+        "domains_covered": sum(1 for d in DOMAIN_SLUGS if shards.get(d)),
+        "fields_covered": len({(p["domain"], p["field"]) for p in all_problems}),
+        "subfields_covered": len({p["scinet_subfield_id"] for p in all_problems}),
+        "flagship_path": "./data/shards/flagship.json",
+        "by_domain": {d: len(shards.get(d, [])) for d in DOMAIN_SLUGS},
+        "by_tier": dict(collections.Counter(p["verification"]["tier"] for p in all_problems)),
+        "by_source": dict(collections.Counter(p.get("source_type", "unknown") for p in all_problems)),
+    }
+    by_source_added = dict(collections.Counter(p.get("source_type", "unknown") for p in added))
+    print(f"New records: {len(new_seed)} seed, {len(added)} fetched {by_source_added}, tagged survey: {sum(1 for p in added if 'survey' in p.get('tags', []))}")
+    print(f"Rejected as announcing a result (OpenAlex and arXiv): {len(REJECTED_AS_RESULT)}")
+    if dry_run:
+        for p in new_seed + added:
+            print(f"  + {p['id']}  {p['title'][:100]}")
+        for t in REJECTED_AS_RESULT:
+            print(f"  - {t[:100]}")
+        print("Dry run: nothing written")
+        return manifest
+
     SHARDS_DIR.mkdir(parents=True, exist_ok=True)
+    (SHARDS_DIR / "flagship.json").write_text(json.dumps(flagship, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    shards_meta = []
+    for dom, slug in DOMAIN_SLUGS.items():
+        shard_path = SHARDS_DIR / f"{slug}.json"
+        dom_items = shards.get(dom, [])
+        shard_path.write_text(json.dumps(dom_items, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+        shards_meta.append({"domain": dom, "slug": slug, "path": f"./data/shards/{slug}.json", "count": len(dom_items), "bytes": shard_path.stat().st_size})
+    manifest["shards"] = shards_meta
+    MANIFEST_FILE.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    REPORT_FILE.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+    if new_seed or added:
+        print("Impact counts in the manifest are now stale: run scripts/classify_impact.py and scripts/impact_context.py")
+    return manifest
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Add newly found open problems to the catalog without touching existing records.")
+    ap.add_argument("--dry-run", action="store_true", help="fetch and list what would be added; write nothing")
+    args = ap.parse_args()
     subfields = json.loads(SUBFIELDS_FILE.read_text(encoding="utf-8"))
     sf_by_id = {s["id"]: s for s in subfields}
     subfields_by_field: dict[tuple[str, str], list[dict[str, Any]]] = collections.defaultdict(list)
@@ -571,59 +746,9 @@ def main() -> None:
     print("[4/4] OpenAlex cursor pagination across all 6 domains...")
     oa = fetch_openalex_massive(sf_by_id, topic_to_sf)
 
-    # Déduplication stricte sur le titre normalisé
-    seen_titles: set[str] = set()
-    all_problems: list[dict[str, Any]] = []
-    for p in flagship + wiki + arxiv + oa:
-        norm = re.sub(r"[^a-z0-9]+", "", p["title"].lower())[:85]
-        if not norm or norm in seen_titles:
-            continue
-        seen_titles.add(norm)
-        all_problems.append(p)
-
-    # Découpage en shards par domaine (chaque shard léger pour chargement ultra-rapide)
-    by_domain_list: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
-    for p in all_problems:
-        by_domain_list[p["domain"]].append(p)
-
-    # Shard flagship dédié (chargé en <30ms au démarrage)
-    flagship_out = SHARDS_DIR / "flagship.json"
-    flagship_out.write_text(json.dumps(flagship, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
-
-    shards_meta = []
-    for dom, slug in DOMAIN_SLUGS.items():
-        dom_items = by_domain_list.get(dom, [])
-        shard_path = SHARDS_DIR / f"{slug}.json"
-        shard_path.write_text(json.dumps(dom_items, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
-        shards_meta.append(
-            {
-                "domain": dom,
-                "slug": slug,
-                "path": f"./data/shards/{slug}.json",
-                "count": len(dom_items),
-                "bytes": shard_path.stat().st_size,
-            }
-        )
-
-    by_tier = collections.Counter(p["verification"]["tier"] for p in all_problems)
-    by_source = collections.Counter(p.get("source_type", "unknown") for p in all_problems)
-    by_domain = {d: len(by_domain_list.get(d, [])) for d in DOMAIN_SLUGS}
-    unique_fields = len({(p["domain"], p["field"]) for p in all_problems})
-    unique_subfields = len({p["scinet_subfield_id"] for p in all_problems})
-
-    manifest = {
-        "total_problems": len(all_problems),
-        "domains_covered": sum(1 for v in by_domain.values() if v > 0),
-        "fields_covered": unique_fields,
-        "subfields_covered": unique_subfields,
-        "flagship_path": "./data/shards/flagship.json",
-        "shards": shards_meta,
-        "by_domain": by_domain,
-        "by_tier": dict(by_tier),
-        "by_source": dict(by_source),
-    }
-    MANIFEST_FILE.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
-    REPORT_FILE.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+    manifest = merge_and_write(flagship, wiki + arxiv + oa, dry_run=args.dry_run)
+    if args.dry_run:
+        return
 
     # Supprimer l'ancien gros problems.json monolithique s'il existe encore pour ne pas alourdir Cloudflare Pages
     old_mono = ROOT / "web" / "data" / "problems.json"
