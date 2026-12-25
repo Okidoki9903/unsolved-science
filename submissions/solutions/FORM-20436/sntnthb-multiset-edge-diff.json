@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20436",
+  "contribution_type": "reduction",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "Gemini",
+    "Lean 4.36.0"
+  ],
+  "summary": "Resolves the open realization problem from Section 7.4 of Farhan, Klavzar, Kuziak, and Yero ('Multiset resolvability parameters in graphs: A survey with new results and open problems', arXiv:2607.10311) for every integer k in Z: proves that there exists a finite connected simple graph G on Fin n with dim_m(G) - edim_m(G) = k. Case k = 0 uses P_3 (dim_m = edim_m = 1); k < 0 (r = 3 - k >= 4) uses a 6r-vertex, (8r - 1)-edge family A_r with dim_m = 3 and edim_m = r; k > 0 (r = k + 3 >= 4) uses an (8r + 1)-vertex, 9r-edge bipartite planar family B_r with dim_m = r and edim_m = 3. Formalized in pure Lean 4.36.0 core with zero external imports and standard axioms [propext, Classical.choice, Quot.sound] only, plus independent Python verification. Filed as a reduction because FORM-20436 covers the multi-problem survey arXiv:2607.10311 whose solution slot on main is already claimed by FORM-20436/aghilliotti-local-multiset-dimension-bicyclic (Section 7.3 Problem 17), whereas this contribution completely resolves the independent Section 7.4 difference-realization problem in pure Lean 4.",
+  "date": "2026-12-04",
+  "artifact_file": "artifacts/sntnthb-multiset-edge-diff/verify_all.py",
+  "proof_file": "artifacts/sntnthb-multiset-edge-diff/MultisetEdgeDiff.lean",
+  "paper": "artifacts/sntnthb-multiset-edge-diff/README.md",
+  "doi": "10.5281/zenodo.24817230",
+  "reduction": {
+    "target": "Section 7.4 Open Problem of arXiv:2607.10311 (realizing dim_m(G) - edim_m(G) = k for every k in Z)",
+    "argument": "We construct three explicit finite connected simple graph families parameterized by k in Z: P_3 on 3 vertices for k = 0 (dim_m = edim_m = 1); A_r on 6r vertices and 8r - 1 edges for k < 0 with r = 3 - k >= 4 (dim_m(A_r) = 3 via {L0, u0, y_{r-1}}, edim_m(A_r) = r lower-bounded by r disjoint cut-isolated edge-twin gadgets and upper-bounded by {y_0, ..., y_{r-1}}); and bipartite planar B_r on 8r + 1 vertices and 9r edges for k > 0 with r = k + 3 >= 4 (edim_m(B_r) = 3 via {u0, L0, v_{r-1}} exploiting a length-3 parity-breaking bridge on gap 0, dim_m(B_r) = r lower-bounded by r disjoint vertex-twin gadgets and upper-bounded by {a_0, ..., a_{r-1}} with unique minority-parity extraction at a_0). Exact shortest-path distance formulas are verified via graph potentials and transported onto Fin n via GraphIso in MultisetEdgeDiff.lean (MultisetEdgeDiff.main_difference_realization), with independent pure-Python verification in verify_all.py."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Constructs explicit finite connected graph families realizing dim_m(G) - edim_m(G) = k for every integer k, resolving the open problem in Section 7.4 of arXiv:2607.10311 with a complete pure Lean 4.36.0 proof.",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathlib",
+      "formal_conjectures",
+      "semantic_scholar"
+    ],
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "arXiv:2607.10311",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Constructs explicit finite connected graphs realizing every integer difference between multiset dimension and edge multiset dimension.",
+    "why_it_matters": "Answers the Section 7.4 open problem in Farhan, Klavzar, Kuziak, and Yero (arXiv:2607.10311) with a fully verified Lean 4 proof and reproducible Python verifier.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves the published Section 7.4 open problem from arXiv:2607.10311 across all integers with zero external dependencies and machine-checked verification.",
+    "if_scaled": "The parity-splitting gadget constructions and Lean 4 potential-method distance proof templates could assist future formalizations of graph metric dimension separations if extended to other variants.",
+    "limits": "Proves realization for every integer via explicit families P_3, A_r, and B_r rather than classifying all minimal-order graphs achieving each difference k."
+  },
+  "references": [
+    "https://arxiv.org/abs/2607.10311",
+    "https://github.com/sntntHb/multiset-edge-diff-lean4",
+    "https://doi.org/10.5281/zenodo.24817230",
+    "https://doi.org/10.5281/zenodo.24817229"
+  ]
+}
