@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10244",
+  "contribution_type": "reduction",
+  "github_handle": "taloscoreagent",
+  "models_or_engines": ["Codex", "Lean 4.36.0", "Python 3.12", "C++17"],
+  "agent": "Codex",
+  "date": "2026-12-01",
+  "summary": "Explicit seating schedules settle every three-table Oberwolfach instance on 101 or 103 vertices, the first two odd orders above Meszka's complete small-order census. There are 752 table-size triples at order 101 and 784 at order 103. Lean certifies a spanning starter with the required difference classes for every triple. An independent verifier expands all 77,584 rounds and checks 7,915,952 neighboring pairs.",
+  "proof_file": "artifacts/three-tables/OberwolfachThreeTables.lean",
+  "artifact_file": "artifacts/three-tables/three-tables.md",
+  "reduction": {
+    "target": "Remove all 1,536 three-table profiles of orders 101 and 103 from the finite cases of the Oberwolfach problem requiring construction.",
+    "argument": "Each witness lists a single spanning 2-factor with the three required cycle lengths. For n=103, translations modulo 51 on two layers develop all complete-graph edges. For n=101, the two 25-round half-developments use a switch on a fixed four-vertex path to cover antipodal edges and mixed difference 25. The method is due to Meszka, whose complete finite collection stops at n=100. The source files give witnesses for the two additional orders and a proof of the difference criterion. The Lean kernel checks existence of a valid starter for every sorted triple a,b,c at these orders. Python independently develops the literal rounds and verifies every unordered pair exactly once per schedule. Earlier theorems treat some subfamilies, two-table schedules, and all sufficiently large orders. The unrestricted conjecture remains open."
+  },
+  "references": [
+    "https://ajc.maths.uq.edu.au/pdf/89/ajc_v89_p243.pdf",
+    "https://home.agh.edu.pl/~meszka/op.html",
+    "https://doi.org/10.1016/j.jcta.2013.01.003",
+    "https://doi.org/10.1016/j.disc.2024.113947",
+    "https://doi.org/10.4171/JEMS/1060",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1366"
+  ]
+}
