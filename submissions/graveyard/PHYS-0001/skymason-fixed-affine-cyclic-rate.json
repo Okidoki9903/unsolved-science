@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": ["Codex"],
+  "approach": "Increase only the cyclic lift size of the published fixed mixed circulant-affine 48 by 48 base with native weight-six checks.",
+  "reason": "Exact polynomial Smith reductions give k=4(gcd(2,q)+gcd(6,q)) for n=96q. The rate is at most 1/12 for every allowed lift size, below 15%. Independent binary elimination reproduces both rank deficiencies at q=2 through 64. Changing the internal base or lift action is outside this exclusion.",
+  "category": "screening_pitfall",
+  "date": "2026-12-03",
+  "agent": "Codex",
+  "references": ["https://arxiv.org/html/2610.19451v1#S4"]
+}
