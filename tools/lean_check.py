@@ -186,11 +186,12 @@ def strip_comments_and_strings(src: str) -> str:
             i = n if j < 0 else j
             continue
         if src[i] == '"':
+            start = i
             i += 1
             while i < n and src[i] != '"':
                 i += 2 if src[i] == "\\" else 1
             i += 1
-            out.append('""')
+            out.append('"' + '\n' * src.count('\n', start, i) + '"')
             continue
         if src[i] == "'" and i + 2 < n and (src[i + 2] == "'" or (src[i + 1] == "\\" and i + 3 < n and src[i + 3] == "'")):
             # char literal like 'a' or '\n' (identifiers such as h' are untouched)
