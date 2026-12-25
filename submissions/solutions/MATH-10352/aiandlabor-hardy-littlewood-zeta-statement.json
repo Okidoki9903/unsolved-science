@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10352",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10352 by stating both Hardy-Littlewood zeta function conjectures in Lean 4.36.0. First: for every eps > 0, for all large T, the interval (T, T + T^(1/4+eps)] contains an ordinate t where zeta(1/2 + it) has a zero of odd order. Second: for every eps > 0 there is c > 0 such that for all large T, N0(T + H) - N0(T) >= c H with H = T^(1/2+eps), where N0(T) counts ordinates in (0, T] of odd-order zeros on the critical line. The attached file proves the critical line misses the pole 1, that zeta is analytic there, that the counted set is finite, that N0 is monotone and vanishes for T <= 0; it does not prove either conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-hardy-littlewood-zeta-statement/HardyLittlewoodZeta.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry is only the title 'Hardy-Littlewood zeta function conjectures', with no statement. There are two conjectures, one about the distance between zeros of odd order on the critical line and one about their density on short intervals, and N0 counts zeros of odd order rather than all zeros. A submission could formalize only one of them, count all zeros, or use the wrong exponents 1/4 and 1/2.",
+    "proposed_fix": "State both conjectures as recorded on Wikipedia, with odd order meaning that the analytic order of zeta at 1/2 + it is a finite odd number, and define N0(T) as the cardinality of the ordinates t in (0, T] of odd-order zeros. Take the conjunction as the catalog statement. Prove that 1/2 + it is never 1, that zeta is analytic there, that the counted set is finite, and that N0 is monotone and zero for T <= 0. The file does not prove either conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Hardy%E2%80%93Littlewood_zeta_function_conjectures",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
