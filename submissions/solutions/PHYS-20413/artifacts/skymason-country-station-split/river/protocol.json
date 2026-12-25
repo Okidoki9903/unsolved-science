@@ -1,0 +1,13 @@
+{
+  "design": "An alias-ablation study of one-day-ahead streamflow ranks for the exact US CAMELS/GRDC matches in the January 2025 core and May 2025 extension.",
+  "selection": "All 69 national codes from the previous exact-ID audit. Donor pool: the 671 CAMELS-US gauges; choose nearest in great-circle distance to the GRDC station and then nearest excluding the matching USGS id. Lexicographic tie break. Fix both donors before reading any daily discharge.",
+  "forecast": "Predict GRDC flow rank on calendar day t using donor observed flow on calendar day t-1. Both arms use identical target days and observation lag. No fitting. Historical baseline assumes a prior-day observational record is available at prediction time.",
+  "period": [
+    "2001-01-01",
+    "2010-12-31"
+  ],
+  "valid_day": "Require nonnegative finite observed target and both donor values on their exact dates, no interpolation.",
+  "eligibility": "At least 365 jointly valid target days and nonconstant series for all correlations. Report all 69 targets and any exclusion.",
+  "primary": "Within-gauge Spearman correlation with average ranks for ties in both arms. Report unweighted median of each, median of paired differences, win/tie/loss counts.",
+  "scope": "A case study of a nearest-gauge persistence baseline on known US aliases. Historical daily archive values may have been revised. This is not a test of operational flood-warning skill or the average bias of all models."
+}
