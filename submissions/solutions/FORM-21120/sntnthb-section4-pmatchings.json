@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21120",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Open Questions OP-1 and OP-4 (Section 6 of Fenstermacher, Ganguly, Hedetniemi, and Laskar, arXiv:1805.03334v1) for all four remaining Section-4 matching parameters: closed-neighborhood independent (beta_cn), open-neighborhood independent (beta_on), edge-irredundant (beta^e_IR), and vertex-irredundant (beta^v_IR) matchings (complementing PRs #2260, #2934, and #4381 on beta_b, beta_i, beta_ac, and beta_*). For OP-1, establishes exact sharp upper bounds beta_cn <= beta_on <= beta_1 <= floor(n/2), beta^v_IR <= beta^e_IR <= beta_1, beta^e_IR <= floor((n-1)/2) (n >= 1), and beta^v_IR <= floor(n/3), plus finite and unbounded separations (mK_2, K_n, floor(n/3)P_3, K_1 join kK_2, K_1 join kP_3, twin-leaf cliques). For OP-4, establishes exact Nordhaus-Gaddum sum and product bounds for all n >= 0 in every parameter, including the sporadic lower sum beta_on(G)+beta_on(G_bar) >= 2 at n=4, tight witnesses W_n (beta_cn/beta_on), E_n and K_n (beta^e_IR), and for beta^v_IR a complete Bipartite-Degree Feasible Region Theorem characterizing realizable pairs (a, b), exact closed-form Nordhaus-Gaddum sum and product maxima for all n >= 0, and an asymmetric phase transition where Family 2 strictly beats symmetric Family 1 at n=24 (12 < 13, 36 < 40) and for all n >= 39. Machine-checked in 4,588 lines of zero-import Lean 4.36.0 (standard axioms [propext, Classical.choice, Quot.sound]) and independently verified in Python across all 33,868 labeled graphs on n=0..6 and parametric witnesses up to n=200.",
+  "date": "2026-12-04",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Provides the first complete resolution of OP-1 and OP-4 of arXiv:1805.03334 for beta_cn, beta_on, beta^e_IR, and beta^v_IR, discovering the n=4 sporadic open-neighborhood sum bound, the n >= 4 exact lower sum floor((n-1)/2) for beta^e_IR, and the exact Bipartite-Degree Feasible Region Theorem and n=24 / n >= 39 asymmetric phase transition for beta^v_IR."
+  },
+  "impact": {
+    "what": "Establishes sharp OP-1 comparison chains, upper bounds, and separations, together with exact Nordhaus-Gaddum sum and product bounds and tight infinite witness families for beta_cn, beta_on, beta^e_IR, and beta^v_IR for every graph order n >= 0.",
+    "why_it_matters": "Completes Open Questions OP-1 and OP-4 across the full Section-4 hierarchy of Fenstermacher et al. (arXiv:1805.03334).",
+    "honest_size": "landmark",
+    "honest_size_reason": "Resolves both OP-1 and OP-4 simultaneously across all four remaining Section-4 P-matching classes (beta_cn, beta_on, beta^e_IR, beta^v_IR) via a 4,588-line zero-import Lean 4.36.0 formalization and exhaustive/parametric Python verification.",
+    "if_scaled": "If extended, the bipartite-cap Venn decomposition and symmetric/asymmetric complementarity witness technique could transfer to remaining P-matching parameters such as beta_dc and beta_ur.",
+    "limits": "Scope covers OP-1 and OP-4 specifically for beta_cn, beta_on, beta^e_IR, and beta^v_IR; algorithmic complexity and remaining survey open problems (OP-2, OP-3, OP-5) are out of scope."
+  },
+  "proof_file": "artifacts/sntnthb-section4-pmatchings/Section4PMatchings.lean",
+  "artifact_file": "artifacts/sntnthb-section4-pmatchings/section4_pmatchings.tex",
+  "references": [
+    "https://arxiv.org/abs/1805.03334",
+    "https://github.com/sntntHb/section4-pmatchings-lean4",
+    "https://doi.org/10.5281/zenodo.24811559",
+    "https://doi.org/10.5281/zenodo.24811558"
+  ],
+  "payload": {
+    "problem_id": "FORM-21120",
+    "subproblem": "OP-1 and OP-4 (Section 6) for beta_cn, beta_on, beta^e_IR, and beta^v_IR (Section 4)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "Section4PMatchings.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "betaCn_le_betaOn",
+        "betaOn_le_beta1",
+        "beta1_le_half",
+        "betaVIR_le_betaEIR",
+        "betaEIR_le_beta1",
+        "betaEIR_le_half_pred",
+        "betaVIR_le_third",
+        "op1_concrete_separations",
+        "apexJoin_disjointK2_separation",
+        "apexJoin_disjointP3_separation",
+        "twinLeafClique_separation",
+        "cnbr_onbr_nordhaus_gaddum_exact",
+        "onbr_ng_sum_four_sporadic",
+        "eIR_nordhaus_gaddum_exact",
+        "vIR_feasible_necessity",
+        "vIR_feasible_sufficiency",
+        "vIR_feasible_iff",
+        "vIR_ng_sum_exact",
+        "vIR_ng_prod_exact",
+        "vir_asymmetric_phase_transition"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-section4-pmatchings/verify_all.py",
+    "zenodo_version_doi": "10.5281/zenodo.24811559",
+    "zenodo_concept_doi": "10.5281/zenodo.24811558"
+  }
+}
