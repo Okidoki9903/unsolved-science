@@ -201,12 +201,14 @@ def main(argv: list[str] | None = None) -> int:
     out_dir = args.output_dir
     out_dir.mkdir(parents=True, exist_ok=True)
     prompt_path = out_dir / "prompt.txt"
-    prompt_path.write_text(prompt, encoding="utf-8")
+    prompt_bytes = prompt.encode("utf-8")
+    prompt_path.write_bytes(prompt_bytes)
+    prompt_sha = pu.sha256_bytes(prompt_bytes)
     base_out = out_dir / "baseline_genes.txt"
     base_out.write_text(" ".join(baseline) + "\n", encoding="utf-8")
 
     if args.assemble_prompt_only:
-        print(f"Wrote prompt ({len(prompt)} chars) to {prompt_path} [sha256={pu.sha256_file(prompt_path)}]")
+        print(f"Wrote prompt ({len(prompt)} chars) to {prompt_path} [sha256={prompt_sha}]")
         print(pu.HONESTY_LABEL)
         return 0
 
@@ -250,6 +252,7 @@ def main(argv: list[str] | None = None) -> int:
         "weights": weight_hashes,
         "decoder_name": args.decoder,
         "decoder_rationale": args.decoder_rationale,
+        "stage1_prompt": {"path": f"{prefix}/{prompt_path.name}", "sha256": prompt_sha},
         "cell": {
             "line_or_type": args.cell_line,
             "source": args.cell_source,

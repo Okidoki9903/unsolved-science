@@ -160,6 +160,29 @@ class CellResponsePredictionTests(unittest.TestCase):
         self.assertTrue(res.ok, res.errors)
         self.assertTrue(any("computational prediction, not a lab result" in h.lower() for h in res.human_review))
 
+    def test_checks_stage1_prompt_checksum(self) -> None:
+        prompt_bytes = b"Synthetic Stage 1 input\nTarget: "
+        prompt_rel = f"artifacts/{HANDLE}-pinned-prompt/prompt.txt"
+        sub_path, entry = self._write_fixture(
+            "pinned-prompt",
+            override_crp={"stage1_prompt": {"path": prompt_rel, "sha256": _sha(prompt_bytes)}},
+        )
+        prompt_path = sub_path.parent / prompt_rel
+        prompt_path.write_bytes(prompt_bytes)
+        self.created_files.append(prompt_path)
+
+        result = sl.check_submission(sub_path, lambda _pid: None)
+        self.assertTrue(result.ok, result.errors)
+
+        prompt_path.write_bytes(prompt_bytes + b"changed")
+        result = sl.check_submission(sub_path, lambda _pid: None)
+        self.assertFalse(result.ok)
+        self.assertTrue(any("stage1_prompt.sha256 mismatch" in error for error in result.errors), result.errors)
+
+        entry["cell_response_prediction"]["stage1_prompt"]["path"] = "."
+        errors, _ = crc.check_cell_response(sub_path, entry)
+        self.assertIn("stage1_prompt.path '.' must stay inside artifacts/", errors)
+
     def test_rejects_mutable_revision_missing_seed_missing_smiles_bad_hash_and_prose(self) -> None:
         # 1. Mutable revision ("main")
         p1, _ = self._write_fixture("bad-rev", override_crp={"revision": "main"})
