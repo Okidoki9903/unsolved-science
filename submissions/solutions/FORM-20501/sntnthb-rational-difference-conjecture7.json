@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20501",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete purely constructive machine-checked proof of Conjecture 7 (Camouzis-Ladas 2007 Special Case #70: Show that the third-order rational difference equation z_{n+1} = (alpha + z_n)/(C z_{n-1} + z_{n-2}) with positive parameters alpha, C > 0 and nonnegative initial conditions has unbounded solutions in some range of the parameters) from G. Ladas, G. Lugo, and F. J. Palladino, Open problems and conjectures on rational systems in three dimensions, Sarajevo Journal of Mathematics 8(21), No. 2 (2012), 311-321, DOI 10.5644/SJM.08.2.11, strictly disjoint from PR #5002 (Conjecture 5), PR #3807 (Conjecture 8), and Conjecture 4. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,466 lines, purely constructive axioms [propext, Quot.sound] only \u2014 not even Classical.choice). Proves (Conjecture7.conjecture7_resolved, Conjecture7.conjecture7_exists_params): over every Archimedean linearly ordered field K (including R and Q), for every (alpha, C) in the open 2D region C >= 12 and 0 < alpha * C^4 <= 1/10000 (explicitly non-empty, witnessed by C = 12, alpha = 1/300000000), there exist explicit strictly positive initial conditions z_0, z_1, z_2 > 0 whose solution remains strictly positive for all n and is unbounded above. The proof normalizes y_n = C z_n (lambda = alpha C^2), introduces the global invariant ratio R_n = y_{n+2} y_n / y_{n+1} in (lambda, 1) satisfying R_{n+1} = (lambda + C y_{n+2})/(R_n + C y_{n+2}) and y_{n+3} y_n = R_n R_{n+1}, and combines a 6-step geometric drift phase with a 4-block telescoping crossover and +1 index shift that halves the minimum coordinate y_{n+1} each cycle, forcing y_{n+4} > lambda / y_{n+1} >= 2^t lambda / y_1 -> infinity.",
+  "proof_file": "artifacts/sntnthb-rational-difference-conjecture7/Conjecture7Unbounded.lean",
+  "artifact_file": "artifacts/sntnthb-rational-difference-conjecture7/verify_all.py",
+  "references": [
+    "https://doi.org/10.5644/SJM.08.2.11",
+    "https://github.com/sntntHb/rational-difference-conjecture7-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Ladas Lugo Palladino 2012 Conjecture 7 unbounded",
+      "Camouzis Ladas Special Case 70 unbounded solutions",
+      "rational difference equation (alpha+z_n)/(C z_{n-1}+z_{n-2})"
+    ],
+    "claim_delta": "Strictly disjoint from PR #5002 (Conjecture 5), PR #3807 (Conjecture 8), and Conjecture 4, proves Conjecture 7 (Camouzis-Ladas #70) constructively over every Archimedean ordered field for the open 2D region C >= 12, 0 < alpha C^4 <= 1/10000 in 2,466 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Proves Conjecture 7 of Ladas, Lugo, and Palladino (2012, DOI 10.5644/SJM.08.2.11) / Camouzis-Ladas #70: z_{n+1} = (alpha + z_n)/(C z_{n-1} + z_{n-2}) has unbounded positive solutions throughout the open 2D region C >= 12, 0 < alpha C^4 <= 1/10000.",
+    "why_it_matters": "Resolves the long-standing boundedness character of Camouzis-Ladas Equation #70 via an exact global ratio invariant R_n = y_{n+2} y_n / y_{n+1} in (lambda, 1) and a two-stage halving mechanism that forces exponential divergence.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the R_n invariant, 6-step geometric drift (Stage 1), 4-block telescoping crossover with +1 shift (Stage 2), and Archimedean divergence over any Archimedean ordered field in 2,466 lines of constructive Init-only Lean 4.",
+    "if_scaled": "If extended to other Camouzis-Ladas third-order rational difference equations with undetermined boundedness character, this ratio-invariant and two-stage telescoping-shift method could establish unboundedness across broader rational families.",
+    "limits": "Establishes unbounded positive solutions throughout the open 2D region C >= 12, 0 < alpha C^4 <= 1/10000; determining the exact sharp boundary between bounded and unbounded parameter regimes remains a separate open refinement."
+  }
+}
