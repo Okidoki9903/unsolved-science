@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30009",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "In a published 40-node, two-input random-network experiment, a two-node circuit accounts for 534 of 598 positive networks before a cohort seed repeats. A 130,225-row block recurs 402 times. The exact population probability of two- or three-node autonomous motif-avoidant circuits is 0.00201132%, and every fixed input count K ≥ 2 gives an inverse-square asymptotic lower bound on motif avoidance.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "artifact_file": "artifacts/rickydash-avoiding-core-probabilities/repro.json",
+  "proof_file": "artifacts/rickydash-avoiding-core-probabilities/AutonomousCore.lean",
+  "reduction": {
+    "target": "Can small autonomous circuits quantitatively explain the rarity of motif-avoidant attractors in critical random Boolean networks, particularly at large network size and low input count?",
+    "argument": "Exact enumeration and inclusion–exclusion weight all strongly connected two- and three-node autonomous circuits. Global constant rules give a second certificate. Independent seed replay, original TSV byte comparisons and archived labels verify the sampling cycles and the 534 two-node circuit assignments in the two-input ensemble."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00285-025-02235-8",
+    "https://doi.org/10.5281/zenodo.13860057",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2123",
+    "https://github.com/jcrozum/pystablemotifs/blob/4b5c88e68cc4c8d61a2358a24991bd12c50ccbd5/pystablemotifs/random_boolean_networks.py"
+  ]
+}
