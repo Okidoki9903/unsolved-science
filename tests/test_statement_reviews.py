@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -25,6 +26,12 @@ class StatementReviewTests(unittest.TestCase):
 
         audit_doc = ROOT / "audits" / "2026-11-30-statement-fidelity-audit.md"
         self.assertTrue(audit_doc.is_file())
+
+    def test_invalid_utf8_uses_empty_statement_reviews(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "statement_reviews.json"
+            path.write_bytes(b'{"reviews": ["\xff"]}')
+            self.assertEqual(bc._load_statement_reviews(path), {})
 
     def test_self_review_is_ignored(self) -> None:
         reviews = {
