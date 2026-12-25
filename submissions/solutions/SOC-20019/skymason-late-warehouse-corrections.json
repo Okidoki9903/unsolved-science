@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20019",
+  "contribution_type": "spec_audit",
+  "github_handle": "SkyMason",
+  "date": "2026-12-01",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "SQLite 3.54.1",
+    "Independent omitted-event identity"
+  ],
+  "summary": "A deterministic 126-event sales and correction workload compares daily revenue after every arrival against full SQL recomputation. A seven-day refresh leaves 21 days incorrect at the end and rereads 1,812 ledger rows. Refreshing the actual affected date is exact with 252 rows reread, versus 8,001 for a full rebuild. Five trailing horizons and two controls are checked against an independent omitted-event identity.",
+  "artifact_file": "artifacts/skymason-late-warehouse-corrections/README.md",
+  "spec_issue": {
+    "loophole": "A materialized aggregate can score well for freshness or low scan count while permanently missing corrections to event dates outside its refresh horizon. Evaluating only recent partitions or only the final grand total hides the failure.",
+    "proposed_fix": "Keep arrival date and event date distinct. After every ledger insertion, compare all materialized event days to exact recomputation. Report logical input-row visits separately from error in cents; include an affected-partition control and a sufficiently long trailing window."
+  },
+  "references": [
+    "https://doi.org/10.1504/IJBPIM.2015.073665",
+    "https://doi.org/10.1145/3665252.3665271"
+  ],
+  "payload": {
+    "events": 126,
+    "window7_rows": 1812,
+    "window7_final_incorrect_days": 21,
+    "changed_day_rows": 252,
+    "full_rows": 8001
+  }
+}
