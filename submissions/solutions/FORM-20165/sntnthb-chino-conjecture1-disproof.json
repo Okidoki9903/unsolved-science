@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20165",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Universally disproves Problem 1, Conjecture 1 and the associated ancillarity question for G^2_QS (p. 149, Eqs. 41-44) from Naohito Chino, 'A Brief Survey of Asymmetric MDS and Some Open Problems', Behaviormetrika 39(1) (2012), 127-165. Under exact finite-sample Multinomial(n, P) sampling (and also verified for independent Poisson sampling in REPORT.md and verify_all.py): (1) for every N >= 3 and every n >= 3, G^2_QS is not ancillary for omega_{MH_0} (nor for omega_S or omega_{QS}), witnessed by comparing uniform vs. concentrated P in omega_{MH_0} via the 3-cycle table x^{cyc} and Bernoulli's inequality (disproof_ancillarity_QS); (2) for every N >= 2, n >= 1, and every strictly positive P (including every P in omega_{MH_0}), G^2_{S*} and G^2_{MH_0**} are not stochastically independent (disproof_indep_Sstar_MH0); (3) for every N >= 3, n >= 3, and every strictly positive P, G^2_QS and G^2_{S*} are not stochastically independent (disproof_indep_QS_Sstar); and (4) hence (G^2_QS, G^2_{S*}, G^2_{MH_0**}) are not mutually independent stochastically for any N >= 2, n >= 1, and any strictly positive P (disproof_conjecture1_mutual_indep). Formalized from scratch via exact lower Dedekind cuts over nonnegative rationals in standalone Init-only Lean 4 v4.36.0 (ChinoConjecture1Disproof.lean, 3,331 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-chino-conjecture1-disproof/ChinoConjecture1Disproof.lean",
+  "artifact_file": "artifacts/sntnthb-chino-conjecture1-disproof/README.md",
+  "references": [
+    "https://github.com/sntntHb/chino-conjecture1-disproof-lean4",
+    "http://chino-asymmetry.com/download/Chino,%20N.%20(2012).pdf"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Chino 2012 Behaviormetrika 39(1) p. 149 verbatim PDF",
+      "Chino & Saburi 2009/2010 & Behaviormetrika 2012-2026",
+      "arXiv, J-STAGE, and web search through Dec 2026"
+    ],
+    "claim_delta": "Chino (2012, Problem 1 Conjecture 1) conjectured exact stochastic mutual independence of (G^2_QS, G^2_{S*}, G^2_{MH_0**}) and asked whether G^2_QS is ancillary for its nuisance parameters; this submission universally disproves both for all N >= 2, n >= 1 (mutual independence) and all N >= 3, n >= 3 (ancillarity) in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Universally disproves Chino (2012) Problem 1 Conjecture 1 for all N >= 2, n >= 1, and all strictly positive P, and disproves ancillarity of G^2_QS for all N >= 3, n >= 3 under exact multinomial sampling, formalized in Init-only Lean 4.",
+    "why_it_matters": "Shows that exact finite-sample Basu-theorem independence fails universally for sequential likelihood-ratio tests of quasi-symmetry, symmetry, and marginal homogeneity in square contingency tables, even though asymptotic chi-square independence holds as n -> infinity.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves the sole formally stated mathematical conjecture (Conjecture 1) and the ancillarity question of Chino (2012) universally across all table sizes N and sample sizes n in pure Lean 4.",
+    "if_scaled": "If applied to other sequential contingency-table likelihood-ratio decompositions, this exact boundary-table support-disjointness method could identify finite-sample violations of presumed Basu-type ancillarity and independence.",
+    "limits": "Disproves exact finite-sample Conjecture 1 and ancillarity of G^2_QS under multinomial (formalized in Lean 4) and Poisson (in REPORT.md/verify_all.py) sampling; asymptotic chi-square independence as n -> infinity remains valid."
+  },
+  "payload": {
+    "problem_id": "FORM-20165",
+    "paper": "N. Chino, A Brief Survey of Asymmetric MDS and Some Open Problems, Behaviormetrika 39(1) (2012), 127-165 (Problem 1, Conjecture 1, p. 149)",
+    "resolved_problem": "Problem 1, Conjecture 1 & Ancillarity of G^2_QS: Universal disproof across all N >= 2, n >= 1 (mutual independence) and N >= 3, n >= 3 (ancillarity)",
+    "lean4_formal_verification": {
+      "file": "ChinoConjecture1Disproof.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "ChinoConjecture1.disproof_ancillarity_QS",
+        "ChinoConjecture1.disproof_ancillarity_QS_inS",
+        "ChinoConjecture1.disproof_ancillarity_QS_inQS",
+        "ChinoConjecture1.disproof_indep_Sstar_MH0",
+        "ChinoConjecture1.disproof_indep_QS_Sstar",
+        "ChinoConjecture1.disproof_conjecture1_mutual_indep"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-chino-conjecture1-disproof/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/chino-conjecture1-disproof-lean4"
+  }
+}
