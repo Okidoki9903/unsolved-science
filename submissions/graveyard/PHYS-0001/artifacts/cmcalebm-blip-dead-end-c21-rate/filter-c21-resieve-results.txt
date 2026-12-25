@@ -1,0 +1,32 @@
+SELF-TEST: C7 |><|_2 C3 (expect generating=168, max nu=6, max k=6)
+======================================================================
+FAMILY: C7 |><|_2 C3  |G|=21  n=42  15% bar: k>=7
+  total unordered pairs C(20,2) = 190; generating = 168
+  generating count matches expected 168
+  nullity histogram (nu: count): {5: 42, 6: 126}
+  max single-trinomial nullity: 6
+  pruning-rule check (200 random pairs): 0 violations
+  CSS orthogonality spot check (20 pairs): PASS
+  pair search: 14196 full-rank pair checks; max k = 6 (rate 14.29%)
+  unordered pairs achieving max k: 462
+  15% bar (k>=7) reached: False
+  max k matches expected 6
+SELF-TEST PASSED
+======================================================================
+FAMILY: C21 |><|_4 C3  |G|=63  n=126  15% bar: k>=19
+  total unordered pairs C(62,2) = 1891; generating = 1008
+  nullity histogram (nu: count): {5: 252, 8: 756}
+  max single-trinomial nullity: 8
+  pruning-rule check (200 random pairs): 0 violations
+  CSS orthogonality spot check (20 pairs): PASS
+  pair search: 508536 full-rank pair checks; max k = 8 (rate 6.35%)
+  unordered pairs achieving max k: 95634
+  15% bar (k>=19) reached: False
+======================================================================
+DISTANCE SIEVES (C21, max-k pairs)
+  sampled 2000 of 95634 max-k pairs
+C21: 2000 max-k pairs sieved, (d_X,d_Z) dist {(None, 4): 215, (2, 2): 508, (None, None): 987, (4, None): 290}
+======================================================================
+HEADLINE
+C21: generating=1008; max nu=8; max k=8; rate=6.35%; 15% reached: False
+DONE

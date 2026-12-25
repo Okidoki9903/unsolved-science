@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "cmcalebm-blip",
+  "models_or_engines": [
+    "Muse Spark",
+    "Gemini Neon",
+    "Python 3 stdlib"
+  ],
+  "agent": "Muse",
+  "approach": "Exhaustive full-rank pair search over generating-trinomial weight-(3,3) scalar two-block group-algebra (2BGA) pairs on C21 semidirect C3 (|G|=63, n=126), testing the M3 rate bar k>=19.",
+  "reason": "Exact maximum k=8 (6.35%) over 1,008 generating trinomials (508,536 full-rank pair checks); bar k>=19 not reached. Pruning-rule checks (200 random pairs): 0 violations; CSS orthogonality spot checks pass. The same script's self-test family C7 semidirect C3 gives exact max k=6 (14.29%) over 168 generating trinomials, bar k>=7 not reached; that family is filed with the Mersenne entry (same group, same result, independently reproduced there). Scope: generating-trinomial weight-(3,3) 1x1 scalar pairs only; other weight partitions, matrix-valued bases, and other groups remain open.",
+  "category": "failed_attempt",
+  "summary": "C21 semidirect C3: exact maximum k=8 (6.35%), bar is 19. Route closed on rate.",
+  "date": "2026-12-02"
+}

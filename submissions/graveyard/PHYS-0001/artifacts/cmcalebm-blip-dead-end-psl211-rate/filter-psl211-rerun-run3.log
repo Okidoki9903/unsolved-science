@@ -1,0 +1,48 @@
+script: /home/hatch/workspace/phys-0001-m3-path2/filter-psl211-rerun.py
+command: filter-psl211-rerun.py
+seed: 20261130; bar: k >= 198 (15% of n = 1320); pair-search budget: 7200s
+group built: SL(2,11) mod +/-I, order 660 (mult table in 0.3s)
+group table validated: associativity/identity/inverse sampled, closure checked
+generators S=(0, 1, 10, 0), T=(1, 1, 0, 1) generate the whole group (order 660)
+element order distribution: {1: 1, 2: 55, 3: 110, 5: 264, 6: 110, 11: 120}
+CONFIRMED: no element of order 10 in PSL(2,11) -- D20 (order 20) cannot be a subgroup; the task text's D20 belongs to PGL(2,11), not PSL(2,11)
+PSL(2,11) order: 660; derived subgroup order: 660 (abelianization trivial, simple)
+F55 = <T, diag(4,3)>: order 55, conjugates: 12 (expect 12)
+D12 = <r(order 6), s(involution inverting r)>: order 12, conjugates: 55 (expect 55)
+A5 class 1: order 60, conjugates: 11 (expect 11)
+A5 class 2: order 60, conjugates: 11 (expect 11); classes disjoint: True
+random A5 sample: 40 tries, third-class A5s found: 0 (expect 0)
+maximal-type representatives are pairwise non-containing (orders/element orders)
+total maximal subgroups in mask: 89 (A5a 11 + A5b 11 + F55 12 + D12 55 = 89)
+mask popcount distribution (maximals containing each element): {1: 230, 4: 264, 5: 110, 13: 55, 89: 1}
+mask generation test: 0.20 us/pair (200k probes)
+unordered non-identity pairs: 216811 = C(659,2)
+BFS cross-check on 4000 sampled pairs (seed 20261130): false positives (mask says gen, BFS says no) = 0 ; false negatives = 0 
+BFS generation test: 0.32 ms/pair
+mask generation test agrees with brute-force BFS closure on all sampled pairs
+union-find over 216811 pairs by conjugation (S,T): 0.5s
+orbits of unordered non-identity pairs under simultaneous conjugation: 374
+orbit sizes: min 55, max 660, mean 579.7; size histogram: {55: 2, 60: 9, 66: 2, 110: 4, 132: 2, 165: 3, 330: 53, 660: 299}
+orbit member lists + conjugating elements built in 0.9s (BFS sizes match union-find sizes on all 374 orbits)
+generating orbits: 270 of 374
+generating unordered trinomials: 167640; generating ordered trinomials: 335280 (of 433622 ordered candidates)
+per-trinomial rank time (rank of L(1+u+v), 660x660): 2.36 ms (30 generating reps)
+nullities + kernels for 270 generating orbit reps: 45.7s (169.2 ms/rep; L/R/L*/R* nullities agree on every rep)
+nullity histogram (generating orbits): {0: 33, 10: 21, 12: 12, 20: 66, 22: 12, 24: 25, 30: 6, 32: 25, 34: 6, 40: 6, 42: 22, 44: 19, 54: 9, 64: 3, 68: 2, 112: 3}
+nullity histogram (unordered generating trinomials): {0: 20460, 10: 13860, 12: 7920, 20: 39600, 22: 7920, 24: 15840, 30: 3960, 32: 15840, 34: 3960, 40: 2640, 42: 14520, 44: 10560, 54: 5940, 64: 1980, 68: 660, 112: 1980}
+nullity histogram (ordered generating trinomials): {0: 40920, 10: 27720, 12: 15840, 20: 79200, 22: 15840, 24: 31680, 30: 7920, 32: 31680, 34: 7920, 40: 5280, 42: 29040, 44: 21120, 54: 11880, 64: 3960, 68: 1320, 112: 3960}
+max nullity: 112; nullity bound on k: 2*max = 224 (15% bar is k >= 198)
+bound vs bar: 2*max_nu = 224 vs 198 -> bound does NOT close; pair search required
+checkpoint saved to filter-psl211-checkpoint.json
+
+Bound does not close PSL(2,11) (2*112 = 224 >= 198); running pair search (budget 7200s).
+validation: kernel-intersection k matches direct binary rank on 25 sampled pairs (0.4s)
+validation: H_X H_Z^T = 0 on 5 sampled pairs
+min-nullity 112: done, best_k so far = 48 (elapsed 26.3s, orbit pairs 9, d1 5940, d2 5940)
+min-nullity 68: done, best_k so far = 48 (elapsed 64.6s, orbit pairs 25, d1 13200, d2 13200)
+min-nullity 64: done, best_k so far = 48 (elapsed 149.6s, orbit pairs 64, d1 36960, d2 36960)
+min-nullity 54: done, best_k so far = 48 (elapsed 427.7s, orbit pairs 289, d1 179520, d2 179520)
+min-nullity 44: done, best_k so far = 48 (elapsed 1203.3s, orbit pairs 1296, d1 760320, d2 659340)
+min-nullity 42: done, best_k so far = 48 (elapsed 2468.1s, orbit pairs 3364, d1 2067120, d2 1234200)
+min-nullity 40: done, best_k so far = 48 (elapsed 2967.1s, orbit pairs 4096, d1 2449920, d2 1269840)
+min-nullity 34: done, best_k so far = 48 (elapsed 3489.6s, orbit pairs 4900, d1 2956800, d2 1269840)

@@ -1,0 +1,55 @@
+
+===== AGL(1, 8)  m=3  |G|=56  n=112  15% bar k >= 17  nullity threshold nu >= 9 =====
+field poly: 0b1011; primitive element omega = 2
+derived subgroup order: 8 (abelianization order 7, expect 7)
+primes dividing Q-1 = 7: [7]
+unordered non-identity pairs: 1485 (expect C(55,2) = 1485)
+generating trinomials: fast test 1344, BFS 1344, agree = True
+Aut(G) orbits of generating trinomials: 9
+Aut(G) + left-shift orbits: 5
+nullity set (direct, all 1344): [0, 12]
+nullity histogram (direct): {0: 1008, 12: 336}
+nullity histogram (orbit-weighted): {0: 1008, 12: 336}
+maximum nullity: 12; witnesses (first 3): [(8, 17), (8, 18), (8, 19)]
+Neon claimed nullity 12 for AGL(1,8): present = True (set = [0, 12])
+survivors (nu >= 9): 336
+validation: kernel-intersection k matches direct binary rank on 20 sampled pairs; H_X H_Z^T = 0 on samples; rank(H_X) != rank(H_Z) on 10/20 sampled pairs
+min-nullity 12: pairs processed, best_k so far = 9
+
+maximum k over generating-trinomial pairs: 9
+best rate k/n: 9/112 = 0.0804 (8.04%)
+15% bar (k >= 17): reached = False
+best self-pair k: 6
+top pairs (k, a = 1+u+v, b = 1+u+v):
+  k=9  a=(8, 17)  b=(8, 49)
+  k=9  a=(8, 17)  b=(8, 50)
+  k=9  a=(8, 17)  b=(8, 51)
+  k=9  a=(8, 17)  b=(8, 52)
+  k=9  a=(8, 17)  b=(8, 53)
+validation: top pairs re-checked by direct binary rank; all match
+
+===== AGL(1, 16)  m=4  |G|=240  n=480  15% bar k >= 72  nullity threshold nu >= 36 =====
+field poly: 0b10011; primitive element omega = 2
+derived subgroup order: 16 (abelianization order 15, expect 15)
+primes dividing Q-1 = 15: [3, 5]
+unordered non-identity pairs: 28441 (expect C(239,2) = 28441)
+generating trinomials: fast test 23040, BFS 23040, agree = True
+Aut(G) orbits of generating trinomials: 26
+Aut(G) + left-shift orbits: 10
+nullity set (orbit reps, 26 ranks): [0, 24, 32]
+nullity histogram (orbit-weighted): {0: 14400, 24: 5760, 32: 2880}
+validation: direct nullity matches orbit nullity on 200 sampled pairs
+maximum nullity: 32; witnesses (first 3): [(16, 33), (16, 34), (16, 35)]
+survivors (nu >= 36): 0
+RESULT: filter empty -- no trinomial reaches nu >= 36, so k <= 2*35 = 70 < 72 for every pair. AGL(1,16) is CLOSED at weight-(3,3).
+
+distance sieve for m=3: no rate hits, no distance claimed.
+
+distance check (exact, weights 1-4) for the top m=3 pairs:
+  k=9 a=(8, 17) b=(8, 49): d_X=>4 None  d_Z=>4 None  => d=>4
+  k=9 a=(8, 17) b=(8, 50): d_X=>4 None  d_Z=>4 None  => d=>4
+  k=9 a=(8, 17) b=(8, 51): d_X=>4 None  d_Z=>4 None  => d=>4
+  k=9 a=(8, 17) b=(8, 52): d_X=>4 None  d_Z=>4 None  => d=>4
+  k=9 a=(8, 17) b=(8, 53): d_X=>4 None  d_Z=>4 None  => d=>4
+
+done.

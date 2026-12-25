@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "cmcalebm-blip",
+  "models_or_engines": [
+    "Muse Spark",
+    "Gemini Neon",
+    "Python 3 stdlib"
+  ],
+  "agent": "Muse",
+  "approach": "Exhaustive Wedderburn-formula pair search over generating-trinomial weight-(3,3) scalar two-block group-algebra (2BGA) pairs on C7 semidirect C3 (|G|=21, n=42), C73 semidirect C3 (|G|=219, n=438), and C31 semidirect C5 (|G|=155, n=310), testing the M3 rate bars k>=7, k>=66, k>=47. Formula cross-checked against direct binary H_X/H_Z ranks.",
+  "reason": "C7 semidirect C3: exact maximum k=6 (14.29%) over 168 generating trinomials; 82 formula-vs-full-rank checks, 0 mismatches. C73 semidirect C3: exact maximum k=12 (2.74%) over 21,024 generating trinomials; 15,808 formula-vs-full-rank checks, 0 mismatches. C31 semidirect C5: exact maximum k=14 (4.52%) over 11,160 generating trinomials; 5,620 formula-vs-full-rank checks, 0 mismatches. All three bars (7/66/47) not reached. The C7 result independently reproduces the C7 self-test in the C21 computation (same group, same max k=6). Scope: generating-trinomial weight-(3,3) 1x1 scalar pairs only; other weight partitions, matrix-valued bases, and other groups remain open.",
+  "category": "failed_attempt",
+  "summary": "Mersenne semidirect families: exact max k=6 (C7, bar 7), k=12 (C73, bar 66), k=14 (C31, bar 47). All closed on rate.",
+  "date": "2026-12-02"
+}

@@ -1,0 +1,71 @@
+SL(2,3) order: 24; derived subgroup order: 8 (abelianization C3 iff 8)
+abelianization map SL(2,3) -> Z3 verified (homomorphism, kernel = derived subgroup)
+
+=== Stage 0: SL(2,3) alone (|G|=24, n=48) ===
+unordered non-identity pairs C(23,2): 253
+generating trinomials (unordered, normalized): 192
+Neon claimed 192: match = True
+nullity set: [0, 6, 7]
+nullity histogram: {0: 144, 6: 12, 7: 36}
+Neon claimed nullity set {0,6,7,8,16}: match = False
+max self-pair k on SL(2,3): 8 (rate 8/48 = 0.1667)
+Neon claimed max self-pair k=24 (50% rate): match = False
+validation: best self-pairs re-checked by direct binary rank; all match; H_X H_Z^T = 0
+weight-2 logicals on best self-pair (1, 4): X=(6, 30) Z=(6, 30)
+(e_I,e_I): in ker H_X=True, in ker H_Z=True, in row H_X=False, in row H_Z=False
+=> (e_I,e_I) is a Z-logical (ker H_X, not in row H_Z): True
+=> (e_I,e_I) is an X-logical (ker H_Z, not in row H_X): True
+
+Aut(SL(2,3)) conjugation permutations: 24 (expect 24, i.e. S4)
+conjugation permutations closed under composition (group action verified)
+
+SL(2,3) survivor Aut-orbits: 10 (of 192 trinomials)
+SL(2,3) full pair search max k: 8; orbit-dedup max k: 8; match = True
+
+=== Stage m=3: |G|=72, n=144, 15% bar k>=22 ===
+unordered non-identity pairs C(71,2): 2485
+generating trinomials (unordered, normalized): 1152
+Neon fast rule (m=3): 192 x 6 = 1152 expected; counted in BFS set: 1152; match = True
+nullity set: [6, 7, 8, 10]
+nullity histogram: {6: 72, 7: 216, 8: 432, 10: 432}
+validation: kernel-intersection k matches direct binary rank on 150 sampled pairs; H_X H_Z^T = 0 on samples
+nullity filter: nu >= 11 (need 2*nu >= 22): 0 survivors of 1152
+Aut subgroup permutations: 48 (expect 24*phi(3) = 48)
+survivor Aut-orbits: 0
+pairs tested (dedup + nullity pruning): 0
+maximum k over generating-trinomial pairs: <= 20 (proven filter bound; max nullity 10; no pair can reach 22)
+best rate k/n: <= 20/144 = 0.1389 (13.89%)
+15% bar (k >= 22): reached = False
+best self-pair k: n/a (no survivors passed the nullity filter)
+top pairs (k, a = 1+u+v, b = 1+u+v):
+validation: top pairs re-checked by direct binary rank; all match
+
+no rate hits at m=3 (filter bound 20 < 22; no pairs tested); no distance sieve needed
+
+=== Stage m=5: |G|=120, n=240, 15% bar k>=36 ===
+unordered non-identity pairs C(119,2): 7021
+generating trinomials (unordered, normalized): 4608
+Neon fast rule (m=5): 192 x 24 = 4608 expected; counted in BFS set: 4608; match = True
+nullity set: [0, 6, 7, 16, 20]
+nullity histogram: {0: 2880, 6: 288, 7: 864, 16: 432, 20: 144}
+validation: kernel-intersection k matches direct binary rank on 150 sampled pairs; H_X H_Z^T = 0 on samples
+nullity filter: nu >= 18 (need 2*nu >= 36): 144 survivors of 4608
+Aut subgroup permutations: 96 (expect 24*phi(5) = 96)
+survivor Aut-orbits: 2
+pairs tested (dedup + nullity pruning): 288
+maximum k over generating-trinomial pairs: 16
+best rate k/n: 16/240 = 0.0667 (6.67%)
+15% bar (k >= 36): reached = False
+best self-pair k: 16
+top pairs (k, a = 1+u+v, b = 1+u+v):
+  k=16  a=(1, 23)  b=(1, 23)
+  k=16  a=(1, 23)  b=(1, 68)
+  k=16  a=(1, 23)  b=(2, 86)
+  k=16  a=(1, 23)  b=(2, 91)
+  k=16  a=(1, 23)  b=(3, 89)
+validation: top pairs re-checked by direct binary rank; all match
+
+no rate hits at m=5 (best k=16 < 36); no distance sieve needed
+
+done.
+EXIT:0

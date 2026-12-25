@@ -1,0 +1,184 @@
+REPRODUCTION CHECKS (Astra's computed table, even-order-astra-answer.md)
+======================================================================
+FAMILY: Dihedral C3 (D6) [repro]  |G|=6  n=12  15% bar: k>=2
+  total unordered pairs C(5,2) = 10; generating = 9
+  shortcut vs BFS (all pairs): 0 false-positive, 0 false-negative
+  nullity histogram (nu: count): {2: 9}
+  max single-trinomial nullity: 2
+  pruning-rule check (200 random pairs): 0 violations
+  kernel-formula validation (200 random pairs): 0 mismatches, 0 asymmetric
+  distinct kernel signatures: 9 (from 9 generating trinomials)
+  pair search (kernel signatures): max k = 2 (rate 16.67%); ordered pairs achieving max k: 81
+  inter_dim cache: 1272 hits, 18 misses
+  15% bar (k>=2) reached: True
+  max-k pairs sieved: 45 sampled of 81 ordered, (d_X,d_Z) dist {(2, 2): 45}
+======================================================================
+FAMILY: Double cover C3 x C4 [repro]  |G|=12  n=24  15% bar: k>=4
+  total unordered pairs C(11,2) = 55; generating = 36
+  shortcut vs BFS (all pairs): 0 false-positive, 0 false-negative
+  nullity histogram (nu: count): {2: 18, 4: 18}
+  max single-trinomial nullity: 4
+  pruning-rule check (200 random pairs): 0 violations
+  kernel-formula validation (200 random pairs): 0 mismatches, 0 asymmetric
+  distinct kernel signatures: 27 (from 36 generating trinomials)
+  pair search (kernel signatures): max k = 4 (rate 16.67%); ordered pairs achieving max k: 324 (lower bound; search stopped early)
+  inter_dim cache: 2652 hits, 180 misses
+  15% bar (k>=4) reached: True
+  max-k pairs sieved: 171 sampled of 324 ordered, (d_X,d_Z) dist {(2, 2): 171}
+  p=3 double cover: all max-k pairs have d<=4 on both sectors [repro OK]
+======================================================================
+FAMILY: Faithful C5 x C4 [repro]  |G|=20  n=40  15% bar: k>=6
+  total unordered pairs C(19,2) = 171; generating = 120
+  shortcut vs BFS (all pairs): 0 false-positive, 0 false-negative
+  nullity histogram (nu: count): {4: 120}
+  max single-trinomial nullity: 4
+  pruning-rule check (200 random pairs): 0 violations
+  kernel-formula validation (200 random pairs): 0 mismatches, 0 asymmetric
+  distinct kernel signatures: 70 (from 120 generating trinomials)
+  pair search (kernel signatures): max k = 2 (rate 5.00%); ordered pairs achieving max k: 14400
+  inter_dim cache: 8622 hits, 380 misses
+  15% bar (k>=6) reached: False
+  max-k pairs sieved: 2000 sampled of 14400 ordered, (d_X,d_Z) dist {(4, 4): 956, (2, 2): 905, (None, None): 139}
+======================================================================
+FAMILY: Faithful C13 x C4 [repro]  |G|=52  n=104  15% bar: k>=16
+  total unordered pairs C(51,2) = 1275; generating = 936
+  shortcut vs BFS (all pairs): 0 false-positive, 0 false-negative
+  nullity histogram (nu: count): {0: 936}
+  max single-trinomial nullity: 0
+  pruning-rule check (200 random pairs): 0 violations
+  kernel-formula validation (200 random pairs): 0 mismatches, 0 asymmetric
+  distinct kernel signatures: 1 (from 936 generating trinomials)
+  pair search (kernel signatures): max k = 0 (rate 0.00%); ordered pairs achieving max k: 876096
+  inter_dim cache: 9823 hits, 381 misses
+  15% bar (k>=16) reached: False
+  max k = 0: no logical operators exist; distance sieve vacuous
+REPRODUCTION CHECKS PASSED
+
+PROOF CHECKS (dihedral / double-cover exclusion, p > 3: all nu = 0)
+======================================================================
+FAMILY: Dihedral D_10  |G|=10  n=20  15% bar: k>=3
+  total unordered pairs C(9,2) = 36; generating = 30
+  shortcut vs BFS (all pairs): 0 false-positive, 0 false-negative
+  nullity histogram (nu: count): {0: 30}
+  max single-trinomial nullity: 0
+  pruning-rule check (200 random pairs): 0 violations
+  kernel-formula validation (200 random pairs): 0 mismatches, 0 asymmetric
+  distinct kernel signatures: 1 (from 30 generating trinomials)
+  pair search (kernel signatures): max k = 0 (rate 0.00%); ordered pairs achieving max k: 900
+  inter_dim cache: 11025 hits, 381 misses
+  15% bar (k>=3) reached: False
+  max k = 0: no logical operators exist; distance sieve vacuous
+  D_10: all 30 generating trinomials are units (nu=0) [proof OK]
+======================================================================
+FAMILY: Dihedral D_14  |G|=14  n=28  15% bar: k>=5
+  total unordered pairs C(13,2) = 78; generating = 63
+  shortcut vs BFS (all pairs): 0 false-positive, 0 false-negative
+  nullity histogram (nu: count): {0: 63}
+  max single-trinomial nullity: 0
+  pruning-rule check (200 random pairs): 0 violations
+  kernel-formula validation (200 random pairs): 0 mismatches, 0 asymmetric
+  distinct kernel signatures: 1 (from 63 generating trinomials)
+  pair search (kernel signatures): max k = 0 (rate 0.00%); ordered pairs achieving max k: 3969
+  inter_dim cache: 12227 hits, 381 misses
+  15% bar (k>=5) reached: False
+  max k = 0: no logical operators exist; distance sieve vacuous
+  D_14: all 63 generating trinomials are units (nu=0) [proof OK]
+======================================================================
+FAMILY: Dihedral D_22  |G|=22  n=44  15% bar: k>=7
+  total unordered pairs C(21,2) = 210; generating = 165
+  shortcut vs BFS (all pairs): 0 false-positive, 0 false-negative
+  nullity histogram (nu: count): {0: 165}
+  max single-trinomial nullity: 0
+  pruning-rule check (200 random pairs): 0 violations
+  kernel-formula validation (200 random pairs): 0 mismatches, 0 asymmetric
+  distinct kernel signatures: 1 (from 165 generating trinomials)
+  pair search (kernel signatures): max k = 0 (rate 0.00%); ordered pairs achieving max k: 27225
+  inter_dim cache: 13429 hits, 381 misses
+  15% bar (k>=7) reached: False
+  max k = 0: no logical operators exist; distance sieve vacuous
+  D_22: all 165 generating trinomials are units (nu=0) [proof OK]
+======================================================================
+FAMILY: Double cover C5 x C4  |G|=20  n=40  15% bar: k>=6
+  total unordered pairs C(19,2) = 171; generating = 120
+  shortcut vs BFS (all pairs): 0 false-positive, 0 false-negative
+  nullity histogram (nu: count): {0: 120}
+  max single-trinomial nullity: 0
+  pruning-rule check (200 random pairs): 0 violations
+  kernel-formula validation (200 random pairs): 0 mismatches, 0 asymmetric
+  distinct kernel signatures: 1 (from 120 generating trinomials)
+  pair search (kernel signatures): max k = 0 (rate 0.00%); ordered pairs achieving max k: 14400
+  inter_dim cache: 14631 hits, 381 misses
+  15% bar (k>=6) reached: False
+  max k = 0: no logical operators exist; distance sieve vacuous
+  Double cover C5: all 120 generating trinomials are units (nu=0) [proof OK]
+======================================================================
+FAMILY: Double cover C7 x C4  |G|=28  n=56  15% bar: k>=9
+  total unordered pairs C(27,2) = 351; generating = 252
+  shortcut vs BFS (all pairs): 0 false-positive, 0 false-negative
+  nullity histogram (nu: count): {0: 252}
+  max single-trinomial nullity: 0
+  pruning-rule check (200 random pairs): 0 violations
+  kernel-formula validation (200 random pairs): 0 mismatches, 0 asymmetric
+  distinct kernel signatures: 1 (from 252 generating trinomials)
+  pair search (kernel signatures): max k = 0 (rate 0.00%); ordered pairs achieving max k: 63504
+  inter_dim cache: 15833 hits, 381 misses
+  15% bar (k>=9) reached: False
+  max k = 0: no logical operators exist; distance sieve vacuous
+  Double cover C7: all 252 generating trinomials are units (nu=0) [proof OK]
+
+FAITHFUL C_p x C_4, p > 13 (open family)
+======================================================================
+FAMILY: Faithful C17 x C4  |G|=68  n=136  15% bar: k>=21
+  total unordered pairs C(67,2) = 2211; generating = 1632
+  shortcut vs BFS (all pairs): 0 false-positive, 0 false-negative
+  nullity histogram (nu: count): {8: 1632}
+  max single-trinomial nullity: 8
+  pruning-rule check (200 random pairs): 0 violations
+  kernel-formula validation (200 random pairs): 0 mismatches, 0 asymmetric
+  distinct kernel signatures: 952 (from 1632 generating trinomials)
+  pair search (kernel signatures): max k = 4 (rate 2.94%); ordered pairs achieving max k: 1331712
+  inter_dim cache: 887297 hits, 37373 misses
+  15% bar (k>=21) reached: False
+  max-k pairs sieved: 2000 sampled of 1331712 ordered, (d_X,d_Z) dist {(None, None): 991, (4, 4): 514, (2, 2): 495}
+======================================================================
+FAMILY: Faithful C29 x C4  |G|=116  n=232  15% bar: k>=35
+  total unordered pairs C(115,2) = 6555; generating = 4872
+  shortcut vs BFS (all pairs): 0 false-positive, 0 false-negative
+  nullity histogram (nu: count): {0: 4872}
+  max single-trinomial nullity: 0
+  pruning-rule check (200 random pairs): 0 violations
+  kernel-formula validation (200 random pairs): 0 mismatches, 0 asymmetric
+  distinct kernel signatures: 1 (from 4872 generating trinomials)
+  pair search (kernel signatures): max k = 0 (rate 0.00%); ordered pairs achieving max k: 23736384
+  inter_dim cache: 888499 hits, 37373 misses
+  15% bar (k>=35) reached: False
+  max k = 0: no logical operators exist; distance sieve vacuous
+======================================================================
+FAMILY: Faithful C37 x C4  |G|=148  n=296  15% bar: k>=45
+  total unordered pairs C(147,2) = 10731; generating = 7992
+  shortcut vs BFS (all pairs): 0 false-positive, 0 false-negative
+  nullity histogram (nu: count): {0: 7992}
+  max single-trinomial nullity: 0
+  pruning-rule check (200 random pairs): 0 violations
+  kernel-formula validation (200 random pairs): 0 mismatches, 0 asymmetric
+  distinct kernel signatures: 1 (from 7992 generating trinomials)
+  pair search (kernel signatures): max k = 0 (rate 0.00%); ordered pairs achieving max k: 63872064
+  inter_dim cache: 889701 hits, 37373 misses
+  15% bar (k>=45) reached: False
+  max k = 0: no logical operators exist; distance sieve vacuous
+======================================================================
+FAMILY: Faithful C41 x C4  |G|=164  n=328  15% bar: k>=50
+  total unordered pairs C(163,2) = 13203; generating = 9840
+  shortcut vs BFS (all pairs): 0 false-positive, 0 false-negative
+  nullity histogram (nu: count): {0: 9840}
+  max single-trinomial nullity: 0
+  pruning-rule check (200 random pairs): 0 violations
+  kernel-formula validation (200 random pairs): 0 mismatches, 0 asymmetric
+  distinct kernel signatures: 1 (from 9840 generating trinomials)
+  pair search (kernel signatures): max k = 0 (rate 0.00%); ordered pairs achieving max k: 96825600
+  inter_dim cache: 890903 hits, 37373 misses
+  15% bar (k>=50) reached: False
+  max k = 0: no logical operators exist; distance sieve vacuous
+======================================================================
+DONE
+EXIT:0
