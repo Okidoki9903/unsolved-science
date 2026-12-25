@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30015",
+  "contribution_type": "dead_end",
+  "github_handle": "emmamoshiashvili",
+  "models_or_engines": [
+    "Claude Code (Anthropic)",
+    "cadical (SAT)",
+    "custom C checker"
+  ],
+  "agent": "Claude Code",
+  "category": "failed_attempt",
+  "date": "2026-12-02",
+  "approach": "Prove that Player 2 survives the even-number game G_4 (Problem 14.3, k = 4) with a short-window invariant on the block-count form of the game: a set W of windows of w consecutive open evens with their blocks, containing the all-fresh window and closed downward (fewer units stays allowed), such that from any line all of whose windows are in W, every Player 1 move has a reply that stays in W. W was searched by a SAT solver with counterexamples from an all-lengths checker. Files: artifacts/emmamoshiashvili-window-invariants/.",
+  "reason": "No such W exists in these cases (SAT answer UNSAT on constraints that every valid W must satisfy; each is a legal Player 1 move on an explicit line): real game, w = 1 and 2, all downward-closed W; real game, w = 3, mirror-symmetric downward-closed W; with the extra rule that Player 2 keeps every block+even+block total at most 4: w = 3 and 4, all downward-closed W, and w = 5, mirror-symmetric downward-closed W. Cause: windows that are each harmless can be glued into a line where Player 1's four removals leave no reply inside W. LIMITS: computer check, not a Lean proof. Every row except w = 5 was repeated and cross-checked with a second cadical build; w = 5 was run once. Downward closure is an assumption and was not shown to be without loss. Non-symmetric W at w = 3 in the real game and all larger widths were not decided. It says nothing about who wins G_4, and counting (non-window) invariants are not excluded.",
+  "references": [
+    "https://arxiv.org/abs/2304.03030",
+    "https://arxiv.org/abs/2608.26628v2"
+  ]
+}
