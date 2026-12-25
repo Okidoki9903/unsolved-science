@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10074",
+  "title": "A topology-independent head-anatomy comparison for the relic silverfish",
+  "entrypoint": {
+    "script": "analyze.py",
+    "command": "python analyze.py source replay && python certificate.py source replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "Exact integer parsimony scores and bounds. No sampling or random choices.",
+  "datasets": [
+    {
+      "name": "Blanke et al. 2014 supplement 1742-9994-11-16-S2.XLS",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3975249.1/1742-9994-11-16-S2.XLS",
+      "sha256": "05729f554c665ad156d4adf289e654c012b5895eb93e949bc31ac2f631c86c81",
+      "version": "PMC3975249.1",
+      "license": "Creative Commons Attribution 2.0"
+    },
+    {
+      "name": "Blanke et al. 2014 supplement 1742-9994-11-16-S3.NEX",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3975249.1/1742-9994-11-16-S3.NEX",
+      "sha256": "6227be5b9628b01197f5b8945d499fbe290a0ec8be47fe38414b0ddc3da9385e",
+      "version": "PMC3975249.1",
+      "license": "Creative Commons Attribution 2.0"
+    },
+    {
+      "name": "Blanke et al. 2014 supplement 1742-9994-11-16-S6.EMF",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3975249.1/1742-9994-11-16-S6.EMF",
+      "sha256": "d48baf565b5f6a5ebc211ad7f2cf6fcad71f8b6fe7e36b4faf17a89e681e7c60",
+      "version": "PMC3975249.1",
+      "license": "Creative Commons Attribution 2.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "0433e06de943f621f68697912fbafd958f95672b4cc77f1ed7ec9a1ea60f9750"
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "01c936b7464acedd96bfccc5e0318c1e0d69f16d87b10ae763b620aaeea1e774"
+    },
+    {
+      "path": "certificate.py",
+      "sha256": "088475b236cf7851cb2b24b04d22d564acb9b6261716d67d24ea725855c3319f"
+    },
+    {
+      "path": "proof.md",
+      "sha256": "f091998c2c4f0675e3d45cf67fc767c3aa6d8c436fe303de24c4dcc9828f7952"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "ba64cb48111c69c3d584247a45a6ef467dab0160b1a417222f98ceb1a7d1248c"
+    },
+    {
+      "path": "results/certificate.json",
+      "sha256": "221fd0668853facf976a828f32b295bdc8c9d6345c695127f883abc37db72f88"
+    },
+    {
+      "path": "results/coding_differences.csv",
+      "sha256": "c21653116903131db639868cc7fb5cf3248113c4a965a2a8b92680050b780e5e"
+    },
+    {
+      "path": "results/column_bounds.csv",
+      "sha256": "8ae81fea3799c2575706ab719e7190da31e3eca19a62fe42793f415d6c7352a4"
+    },
+    {
+      "path": "results/leave_one_out.csv",
+      "sha256": "77587e5357e0fa60412a65de21fb6135a76dcd0146acc8a35dff5b2087bb8a49"
+    },
+    {
+      "path": "results/pattern_bounds.csv",
+      "sha256": "58e4540687026b09b47c5095fb478156cf583405fd1a1b57d0006a3196b8a7ca"
+    },
+    {
+      "path": "results/results.json",
+      "sha256": "a15311a5bdabfb56beb999e13cc92b6dc3543f801e49f0b06267064aba954fc2"
+    },
+    {
+      "path": "results/winged_pairs.csv",
+      "sha256": "bb88f534bfbc0d5739bbb0909ccd3586cdd9086cd858e47ac48371cd2a517e67"
+    },
+    {
+      "path": "source/1742-9994-11-16-S2.XLS",
+      "sha256": "05729f554c665ad156d4adf289e654c012b5895eb93e949bc31ac2f631c86c81"
+    },
+    {
+      "path": "source/1742-9994-11-16-S3.NEX",
+      "sha256": "6227be5b9628b01197f5b8945d499fbe290a0ec8be47fe38414b0ddc3da9385e"
+    },
+    {
+      "path": "source/1742-9994-11-16-S6.EMF",
+      "sha256": "d48baf565b5f6a5ebc211ad7f2cf6fcad71f8b6fe7e36b4faf17a89e681e7c60"
+    },
+    {
+      "path": "source_hashes.json",
+      "sha256": "df07527e4cd6b82fe64e073c741357b439d33d0a53134cdd9ad638b88ad39730"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "NEXUS observed backbone extra steps for an early branch",
+      "value": 8,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "XLS observed backbone extra steps for an early branch",
+      "value": 12,
+      "output_file": "results/results.json"
+    },
+    {
+      "metric": "NEXUS lower bound for every winged-insect tree",
+      "value": 1,
+      "output_file": "results/certificate.json"
+    },
+    {
+      "metric": "XLS lower bound for every winged-insect tree",
+      "value": 3,
+      "output_file": "results/certificate.json"
+    }
+  ]
+}
