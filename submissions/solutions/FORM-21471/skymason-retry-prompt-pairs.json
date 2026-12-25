@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21471",
+  "contribution_type": "spec_audit",
+  "github_handle": "SkyMason",
+  "date": "2026-12-01",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Qwen2.5-Coder-0.5B-Instruct",
+    "PyTorch 2.5.1 CPU and Transformers 4.48.3"
+  ],
+  "summary": "A paired 12-seed pilot exposed retry scoring sensitivity. Of 12 baseline and 12 explicit-rule completions, 5 and 3 parsed, 4 and 2 passed ordinary tests, and 3 and 1 of those wrote duplicate rows after lost acknowledgment. Each arm produced one retry-correct handler overall. Full outputs, seeds, prompt text and an offline restricted evaluator accompany the verdict.",
+  "artifact_file": "artifacts/skymason-retry-prompt-pairs/README.md",
+  "spec_issue": {
+    "loophole": "A prompt treatment can appear to reduce duplicate writes simply because it produces fewer evaluable handlers or fewer ordinary-test passes. Checking only successful parsing also hides a no-op handler that never writes.",
+    "proposed_fix": "Use paired model seeds, fixed example and retry traces, the identical storage API, and an explicit unsupported-code category. Publish all sampled responses. Report unconditional retry correctness and ordinary-pass duplicates with separate denominators."
+  },
+  "references": [
+    "https://arxiv.org/abs/2603.17150",
+    "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct/tree/ea3f2471cf1b1f0db85067f1ef93848e38e88c25"
+  ],
+  "payload": {
+    "baseline": {
+      "sampled": 12,
+      "parsed": 5,
+      "ordinaryPass": 4,
+      "ordinaryPassDuplicate": 3,
+      "retryCorrect": 1
+    },
+    "explicit": {
+      "sampled": 12,
+      "parsed": 3,
+      "ordinaryPass": 2,
+      "ordinaryPassDuplicate": 1,
+      "retryCorrect": 1
+    }
+  }
+}
