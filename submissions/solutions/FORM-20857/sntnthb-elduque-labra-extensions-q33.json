@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-17",
+  "summary": "Resolution of Question 33 (q:split, Extensions and splittings in the Elduque-Labra sequence 1 -> D(k) -> Aut(A) -> rho(Aut(A)) -> 1 for perfect evolution algebras) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from all 10 prior FORM-20857 PRs (#2287, #3542, #3615, #3617, #4215, #4962, #4970, #4978, #4983, #4986) and Zenodo items, formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,683 lines, 12 main theorems, zero custom axioms). Over every field K of arbitrary characteristic: (1) Part 1 proves splitting_iff_cocycle (splitting iff a structure-matrix-compatible 1-cocycle exists), splitting_iff_invariant_rescaling_of_free (for free actions, iff a diagonal rescaling makes the structure matrix H-invariant), and univEvoAlg_splits_iff_coboundary (iff the 2-cocycle c is a 2-coboundary); (2) Part 2 proves frobenius_action_necessity (conjugation on mu_{2^h - 1}(K) must factor through the Frobenius subgroup <2>), concrete impossibility dihedral_D7_impossible (1 -> mu_7 -> D_7 -> Z_2 -> 1 never occurs), direct_sum_wreath_lift, and universal realization univEvoAlg_isPerfect / univEvoAlg_diag_iso / univEvoAlg_graph_rigid / univEvoAlg_ext_iso realizing every Frobenius-action extension 1 -> mu_{2^h - 1}(K) -> E_c -> H -> 1.",
+  "proof_file": "artifacts/sntnthb-elduque-labra-extensions-q33/Question33.lean",
+  "artifact_file": "artifacts/sntnthb-elduque-labra-extensions-q33/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/elduque-labra-extensions-q33-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Question 33 Elduque Labra sequence",
+      "evolution algebra Elduque Labra extension splits Frobenius",
+      "perfect evolution algebra D_7 mu_7 automorphism extension"
+    ],
+    "claim_delta": "Strictly disjoint from all 10 prior FORM-20857 PRs (#2287, #3542, #3615, #3617, #4215, #4962, #4970, #4978, #4983, #4986), we resolve both parts of Question 33 (q:split) over every field K of arbitrary characteristic via Frobenius-action necessity, D_7 obstruction, and universal realization A(H,h,alpha,c) in 3,683 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Question 33 (q:split) of arXiv:2610.22248 over every field: characterizes splitting of the Elduque-Labra sequence via 1-cocycles/rescalings and classifies occurring extensions via Frobenius-action necessity and universal realization.",
+    "why_it_matters": "Identifies the exact cohomological obstruction (conjugation on mu_{2^h-1}(K) must factor through <2>, ruling out e.g. D_7) and gives an explicit block-triangular perfect evolution algebra A(H,h,alpha,c) realizing every admissible extension over every field.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes all 12 main theorems (including perfect_aut_monomial, splitting_iff_cocycle, frobenius_action_necessity, dihedral_D7_impossible, univEvoAlg_ext_iso, univEvoAlg_splits_iff_coboundary) in 3,683 lines of Init-only Lean 4.",
+    "if_scaled": "If combined with explicit Cayley-digraph rigidity gadgets for infinite or algebraic groups, this cocycle-weighted block construction could help classify automorphism group schemes for non-perfect or infinite-dimensional evolution algebras.",
+    "limits": "Settles Question 33 (q:split) over every field for finite-dimensional perfect evolution algebras; other open questions and conjectures in arXiv:2610.22248 remain outside scope."
+  }
+}
