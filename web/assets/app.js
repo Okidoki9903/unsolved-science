@@ -884,6 +884,7 @@ function renderLeaderboard() {
           <span class="podium-handle">@${esc(c.handle)}</span>
           <span class="podium-sub">${esc(lbSubtitle(c))}</span>
           <span class="podium-badge">${esc(c.badge)}</span>
+          ${credibilityTierBadge(c.highest_tier)}
           <span class="podium-points"><strong>${c.points.toLocaleString()}</strong> pts</span>
         </button>
       `).join("")}
