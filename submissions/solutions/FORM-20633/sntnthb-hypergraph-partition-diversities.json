@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20633",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles resolution and 4,558-line standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms) formalization of two genuinely still-open subproblems from David Bryant and Paul Tupper ('Open Problem Statement: Minimal Distortion Embeddings of Diversities in l_1', arXiv:1712.01960): (1) Section 2.3 (Theorem 3, Hypergraph Steiner Diversities) & Section 4 Item 2: proves a sharp Omega(k) lower bound c_1 c_2 >= (p+1)/4 for p-uniform hypergraph Steiner diversities on n >= p^2 points (matching Bryant & Tupper's O(k log n) upper bound up to log n for all k = p <= sqrt(n)) via the affine plane F_p^2 (lines vs. parabolas, Cauchy-Schwarz, exact concavity polynomial identity, and universal rational cut decomposition l1Diversity_as_cut_sum); and (2) Section 2.6 (Partition Diversities & Non-Negative Linear Combinations): proves a uniform constant-2 upper bound (1/2) delta(A) <= hat_delta_phi(A) <= delta(A) for every finite non-negative linear combination of partition diversities (improving O(log^2 n) / O(log n) to constant 2), together with exact sharpness of the constant 2 via the lower bound 2(n-1)/n (even n) / 2n/(n+1) (odd n) on discrete diversities. Completely disjoint from open PR #2760 (sqrt(n) two-sided bound & induced-metric refutation).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:1712.01960 (Bryant-Tupper, Sec. 2.3, 2.6, 4.2)",
+      "diversity L1 distortion literature through Dec 2026",
+      "unsolved-science PR #2760 (disjoint: sqrt(n) & Sec. 4.3)"
+    ],
+    "claim_delta": "Proves a sharp Omega(k) lower bound (p+1)/4 for k-uniform hypergraph Steiner diversities (Sec. 2.3/4.2) and a sharp uniform constant-2 upper bound for all non-negative combinations of partition diversities (Sec. 2.6) in standalone Init-only Lean 4, disjoint from PR #2760."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 proof of sharp Omega(k) L1 distortion lower bounds for k-uniform hypergraph Steiner diversities and sharp constant-2 distortion bounds for partition diversity combinations.",
+    "why_it_matters": "Resolves the k-dependence sharpness of Theorem 3 (up to log n) and improves Section 2.6 partition-diversity combination distortion from O(log^2 n)/O(log n) to exact sharp constant 2.",
+    "honest_size": "brick",
+    "honest_size_reason": "Proves sharp Omega(k) lower bounds for hypergraph Steiner diversities (Sec. 2.3) and sharp constant-2 distortion for partition diversity combinations (Sec. 2.6) in standalone Lean 4; general n-point distortion remains open.",
+    "if_scaled": "The universal rational cut-decomposition and finite-geometry incidence lower-bound engine could potentially tighten distortion bounds for further combinatorial diversity classes.",
+    "limits": "Resolves k-uniform hypergraph Steiner diversity lower bounds (matching O(k log n) up to log n for prime k <= sqrt(n)) and exact constant-2 distortion for partition diversity combinations; closing the general n-point diversity gap remains open."
+  },
+  "proof_file": "artifacts/sntnthb-hypergraph-partition-diversities/Form20633.lean",
+  "artifact_file": "artifacts/sntnthb-hypergraph-partition-diversities/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1712.01960",
+    "https://github.com/sntntHb/diversities-l1-distortion-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "Form20633.l1Diversity_as_cut_sum",
+      "Form20633.hypergraphSteinerDiv_isDiversity",
+      "Form20633.affine_plane_steiner_diversity_distortion_lb",
+      "Form20633.hypergraph_steiner_k_uniform_lb",
+      "Form20633.partition_combo_l1_distortion_le_two",
+      "Form20633.discrete_diversity_distortion_lb"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/diversities-l1-distortion-lean4"
+  }
+}
