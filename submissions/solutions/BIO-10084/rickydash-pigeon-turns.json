@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10084",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy",
+    "SciPy"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "Early front position in eight pigeon flocks predicted signed turn order on later flights with a score of 51.25%, against 50% for exchangeable identities. Of 105 eligible pairs, 76 had a zero or tied peak at 5 Hz. Even the best ranking chosen with full knowledge of those test flights reached only 62.71% under the same scoring rule. All 77 later-flight GPS files were reprocessed independently, and the permutation probability was calculated exactly. The measurements bound what these recordings establish about turn ordering.",
+  "reduction": {
+    "target": "Test time-separated prediction of measured flock turn order and quantify the maximum score that these recordings and their native time grid can discriminate.",
+    "argument": "Learn a front-position rank solely from six earlier unmanipulated releases. Estimate signed-turn delay in releases seven and eight with equal validity windows at all displacements. An unresolved delay earns half credit, so a predictor with perfect information about every resolved pair scores at most one minus half the total weight attached to unresolved pairs. The observed weight is 74.58%. Convolution over 68,797,071,360,000 fixed within-flock identity assignments attains the resulting sharp 62.71% ceiling, while the historical rank scored 51.25% with exact upper-tail probability 0.367. Synchronized turns, a predictive rank, and a causal response to a neighbor are distinct quantities."
+  },
+  "proof_file": "artifacts/rickydash-pigeon-turns/repro.json",
+  "references": [
+    "https://doi.org/10.1098/rsbl.2016.0544",
+    "https://doi.org/10.5061/dryad.508j2",
+    "https://zenodo.org/records/4943714",
+    "https://doi.org/10.6084/m9.figshare.3811116.v1",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3613",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3497"
+  ]
+}
