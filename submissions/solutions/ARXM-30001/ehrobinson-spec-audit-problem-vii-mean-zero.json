@@ -1,0 +1,22 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30001",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "acknowledges": [
+  "ARXM-30001/unbowedgod-spec-audit-split-control-and-sard"
+ ],
+ "summary": "Problem VII in Agrachev, 'Some open problems' (arXiv:1304.2590v2, the ARXM-30001 source), asks for localized degenerate forcing that makes the periodic Navier-Stokes system approximately controllable, or controllable in finite-dimensional projections, on the state space V = {u in H^1(T^d, R^d): div u = 0}. As printed this is impossible for small D. V contains the constant fields, every divergence-free force supported in a small disc D has zero mean, and the equation conserves the mean velocity. So u_0 = 0 cannot be steered near u_1 = (1, 0). The same obstruction contradicts the paper's statement that localized forcing with E = {u in V: supp u in closure(D)}, for arbitrary open D, is already known to give controllability.",
+ "spec_issue": {
+  "loophole": "ARXM-30001 keeps the abstract of arXiv:1304.2590v2 as one open target. The merged audit by unbowedgod covers Problems II and III and does not discuss Problem VII. Section VII considers the Navier-Stokes system du/dt + (u, grad)u - nu Laplacian u + grad p = eta, div u = 0, on T^d = R^d/2 pi Z^d (d = 2, 3), with state space 'V = {u in H^1(T^d, R^d): div u = 0}' and controls eta(t, .) in a subspace E of V. The system is called approximately controllable, and controllable in finite-dimensional projections, if for any u_0, u_1 in V, t_1 > 0, epsilon > 0 and finite-dimensional F there is a bounded control with ||u(t_1) - u_1||_{L^2} < epsilon and P_F(u(t_1) - u_1) = 0. The paper states that this 'is known' for E = {u in V: supp u in closure(D)} with 'D an arbitrary open subset of T^d', and asks for a finite-dimensional, viscosity-independent E of forces supported in D with the same properties. Obstruction: take D a small open disc whose closure lies in one coordinate chart. For any divergence-free eta supported in closure(D), div(x_i eta) = eta_i + x_i div eta = eta_i, so the integral of eta_i is the integral of a divergence of a compactly supported field, which is 0. Integrating the equation over the torus, the nonlinear term (the divergence of u tensor u), the pressure gradient and the Laplacian all integrate to 0, so d/dt of the integral of u equals the integral of eta, which is 0. Every reachable state therefore keeps the mean of u_0. With u_0 = 0 and u_1 = (1, 0) (constant, divergence-free, in V), every reachable u satisfies ||u - u_1||_{L^2}^2 = ||u||^2 + |T^2| >= 4 pi^2 when d = 2, so approximate controllability fails with epsilon = 1, for every viscosity and every choice of E. Projection controllability fails for F = span{(1, 0)}. As printed, Problem VII can thus be 'disproved', and the 'known' localized result cited as background is false on the stated V. The intended setting is presumably mean-zero fields (or controls able to move the mean). Open PR #3194 (NOELOO6) concerns Problem V. Merged PR #964 contains the acknowledged audit. No issue concerns Problem VII.",
+  "proposed_fix": "Restate Problem VII on the mean-zero space V_0 = {u in V: integral of u = 0} (or allow E to contain the constant fields, or let D be large enough to carry forces with nonzero mean), and record that the localized-control results cited as known apply only on that restricted space. Do not credit the mean-conservation obstruction as a solution of the intended problem, and give Problem VII its own record."
+ },
+ "references": [
+  "https://arxiv.org/abs/1304.2590v2"
+ ]
+}
