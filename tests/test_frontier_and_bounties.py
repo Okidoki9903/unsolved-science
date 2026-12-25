@@ -6,6 +6,7 @@ import json
 import pathlib
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -16,6 +17,24 @@ import submission_lib as sl  # noqa: E402
 
 
 class FrontierAndBountiesTests(unittest.TestCase):
+    def test_frontier_seed_ignores_unreadable_or_invalid_target_lists(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "frontier_targets.json"
+            for payload in (b'{"targets": null}', b'{"targets": 1}', b'\xff'):
+                with self.subTest(payload=payload):
+                    path.write_bytes(payload)
+                    self.assertEqual(fc.load_seed_frontiers(path), {})
+
+    def test_frontier_seed_keeps_valid_rows_in_both_formats(self) -> None:
+        frontier = {"direction": "min", "best_known": "48"}
+        rows = [None, {"problem_id": "cs-0001", "frontier": frontier}]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "frontier_targets.json"
+            for payload in (rows, {"targets": rows}):
+                with self.subTest(payload=payload):
+                    path.write_text(json.dumps(payload), encoding="utf-8")
+                    self.assertEqual(fc.load_seed_frontiers(path), {"CS-0001": frontier})
+
     def test_problem_schema_accepts_frontier_bounties_and_toy_risk(self) -> None:
         schema = sl.load_schema("problem.schema.json")
         for key in ("frontier", "bounties", "toy_risk", "do_not"):

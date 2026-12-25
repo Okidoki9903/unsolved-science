@@ -37,9 +37,11 @@ def load_seed_frontiers(path: pathlib.Path | None = None) -> dict[str, dict[str,
         return {}
     try:
         raw = json.loads(target.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return {}
-    rows = raw.get("targets") if isinstance(raw, dict) else (raw if isinstance(raw, list) else [])
+    rows = raw.get("targets") if isinstance(raw, dict) else raw
+    if not isinstance(rows, list):
+        return {}
     out: dict[str, dict[str, Any]] = {}
     for row in rows:
         if isinstance(row, dict) and row.get("problem_id") and isinstance(row.get("frontier"), dict):
