@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21749",
+  "contribution_type": "spec_audit",
+  "github_handle": "SkyMason",
+  "date": "2026-12-01",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Qwen2.5-0.5B-Instruct",
+    "PyTorch 2.5.1 CPU and Transformers 4.48.3"
+  ],
+  "summary": "The same pinned open-weight model played eight fixed maps twice with identical connectivity and new room names. It won zero of eight games in each condition. Only 38 of 78 familiar-name actions and 40 of 78 invented-name actions were legal. All sixteen traces and shortest-path controls can be replayed. Completion was at the floor for this model and protocol.",
+  "artifact_file": "artifacts/skymason-paired-room-names/README.md",
+  "spec_issue": {
+    "loophole": "Equal completion rates on isomorphic game pairs can be interpreted as name invariance even when neither version is solved. Raw directional output can also be a legal token yet an illegal move for the present room.",
+    "proposed_fix": "Hold topology, start, goal, briefing order and move budget fixed. Record each response and whether the move is legal. Verify optimal distance by BFS; show matched completions and excess steps only for successful games. Report floor effects."
+  },
+  "references": [
+    "https://arxiv.org/abs/2304.02868",
+    "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775"
+  ],
+  "payload": {
+    "pairs": 8,
+    "won": {
+      "familiar": 0,
+      "invented": 0,
+      "both": 0
+    },
+    "familiar_legal": 38,
+    "invented_legal": 40,
+    "actions_per_condition": 78
+  }
+}
