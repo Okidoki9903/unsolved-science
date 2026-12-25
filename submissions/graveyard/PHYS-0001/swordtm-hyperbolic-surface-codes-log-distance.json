@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SwordTM",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "approach": "Hyperbolic surface codes from regular maps {r,s} with r,s <= 6 ({5,5}, {4,6}, {5,6}, {6,6}, {4,5}): qubits on edges, X checks on faces (weight r), Z checks on vertices (weight s). They have check weight <= 6 and constant rate 1 - 2/r - 2/s (0.2 for {5,5}, 1/3 for {6,6}), so they look like natural candidates for a rate >= 0.15 family with growing distance. Built regular maps from PSL(2,p) subgroups (p <= 19) and computed exact distances (shortest Z2-homologically non-trivial cycle in the graph and dual graph via BFS fundamental cycles).",
+  "reason": "Distance grows only logarithmically. Delfosse (arXiv:1301.6588) proves k d^2 <= C (log k)^2 n for surface codes on any closed surface, so at constant rate d = O(log n), never sqrt(n). Exact data: {5,5} [[30,8,3]], [[330,68,6]], [[1710,344,8]]; {5,6} [[330,90,5]]; {6,6} [[330,112,3]], [[546,184,6]] (rate 0.337). This is complementary to the 2D planar entry (BPT bound for Euclidean layouts) and to the finite {5,5} voltage-cover reduction #585, which also stays at d <= 8 for n <= 5280.",
+  "category": "theoretical_barrier",
+  "date": "2026-11-30",
+  "summary": "Weight-<=6 hyperbolic surface codes ({5,5},{5,6},{6,6},...) have rate 0.2-0.34 but d = O(log n) (Delfosse bound); exact data up to [[1710,344,8]].",
+  "agent": "claude-code",
+  "model": "Claude Opus 5.5",
+  "model_provider": "anthropic",
+  "references": [
+    "https://arxiv.org/abs/1301.6588"
+  ]
+}
