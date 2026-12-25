@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30006",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "Approximate the full smallest-missing fringe-shape distribution in a critical beta-splitting tree. The Poisson product has total variation error at most n^(-1+o(1)). Using the actual clade-count mean and variance improves the exponent to -3/2, and any fixed R>=1 gives error n^(-(R+1)/2+o(1)) using R moments. Both child-order conventions are covered, including two-point concentration and all transition masses. Independent implementations certify finite errors at 256, 512 and 1,000 leaves.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "references": [
+    "https://arxiv.org/html/2303.02529v3#S4.SS6",
+    "https://arxiv.org/html/2609.24973v1",
+    "https://arxiv.org/html/2505.24821v3#S4",
+    "https://arxiv.org/abs/2412.12319",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3952",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3951",
+    "https://luc.devroye.org/Cai%2BDevroye--Finge%2BNonFringeSubtreesGaltonWatson-2017.pdf",
+    "https://arxiv.org/abs/2511.14324",
+    "https://www.sciencedirect.com/science/article/pii/S0304397597001679"
+  ],
+  "payload": {
+    "question": "Aldous and Janson, Open Problem 7, size of the smallest absent fringe shape in one tree, with either child-order convention.",
+    "finite_checks": {
+      "ordered_shapes": 23713,
+      "exact_split_comparisons": 2970,
+      "factorial_moments": 602,
+      "exact_coverage_comparisons": 72
+    },
+    "unordered_transition": "F_j(t)=product_T(1-exp(-t*p_T)); mu_j=H_(j-1)/(zeta(2)*j*(j-1)), ell_j=2+2 log_2 H_(j-1). Use the first k>=3 with F_k(n*mu_k/ell_k)<=1/2 and mass F_k(n*mu_k) at k+1. Total variation error is O((1+log H_(k-1))/H_(k-1)) + n^(-1/3+o(1)).",
+    "unordered_checks": {
+      "unordered_shapes_compared_to_plane_regrouping": 398,
+      "unary_extensions": 8861,
+      "exact_first_arrival_bounds": 390,
+      "finite_host_coverage_comparisons": 120
+    },
+    "ordered_normalization": "Let h_k=2^(k-2), d_2=3/pi^2 and d_(k+1)/d_k=(k-1)/(2k H_(k-1)). k is the first size at least 3 for which n*d_k <= 2 log h_k; x=n*d_k-log h_k.",
+    "ordered_transition": "The mass at k+1 equals exp(-exp(-x))+o(1), the complementary mass is at k up to o(1), and the total mass elsewhere tends to zero. Every finite x is attainable as a limit.",
+    "ordered_missing_types": "At finite transition offsets, the number of absent k-shapes tends to Poisson(exp(-x)), and all absent shapes are oriented caterpillars with probability tending to one.",
+    "finite_error_certificates": {
+      "host_leaves": [
+        256,
+        512,
+        1000
+      ],
+      "child_order_conventions": [
+        "ordered",
+        "unordered"
+      ],
+      "total_variation_at_1000": {
+        "ordered": [
+          "0.009006891",
+          "0.009006892"
+        ],
+        "unordered": [
+          "0.361952398",
+          "0.361952399"
+        ]
+      },
+      "fixed_draw_exact_cross_checks": 1195,
+      "nine_decimal_probability_and_error_intervals": 24,
+      "method": "Finite count and weighted coupon recurrences with two independent positive enclosures and outward forecast bounds.",
+      "artifact": "artifacts/rickydash-first-missing/finite.md"
+    },
+    "full_size_law": {
+      "tails": "G_n(2)=1; for j>=3 take product over all j-shapes of 1-exp(-n*mu_j*p_T). The mass at j is G_n(j-1)-G_n(j).",
+      "total_variation_rate": "at most n^(-1+o(1)) throughout the full sequence of host sizes",
+      "both_child_orders": true,
+      "finite_total_variation_at_1000": {
+        "ordered": [
+          "0.008250758",
+          "0.008250759"
+        ],
+        "unordered": [
+          "0.002769966",
+          "0.002769967"
+        ]
+      },
+      "verified_derivative_pairs": 333,
+      "verified_discrete_taylor_bounds": 4995,
+      "proof_and_replay": "artifacts/rickydash-first-missing/all-sizes.md",
+      "formal_finite_taylor_identity": "artifacts/rickydash-first-missing/Smoothing.lean"
+    },
+    "moment_correction": {
+      "intensity": "t=E[N_{n,j}] from the finite split recurrence",
+      "order_two_tail": "F_j(t) + (Var(N_{n,j})-t)*F_j''(t)/2, followed by clipping, a running minimum and the deterministic feasibility cutoff",
+      "fixed_order_rate": "n^(-(R+1)/2+o(1)) in total variation for fixed R>=1",
+      "order_two_tv_at_1000": {
+        "ordered": [
+          "0.000166826",
+          "0.000166828"
+        ],
+        "unordered": [
+          "0.000125819",
+          "0.000125821"
+        ]
+      },
+      "fixed_orders_checked": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "independent_error_enclosures": 24,
+      "independently_recomputed_target_tails": 34,
+      "general_context": "Poisson-Charlier corrections and finite-difference depoissonization are prior work. The uniform clade-count concentration, coupon bounds, and whole-tree transfer give the model-specific rate.",
+      "report": "artifacts/rickydash-first-missing/moment-correction.md"
+    }
+  },
+  "proof_file": "artifacts/rickydash-first-missing/Missing.lean",
+  "artifact_file": "artifacts/rickydash-first-missing/README.md",
+  "reduction": {
+    "target": "Approximate the full first-missing fringe-shape distribution under both child-order conventions, with computable fixed-order moment corrections.",
+    "argument": "Separate the least-likely oriented caterpillars from trees branching above five leaves by a probability ratio of at least 25/12. The rest occupy only a constant multiple of the number of caterpillars and have a ratio of at least 3/2 if not caterpillars. Factorial moments and the size-count estimates then give the coverage transition. Adjacent intensities have an explicit ratio tending to zero. Coverage at one size implies coverage at every smaller size. For unordered trees, couple the sample count to a Poisson count, bound first arrivals in the discrepancy interval, and compare adjacent-size coverage medians by adjoining a leaf. Independent batches bound the two outer tails. The first two differences of fixed-count coverage depend on the probabilities of missing exactly one or two labels. A discrete Taylor comparison of the clade count and a Poisson count gives a uniform n^(-1+o(1)) tail error. Monotone tails and a caterpillar upper bound give the same rate in total variation for the complete distribution. For higher order, bound the exploration martingale increments from the finite mean error, estimate arbitrary forward differences of coupon coverage, and match the first R factorial moments against signed Poisson differences."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "For this tree model, uniform clade-count concentration and coverage-difference bounds yield a complete first-missing-size law with total variation error n^(-(R+1)/2+o(1)) at each fixed moment order R. The first correction is tested against both finite child-order laws.",
+    "searched": [
+      "primary_source_papers",
+      "upstream_pull_requests",
+      "site_claims",
+      "site_verified",
+      "site_graveyard",
+      "mathlib",
+      "formal_conjectures",
+      "arxiv"
+    ]
+  },
+  "impact": {
+    "what": "The finite count variance gives a practical correction to the full size distribution. At 1,000 unordered leaves the error falls from about 0.002770 to 0.000126.",
+    "why_it_matters": "The result quantifies which branching patterns can be missing when a single critical tree is used as a reference for evolutionary shape diversity.",
+    "honest_size": "brick",
+    "honest_size_reason": "Earlier work identifies the leading scale and rarest shapes. The ordered probability gaps and the unordered median-time separation give two-point laws along all host sizes.",
+    "if_scaled": "The method could apply to other Markov branching laws if one-leaf extension probabilities and clade-count fluctuations are known.",
+    "limits": "Critical binary splitting and fixed correction order. Finite certificates cover three host sizes. Higher orders need not improve every finite prediction. Lean checks deterministic statements. The asymptotic arguments await mathematical review."
+  }
+}
