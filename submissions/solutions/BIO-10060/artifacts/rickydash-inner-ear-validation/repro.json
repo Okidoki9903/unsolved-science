@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10060",
+  "title": "Reassess habitat classification from fossil-snake inner ears",
+  "entrypoint": {
+    "script": "check.py",
+    "command": "python fetch.py data && python check.py data replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 20261202,
+  "deterministic_notes": "All source classifications are deterministic. The independent permutation check uses NumPy with seed 20261202 plus the publication year. The optional R replay fixes its separate distance-test seed. Original raw checksums, R outputs, software commits, and a separate Python reconstruction are included.",
+  "datasets": [
+    {
+      "name": "Palci et al. 2017 original supplementary data archive",
+      "url": "https://datadryad.org/api/v2/files/74341/download",
+      "sha256": "ec86eacd946e121f0fb3f079dd0f3f32d3a50d20abc9044563483dcef1fb71d8",
+      "version": "Dryad version 21674",
+      "license": "Creative Commons Zero 1.0"
+    },
+    {
+      "name": "Palci et al. 2018 original supplementary data archive",
+      "url": "https://datadryad.org/api/v2/files/76132/download",
+      "sha256": "c1d445a427e776351828ce098e434d239703a4d7a418d163cd0226f683b5f406",
+      "version": "Dryad version 22073",
+      "license": "Creative Commons Zero 1.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "1f6e3f542c19020df6244a1bc2b964da3fef96c7e7755e8628cc591ef8407af0"
+    },
+    {
+      "path": "check.py",
+      "sha256": "8e96047e1cd4f9abba419bf0311f284e9f473b71bfc1c44714955881b08ee1a6"
+    },
+    {
+      "path": "classifier.py",
+      "sha256": "33379854df95c86aeabd99d0a61d65b99f57db69858f1e55695a25c4e837f816"
+    },
+    {
+      "path": "fetch.py",
+      "sha256": "198aee2edfe4d1fc34734d9dfcd4c0271149aece3145f5c5edc45574a0a9e229"
+    },
+    {
+      "path": "figure.py",
+      "sha256": "ee416fe3ac4b01369a8b1e4d461cee9ad0b5bbb42542ca95020eac1d5537b0dd"
+    },
+    {
+      "path": "fossils.py",
+      "sha256": "8077cd058eadbb6f24949d307fbee872adcb6bd5367e0908a43f347905369265"
+    },
+    {
+      "path": "historical-sources.json",
+      "sha256": "e58419d5b67f900b8c5b18c058bb629e01c2517c0762f29e8e7749746963c8da"
+    },
+    {
+      "path": "methods.md",
+      "sha256": "6ec4bb963ea3a65650d154b4b091911d3d32c3ea13c5ebd0c9ad6c791b6cc56d"
+    },
+    {
+      "path": "permutations.py",
+      "sha256": "a23c674a9ebf964ca6c217ca66983574d66220d15c8e89dc668a8e0ea810360c"
+    },
+    {
+      "path": "replay_original.R",
+      "sha256": "552572e8b110a3d953f3ac66800a38653129c8fb09fa52bbcc9e29ff062818ca"
+    },
+    {
+      "path": "replay_original.py",
+      "sha256": "a0fa0a69626661d35a048349f48d26ab73b22289ea70e1e44c417c54aece68d6"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "f913f6b8d65b410af202baaed084d1773cbffc2e8745b69d2a738bbbe26753b7"
+    },
+    {
+      "path": "results/archive-overlap.csv",
+      "sha256": "c76e018f2e7c568f2794ac8a7ba5eb1be601e0805fe69e6e0a8be46a5730aead"
+    },
+    {
+      "path": "results/fossil-predictions.json",
+      "sha256": "256b04b18fe78553de99788c236db643ce95da731de811fbf06d8d32cd784015"
+    },
+    {
+      "path": "results/habitat-validation.png",
+      "sha256": "324f18d62cfee710280da5eec18e0e1e8cf572d43953e5d88e65d8431af03854"
+    },
+    {
+      "path": "results/held-out-habitats.csv",
+      "sha256": "9065c7fb37ab6a7415c6176fa122e838bf248b5275caba031b87f51877af3f7a"
+    },
+    {
+      "path": "results/historical-accuracy.json",
+      "sha256": "97627a8c57674165f2c73ea9c49b03940c9ed8c726c2e8e9d5e55bff3bdeb7bd"
+    },
+    {
+      "path": "results/historical-classifications.csv",
+      "sha256": "32b1f3414c84ae30460b172ea64db43e909f6aab6e930e9dddfc252b4f508c65"
+    },
+    {
+      "path": "results/label-permutations.json",
+      "sha256": "60093c3cd66d04d581afc9ccbfba21a22625ebed12e43362af7ce893b6dfb518"
+    },
+    {
+      "path": "results/phylogenetic-validation.json",
+      "sha256": "6e90c177f79dc88c6c46ff875ba9dec71519f462d3369db4136ba044cd38f552"
+    },
+    {
+      "path": "shapes.py",
+      "sha256": "b7d1be8e6a9554192e7183a5c8abf377473a0eb557f90041f0d52c66ec505ac1"
+    },
+    {
+      "path": "validation/historical-2017.csv",
+      "sha256": "2bd7bf7570dc67a747df214aaef162e84588affce826a6fe405ea4b6686a4187"
+    },
+    {
+      "path": "validation/historical-2018.csv",
+      "sha256": "55c947696587a237f04457fec9fe60d077c25764c827c3b00dbc4b411d5126c9"
+    },
+    {
+      "path": "validation.py",
+      "sha256": "db7624d2b5495485f5727979fc8513d41a1ddf9f7ae24715535eb7024b490749"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "2017 historical leave-one-species-out correct habitat predictions",
+      "value": 38,
+      "output_file": "results/historical-accuracy.json"
+    },
+    {
+      "metric": "2018 historical leave-one-species-out correct habitat predictions",
+      "value": 44,
+      "output_file": "results/historical-accuracy.json"
+    },
+    {
+      "metric": "2017 original in-sample accuracy",
+      "value": 0.9875,
+      "output_file": "results/historical-accuracy.json"
+    },
+    {
+      "metric": "2018 original in-sample accuracy",
+      "value": 1.0,
+      "output_file": "results/historical-accuracy.json"
+    },
+    {
+      "metric": "2017 median correct in-sample classifications under permuted labels",
+      "value": 76.0,
+      "output_file": "results/label-permutations.json"
+    },
+    {
+      "metric": "2018 median correct in-sample classifications under permuted labels",
+      "value": 77.0,
+      "output_file": "results/label-permutations.json"
+    }
+  ]
+}
