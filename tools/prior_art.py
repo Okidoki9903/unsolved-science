@@ -117,13 +117,15 @@ def _jaccard(a: set[str], b: set[str]) -> float:
 
 
 def load_local_index(index_path: pathlib.Path | None = None) -> list[dict[str, Any]]:
-    """Load Part B4 local prior-art index if present; return [] when absent."""
+    """Load the local index, propagating read errors for an explicit path."""
     candidates = [index_path] if index_path is not None else list(DEFAULT_INDEX_CANDIDATES)
     for cand in candidates:
-        if cand is not None and cand.is_file():
+        if index_path is not None or cand.is_file():
             try:
                 raw = json.loads(cand.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                if index_path is not None:
+                    raise
                 return []
             if isinstance(raw, list):
                 return [r for r in raw if isinstance(r, dict)]
@@ -579,7 +581,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.changed:
         targets.extend(_changed_submissions(args.changed))
 
-    idx = load_local_index(args.index)
+    try:
+        idx = load_local_index(args.index)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        ap.error(f"cannot read prior-art index {args.index}: {exc}")
     reports: list[dict[str, Any]] = []
     for t in targets:
         if not t.is_file():
