@@ -582,9 +582,9 @@ def main(argv: list[str] | None = None) -> int:
     idx = load_local_index(args.index)
     reports: list[dict[str, Any]] = []
     for t in targets:
-        if not t.is_file():
-            continue
         try:
+            if not t.is_file():
+                raise OSError("submission path does not point to a regular file")
             pid, summary, declared, thms = extract_submission_inputs(t)
         except (OSError, json.JSONDecodeError) as exc:
             reports.append({"submission_path": sl.rel(t), "status": "unchecked", "error": str(exc)})

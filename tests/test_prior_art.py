@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import pathlib
+import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -14,6 +16,22 @@ import prior_art as pa  # noqa: E402
 
 
 class PriorArtTests(unittest.TestCase):
+    def test_cli_reports_unavailable_explicit_submissions(self) -> None:
+        valid = "submissions/solutions/FORM-21939/unbowedgod-bus-arbitration-q1-lean4.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = pathlib.Path(tmp)
+            missing = directory / "missing.json"
+            proc = subprocess.run(
+                [sys.executable, "tools/prior_art.py", str(missing), str(directory), valid],
+                cwd=ROOT, capture_output=True, text=True, check=True,
+            )
+        reports = json.loads(proc.stdout)["reports"]
+        self.assertEqual([r["submission_path"] for r in reports], [str(missing), str(directory), valid])
+        for report in reports[:2]:
+            self.assertEqual(report["status"], "unchecked")
+            self.assertTrue(report["error"])
+        self.assertEqual(reports[2]["problem_id"], "FORM-21939")
+
     def test_exact_local_index_hit_forces_needs_novelty_review(self) -> None:
         index = [
             {
