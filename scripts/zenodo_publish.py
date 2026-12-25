@@ -1239,6 +1239,17 @@ def sync_missing_dois(
             existing = None
             errors.append(f"{pid}: lookup failed: {exc}")
         if existing and existing.get("doi") and existing.get("published"):
+            if not publish:
+                actions.append(
+                    {
+                        "problem_id": pid,
+                        "action": "skipped-existing",
+                        "doi": existing["doi"],
+                        "url": existing.get("url"),
+                        "source": existing.get("source"),
+                    }
+                )
+                continue
             rec = dois.record_doi(
                 registry,
                 pid,

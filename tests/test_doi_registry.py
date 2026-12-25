@@ -419,6 +419,32 @@ class SyncMissingTests(unittest.TestCase):
         self.assertEqual(registry.get("entries"), {})
         self.assertFalse(fake.published_ids)
 
+    def test_draft_sync_skips_existing_doi_without_writing_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            _copy_phys_tree(root, "CS-0001")
+            registry_path = dois.save_doi_registry(root, dois.empty_registry())
+            feed_path = root / dois.VERIFIED_REL
+            original_registry = registry_path.read_bytes()
+            original_feed = feed_path.read_bytes()
+            known_doi = "10.5281/zenodo.4242"
+            fake = SyncFakeHTTP(existing={"CS-0001": {"doi": known_doi, "id": 4242}})
+            output = Path(tmp) / "out"
+            with mock.patch.dict(os.environ, {"ZENODO_TOKEN": "test-token"}):
+                code = zp.main(
+                    ["--sync-missing", "--draft-only", "--commit", FIXED_SHA,
+                     "--root", str(root), "--output-dir", str(output)],
+                    http_request=fake,
+                )
+            self.assertEqual(code, 0)
+            self.assertEqual(registry_path.read_bytes(), original_registry)
+            self.assertEqual(feed_path.read_bytes(), original_feed)
+            result = json.loads((output / "zenodo-result.json").read_text(encoding="utf-8"))
+            self.assertFalse(result["registry_updated"])
+            self.assertEqual(result["actions"][0]["action"], "skipped-existing")
+            self.assertEqual(result["actions"][0]["doi"], known_doi)
+            self.assertEqual([call["method"] for call in fake.calls], ["GET"])
+
 
 class _GitResult:
     def __init__(self, code: int = 0, stderr: str = "", stdout: str = "") -> None:
