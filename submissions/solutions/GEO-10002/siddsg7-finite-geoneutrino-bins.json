@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "GEO-10002",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3 (stdlib)"
+  ],
+  "date": "2026-11-30",
+  "summary": "Finite angular bin counts do not determine total radiogenic mantle heat in a radial idealization. Two nonnegative finite-layer profiles give identical two-bin signals at every point of the surface, with heat totals differing by 41.31%. The cosine-weighted current recovers the total.",
+  "artifact_file": "artifacts/siddsg7-finite-geoneutrino-bins/proof.md",
+  "references": [
+    "https://arxiv.org/abs/hep-ph/0406001",
+    "https://authors.library.caltech.edu/records/rjkzg-1a346",
+    "https://doi.org/10.1103/PhysRevD.101.012009",
+    "https://doi.org/10.1029/2022GL099566"
+  ],
+  "reduction": {
+    "target": "Observability of the mantle radiogenic source in spherical geoneutrino geometry",
+    "argument": "Each cumulative angle kernel switches on with a square-root derivative singularity at its own shell radius. Peeling the active thresholds by real-analytic continuation shows that their finite span together with the scalar kernel cannot contain the constant heat kernel. This gives nonnegative finite-layer models with identical counts and different heat. A concrete two-bin witness illustrates the size of the ambiguity, and integration against the incidence cosine gives a distribution-independent current in the radial setting."
+  }
+}
