@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "GEO-10014",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["GPT-6", "Python", "IERS EOP C04"],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "A pure 100 mas annual wobble yields an apparent 48.26 mas Chandler term in a four-year fit that omits annual motion. Joint fits to daily IERS C04 give 14.06 mas in 2017–2020, 64.78 mas in 2021–2024, and 68.53 mas in the four years ending October 2026.",
+  "artifact_file": "artifacts/siddsg7-chandler-annual-leakage-results.json",
+  "proof_file": "artifacts/siddsg7-chandler-annual-leakage.py",
+  "spec_issue": {
+    "loophole": "A short-window fit can assign annual motion to the Chandler harmonic and then use that fitted signal to assess an interior or excitation hypothesis. The two periods have a 6.39-year beat scale. The included annual-only control has no true Chandler component but reports 48.26 mas when the fit omits seasonal motion.",
+    "proposed_fix": "Separate the free period and damping target from the excitation target. Specify an annual and semiannual treatment, state the analysis window and trial period, and require an annual-only injection recovery check. Use independently constrained excitation to compare physical models that fit polar motion."
+  },
+  "acknowledges": ["GEO-10014/0jz-reduction-chandler-wobble-to-mantle-rheology"],
+  "references": [
+    "https://doi.org/10.1029/2025GL116191",
+    "https://doi.org/10.1186/s40623-023-01944-y",
+    "https://datacenter.iers.org/versionMetadata.php?filename=latestVersionMeta%2F254_EOP_C04_20u24.62-NOW254.txt",
+    "https://maia.usno.navy.mil/information/what-is-eop"
+  ]
+}
