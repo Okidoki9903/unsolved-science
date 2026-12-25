@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10319",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10319 by defining a Giuga number in Lean 4.36.0 as a composite n such that p ∣ n / p − 1 for every prime p dividing n, and stating the question as infinitude of the set of such n. The attached file proves this condition is equivalent to p² ∣ n − p for every prime divisor p, proves every Giuga number is squarefree, proves infinitude is equivalent to the existence of arbitrarily large Giuga numbers, and checks that 30, 858 and 1722 are Giuga numbers while 6, 42 and 60 are not; it does not settle the question.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-giuga-numbers-statement/GiugaNumbers.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many Giuga numbers without defining them. The literature uses \"Giuga number\" for composite n with p ∣ n/p − 1 for each prime divisor p, sometimes calls these weak Giuga numbers, and sometimes reserves the term for counterexamples to Giuga's primality conjecture (which also require p − 1 ∣ n − 1). A formalization that picked the stronger primality-counterexample definition, or added the condition ∑ 1/p − 1/n = 1, would state a different problem.",
+    "proposed_fix": "Adopt Wikipedia's definition: composite n (1 < n ∧ ¬ n.Prime) such that every p in n.primeFactors satisfies p ∣ n / p − 1, and state the question as Set.Infinite {n | IsGiuga n}. Prove equivalence with the p² ∣ n − p formulation and with the unbounded-witness formulation, prove Giuga numbers are squarefree, check 30, 858, 1722 are Giuga numbers and 6, 42, 60 are not. The file does not settle the question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Giuga_number",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
