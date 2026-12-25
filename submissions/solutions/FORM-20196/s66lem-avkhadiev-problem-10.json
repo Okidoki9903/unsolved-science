@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20196",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Affirmatively resolves Problem 10 of Farit G. Avkhadiev ('Selected results and open problems on Hardy-Rellich and Poincare-Friedrichs inequalities', Anal. Math. Phys. 11, 2021, Art. 134, DOI 10.1007/s13324-021-00568-3, Zbl 1486.26028; tracked under umbrella catalog ID FORM-20196, explicitly noting that Problem 10 was selected from the survey). Proves the complete characterization M_0(Omega) < inf <=> c_p(n, Omega) > 0 <=> c_p(s, Omega) > ((s - n)/p)^p for EVERY dimension n >= 2 (settling n >= 3), EVERY p in [1, inf), and EVERY s in (n, inf), for any domain Omega != R^n with at least two boundary points in R^n U {inf}: (1) Theorem 1 provides a self-contained constructive dyadic-Cantor Frostman + Whitney reproof of the critical bound c_p(n, Omega) > 0 (explicitly crediting Ancona 1986, Lewis 1988, Jarvi-Vuorinen 1996, Lehrbach 2008/2014, and Koskela-Lehrbach 2009 for the prior critical equivalence). (2) Theorem 2 proves explicit quantitative strict excess for all p in (1, inf), s > n via Avkhadiev's (2006) convex-potential identity and the ground-state / vector p-convexity method of Barbatis-Filippas-Tertikas (2004): c_2(s, Omega) >= ((s-n)/2)^2 + c_2(n, Omega) and c_p(s, Omega) >= ((s-n)/p)^p + kappa_p c_p(n, Omega) for p > 2 (with explicit excess for 1 < p < 2). (3) Theorem 3 resolves the non-reflexive endpoint p = 1, s > n via a three-term nonnegative BV-rigidity local coarea deficit inequality (contradicting a uniformly excluded spherical cap) summed over Whitney cubes. (4) Theorem 4 proves sharp converse equality when M_0(Omega) = inf. Includes standalone stdlib-only verifier.",
+  "date": "2026-12-01",
+  "references": [
+    "https://doi.org/10.1007/s13324-021-00568-3",
+    "https://arxiv.org/abs/math/0302326",
+    "https://zbmath.org/1486.26028"
+  ],
+  "artifact_file": "artifacts/s66lem-avkhadiev-problem-10/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-avkhadiev-problem-10/Solution.lean",
+  "orcid": "0009-0007-1952-2772"
+}
