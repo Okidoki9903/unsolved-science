@@ -1,0 +1,88 @@
+{
+  "transmission": {
+    "count": 18,
+    "resolved_links": 17,
+    "unlinked_figure_records": [
+      {
+        "quality": 0.3744,
+        "jitter_us": 19.12,
+        "blocking_percent": 14.29,
+        "figure_row": 11
+      },
+      {
+        "quality": 0.4503,
+        "jitter_us": null,
+        "blocking_percent": null,
+        "figure_row": 15
+      }
+    ],
+    "deposited_old_age_range": [
+      82,
+      96
+    ],
+    "prose_age_range": [
+      83,
+      96
+    ],
+    "zero_stair_power_is_unable_to_perform": true,
+    "blocking_denominators": "Human per-participant synapse denominators not deposited in these sheets; do not reconstruct counts from rounded percentages."
+  },
+  "excitability": {
+    "people": 56,
+    "raw_rows": 14326,
+    "ambiguous_keys": 36,
+    "ambiguous_rows": 72,
+    "ambiguous_participant_intensity": [
+      {
+        "participant": "W19",
+        "intensity": "i60%",
+        "rows": 72
+      }
+    ],
+    "torque_factor": 0.6251991480000001,
+    "muscle_quantity_limit": "Bioimpedance bilateral leg muscle mass, not tibialis anterior volume.",
+    "source_diagnostic_criteria": "SDOC low grip plus usual gait speed <0.8 m/s; retain deposited group labels.",
+    "eligible_by_group": {
+      "deltaf_20": {
+        "Athlete": 20,
+        "Control": 21,
+        "Sarcopenia": 11
+      },
+      "deltaf_40": {
+        "Athlete": 20,
+        "Control": 23,
+        "Sarcopenia": 12
+      },
+      "deltaf_60": {
+        "Athlete": 17,
+        "Control": 22,
+        "Sarcopenia": 9
+      }
+    },
+    "reference_case_bootstrap": "Control resampling frequency is not a posterior probability or independently validated diagnosis."
+  },
+  "animals": {
+    "mouse_treatment_label_blocks": [
+      [
+        5,
+        15,
+        "NMD"
+      ],
+      [
+        20,
+        30,
+        "Vehicle"
+      ]
+    ],
+    "rat_allocation": "Random allocation not established by available rat methods; grip assessors were blinded.",
+    "mouse_allocation": "Random assignment reported in supplement.",
+    "mouse_jitter_exclusion": "Supplement reports one drug-group jitter outlier excluded before the published analysis using ROUT (Q=10%). This locked reanalysis retains all 11 deposited treated animals; its supporting jitter comparison is not an exact replication of that exclusion-based analysis.",
+    "dose_discrepancy": "Grip workbook says 120 mg/kg BID; main paper methods say 60 mg/kg twice daily. Preserve discrepancy, do not resolve by guessing.",
+    "rat_identity_limit": "Column IDs identify animals within each experiment only. No verified cross-experiment linkage."
+  },
+  "implementation_notes": [
+    "Primary transmission correlation uses all 10 published paired older observations. One has no accepted clinical-table link and keeps a figure-row ID; linked mobility tests use available clinical joins only.",
+    "The source pre-screen included sit-to-stand difficulty; sit-to-stand is a secondary outcome with screening overlap, not independent validation.",
+    "Candidates are exploratory co-occurrence/reference flags, never assigned treatment responsiveness."
+  ]
+}

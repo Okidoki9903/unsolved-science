@@ -1,0 +1,165 @@
+HLTH-20457 neural subgroup reanalysis
+
+Status: closed / inconclusive for the intended human subgroup objective.
+closure.txt identifies the exact datasets and the conditions for reopening.
+
+Start with assessment.txt. The human candidate flags are exploratory and
+neither human cohort has treatment outcomes. Transmission and motor-neuron
+excitability are analyzed separately. The original gene audit is one level
+above this folder and has its own protocol and assessment.
+
+Reproduce with the existing environment (PowerShell)
+
+  Set-Location D:\OpenProblems\hlth-20457\neural-subgroups
+  & ..\.venv\Scripts\python.exe analysis.py
+  & ..\.venv\Scripts\python.exe verify.py
+
+All required data are already present; those two commands need no network.
+analysis.py checks protocol and raw source hashes, then regenerates results.
+verify.py runs the tests, checks installed dependency compatibility, reruns
+the analysis, and checks exact CSV bytes and saved bootstrap array values
+against the preceding outputs. If outputs are absent, it generates an
+initial run first. Timestamps and PDF/ZIP container metadata are excluded
+from numerical comparisons. Verification is for the same environment, not
+a promise of bitwise identity across operating systems or library versions.
+
+For a fresh environment with compatible Python (recorded run: Python 3.14):
+
+  python -m venv .venv
+  & .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+  & .\.venv\Scripts\python.exe analysis.py
+  & .\.venv\Scripts\python.exe verify.py
+
+requirements-lock.txt snapshots the shared environment, including packages
+also used by the earlier gene audit. requirements.txt lists the direct
+dependencies for this investigation. results/run_manifest.json records the
+exact Python and analysis package versions, seed, protocol and code hashes.
+
+To retrieve missing public sources, with network access:
+
+  & ..\.venv\Scripts\python.exe fetch_data.py
+
+The downloader pins the PIC repository commit and records byte sizes, URLs,
+SHA-256 hashes and UTC retrieval times in data_manifest.json. It uses bounded
+downloads and rejects unexpected required content or changed pinned bytes.
+It reuses present files; do not manually replace them to suppress a hash
+failure. Optional supporting sources may fail without blocking analysis.
+The 5-HT2C article was available, but the optional DOCX supplement returned
+an error; supplement verification is incomplete and no quantitative
+reanalysis of that study is claimed. The required JCI supplement is present.
+
+Protocol and implementation
+
+protocol.json and protocol.sha256 fix the analysis choices. Published results,
+schemas, example values and missingness had already been inspected when the
+protocol was frozen; this is an analysis lock, not blinded preregistration.
+Do not overwrite it to accommodate favorable results.
+
+data_io.py parses source-specific sheets, maintains anonymous IDs and source
+locations, audits ambiguous joins/keys, and aggregates motor units to people.
+stats_core.py implements reference limits, participant bootstrap/permutation,
+HC3 regressions, Welch comparisons and exact leave-one-person-out prediction.
+analysis.py performs the specified tests and named sensitivities. Human
+primary p values and animal strength primary p values each receive Holm
+correction within a two-test family. Other p values and all 95% intervals
+are descriptive/unadjusted. Seed: 204572; bootstrap draws: 10,000;
+Monte Carlo permutations: 99,999. No imputation or post-result cutoff search.
+figures.py writes three PNG/PDF pairs. test_analysis.py contains integrity
+and numerical tests. verify.py records reproducibility results and logs.
+
+Reading the outputs
+
+transmission_participants.csv
+  One row per clinical participant, including the unresolved OA Subject 10.
+  clinical_source and electrophysiology_source identify workbook locations.
+  join_status distinguishes an accepted link from an unresolved identity.
+  quality is reconstructed torque / MRI quadriceps volume (Nm/cm^3).
+
+transmission_observations.csv and transmission_candidates.csv
+  Published paired electrophysiology/strength observations; candidates is
+  the older subset. quality is the deposited rounded figure value used in
+  the primary correlation. The unlinked measurement keeps a figure-row ID.
+  candidate means source weak AND observed blocking >0. clinical_link=False
+  must not be interpreted as an established clinical-table identity.
+
+excitability_participants.csv and excitability_candidates.csv
+  One row per person; candidates contains all source sarcopenia cases.
+  Delta-F is in Hz; suffix 20/40/60 denotes percentage of maximal voluntary
+  contraction. Lower reference limits are one-sided individual prediction
+  bounds adjusted for age and sex. Ordinary controls exclude themselves
+  from their own displayed reference fit; cases use the full control set.
+  candidate=True requires both low intensities AND source sarcopenia.
+  Always read candidate_status and classifiable together: False can mean
+  indeterminate, not a negative result. Indeterminate cases have no usable
+  reference bounds. A blank CSV field is missing, not zero.
+  reference_low_both_fraction is control-bootstrap stability, not a clinical
+  probability. reference_bootstrap_valid counts algebraically valid fits;
+  even an indeterminate case can have fitted resamples, but it has no flag
+  probability or reported reference interval outside the original support.
+  All IDs are deposited anonymous labels; no real identities were inferred.
+
+excitability_measurement_ledger.csv
+  Every raw motor-unit row, with workbook source_row and exclusion flags.
+  Independent unit key: participant, intensity, contraction, mu_id.
+  The workbook's column names are mapped in data_io.py; source_row includes
+  its header offset. Repeated clinical source rows are preserved in the
+  full participant table's source_rows field.
+
+excitability_contraction_means.csv and excitability_measurement_summary.csv
+  Trace eligible units to contraction means and equally weighted participant
+  means. At least two valid contractions are required per intensity.
+  An ambiguous key excludes every row of that key in the primary analysis.
+  excitability_duplicate_sensitivity_classification.csv retains those rows
+  as deposited, with the same reference and classification rules.
+
+excitability_model_ledger.csv and excitability_held_out_predictions.csv
+  Inclusion/missingness for each model's specified population and predictions
+  for the common complete participants. Athlete exclusions and case-only or
+  age-supported populations are defined in the protocol. These are internal
+  validation results; they are not an independent replication cohort.
+
+rat_acute_force.csv, rat_grip.csv, mouse_transmission.csv
+  Animals are independent units. Retain within-animal baseline/post pairing.
+  Source cells, treatment labels and derived endpoints are recorded. Rat
+  column IDs are local to each experiment, not verified cross-experiment
+  identities. Force AUC: g*s. Grip: g/g bodyweight. Mouse post/baseline:
+  signed CMAP percentage change, with movement upward from a negative
+  decrement indicating improvement. blocking_fraction is a fraction (0-1),
+  whereas human blocking_percent is a percentage (0-100).
+
+statistical_results.csv and leave_one_out_effects.csv
+  Estimates, nominal 95% intervals, raw and primary-family adjusted p values,
+  sample counts, held-out errors and influential-observation checks.
+  A missing p_holm means that comparison is outside the two primary families.
+  Log-torque coefficients describe associations, not intervention effects.
+  Rat acute estimate is a difference in within-animal changes; the percent
+  sensitivity is a difference in percentage points, not a final-force ratio.
+
+bootstrap_samples.npz
+  Saved participant-correlation resamples, case reference bounds and their
+  case ID ordering. Reference bound dimensions: resample, case, intensity
+  (20 then 40). Degenerate correlation resamples are NaN and counted in the
+  corresponding result's valid_bootstrap column.
+
+data_audit.json and conclusions.json
+  Source discrepancies, eligibility counts and constrained machine-readable
+  conclusions. No human treatment efficacy is inferred from an animal result.
+
+Figures
+  transmission.png/pdf: all-age context and the primary older-only comparison.
+  Red older points meet the co-occurrence rule; gray points do not.
+  excitability.png/pdf: reference-supported cases and descriptive strength
+  scatter. Athletes appear for context but do not enter the primary model.
+  The annotated coefficient is from log torque, not the raw scatter axes.
+  animal_interventions.png/pdf: individual observations and group means;
+  annotated treatment estimates use the analysis-specific adjustment.
+
+Verification
+  verification.json records exact-match checks for 16 CSVs and nine arrays.
+  test_results.txt records 14 passing tests. dependency_check.txt records pip
+  check. run_log.txt records the rerun. All three figures were visually
+  inspected. Tests cover unresolved identities, source pairing, unit counts,
+  duplicate handling, contraction weighting, missing/reference support,
+  strict two-intensity classification, paired bootstrap resampling,
+  prediction limits against statsmodels, Welch results against SciPy,
+  tied-rank calculations, force conversion and held-out outcome leakage.
