@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10454",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10454 by stating the question in Lean 4.36.0 as ∃ p, p.Prime ∧ p^2 ∣ 2^(p-1) - 1 ∧ p^2 ∣ 3^(p-1) - 1, and proving that this divisibility form agrees with the congruences 2^(p-1) ≡ 1 (mod p^2) and 3^(p-1) ≡ 1 (mod p^2). The attached file checks that no prime p ≤ 100 satisfies both, that 1093 and 3511 are Wieferich to base 2 but not to base 3, and that 11 is Wieferich to base 3 but not to base 2; it does not settle the question.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-wieferich-base-two-three-statement/WieferichBaseTwoThree.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether a prime p can satisfy 2^(p-1) ≡ 1 (mod p^2) and 3^(p-1) ≡ 1 (mod p^2) simultaneously, but it does not fix the meaning of the truncated subtraction or of the exponent when the base is the prime itself. In a formalization over ℕ, 2^(p-1) - 1 is harmless, but a statement written with integer or modular arithmetic must still exclude or handle p = 2 and p = 3, where the base is divisible by p and 2^(p-1) ≡ 0 (mod p). Also, \"Wieferich prime\" without a base usually means base 2 only, so a contributor could answer about base-2 Wieferich primes alone (1093 and 3511 exist) without addressing the simultaneous condition. The card is misfiled under Analysis & PDEs rather than Number Theory.",
+    "proposed_fix": "State the question as: ∃ p : ℕ, Nat.Prime p ∧ p^2 ∣ 2^(p-1) - 1 ∧ p^2 ∣ 3^(p-1) - 1. For bases a ≥ 1 this divisibility is equivalent to a^(p-1) ≡ 1 [MOD p^2], and the primes p = 2 and p = 3 are correctly excluded because the congruence fails for them. Require both bases at once. Recategorize the entry under Number Theory. The attached Lean 4.36.0 / Mathlib v4.36.0 file records this statement, proves the equivalence with the modular form, and checks small cases: no prime p ≤ 100 is Wieferich to both bases, 1093 and 3511 are Wieferich to base 2 but not base 3, and 11 is Wieferich to base 3 but not base 2. It does not settle the question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Wieferich_prime",
+    "https://oeis.org/A001220",
+    "https://oeis.org/A014127",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
