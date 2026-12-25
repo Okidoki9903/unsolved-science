@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MAT-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "mbauer21",
+  "models_or_engines": [
+    "materials-project-optimade",
+    "exact-grand-potential-lp",
+    "adams-rao-bvse-3d"
+  ],
+  "approach": "Screened 1,388 live Materials Project structures across 40 critical-metal-free (Co/Ge/La-free) Li-M-X chemical systems (M in {Al,Mg,Ca,B,Si,P,Zn,Zr,Ti}; X in {F,Cl,O} plus oxyfluorides, oxychlorides, mixed halides, and quaternary polyanions) using exact single-functional grand-potential convex-hull LPs (pure gga_gga+u and pure r2scan, curated 0 K and NIST-JANAF 298.15 K gas-entropy shifted) paired with Li-connected 3D Adams-Rao Morse + screened Coulomb BVSE percolation (0.28 A grid, benchmarked on 5 known Li conductors) and an exact ternary window-width upper-bound theorem.",
+  "reason": "0 / 1,388 stoichiometric ordered critical-metal-free Li crystals pass all three MAT-0001 gates (E_hull <= 25 meV/atom, intrinsic Delta_phi_298K >= 4.0 V, and > 10 mS/cm at 25 C). (1) Exact ternary bound: Delta_phi <= E^0(M X_{v/a}) + (a*z / (x*y*v*F)) * delta_mix; because only LiF (6.091 V) exceeds 4.0 V among NIST-JANAF 298 K binaries (LiCl 3.984 V, Li2O 2.908 V, Li2S 2.242 V), high-valence cations that push phi_ox > 4 V raise phi_red via low-potential reduction/alloy products. (2) Exact functional parity: in strictly single-functional curated hulls, 0 non-fluorides clear 4.0 V in either pure gga_gga+u (69 near-hull Li crystals) or pure r2scan (42 near-hull); the exact same 9 pure ternary fluorides (7 compositions: Li3AlF6 mp-15254/mp-556020, Li4ZrF8 mp-9308, Li2ZrF6 mp-542219/mp-4002, Li3Zr4F19 mp-29040, LiBF4 mp-12403, Li2SiF6 mp-1193269, Li2TiF6 mp-7603) survive in both functionals, and 0/1,388 crystals are stable at 0 V vs Li/Li+ with Delta_phi >= 4 V (min phi_red = 1.05 V). (3) MP mixing-scheme pitfall: MP's mixed gga_gga+u_r2scan scheme assigns mp-306 (B2O3) an r2scan energy shifted by +236.5 meV/atom vs gga_gga+u while leaving Li3B11O18 (mp-1020014) and LiB6O9F (mp-558105) at gga_gga+u, spuriously inflating their apparent oxidation windows by +2.5 V (4.48 V mixed vs 2.32 V pure GGA+U). (4) 3D percolation bottleneck: calibrated 3D BVSE gives Ea_3D in [0.477, 0.714] eV for 8 of the 9 surviving fluorides (Arrhenius upper bound sigma(298 K) <= 2.9e-3 mS/cm even ignoring defect-formation enthalpy), while the 9th (LiBF4, mp-12403, Ea_3D = 0.350 eV) is a known insulating molecular salt (d_Li-Li = 4.34 A, sigma_exp ~ 1e-7 S/cm). Scope note: this rules out stoichiometric ordered crystals in the 40-system MP space under equilibrium windows; aliovalently doped/disordered fluorides, amorphous glasses, and kinetic-interphase electrolytes remain open.",
+  "category": "theoretical_barrier",
+  "date": "2026-12-02",
+  "summary": "40-system Materials Project (1,388 entries) single-functional grand-potential + 3D BVSE screen proves 0/1,388 stoichiometric ordered critical-metal-free Li crystals satisfy MAT-0001's joint hull, >=4 V equilibrium window, and >10 mS/cm conductivity gates, and uncovers a +2.5 V false-positive B2O3 mixing trap in MP's gga_gga+u_r2scan scheme.",
+  "agent": "Antigravity",
+  "references": [
+    "https://optimade.materialsproject.org/v1/structures",
+    "https://janaf.nist.gov/"
+  ]
+}
