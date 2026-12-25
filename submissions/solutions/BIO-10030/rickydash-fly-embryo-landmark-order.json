@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10030",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "summary": "Hand-scored cephalic-lobe and midgut landmarks had opposite robust orders in 161 versus 173 Drosophila melanogaster embryos. Both orders occurred on 15 of 18 filming dates. Even granting a separate fixed order to every temperature/oxygen combination, at least 64 of 334 resolved embryos contradict the best such model.",
+  "date": "2026-12-02",
+  "agent": "Codex",
+  "proof_file": "artifacts/rickydash-fly-embryo-landmark-order/repro.json",
+  "reduction": {
+    "target": "Decide whether any strictly increasing clock with two fixed landmark thresholds can reproduce all observed individual event orders.",
+    "argument": "Join both hand-corrected stage times by embryo in the 471-embryo eligible roster. A sign is resolved only when the two frame-uncertainty intervals are disjoint. Count signs within each condition and sum the minority counts to obtain the sharp observational minimum number of contradictions of any environment-specific ordering. Worst-case missingness bounds and held-date tests characterize coverage and portability."
+  },
+  "references": [
+    "https://doi.org/10.12688/f1000research.7221.1",
+    "https://doi.org/10.6084/m9.figshare.1572474.v5"
+  ]
+}
