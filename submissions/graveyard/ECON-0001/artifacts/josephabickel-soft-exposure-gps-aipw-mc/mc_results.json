@@ -1,0 +1,271 @@
+{
+  "problem_id": "ECON-0001",
+  "primary_estimator": "soft_exposure_gps_aipw",
+  "estimator_class": "soft-exposure GPS outcome regression with soft-IPW AIPW residual correction (design-based GPS on observed neighborhoods; NOT degree-imputed LIM OLS)",
+  "not_a_repeat_of": "josephabickel-lim-imputed-1hop-mc / upstream PR #2080",
+  "catalog_metric": "Formal consistency proof + empirical 95% CI coverage in [0.94, 0.96] across 10,000 deterministic Monte Carlo draws",
+  "draws_per_regime": 10000,
+  "n_nodes": 300,
+  "bandwidth": 0.35,
+  "elapsed_seconds": 307.24,
+  "pass_band": [
+    0.94,
+    0.96
+  ],
+  "primary_coverages": {
+    "R1_oracle_1hop": 0.9772,
+    "R2_mcar50_1hop": 0.0673,
+    "R3_mcar50_2hop": 0.0,
+    "R4_mnar_posttreat_1hop": 0.0007
+  },
+  "primary_bias": {
+    "R1_oracle_1hop": -0.000538,
+    "R2_mcar50_1hop": -0.881281,
+    "R3_mcar50_2hop": -2.053463,
+    "R4_mnar_posttreat_1hop": -1.031095
+  },
+  "primary_passes_all_regimes": false,
+  "regimes": [
+    {
+      "regime": "R1_oracle_1hop",
+      "n_nodes": 300,
+      "n_draws": 10000,
+      "seed": 2026113031,
+      "edge_observability_nominal": 1.0,
+      "missingness": "none",
+      "gamma_1hop": 1.8,
+      "gamma_2hop": 0.0,
+      "bandwidth": 0.35,
+      "mean_observed_degree": 4.0,
+      "aipw_empty_draws": 0,
+      "ipw_empty_draws": 0,
+      "true_tte": 3.394618,
+      "estimators": [
+        {
+          "estimator": "soft_exposure_gps_aipw",
+          "n_draws_used": 10000,
+          "true_tte": 3.394618,
+          "mean_estimate": 3.39408,
+          "bias": -0.000538,
+          "sd": 0.199596,
+          "rmse": 0.199587,
+          "bias_over_sd": -0.002696,
+          "ci95_coverage": 0.9772,
+          "mean_ci95_halfwidth": 0.494831,
+          "pass_coverage_band_0.94_0.96": false
+        },
+        {
+          "estimator": "soft_exposure_ipw",
+          "n_draws_used": 10000,
+          "true_tte": 3.394618,
+          "mean_estimate": 3.14129,
+          "bias": -0.253327,
+          "sd": 0.211121,
+          "rmse": 0.329761,
+          "bias_over_sd": -1.199918,
+          "ci95_coverage": 0.5931,
+          "mean_ci95_halfwidth": 0.304429,
+          "pass_coverage_band_0.94_0.96": false
+        },
+        {
+          "estimator": "hajek_hard_observed",
+          "n_draws_used": 9887,
+          "true_tte": 3.394618,
+          "mean_estimate": 3.406586,
+          "bias": 0.011969,
+          "sd": 0.627197,
+          "rmse": 0.627279,
+          "bias_over_sd": 0.019083,
+          "ci95_coverage": 0.87347,
+          "mean_ci95_halfwidth": 0.989851,
+          "pass_coverage_band_0.94_0.96": false
+        }
+      ],
+      "primary_pass": false
+    },
+    {
+      "regime": "R2_mcar50_1hop",
+      "n_nodes": 300,
+      "n_draws": 10000,
+      "seed": 2026113032,
+      "edge_observability_nominal": 0.5,
+      "missingness": "mcar",
+      "gamma_1hop": 1.8,
+      "gamma_2hop": 0.0,
+      "bandwidth": 0.35,
+      "mean_observed_degree": 1.9667,
+      "aipw_empty_draws": 0,
+      "ipw_empty_draws": 0,
+      "true_tte": 3.327098,
+      "estimators": [
+        {
+          "estimator": "soft_exposure_gps_aipw",
+          "n_draws_used": 10000,
+          "true_tte": 3.327098,
+          "mean_estimate": 2.445817,
+          "bias": -0.881281,
+          "sd": 0.186392,
+          "rmse": 0.900775,
+          "bias_over_sd": -4.728111,
+          "ci95_coverage": 0.0673,
+          "mean_ci95_halfwidth": 0.558852,
+          "pass_coverage_band_0.94_0.96": false
+        },
+        {
+          "estimator": "soft_exposure_ipw",
+          "n_draws_used": 10000,
+          "true_tte": 3.327098,
+          "mean_estimate": 2.425213,
+          "bias": -0.901885,
+          "sd": 0.186394,
+          "rmse": 0.920943,
+          "bias_over_sd": -4.838599,
+          "ci95_coverage": 0.0022,
+          "mean_ci95_halfwidth": 0.311241,
+          "pass_coverage_band_0.94_0.96": false
+        },
+        {
+          "estimator": "hajek_hard_observed",
+          "n_draws_used": 10000,
+          "true_tte": 3.327098,
+          "mean_estimate": 2.3754,
+          "bias": -0.951698,
+          "sd": 0.320186,
+          "rmse": 1.00411,
+          "bias_over_sd": -2.972326,
+          "ci95_coverage": 0.1487,
+          "mean_ci95_halfwidth": 0.575445,
+          "pass_coverage_band_0.94_0.96": false
+        }
+      ],
+      "primary_pass": false
+    },
+    {
+      "regime": "R3_mcar50_2hop",
+      "n_nodes": 300,
+      "n_draws": 10000,
+      "seed": 2026113033,
+      "edge_observability_nominal": 0.5,
+      "missingness": "mcar",
+      "gamma_1hop": 1.8,
+      "gamma_2hop": 1.2,
+      "bandwidth": 0.35,
+      "mean_observed_degree": 2.1133,
+      "aipw_empty_draws": 0,
+      "ipw_empty_draws": 0,
+      "true_tte": 4.536139,
+      "estimators": [
+        {
+          "estimator": "soft_exposure_gps_aipw",
+          "n_draws_used": 10000,
+          "true_tte": 4.536139,
+          "mean_estimate": 2.482676,
+          "bias": -2.053463,
+          "sd": 0.250043,
+          "rmse": 2.068628,
+          "bias_over_sd": -8.212436,
+          "ci95_coverage": 0.0,
+          "mean_ci95_halfwidth": 0.712954,
+          "pass_coverage_band_0.94_0.96": false
+        },
+        {
+          "estimator": "soft_exposure_ipw",
+          "n_draws_used": 10000,
+          "true_tte": 4.536139,
+          "mean_estimate": 2.463124,
+          "bias": -2.073015,
+          "sd": 0.250258,
+          "rmse": 2.088064,
+          "bias_over_sd": -8.283502,
+          "ci95_coverage": 0.0,
+          "mean_ci95_halfwidth": 0.392358,
+          "pass_coverage_band_0.94_0.96": false
+        },
+        {
+          "estimator": "hajek_hard_observed",
+          "n_draws_used": 10000,
+          "true_tte": 4.536139,
+          "mean_estimate": 2.429239,
+          "bias": -2.106899,
+          "sd": 0.372496,
+          "rmse": 2.139571,
+          "bias_over_sd": -5.656163,
+          "ci95_coverage": 0.0007,
+          "mean_ci95_halfwidth": 0.609536,
+          "pass_coverage_band_0.94_0.96": false
+        }
+      ],
+      "primary_pass": false
+    },
+    {
+      "regime": "R4_mnar_posttreat_1hop",
+      "n_nodes": 300,
+      "n_draws": 10000,
+      "seed": 2026113034,
+      "edge_observability_nominal": 0.5,
+      "missingness": "mnar_posttreat",
+      "gamma_1hop": 1.8,
+      "gamma_2hop": 0.0,
+      "bandwidth": 0.35,
+      "mean_observed_degree": 2.2012,
+      "aipw_empty_draws": 0,
+      "ipw_empty_draws": 0,
+      "true_tte": 3.338784,
+      "estimators": [
+        {
+          "estimator": "soft_exposure_gps_aipw",
+          "n_draws_used": 10000,
+          "true_tte": 3.338784,
+          "mean_estimate": 2.307688,
+          "bias": -1.031095,
+          "sd": 0.15052,
+          "rmse": 1.042023,
+          "bias_over_sd": -6.850202,
+          "ci95_coverage": 0.0007,
+          "mean_ci95_halfwidth": 0.474086,
+          "pass_coverage_band_0.94_0.96": false
+        },
+        {
+          "estimator": "soft_exposure_ipw",
+          "n_draws_used": 10000,
+          "true_tte": 3.338784,
+          "mean_estimate": 2.294145,
+          "bias": -1.044638,
+          "sd": 0.150353,
+          "rmse": 1.055402,
+          "bias_over_sd": -6.947922,
+          "ci95_coverage": 0.0,
+          "mean_ci95_halfwidth": 0.259273,
+          "pass_coverage_band_0.94_0.96": false
+        },
+        {
+          "estimator": "hajek_hard_observed",
+          "n_draws_used": 10000,
+          "true_tte": 3.338784,
+          "mean_estimate": 2.272705,
+          "bias": -1.066078,
+          "sd": 0.243963,
+          "rmse": 1.093634,
+          "bias_over_sd": -4.369835,
+          "ci95_coverage": 0.0082,
+          "mean_ci95_halfwidth": 0.441098,
+          "pass_coverage_band_0.94_0.96": false
+        }
+      ],
+      "primary_pass": false
+    }
+  ],
+  "asymptotic_sketch": {
+    "identification": "Bernoulli(p) treatment. Soft exposure G_i = observed-neighbor treatment mean. Outcome regression \u03bc(z,g,x) with interactions identifies corner contrast E[\u03bc(1,1,X)-\u03bc(0,0,X)] when G_i equals the true 1-hop exposure (full observation, 1-hop LIM). Soft-IPW AIPW augments with design GPS weights on near-exclusive observed exposures. Heterogeneity enters through X interactions.",
+    "inference": "Unit influences combine OLS coefficient uncertainty for the corner contrast with H\u00e1jek soft-IPW residual terms; variance via observed distance-2 network sandwich with HC1 inflation. Coverage reported empirically.",
+    "breaks_when": [
+      "Partial observation: G_obs \u2260 G_true (classical measurement error \u2192 attenuated \u03b3).",
+      "\u03b32\u22600: 2-hop spillover omitted from \u03bc(z,g,x); corner contrast misses \u03b32.",
+      "Post-treatment MNAR: observed neighborhoods are Z-selected; GPS\u2260design probability of the true exposure.",
+      "Kernel bandwidth: soft-IPW correction biased if h large; empty soft sets if h small."
+    ],
+    "formal_proof_status": "structured sketch only \u2014 not Lean-checked; does not claim the formal half of the bounty",
+    "why_not_lim_imputed": "No degree-k imputation of missing neighbor treatments into M_imp; uses observed soft exposure + design GPS / AIPW instead of LIM OLS on imputed means."
+  },
+  "verdict": "FAIL \u2014 soft_exposure_gps_aipw does not achieve [0.94,0.96] coverage on every regime"
+}
