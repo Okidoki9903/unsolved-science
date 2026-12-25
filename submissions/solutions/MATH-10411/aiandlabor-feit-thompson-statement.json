@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10411",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10411 by defining feitThompsonQuotient p q = (p^q - 1)/(p - 1) and stating the Feit–Thompson conjecture in Lean 4.36.0 over all ordered pairs of distinct primes. The attached file proves that the quotient is exact, proves the conjecture for every pair containing the prime 2, and checks all ordered pairs of distinct primes p, q ≤ 30; it does not prove the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-feit-thompson-statement/FeitThompson.lean",
+  "spec_issue": {
+    "loophole": "The catalog states: for all distinct prime numbers p and q, (p^q - 1)/(p - 1) does not divide (q^p - 1)/(q - 1). The divisions are exact, but in a formalization with natural-number division a contributor who swaps the roles of p and q changes which quotient is the divisor. formal-conjectures states the conjecture only for p < q and writes the divisibility in the opposite order, ¬ (q^p - 1)/(q - 1) ∣ (p^q - 1)/(p - 1). Quantifying over p < q in one direction and over all distinct pairs in the other are equivalent only if both orders are covered, so the direction of the divisibility and the range of the quantifiers need to be pinned. The name also collides with the Feit–Thompson theorem (odd-order groups are solvable), which is proved. The card is misfiled under Analysis & PDEs rather than Number Theory.",
+    "proposed_fix": "Define feitThompsonQuotient p q = (p^q - 1)/(p - 1) in ℕ (exact because p - 1 divides p^q - 1) and state the conjecture as ∀ p q : ℕ, Nat.Prime p → Nat.Prime q → p ≠ q → ¬ feitThompsonQuotient p q ∣ feitThompsonQuotient q p, ranging over all ordered pairs of distinct primes so both (p, q) and (q, p) are included. Note that this is the prime-divisibility conjecture, not the Feit–Thompson odd-order theorem. Recategorize the entry under Number Theory. The attached Lean 4.36.0 / Mathlib v4.36.0 file records this statement, proves exactness of the quotient, proves every pair containing 2, and checks all ordered pairs of distinct primes p, q ≤ 30. It does not prove the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Feit%E2%80%93Thompson_conjecture",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/FeitThompsonPrimeConjecture.lean"
+  ]
+}
