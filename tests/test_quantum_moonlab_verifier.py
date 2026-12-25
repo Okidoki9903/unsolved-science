@@ -250,6 +250,16 @@ class CliAndRegistry(unittest.TestCase):
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertNotIn("quantum-moonlab", out.stdout)
 
+    def test_amplitude_distance_overflow_reports_failed_claim(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            claim = pathlib.Path(d, "amplitude.json")
+            claim.write_text(json.dumps(payload(1, [], {"amplitudes": {"0": [1.7e308, 1.7e308]}})))
+            out = self._cli(str(SCRIPT), str(claim), env={"UNSOLVED_QUANTUM_BACKEND": "reference"})
+        self.assertEqual(out.returncode, 1, out.stderr)
+        report = json.loads(out.stdout)
+        self.assertEqual(report["status"], "claims_failed")
+        self.assertFalse(report["checks"][0]["ok"])
+
     def test_docs_mention_verifier(self) -> None:
         for doc in ("CONTRIBUTING.md", "README.md", "verifiers/quantum-moonlab/README.md"):
             text = (ROOT / doc).read_text(encoding="utf-8")
