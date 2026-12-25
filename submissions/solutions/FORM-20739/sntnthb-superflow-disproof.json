@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20739",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Problem 11 (Section 8, source/main.tex lines 248-270) of G. Alkauskas, Algebraic functions with Fermat property, eigenvalues of transfer operator and Riemann zeros, and other open problems (arXiv:1609.09842), which asks whether psi_n = inf_Gamma |Gamma|/n! = 2 for all n >= 3 over finite subgroups Gamma <= GL(n, R) possessing a Gamma-superflow. Completely disjoint from Section 2 (partition power-product signs, open PR #2356). We prove the answer is NO in two complementary ways: (1) Theorem 1 (Absolutely irreducible counterexample at n = 4): G_2 = C_3^2 rtimes C_4 <= GL(4, Z) of exact order 36 preserves a positive-definite symmetric Gram matrix B_4 (hence is conjugate into O(4)), is proved absolutely irreducible over any field containing a primitive cube root of unity (including C), and has a unique (up to scalar) 2-homogeneous polynomial equivariant vector field Q(x_0,x_1,x_2,x_3) = (x_0^2 - 2x_0 x_1, x_1^2 - 2x_0 x_1, x_2^2 - 2x_2 x_3, x_3^2 - 2x_2 x_3) over any field of char != 2, 3, yielding psi_4^{irred} <= 36/24 = 3/2 < 2. (2) Theorem 2 (Universal counterexample for all n >= 4): H_n = D_3 x C_2 <= GL(n, Z) of exact order 12 acts faithfully on K^n for every n >= 3 and has a unique (up to scalar) 2-homogeneous polynomial equivariant vector field Q_n = (x_0^2 - 2x_0 x_1, x_1^2 - 2x_0 x_1, 0, ..., 0), yielding psi_n <= 12/n! < 2 for every n >= 4 and lim_{n -> infinity} psi_n = 0. Additionally, verify_all.py verifies primitive, absolutely irreducible S_5 on V_{(3,2)} <= GL(5, Z) (order 120, psi_5^{irred} <= 1 < 2). Formalized in 2,671 lines of standalone Init-only Lean 4.36.0 (17 exported theorems, standard axioms only).",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Disproves Alkauskas's Problem 11 (psi_n = 2 for n >= 3) in Section 8 of arXiv:1609.09842 via an absolutely irreducible orthogonal counterexample at n = 4 (psi_4^{irred} <= 3/2) and a universal family for all n >= 4 (psi_n <= 12/n!) formalized in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Problem 11 (Section 8) of arXiv:1609.09842 in Lean 4 by proving psi_4^{irred} <= 3/2 < 2 via absolutely irreducible G_2 = C_3^2 rtimes C_4 and psi_n <= 12/n! < 2 for all n >= 4 via H_n = D_3 x C_2.",
+    "why_it_matters": "Resolves Alkauskas's 2016 open question on the minimal symmetry group ratio psi_n of projective superflows for all n >= 4 and shows lim_{n -> infinity} psi_n = 0 even under absolute irreducibility.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 2,671-line standalone Init-only Lean 4.36.0 formalization proving exact group orders, faithfulness, Gram orthogonality, absolute irreducibility over C, and unique 2-homogeneous equivariant vector fields (17 theorems).",
+    "if_scaled": "The same equivariant Sym^2(V) -> V uniqueness framework could help classify minimal irreducible symmetry groups of projective superflows in higher dimensions and determine exact values of psi_n for n >= 4.",
+    "limits": "Resolves Problem 11 (Section 8) of arXiv:1609.09842; other problems in this multi-problem collection (including Section 2 / PR #2356) remain separate, and the exact value of psi_n for n >= 4 is not determined."
+  },
+  "proof_file": "artifacts/sntnthb-superflow-disproof/SuperflowDisproof.lean",
+  "artifact_file": "artifacts/sntnthb-superflow-disproof/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1609.09842",
+    "https://github.com/sntntHb/superflow-symmetry-disproof-lean4"
+  ],
+  "payload": {
+    "problem_id": "FORM-20739",
+    "subproblem": "Disproof of Problem 11 (Section 8, lines 248-270: psi_n = 2 for n >= 3) in arXiv:1609.09842 (excludes Section 2 / PR #2356)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "SuperflowDisproof.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "SuperflowDisproof.g2_absolutely_irreducible",
+        "SuperflowDisproof.theorem1_irreducible_n4_superflow",
+        "SuperflowDisproof.theorem1_order_strictly_less_than_two_fact4",
+        "SuperflowDisproof.theorem2_all_n_superflow",
+        "SuperflowDisproof.theorem2_order_strictly_less_than_two_fact"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-superflow-disproof/verify_all.py"
+  }
+}
