@@ -1,0 +1,24 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30194",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "acknowledges": [
+  "ARXM-30194/unbowedgod-spec-audit-benzel-trimer-collection-ten-solved"
+ ],
+ "summary": "Propp's Problem 4 in arXiv:2206.06472v4 (when the Conway-Lagarias invariant of the (a,b)-benzel is negative or zero, do type-013 tilings exist?) is already answered YES for every valid (a,b) by A. C. Li, 'An Explicit Collar Recursion for Type-013 Benzel Tilings' (Zenodo preprint, 18 Sept 2026, doi:10.5281/zenodo.22834418, Theorem 2.1), with a kernel-only Lean 4 formalization. The merged audit for this card covers Problems 2, 3, 5 and 8-14, not Problem 4.",
+ "spec_issue": {
+  "loophole": "Problem 4 of Propp, 'Trimer covers in the triangular grid: twenty mostly open problems' (arXiv:2206.06472v4, Section 4), asks: 'Is it true that when the Conway-Lagarias invariant associated with the (a,b)-benzel is negative or zero, tilings of type 013 exist?' Type 013 means the allowed prototiles are the left stone and all three bones (no right stones), and the (a,b)-benzel is defined for 2 <= a <= 2b and 2 <= b <= 2a. This is already settled. A. C. Li, 'An Explicit Collar Recursion for Type-013 Benzel Tilings', Zenodo preprint, 18 Sept 2026, doi:10.5281/zenodo.22834418, Theorem 2.1 ('Resolution of Propp's Problem 4'): every valid (a,b)-benzel with nonpositive Conway-Lagarias invariant admits a type-013 tiling. The proof builds an explicit collar that reduces both parameters by three, and iterates it down to the bone-only family of Kim and Propp or one of three small base tilings (B(3,3), B(4,5), B(5,4)). Corollary 5.2 adds that the constructed tiling has exactly -I(a,b) left stones, lying on a line. The necessary direction (positive invariant forces a right stone) is noted in the survey itself. The author's repository (github.com/crabsatellite/benzel-problem4, linked from the Zenodo record) gives a kernel-only Lean 4 formalization whose stated axiom audit is propext, Classical.choice and Quot.sound only, with final theorem publication_problem4; I have not replayed it. The merged audit unbowedgod-spec-audit-benzel-trimer-collection-ten-solved lists Problems 2, 3, 5 and 8-14 as resolved but not Problem 4, and the card still treats Problem 4 as open, so a new 'solution' to it would restate published work.",
+  "proposed_fix": "Record Problem 4 of arXiv:2206.06472v4 as resolved (affirmatively, for all valid (a,b)) by Li, doi:10.5281/zenodo.22834418, Theorem 2.1, alongside the Problems already recorded by the earlier audit, so that a submission that only re-proves it is scored as known_reformalization. Keep the card open for the problems that remain open."
+ },
+ "references": [
+  "https://arxiv.org/abs/2206.06472v4",
+  "https://doi.org/10.5281/zenodo.22834418",
+  "https://github.com/crabsatellite/benzel-problem4"
+ ]
+}
