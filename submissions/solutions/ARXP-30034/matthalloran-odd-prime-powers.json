@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30034",
+  "contribution_type": "reduction",
+  "github_handle": "MattHalloran",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python exact arithmetic"
+  ],
+  "summary": "A single bounded random-time law mixes the adjacency walk on paths of p^a-1 vertices for every odd prime p and a>=2. The proof gives an interval-count bound, with an exact arithmetic replay for representative moduli.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/odd-prime-power-paths/README.md",
+  "reduction": {
+    "target": "Coutinho and Guo, Section 4.2, uniform random-time mixing on the path P_(p^a-1) for odd prime p and a>=2",
+    "argument": "Let q=p^a for p an odd prime and a>=2, n=q-1, h=n/2, and s=q/p. Use the adjacency matrix of the unweighted path P_n and pair each even spectral mode 2j with the odd mode q-2j, whose frequency is its negative. The even frequencies are 2 cos(2 pi j/q) for 1<=j<=h. Encode their integer relations as symmetric polynomials of degree below q that vanish at a primitive q-th root. Divisibility by Phi_q(X)=1+X^s+...+X^((p-1)s) forces coefficients to be constant on each pair of nonzero residue classes +/-b modulo s and zero on residue zero. The relations are exactly the product-one constraints on the resulting size-p groups, with the multiples of s free. The nonnegative-time phase orbit is dense in that subgroup.\n\nUniform mixing follows if distinct even phase coordinates have real conjugate moment -1/n and all nonconjugate moments are zero. The reversal projectors and the path's ordinary average matrix then give (1+1/n)D-(I+R)/(2n)=J/n. Construct a first phase law constant within each group, with negative conjugate moment -d across groups. For a>=3, sample group labels from repeated complete sets of p-th roots, with L=(s+p)/2 slots and d=1/(L-1)>1/(s-1). For a=2 and p>=5, omit 1 from the p-th roots and replace the slot for xi^2 with a second xi. The resulting slot sum has modulus |1-2 cos(2 pi/p)|<1, which gives the same strict threshold. For q=9, opposite phases for the triple and singleton give d=1. A common random p-th root cancels nonconjugate moments. A second law uniformly permutes all the p-th roots within each size-p group, independently across groups, giving within-group conjugate moment -1/(p-1) and zero cross-group moment. Each law satisfies the product constraints. Mix them with respective weights alpha=1/(nd) and beta=(p-1)(alpha+1/n), and use subgroup Haar measure for the remaining weight gamma. The identity n*gamma=p(s-1-1/d)>0 gives strict positivity, and the mixture has the required moments.\n\nBy full support of Haar measure the target is in the relative interior of the phase moment hull. As in the cited precedents, short uniform time intervals approximate the dense time orbit. The convex hull of those interval moments contains the relative interior of its closure, so the target is realized by an exact time density. Caratheodory's theorem gives at most h^2+1 intervals. The attached manuscript gives the full analytic argument, and its Python checker verifies the finite moment, weight, and projector calculations at the stated moduli."
+  },
+  "references": [
+    "https://arxiv.org/html/2404.02236v1#S4.SS2"
+  ]
+}
