@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10453",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10453 by defining the n-th Woodall number W_n = n * 2^n - 1 for n ≥ 1 and Woodall primes in Lean 4.36.0, and stating infinitude of the set of Woodall primes. The attached file proves woodallNumber is strictly increasing on ℕ, proves equivalence with index-set infinitude and unboundedness, and checks that W_2 = 7, W_3 = 23, and W_6 = 383 are prime while W_1, W_4, and W_5 are not; it does not settle the question.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-woodall-primes-statement/WoodallPrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many Woodall primes without defining W_n = n * 2^n - 1 or specifying the index constraint n ≥ 1 (where natural-number subtraction at n = 0 gives 0), and without fixing whether infinitude is stated over prime values or indices.",
+    "proposed_fix": "Define woodallNumber n := n * 2 ^ n - 1, IsWoodallPrime p as p.Prime ∧ ∃ n, 1 ≤ n ∧ p = woodallNumber n, and InfinitelyManyWoodallPrimes as Set.Infinite of {p | IsWoodallPrime p}. Prove woodallNumber is strictly increasing, prove equivalence with index-set infinitude and unboundedness, and check W_1..W_6. The file does not settle the question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Woodall_number",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
