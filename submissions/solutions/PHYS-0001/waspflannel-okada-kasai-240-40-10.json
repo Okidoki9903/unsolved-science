@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "waspflannel",
+  "models_or_engines": [
+    "Qualia",
+    "C++20 full-root exact distance search",
+    "Python GF(2) linear algebra"
+  ],
+  "agent": "Qualia",
+  "summary": "Exact weight-6, combined-degree-5 CSS qLDPC code [[240, 40, 10]] obtained by overlap re-pairing of an Okada-Kasai pair-partition base matrix (artifact repair-20-repair-488). Rate k/n = 40/240 = 1/6 >= 0.15. The registered verifier (tools/unsolved.py verify PHYS-0001) accepts the matrices: valid CSS, 0 commutation violations, max check weight 6, k = 40, meets_spec_targets true, and a sampled distance upper bound of 10 (n = 240 is above the built-in exact/MITM cutoff, so claimed_distance_unverified is expected). An attached standalone C++20 full-root search, which does not assume cyclic symmetry, independently certifies d >= 10 by exhausting both sectors at cap 9 (UNSAT) and exhibits verified weight-10 X and Z logical witnesses (SAT at cap 10). This improves the public Unitary Foundation [[240, 40, 9]] code at the same length, rate, and weight/degree limits (kd^2/n: 13.50 -> 16.67). It is not a bivariate bicycle code, does not claim PHYS-0001.M1, does not beat the pinned [[144, 12, 12]] finite-size frontier, and does not establish a circuit-level Stim threshold or d = Omega(sqrt(n)) family scaling.",
+  "date": "2026-12-03",
+  "artifact_file": "artifacts/waspflannel-okada-kasai-240-40-10/phys0001_payload.json",
+  "proof_file": "artifacts/waspflannel-okada-kasai-240-40-10/certify_distance.py",
+  "paper": "artifacts/waspflannel-okada-kasai-240-40-10/README.md",
+  "reduction": {
+    "target": "Finite-size PHYS-0001 CSS code: weight <= 6, rate >= 0.15, exact distance at n = 240",
+    "argument": "This contribution exhibits a single finite CSS code, not a complexity reduction of the full PHYS-0001 problem. The attached matrices H_X and H_Z are 100 x 240 binary checks of an overlap re-pairing of an Okada-Kasai pair-partition (circulant-permutation) base matrix at lift 20 (Qualia artifact repair-20-repair-488). Direct GF(2) arithmetic gives H_X H_Z^T = 0, rank(H_X) = rank(H_Z) = 100, hence k = 240 - 100 - 100 = 40 and rate 1/6. Every check has weight 6, and every qubit has combined X+Z degree 5. The registered verifier verifiers/phys-0001-qldpc/verify.py accepts this payload (verified true, meets_spec_targets true) and reports a sampled distance upper bound of 10; at n = 240 it cannot certify the matching lower bound, so claimed_distance_unverified is expected. The attached C++20 full-root search (full_root_distance.cpp, replayed by certify_distance.py) enumerates low-weight vectors with zero syndrome that lie outside the opposing stabilizer row space, without assuming cyclic symmetry. It returns UNSAT in both sectors for cap 9 (no logical of weight <= 9) and SAT in both sectors for cap 10, and the Python wrapper checks that each SAT support is a genuine weight-10 logical. Together these establish exact d = 10. The same checker finds a weight-9 X logical on the pinned Unitary Foundation [[240, 40, 9]] public code (commit f54d4345ed28268a3c8a2a0bc3f5c555fa783c76 in the qLDPC challenge), so the new code is not equivalent to that comparator under weight-preserving maps. Scope is limited to this one code: it is not a bivariate bicycle construction, it is not a PHYS-0001.M1 claim, it does not beat Bravyi et al. [[144, 12, 12]], and it does not address M2 (circuit-level threshold) or M3 (d = Omega(sqrt(n)) family scaling)."
+  },
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "semantic_scholar",
+      "catalog_source",
+      "canonical_known"
+    ],
+    "claim_delta": "Improves the public Unitary Foundation [[240,40,9]] weight-6 degree-5 pair-partition CSS code to an exact [[240,40,10]] at the same n, k, check weight, and combined degree, raising kd^2/n from 13.50 to 16.67. This is not a claim against the official [[144,12,12]] frontier.",
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2607.14091",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/unitaryfoundation/qldpc-challenge",
+        "relation": "weaker"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2308.07915",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "A 240-qubit quantum error-correcting code that stores 40 logical qubits at distance 10, with every check touching only six qubits.",
+    "why_it_matters": "Gives the community a small, exactly certified finite code that beats a public same-size comparator, with a replayable distance proof maintainers can rerun.",
+    "honest_size": "ant",
+    "honest_size_reason": "One finite code and its distance certificate, not a family or an official frontier record.",
+    "if_scaled": "If the same exact-distance search were applied to a different construction, it could help hunt official record targets such as n <= 144 with distance 13 or more.",
+    "limits": "Does not beat [[144, 12, 12]], does not prove a Stim threshold, and does not show distance growing like the square root of the block length."
+  },
+  "references": [
+    "https://arxiv.org/abs/2607.14091",
+    "https://github.com/unitaryfoundation/qldpc-challenge",
+    "https://arxiv.org/abs/2308.07915",
+    "https://unsolvedscience.org/problems/#PHYS-0001"
+  ]
+}
