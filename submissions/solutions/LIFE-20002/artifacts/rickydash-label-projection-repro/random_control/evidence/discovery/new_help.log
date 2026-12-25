@@ -1,0 +1,45 @@
+random_labels dev
+
+A negative control that samples labels with replacement according to their
+frequencies in the training data. An optional seed makes a draw reproducible;
+without a seed, the existing NumPy global random generator is used.
+
+Arguments:
+    --input_train
+        type: file, required parameter, file must exist
+        example:
+resources_test/task_label_projection/cxg_immune_cell_atlas/train.h5ad
+
+    --input_test
+        type: file, required parameter, file must exist
+        example:
+resources_test/task_label_projection/cxg_immune_cell_atlas/test.h5ad
+
+    --input_solution
+        type: file, required parameter, file must exist
+        example:
+resources_test/task_label_projection/cxg_immune_cell_atlas/solution.h5ad
+
+    --output
+        type: file, required parameter, output, file must exist
+        example:
+resources_test/task_label_projection/cxg_immune_cell_atlas/prediction.h5ad
+
+    --seed
+        type: long
+        example: 0
+        min: 0
+        max: 4294967295
+        Optional seed for a local NumPy RandomState, from 0 to 4294967295. If
+        omitted, use the incoming global random state without resetting it.
+
+Viash built in Computational Requirements:
+    ---cpus=INT
+        Number of CPUs to use
+    ---memory=STRING
+        Amount of memory to use. Examples: 4GB, 3MiB.
+
+Viash built in Engines:
+    ---engine=ENGINE_ID
+        Specify the engine to use. Options are: native.
+        Default: native

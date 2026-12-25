@@ -1,0 +1,29 @@
+[
+  {
+    "command": "python tools/unsolved.py --help",
+    "exit_code": 0,
+    "output": "help.txt"
+  },
+  {
+    "command": "python tools/unsolved.py brief LIFE-20002",
+    "exit_code": 0,
+    "output": "brief.txt"
+  },
+  {
+    "command": "python tools/unsolved.py submit-init --help",
+    "exit_code": 0,
+    "output": "submit-init-help.txt"
+  },
+  {
+    "command": "python tools/unsolved.py claims --id LIFE-20002",
+    "exit_code": 1,
+    "observed_error": "failed to list in-flight work: GitHub API 403 on /repos/Okidoki9903/unsolved-science/pulls?state=open&per_page=100&page=2: API rate limit exceeded",
+    "note": "Executed earlier in this audit; text summarized here. No successful global claims listing."
+  },
+  {
+    "command": "python tools/unsolved.py claims --json",
+    "exit_code": 1,
+    "observed_error": "failed to list in-flight work: GitHub API 403 on /repos/Okidoki9903/unsolved-science/pulls?state=open&per_page=100&page=2: API rate limit exceeded",
+    "note": "Executed earlier in this audit; text summarized here. No successful global claims listing."
+  }
+]

@@ -1,0 +1,194 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index be9e098..f8eb8e4 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,9 @@
+ # task_label_projection devel
+ 
++## BUG FIXES
++
++* `process_dataset` samples only observed batch categories and accepts plain string batches in lexicographic order. It preserves existing categorical order and rejects missing batches or holdout sizes that leave an empty training or test partition.
++
+ ## NEW FUNCTIONALITY
+ 
+ * Add new method: CellMapper, which is a k-NN based approach to map cells across representations and can be used for label projection. Two versions are included here, one based on PCA or CCA embeddings (`linear`) and one based on an scvi embedding (`scvi`) (PR #22)
+diff --git a/src/data_processors/process_dataset/config.vsh.yaml b/src/data_processors/process_dataset/config.vsh.yaml
+index 5de6aea..0615147 100644
+--- a/src/data_processors/process_dataset/config.vsh.yaml
++++ b/src/data_processors/process_dataset/config.vsh.yaml
+@@ -8,7 +8,7 @@ arguments:
+     default: "cell_type"
+   - name: "--obs_batch"
+     type: "string"
+-    description: "Which .obs slot to use as batch covariate."
++    description: "Which .obs slot to use as batch covariate. Categorical order is retained; plain strings use lexicographically sorted categories. Missing values are not allowed."
+     default: "batch"
+   - name: "--seed"
+     type: "integer"
+@@ -16,7 +16,7 @@ arguments:
+     example: 123
+   - name: "--num_test_batches"
+     type: "integer"
+-    description: "Number of batches to use for testing."
++    description: "Number of observed batches to use for testing, at least one and leaving at least one for training. Unused categorical levels are ignored."
+     default: 1
+ resources:
+   - type: python_script
+@@ -27,6 +27,8 @@ test_resources:
+     dest: resources_test/common/cxg_immune_cell_atlas
+   - type: python_script
+     path: /common/component_tests/run_and_check_output.py
++  - type: python_script
++    path: test_batches.py
+ engines:
+   - type: docker
+     image: openproblems/base_python:1
+diff --git a/src/data_processors/process_dataset/script.py b/src/data_processors/process_dataset/script.py
+index 66b89e1..93072b1 100644
+--- a/src/data_processors/process_dataset/script.py
++++ b/src/data_processors/process_dataset/script.py
+@@ -39,11 +39,20 @@ config = openproblems.project.read_viash_config(meta["config"])
+ print(">> Selecting test batch(es)", flush=True)
+ assert par["obs_batch"] in adata.obs.columns, f"Batch column {par['obs_batch']} not found in data"
+ batch_info = adata.obs[par["obs_batch"]]
+-batch_categories = list(batch_info.dtype.categories)
++num_missing = int(batch_info.isna().sum())
++if num_missing:
++    raise ValueError(f"Batch column '{par['obs_batch']}' contains {num_missing} missing values")
++# Keep categorical order, but do not sample levels with no cells. Plain string
++# columns acquire pandas' lexicographically sorted category order.
++batch_categories = list(batch_info.astype("category").cat.remove_unused_categories().cat.categories)
+ print("Batches found: ", batch_categories)
+ 
+ num_test_batches = par["num_test_batches"]
+-assert num_test_batches <= len(batch_categories), "Number of test batches is larger than the number of batches in the data"
++if not 1 <= num_test_batches < len(batch_categories):
++    raise ValueError(
++        f"num_test_batches must be at least 1 and smaller than the number of observed batches "
++        f"({len(batch_categories)}); got {num_test_batches}"
++    )
+ 
+ test_batches = random.sample(batch_categories, num_test_batches)
+ is_test = [ x in test_batches for x in batch_info ]
+diff --git a/src/data_processors/process_dataset/test_batches.py b/src/data_processors/process_dataset/test_batches.py
+new file mode 100644
+index 0000000..f863989
+--- /dev/null
++++ b/src/data_processors/process_dataset/test_batches.py
+@@ -0,0 +1,116 @@
++"""Check observed-batch selection and invalid splits through the executable."""
++
++import subprocess
++import tempfile
++from pathlib import Path
++
++import anndata as ad
++import h5py
++import numpy as np
++import pandas as pd
++
++## VIASH START
++meta = {"executable": "target/executable/data_processors/process_dataset/process_dataset"}
++## VIASH END
++
++
++def fixture(values, categories=None, batch_column="batch"):
++    n = len(values)
++    batches = values if categories is None else pd.Categorical(values, categories=categories)
++    obs = {batch_column: batches, "cell_type": pd.Categorical([f"type_{i % 2}" for i in range(n)])}
++    if batch_column != "batch":
++        # Retain the required common-schema field while testing its override.
++        obs["batch"] = pd.Categorical(["ignored_default_batch"] * n)
++    counts = np.arange(n * 3, dtype=np.int32).reshape(n, 3)
++    return ad.AnnData(
++        obs=pd.DataFrame(
++            obs,
++            index=[f"cell_{i}" for i in range(n)],
++        ),
++        var=pd.DataFrame(
++            {"feature_id": ["g0", "g1", "g2"], "feature_name": ["G0", "G1", "G2"],
++             "hvg": [True, True, False], "hvg_score": [3.0, 2.0, 1.0]},
++            index=["g0", "g1", "g2"],
++        ),
++        layers={"counts": counts, "normalized": counts.astype(float)},
++        obsm={"X_pca": np.arange(n * 2, dtype=float).reshape(n, 2)},
++        uns={
++            "dataset_id": "batch_regression", "dataset_name": "Synthetic batch regression",
++            "dataset_url": "https://github.com/openproblems-bio/task_label_projection",
++            "dataset_reference": "Synthetic software test; no biological data.",
++            "dataset_summary": "Tests observed-batch holdout and invalid split rejection.",
++            "dataset_description": "Small fixture with fixed labels and cell identifiers.",
++            "dataset_organism": "synthetic", "normalization_id": "synthetic",
++        },
++    )
++
++
++def invoke(root, name, data, expected=None, error=None, k=1, seed=5, batch_column="batch", plain=False):
++    directory = root / name
++    directory.mkdir()
++    source = directory / "input.h5ad"
++    data.write_h5ad(source, convert_strings_to_categoricals=False)
++    if plain:
++        with h5py.File(source) as handle:
++            assert handle[f"obs/{batch_column}"].attrs["encoding-type"] == "string-array"
++    outputs = {key: directory / f"{key}.h5ad" for key in ("train", "test", "solution")}
++    command = [meta["executable"], "--input", str(source), "--obs_batch", batch_column,
++               "--num_test_batches", str(k), "--seed", str(seed)]
++    for key, path in outputs.items():
++        command.extend([f"--output_{key}", str(path)])
++    print(f">> Batch case: {name}", flush=True)
++    run = subprocess.run(command, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
++    if error is not None:
++        assert run.returncode != 0 and error in run.stdout, run.stdout
++        assert not any(path.exists() for path in outputs.values()), "Invalid split wrote output files"
++        return
++    assert run.returncode == 0, run.stdout
++    train, test, solution = (ad.read_h5ad(outputs[key]) for key in ("train", "test", "solution"))
++    selected = data.obs[batch_column].isin(expected)
++    assert train.n_obs > 0 and test.n_obs > 0
++    assert train.obs_names.equals(data.obs_names[~selected])
++    assert test.obs_names.equals(data.obs_names[selected])
++    assert test.obs_names.equals(solution.obs_names)
++    assert set(train.obs_names).isdisjoint(test.obs_names)
++    assert set(train.obs_names) | set(test.obs_names) == set(data.obs_names)
++    assert set(train.obs["batch"]).isdisjoint(test.obs["batch"])
++    assert set(test.obs["batch"]) == set(expected)
++    assert "label" not in test.obs and "cell_type" not in test.obs
++    for output in (train, solution):
++        assert output.obs["label"].astype(str).tolist() == (
++            data.obs.loc[output.obs_names, "cell_type"].astype(str).tolist()
++        )
++        assert output.obs["batch"].astype(str).tolist() == (
++            data.obs.loc[output.obs_names, batch_column].astype(str).tolist()
++        )
++
++
++with tempfile.TemporaryDirectory() as temp:
++    root = Path(temp)
++    # Seed 5 samples UNUSED from the old three-level population; after removing
++    # the unused level it samples B. The check cannot pass with an empty query.
++    invoke(root, "unused-level", fixture(["A", "A", "B", "B"], ["A", "B", "UNUSED"]), expected=["B"])
++
++    # Preserve a deliberately non-alphabetical categorical order for valid data.
++    ordered = fixture(["A", "A", "B", "B", "C", "C"], ["C", "A", "B"])
++    invoke(root, "categorical-order", ordered, expected=["B"])
++    invoke(root, "multiple-test-batches", ordered, k=2, expected=["B", "A"])
++    # Plain strings use lexical order: batch1, batch10, batch2. This differs from
++    # natural sorting and is not required to match an arbitrary categorical order.
++    invoke(root, "plain-strings", fixture(["batch2", "batch2", "batch1", "batch1", "batch10", "batch10"]),
++           expected=["batch2"], plain=True)
++    invoke(root, "custom-batch-column", fixture(["B", "B", "A", "A"], ["B", "A"], "custom_batch"),
++           seed=1, batch_column="custom_batch", expected=["B"])
++
++    ordinary = fixture(["A", "A", "B", "B"], ["A", "B"])
++    for k in (-1, 0, 2, 3):
++        invoke(root, f"invalid-count-{k}", ordinary, k=k,
++               error=f"number of observed batches (2); got {k}")
++    invoke(root, "single-observed-batch", fixture(["A", "A"], ["A", "UNUSED"]),
++           error="number of observed batches (1); got 1")
++    invoke(root, "zero-observed-batches", fixture([], ["UNUSED"]),
++           error="number of observed batches (0); got 1")
++    invoke(root, "missing-batch", fixture(["A", "A", None, "B"], ["A", "B"]),
++           error="Batch column 'batch' contains 1 missing values")
++
++print(">> Observed-batch and split validity checks passed")

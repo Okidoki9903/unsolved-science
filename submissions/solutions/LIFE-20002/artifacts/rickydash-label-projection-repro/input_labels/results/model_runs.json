@@ -1,0 +1,82 @@
+[
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/executables/original/logistic_regression/logistic_regression",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/splits/original/canonical/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/splits/original/canonical/test.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/results/original_logistic_regression_prediction.h5ad"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_original_logistic_regression.log",
+    "max_rss_kib": 174972,
+    "method": "logistic_regression",
+    "name": "predict_original_logistic_regression",
+    "variant": "original",
+    "wall_seconds": 0.9656472700000904
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/executables/original/knn/knn",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/splits/original/canonical/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/splits/original/canonical/test.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/results/original_knn_prediction.h5ad"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_original_knn.log",
+    "max_rss_kib": 178080,
+    "method": "knn",
+    "name": "predict_original_knn",
+    "variant": "original",
+    "wall_seconds": 1.042374043000109
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/executables/original/logistic_regression/logistic_regression",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/splits/candidate/canonical/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/splits/candidate/canonical/test.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/results/candidate_logistic_regression_prediction.h5ad"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_candidate_logistic_regression.log",
+    "max_rss_kib": 175180,
+    "method": "logistic_regression",
+    "name": "predict_candidate_logistic_regression",
+    "variant": "candidate",
+    "wall_seconds": 0.9620749350001461
+  },
+  {
+    "argv": [
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/executables/original/knn/knn",
+      "--input_train",
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/splits/candidate/canonical/train.h5ad",
+      "--input_test",
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/splits/candidate/canonical/test.h5ad",
+      "--output",
+      "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203/results/candidate_knn_prediction.h5ad"
+    ],
+    "cwd": "/tmp",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "log": "logs/predict_candidate_knn.log",
+    "max_rss_kib": 177688,
+    "method": "knn",
+    "name": "predict_candidate_knn",
+    "variant": "candidate",
+    "wall_seconds": 0.9971974459999728
+  }
+]

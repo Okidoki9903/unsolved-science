@@ -1,0 +1,221 @@
+{
+  "recorded_at_utc": "2026-12-01T00:38:34.283154+00:00",
+  "task_repository": "https://github.com/openproblems-bio/task_label_projection",
+  "task_base_commit": "f37b6048a071ee81280b05e4b5c582903fa6287b",
+  "task_branch": "codex/seed-zero-repro-20261201-04ec67",
+  "common_commit": "d2678f23bc1ac2ec0a87574b6622bbbc00828e6f",
+  "openproblems_core_commit": "1a25802f0a764a3edc7ec17947ac24c6d5c2a12d",
+  "viash_version": "0.9.7",
+  "engine": "native (temporary config override .engines := [])",
+  "docker_workflow_executed": false,
+  "processor_sha256": {
+    "baseline": "d96f7cb952848885a17cb98c280a09d029e8da15c8cf4157a493cdafdf480f8b",
+    "candidate": "f37d94147df430d3153c6b2eb1407009582127aba0c816125d07153c7600b03b"
+  },
+  "candidate_regression_sha256": "4816881e339ea1906078ede70b1d8ad0095ffc9d3b4ba8221c59154bf206ba66",
+  "candidate_config_sha256": "6ff9bbf54f4b785694dd22e395e35872b1933cfc47a66f7d0efd47c3006f3657",
+  "common_helper_sha256": "05734bbe94feb11f354196ee54977a94d4775bd07499ea7080d3b2e02dde8932",
+  "commands": [
+    {
+      "cwd": "/workspace/scratch/04ec67b05786/task_label_projection",
+      "command": "PATH=/workspace/scratch/04ec67b05786/runtime/venv/bin:/workspace/scratch/04ec67b05786/runtime:$PATH PYTHONPATH=/workspace/scratch/04ec67b05786/runtime/openproblems-core/packages/python/openproblems/src viash test src/data_processors/process_dataset/config.vsh.yaml -c '.engines := []' --runner executable > /workspace/scratch/04ec67b05786/runtime/processor-tests.log 2>&1",
+      "exit_code": 0,
+      "outcome": "Both generic official-resource and seed regression test scripts passed."
+    },
+    {
+      "cwd": "/workspace/scratch/04ec67b05786/runtime/task-original",
+      "command": "PATH=/workspace/scratch/04ec67b05786/runtime/venv/bin:/workspace/scratch/04ec67b05786/runtime:$PATH PYTHONPATH=/workspace/scratch/04ec67b05786/runtime/openproblems-core/packages/python/openproblems/src viash test src/data_processors/process_dataset/config.vsh.yaml -c '.engines := []' --runner executable > /workspace/scratch/04ec67b05786/runtime/processor-tests-original.log 2>&1",
+      "exit_code": 1,
+      "outcome": "Generic official-resource test passed; deterministic zero-seed regression failed at random.seed call assertion."
+    },
+    {
+      "cwd": "/workspace/scratch/04ec67b05786/runtime/task-original",
+      "command": "PATH=/workspace/scratch/04ec67b05786/runtime/venv/bin:/workspace/scratch/04ec67b05786/runtime:$PATH PYTHONPATH=/workspace/scratch/04ec67b05786/runtime/openproblems-core/packages/python/openproblems/src viash test src/data_processors/process_dataset/config.vsh.yaml -c '.engines := []' --runner executable > /workspace/scratch/04ec67b05786/runtime/processor-tests-original-compatibility.log 2>&1",
+      "exit_code": 1,
+      "outcome": "Generic official-resource test and four nonzero/omitted controlled cases passed before deterministic zero-seed failure.",
+      "test_only_modification": "Detached baseline test copy reorders controlled seeds from (0, 123, None) to (123, None, 0). Production processor remains exact baseline; candidate regression retains original order."
+    }
+  ],
+  "fixture": {
+    "kind": "synthetic software regression",
+    "cells": 16,
+    "features": 3,
+    "categorical_batches": 8,
+    "test_batches": 2,
+    "train_cells": 12,
+    "test_cells": 4,
+    "category_order": [
+      "batch_f",
+      "batch_b",
+      "batch_h",
+      "batch_d",
+      "batch_a",
+      "batch_g",
+      "batch_c",
+      "batch_e"
+    ]
+  },
+  "controlled_cases": [
+    {
+      "seed": 0,
+      "ambient_seed": 1,
+      "expected_test_batches": [
+        "batch_c",
+        "batch_e"
+      ],
+      "baseline_test_batches": [
+        "batch_h",
+        "batch_a"
+      ],
+      "candidate_test_batches": [
+        "batch_c",
+        "batch_e"
+      ],
+      "candidate_pass": true,
+      "baseline_pass": false
+    },
+    {
+      "seed": 0,
+      "ambient_seed": 2,
+      "expected_test_batches": [
+        "batch_c",
+        "batch_e"
+      ],
+      "candidate_test_batches": [
+        "batch_c",
+        "batch_e"
+      ],
+      "candidate_pass": true,
+      "baseline_pass": null,
+      "baseline_note": "Not reached in regression (stops at first expected zero-seed failure)."
+    },
+    {
+      "seed": 123,
+      "ambient_seed": 1,
+      "expected_test_batches": [
+        "batch_f",
+        "batch_h"
+      ],
+      "baseline_test_batches": [
+        "batch_f",
+        "batch_h"
+      ],
+      "candidate_test_batches": [
+        "batch_f",
+        "batch_h"
+      ],
+      "candidate_pass": true,
+      "baseline_pass": true
+    },
+    {
+      "seed": 123,
+      "ambient_seed": 2,
+      "expected_test_batches": [
+        "batch_f",
+        "batch_h"
+      ],
+      "baseline_test_batches": [
+        "batch_f",
+        "batch_h"
+      ],
+      "candidate_test_batches": [
+        "batch_f",
+        "batch_h"
+      ],
+      "candidate_pass": true,
+      "baseline_pass": true
+    },
+    {
+      "seed": null,
+      "ambient_seed": 1,
+      "expected_test_batches": [
+        "batch_h",
+        "batch_a"
+      ],
+      "baseline_test_batches": [
+        "batch_h",
+        "batch_a"
+      ],
+      "candidate_test_batches": [
+        "batch_h",
+        "batch_a"
+      ],
+      "candidate_pass": true,
+      "baseline_pass": true
+    },
+    {
+      "seed": null,
+      "ambient_seed": 2,
+      "expected_test_batches": [
+        "batch_f",
+        "batch_e"
+      ],
+      "baseline_test_batches": [
+        "batch_f",
+        "batch_e"
+      ],
+      "candidate_test_batches": [
+        "batch_f",
+        "batch_e"
+      ],
+      "candidate_pass": true,
+      "baseline_pass": true
+    }
+  ],
+  "candidate_independent_cli_cases": {
+    "seed_0": {
+      "processes": 2,
+      "test_batches": [
+        "batch_c",
+        "batch_e"
+      ],
+      "passed": true
+    },
+    "seed_123": {
+      "processes": 2,
+      "test_batches": [
+        "batch_f",
+        "batch_h"
+      ],
+      "passed": true
+    },
+    "omitted_seed": {
+      "processes": 1,
+      "partition_invariants_passed": true,
+      "specific_batches_not_asserted": true
+    }
+  },
+  "all_checked_invariants": [
+    "exact expected seeded memberships",
+    "train/test cell-ID disjointness",
+    "full input partition",
+    "train/test batch disjointness",
+    "test/solution cell order equality",
+    "held-out label absence from test obs",
+    "solution labels match input by cell identity"
+  ],
+  "generic_real_resource": {
+    "path": "resources_test/common/cxg_immune_cell_atlas/dataset.h5ad",
+    "sha256": "ebd4d9fb921da72b505e219161f7c418fae9131123411cca635696b538106b5c",
+    "cells": 600,
+    "features": 1500,
+    "candidate_generic_test_pass": true,
+    "baseline_generic_test_pass": true,
+    "note": "Generic test omits seed; observed split is not locked and was not used for baseline metric comparisons."
+  },
+  "logs": {
+    "processor-tests.log": {
+      "path": "/workspace/scratch/04ec67b05786/runtime/processor-tests.log",
+      "sha256": "ed4e7b3ab0c61d493342ad698086342c876f142716dcc24c99340f3e477c61bc"
+    },
+    "processor-tests-original.log": {
+      "path": "/workspace/scratch/04ec67b05786/runtime/processor-tests-original.log",
+      "sha256": "f69708658fd4430b210a96f56974895bef4414c02bcec1c509bd5392be715f65"
+    },
+    "processor-tests-original-compatibility.log": {
+      "path": "/workspace/scratch/04ec67b05786/runtime/processor-tests-original-compatibility.log",
+      "sha256": "4cd01a10d9911b81557230e6a6200e4e3feaed4c61728e14a3ca4b9f6f6468a2"
+    }
+  },
+  "scope": "Software correctness and task-format reproduction; no biological generalization claim. Docker/Nextflow container workflow not executed."
+}

@@ -1,0 +1,22 @@
+{
+  "base_commit": "3659cd2a572de338338ebf9c51543e7b9771a236",
+  "checked_publication_commit": "fca89329be23a48c79f4e047402162c80a3771b2",
+  "pr_author": "RickyDash",
+  "command": "python scripts/verify_submissions.py --base 3659cd2a572de338338ebf9c51543e7b9771a236 --pr-author RickyDash --json /tmp/life20002-current-validation.json",
+  "exit_code": 0,
+  "scope": "Static packaging/schema/catalog/attribution checks, not scientific execution. Documentation changes require manifest refresh and revalidation.",
+  "results": [
+    {
+      "path": "submissions/solutions/LIFE-20002/rickydash-label-projection-split-reproducibility.json",
+      "ok": true,
+      "type": "spec_audit",
+      "errors": [],
+      "human_review": [
+        "artifact_file (reproducibility): in-silico checks passed; a domain reviewer still assesses the scientific claim (synthesis, assays, wet-lab or clinical validation are not machine-checked)",
+        "proof_file is not machine-checked (only .lean proofs and chemistry/biology artifacts are): a maintainer must run/inspect it",
+        "spec_audit contributions are reviewed by a maintainer (schema + catalog checked automatically)"
+      ],
+      "verifier_report": null
+    }
+  ]
+}

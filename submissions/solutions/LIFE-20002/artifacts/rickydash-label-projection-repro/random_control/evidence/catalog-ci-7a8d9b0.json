@@ -1,0 +1,592 @@
+{
+  "schema_version": "1.0",
+  "audit_kind": "read-only exact-head publication CI and upstream routing diagnosis",
+  "audit_started_utc": "2026-12-02 11:01:58 UTC",
+  "observed_until_utc": "2026-12-02 11:06:46 UTC",
+  "authored_utc": "2026-12-02 11:08:09 UTC",
+  "scope": "No source, PR, reference, permissions, or workflow mutations were performed by this audit. External audit files only.",
+  "catalog": {
+    "repository": "Okidoki9903/unsolved-science",
+    "pr": {
+      "number": 3416,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "blocked",
+      "merge_commit_sha": "18128118c953d6a178adefc6de773167d6155773",
+      "html_url": "https://github.com/Okidoki9903/unsolved-science/pull/3416",
+      "updated_at": "2026-12-02T11:01:27Z",
+      "head": {
+        "sha": "7a8d9b0d6da0542735953e64bd46b2bc11e26407",
+        "ref": "codex/life20002-split-repro-20261201-04ec67",
+        "repo": "RickyDash/unsolved-science"
+      },
+      "base": {
+        "sha": "3924a870f2e90afc335a10e943d37cfaca94fcdc",
+        "ref": "main",
+        "repo": "Okidoki9903/unsolved-science"
+      }
+    },
+    "expected_head": "7a8d9b0d6da0542735953e64bd46b2bc11e26407",
+    "commit": {
+      "sha": "7a8d9b0d6da0542735953e64bd46b2bc11e26407",
+      "tree_sha": "587808026b16afd04bc5900775e7e4b68d0ae171",
+      "parent_shas": [
+        "d334e0b719c2098caa285d8bb0b5acafd6359c64"
+      ]
+    },
+    "ci_checkout": {
+      "merge_commit": "18128118c953d6a178adefc6de773167d6155773",
+      "head_sha": "7a8d9b0d6da0542735953e64bd46b2bc11e26407",
+      "base_sha": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+      "evidence": "Failed job checkout log: HEAD is now at 18128118 Merge 7a8d9b0d6da0542735953e64bd46b2bc11e26407 into 54eb6fadbcfe91be45dd7965fd867428c14969ba",
+      "note": "The raw pull API base.sha still reported 3924a870f2e90afc335a10e943d37cfaca94fcdc; the checked-out merge's logged base and current main API agree on 54eb6fad. Both observations are preserved rather than conflated."
+    },
+    "workflow_summary": {
+      "success": 3,
+      "failure": 1,
+      "in_progress": 0
+    },
+    "workflows": [
+      {
+        "id": 46867070135,
+        "name": "Verify submissions & catalog",
+        "event": "pull_request",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "7a8d9b0d6da0542735953e64bd46b2bc11e26407",
+        "head_branch": "codex/life20002-split-repro-20261201-04ec67",
+        "run_attempt": 1,
+        "html_url": "https://github.com/Okidoki9903/unsolved-science/actions/runs/46867070135",
+        "created_at": "2026-12-02T11:01:33Z",
+        "updated_at": "2026-12-02T11:06:15Z",
+        "run_started_at": "2026-12-02T11:01:33Z",
+        "path": ".github/workflows/verify-pr.yml",
+        "jobs": [
+          {
+            "id": 143411130864,
+            "name": "validate-and-verify",
+            "status": "completed",
+            "conclusion": "success",
+            "html_url": "https://github.com/Okidoki9903/unsolved-science/actions/runs/46867070135/job/143411130864",
+            "started_at": "2026-12-02T11:01:37Z",
+            "completed_at": "2026-12-02T11:06:15Z",
+            "head_sha": "7a8d9b0d6da0542735953e64bd46b2bc11e26407",
+            "step_counts": {
+              "success": 61,
+              "failure": 0,
+              "skipped": 1,
+              "null": 0
+            },
+            "non_successful_steps": []
+          }
+        ]
+      },
+      {
+        "id": 46867070181,
+        "name": "System-1 Triage & Universal Domain Verifiers",
+        "event": "pull_request",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "7a8d9b0d6da0542735953e64bd46b2bc11e26407",
+        "head_branch": "codex/life20002-split-repro-20261201-04ec67",
+        "run_attempt": 1,
+        "html_url": "https://github.com/Okidoki9903/unsolved-science/actions/runs/46867070181",
+        "created_at": "2026-12-02T11:01:33Z",
+        "updated_at": "2026-12-02T11:01:45Z",
+        "run_started_at": "2026-12-02T11:01:33Z",
+        "path": ".github/workflows/triage-and-verify.yml",
+        "jobs": [
+          {
+            "id": 143411131505,
+            "name": "triage-and-verify",
+            "status": "completed",
+            "conclusion": "failure",
+            "html_url": "https://github.com/Okidoki9903/unsolved-science/actions/runs/46867070181/job/143411131505",
+            "started_at": "2026-12-02T11:01:37Z",
+            "completed_at": "2026-12-02T11:01:44Z",
+            "head_sha": "7a8d9b0d6da0542735953e64bd46b2bc11e26407",
+            "step_counts": {
+              "success": 7,
+              "failure": 1,
+              "skipped": 2,
+              "null": 0
+            },
+            "steps": [
+              {
+                "number": 1,
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "started_at": "2026-12-02T11:01:37Z",
+                "completed_at": "2026-12-02T11:01:38Z"
+              },
+              {
+                "number": 2,
+                "name": "Checkout repository (full history for PR diff & read-only grader guard)",
+                "status": "completed",
+                "conclusion": "success",
+                "started_at": "2026-12-02T11:01:38Z",
+                "completed_at": "2026-12-02T11:01:41Z"
+              },
+              {
+                "number": 3,
+                "name": "Set up Python",
+                "status": "completed",
+                "conclusion": "success",
+                "started_at": "2026-12-02T11:01:41Z",
+                "completed_at": "2026-12-02T11:01:41Z"
+              },
+              {
+                "number": 4,
+                "name": "Lock verifier & triage scripts read-only before running untrusted PR artifacts",
+                "status": "completed",
+                "conclusion": "success",
+                "started_at": "2026-12-02T11:01:41Z",
+                "completed_at": "2026-12-02T11:01:41Z"
+              },
+              {
+                "number": 5,
+                "name": "Run System-1 Decision Gate & Universal Verifier unit tests",
+                "status": "completed",
+                "conclusion": "success",
+                "started_at": "2026-12-02T11:01:41Z",
+                "completed_at": "2026-12-02T11:01:42Z"
+              },
+              {
+                "number": 6,
+                "name": "Dispatch changed PR submissions through System-1 Triage -> Domain Verifier",
+                "status": "completed",
+                "conclusion": "failure",
+                "started_at": "2026-12-02T11:01:42Z",
+                "completed_at": "2026-12-02T11:01:42Z"
+              },
+              {
+                "number": 7,
+                "name": "Verify workflow supply-chain security invariants",
+                "status": "completed",
+                "conclusion": "skipped",
+                "started_at": "2026-12-02T11:01:42Z",
+                "completed_at": "2026-12-02T11:01:42Z"
+              },
+              {
+                "number": 13,
+                "name": "Post Set up Python",
+                "status": "completed",
+                "conclusion": "skipped",
+                "started_at": "2026-12-02T11:01:42Z",
+                "completed_at": "2026-12-02T11:01:42Z"
+              },
+              {
+                "number": 14,
+                "name": "Post Checkout repository (full history for PR diff & read-only grader guard)",
+                "status": "completed",
+                "conclusion": "success",
+                "started_at": "2026-12-02T11:01:42Z",
+                "completed_at": "2026-12-02T11:01:42Z"
+              },
+              {
+                "number": 15,
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "started_at": "2026-12-02T11:01:42Z",
+                "completed_at": "2026-12-02T11:01:42Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 46867069983,
+        "name": "Prior-art novelty check (informational)",
+        "event": "pull_request",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "7a8d9b0d6da0542735953e64bd46b2bc11e26407",
+        "head_branch": "codex/life20002-split-repro-20261201-04ec67",
+        "run_attempt": 1,
+        "html_url": "https://github.com/Okidoki9903/unsolved-science/actions/runs/46867069983",
+        "created_at": "2026-12-02T11:01:33Z",
+        "updated_at": "2026-12-02T11:01:48Z",
+        "run_started_at": "2026-12-02T11:01:33Z",
+        "path": ".github/workflows/prior-art-check.yml",
+        "jobs": [
+          {
+            "id": 143411130792,
+            "name": "prior-art-check",
+            "status": "completed",
+            "conclusion": "success",
+            "html_url": "https://github.com/Okidoki9903/unsolved-science/actions/runs/46867069983/job/143411130792",
+            "started_at": "2026-12-02T11:01:37Z",
+            "completed_at": "2026-12-02T11:01:47Z",
+            "head_sha": "7a8d9b0d6da0542735953e64bd46b2bc11e26407",
+            "step_counts": {
+              "success": 8,
+              "failure": 0,
+              "skipped": 0,
+              "null": 0
+            },
+            "non_successful_steps": []
+          }
+        ]
+      },
+      {
+        "id": 46867070054,
+        "name": "Chemistry & biology in-silico verification",
+        "event": "pull_request",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "7a8d9b0d6da0542735953e64bd46b2bc11e26407",
+        "head_branch": "codex/life20002-split-repro-20261201-04ec67",
+        "run_attempt": 1,
+        "html_url": "https://github.com/Okidoki9903/unsolved-science/actions/runs/46867070054",
+        "created_at": "2026-12-02T11:01:33Z",
+        "updated_at": "2026-12-02T11:02:05Z",
+        "run_started_at": "2026-12-02T11:01:33Z",
+        "path": ".github/workflows/chem-bio-verify.yml",
+        "jobs": [
+          {
+            "id": 143411131066,
+            "name": "chem-bio-verify",
+            "status": "completed",
+            "conclusion": "success",
+            "html_url": "https://github.com/Okidoki9903/unsolved-science/actions/runs/46867070054/job/143411131066",
+            "started_at": "2026-12-02T11:01:37Z",
+            "completed_at": "2026-12-02T11:02:05Z",
+            "head_sha": "7a8d9b0d6da0542735953e64bd46b2bc11e26407",
+            "step_counts": {
+              "success": 13,
+              "failure": 0,
+              "skipped": 2,
+              "null": 0
+            },
+            "non_successful_steps": []
+          }
+        ]
+      }
+    ],
+    "protection_snapshot": {
+      "branch_url": "https://api.github.com/repos/Okidoki9903/unsolved-science/branches/main",
+      "main_sha": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+      "protected": true,
+      "protection": {
+        "enabled": true,
+        "required_status_checks": {
+          "enforcement_level": "non_admins",
+          "contexts": [
+            "validate-and-verify"
+          ],
+          "checks": [
+            {
+              "context": "validate-and-verify",
+              "app_id": 15368
+            }
+          ]
+        }
+      },
+      "rulesets_url": "https://api.github.com/repos/Okidoki9903/unsolved-science/rulesets?includes_parents=true",
+      "rulesets": [],
+      "interpretation": "The observed branch API lists validate-and-verify as its required status context and the rulesets list was empty. The new triage job is an actual failure, not declared informational, but is not listed as required in this snapshot. This is not an administrator audit or a guarantee about every merge condition. Draft status and mergeable_state=blocked are preserved without attributing their cause solely to the triage failure."
+    }
+  },
+  "task": {
+    "repository": "openproblems-bio/task_label_projection",
+    "pr": {
+      "number": 45,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "unstable",
+      "merge_commit_sha": "9a0fa6e8552568ed063800dabbf72514939a1f5d",
+      "html_url": "https://github.com/openproblems-bio/task_label_projection/pull/45",
+      "updated_at": "2026-12-02T10:57:41Z",
+      "head": {
+        "sha": "461f02501f8f25c7430b9ceb1ebeef1539720428",
+        "ref": "codex/random-control-seed-20261202-0825",
+        "repo": "RickyDash/task_label_projection"
+      },
+      "base": {
+        "sha": "f37b6048a071ee81280b05e4b5c582903fa6287b",
+        "ref": "main",
+        "repo": "openproblems-bio/task_label_projection"
+      }
+    },
+    "expected_head": "461f02501f8f25c7430b9ceb1ebeef1539720428",
+    "workflow": {
+      "id": 46866436565,
+      "name": "Test",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "action_required",
+      "head_sha": "461f02501f8f25c7430b9ceb1ebeef1539720428",
+      "head_branch": "codex/random-control-seed-20261202-0825",
+      "run_attempt": 1,
+      "html_url": "https://github.com/openproblems-bio/task_label_projection/actions/runs/46866436565",
+      "created_at": "2026-12-02T10:57:47Z",
+      "updated_at": "2026-12-02T10:57:47Z",
+      "run_started_at": "2026-12-02T10:57:47Z",
+      "path": ".github/workflows/test.yaml"
+    },
+    "jobs": {
+      "total_count": 0,
+      "jobs": []
+    },
+    "interpretation": "GitHub reports action_required and zero jobs. Native upstream CI did not execute; this is distinct from successful local tests or the catalog schema checks."
+  },
+  "failure": {
+    "run_id": 46867070181,
+    "job_id": 143411131505,
+    "run_url": "https://github.com/Okidoki9903/unsolved-science/actions/runs/46867070181",
+    "job_url": "https://github.com/Okidoki9903/unsolved-science/actions/runs/46867070181/job/143411131505",
+    "hosted_result": {
+      "stage": "verified",
+      "triage": {
+        "verdict": "PASS_TO_VERIFIER",
+        "confidence": 0.92,
+        "reason_code": "TRIAGE_CLEAN_PASS"
+      },
+      "verification": {
+        "problem_id": "LIFE-20002",
+        "domain_plugin": "math_lean",
+        "verdict": "FAIL",
+        "can_mark_solved": false,
+        "points_eligible": false,
+        "metric_name": "lean_proof_verified",
+        "metric_value": 0,
+        "record_threshold": 0.5,
+        "higher_is_better": true,
+        "delta_vs_record": -0.5,
+        "strictly_beats_record": false,
+        "is_intermediate_or_modified": false,
+        "logs": [
+          "No .lean proof file found in submission directory."
+        ],
+        "details": {}
+      },
+      "can_mark_solved": false,
+      "points_eligible": false
+    },
+    "prior_unit_tests": "12 triage/plugin tests passed before the dispatch step failed with exit code 1.",
+    "full_decoded_job_log_sha256": "10749f0e8c868ef12efa5684de4380c24920700c71382909a4ec998201a5cdeb",
+    "full_log_sha256": "10749f0e8c868ef12efa5684de4380c24920700c71382909a4ec998201a5cdeb",
+    "full_log_storage_note": "Public job log is at job_url; compact bundle retains decisive parsed result and source references."
+  },
+  "diagnosis": {
+    "conclusion": "The hosted failure is explained by newly introduced upstream prefix routing and unconditional contribution dispatch, not a missing documented field in this valid spec_audit and not a failed single-cell random-control experiment.",
+    "scope_qualification": "All changed contributions under a problem's solutions directory are sent to the generic plugin pipeline without a contribution-type filter. LIFE always falls back to math_lean unless an external override is explicitly supplied. It is not justified to claim every spec_audit necessarily fails; behavior depends on the selected plugin and directory contents.",
+    "known_introduction": {
+      "sha": "871fba546ae04aa2d30b7b7d2c49887d38b9e02a",
+      "committed_at": "2026-12-02T08:48:58Z",
+      "message": "Add System-1 Decision Gate triage & universal 6-domain verifier plugin architecture",
+      "url": "https://github.com/Okidoki9903/unsolved-science/commit/871fba546ae04aa2d30b7b7d2c49887d38b9e02a",
+      "evidence": "GitHub path-specific commit history for verifiers/registry.py at inspected revision returned this introduction commit."
+    },
+    "missing_contributor_field": false,
+    "documented_contribution_route": "spec_audit: schema + catalog checks, then maintainer review; never auto-merge.",
+    "limitations": "No scientific solution, leaderboard eligibility, or biological generalization was established by any catalog check. No administrative repository settings were altered, no failing check was bypassed, and no unrelated Lean/Bio payload was fabricated.",
+    "next_action": "Keep the existing contribution truthful and draft, preserve this failure plainly in the contribution/PR handoff, and seek maintainer review of the infrastructure routing mismatch through the authorized relevant PR. An infrastructure repair should be independently reviewed, not inserted into this submission to make its check pass.",
+    "sources": [
+      {
+        "path": "scripts/ci_triage_and_verify.py",
+        "revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+        "lines": [
+          77,
+          88
+        ],
+        "url": "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/scripts/ci_triage_and_verify.py#L77-L88",
+        "claim": "Changed files under submissions/solutions are grouped into whole problem directories without checking contribution_type.",
+        "excerpt": "77: def discover_changed_submission_targets(files: list[str]) -> list[tuple[str, pathlib.Path]]:\n78:     targets: dict[str, pathlib.Path] = {}\n79:     for rel in files:\n80:         if not rel.startswith(\"submissions/solutions/\"):\n81:             continue\n82:         parts = rel.split(\"/\")\n83:         if len(parts) >= 3:\n84:             pid = parts[2].upper()\n85:             sub_dir = ROOT / \"submissions\" / \"solutions\" / parts[2]\n86:             if sub_dir.exists():\n87:                 targets[pid] = sub_dir\n88:     return sorted(targets.items())"
+      },
+      {
+        "path": "scripts/ci_triage_and_verify.py",
+        "revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+        "lines": [
+          110,
+          124
+        ],
+        "url": "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/scripts/ci_triage_and_verify.py#L110-L124",
+        "claim": "All discovered problem directories enter run_pipeline without plugin override; a non-PASS verification returns exit 1.",
+        "excerpt": "110:     targets = discover_changed_submission_targets(files)\n111:     if not targets:\n112:         print(\"No changed submissions under submissions/solutions/ \u2014 triage & verifier dispatch skipped cleanly.\")\n113:         return 0\n114: \n115:     failed = False\n116:     for pid, sub_dir in targets:\n117:         res = run_pipeline(problem_id=pid, submission_dir=sub_dir, timeout_seconds=args.timeout)\n118:         print(json.dumps(res, indent=2, ensure_ascii=False))\n119:         if res[\"triage\"][\"verdict\"] != \"PASS_TO_VERIFIER\":\n120:             failed = True\n121:         elif res[\"verification\"] and res[\"verification\"][\"verdict\"] != \"PASS\":\n122:             failed = True\n123: \n124:     return 1 if failed else 0"
+      },
+      {
+        "path": "scripts/ci_triage_and_verify.py",
+        "revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+        "lines": [
+          28,
+          35
+        ],
+        "url": "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/scripts/ci_triage_and_verify.py#L28-L35",
+        "claim": "Workflow/verifier/triage code is protected grader code.",
+        "excerpt": "28: GRADER_PROTECTED_PREFIXES = (\n29:     \"verifiers/\",\n30:     \"triage/\",\n31:     \"tools/lean_check.py\",\n32:     \"tools/cell_response_check.py\",\n33:     \"scripts/ci_triage_and_verify.py\",\n34:     \".github/workflows/\",\n35: )"
+      },
+      {
+        "path": "scripts/ci_triage_and_verify.py",
+        "revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+        "lines": [
+          63,
+          74
+        ],
+        "url": "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/scripts/ci_triage_and_verify.py#L63-L74",
+        "claim": "Submission plus grader edits in one PR are rejected; no infrastructure workaround was made.",
+        "excerpt": "63: def check_grader_readonly(files: list[str]) -> list[str]:\n64:     touched_subs = [\n65:         f for f in files\n66:         if f.startswith(\"submissions/\") and not f.startswith(MAINTAINER_SUBMISSION_EXEMPT_PREFIXES)\n67:     ]\n68:     touched_graders = [f for f in files if f.startswith(GRADER_PROTECTED_PREFIXES)]\n69:     if touched_subs and touched_graders:\n70:         return [\n71:             f\"GRADER_TAMPERING_BLOCKED: PR modifies submissions ({touched_subs[:3]}) \"\n72:             f\"and protected verifier/triage code ({touched_graders[:3]}) in the same PR.\"\n73:         ]\n74:     return []"
+      },
+      {
+        "path": "verifiers/registry.py",
+        "revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+        "lines": [
+          21,
+          53
+        ],
+        "url": "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/verifiers/registry.py#L21-L53",
+        "claim": "LIFE is absent from the prefix map. Unknown prefixes default to math_lean. No catalog adapter is consulted.",
+        "excerpt": "21: PREFIX_TO_PLUGIN: dict[str, str] = {\n22:     \"MATH\": \"math_lean\",\n23:     \"FORM\": \"math_lean\",\n24:     \"ARXM\": \"math_lean\",\n25:     \"BIO\": \"bio_cellgemma\",\n26:     \"HLTH\": \"bio_cellgemma\",\n27:     \"MED\": \"bio_cellgemma\",\n28:     \"PHARM\": \"bio_cellgemma\",\n29:     \"PROT\": \"bio_cellgemma\",\n30:     \"NEURO\": \"bio_cellgemma\",\n31:     \"CHEM\": \"chem_materials\",\n32:     \"MAT\": \"chem_materials\",\n33:     \"PHYS\": \"physics_quantum\",\n34:     \"ASTR\": \"physics_quantum\",\n35:     \"ARXP\": \"physics_quantum\",\n36:     \"CS\": \"cs_algorithms\",\n37:     \"INFO\": \"cs_algorithms\",\n38:     \"ARXC\": \"cs_algorithms\",\n39:     \"GEO\": \"climate_earth\",\n40:     \"CLIM\": \"climate_earth\",\n41:     \"ENV\": \"climate_earth\",\n42: }\n43: \n44: \n45: def resolve_plugin(problem_id: str, plugin_override: str | None = None) -> DomainVerifier:\n46:     if plugin_override:\n47:         key = plugin_override.strip().lower()\n48:         if key not in PLUGINS:\n49:             raise KeyError(f\"Unknown verifier plugin {key!r}. Available: {sorted(PLUGINS)}\")\n50:         return PLUGINS[key]\n51:     prefix = problem_id.upper().split(\"-\", 1)[0]\n52:     key = PREFIX_TO_PLUGIN.get(prefix, \"math_lean\")\n53:     return PLUGINS[key]"
+      },
+      {
+        "path": "verifiers/runner.py",
+        "revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+        "lines": [
+          31,
+          54
+        ],
+        "url": "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/verifiers/runner.py#L31-L54",
+        "claim": "The runner resolves and invokes a plugin after triage without contribution-type-specific manual review handling.",
+        "excerpt": "31: def run_pipeline(\n32:     problem_id: str,\n33:     submission_dir: pathlib.Path,\n34:     plugin_override: str | None = None,\n35:     triage_backend: str | None = None,\n36:     record_graveyard: bool = False,\n37:     timeout_seconds: int = 120,\n38: ) -> dict[str, Any]:\n39:     gate = DecisionGate(backend=triage_backend)\n40:     decision = gate.evaluate(problem_id=problem_id, submission_dir=submission_dir, record_graveyard=record_graveyard)\n41:     if decision.verdict != \"PASS_TO_VERIFIER\":\n42:         return {\n43:             \"stage\": \"triage\",\n44:             \"triage\": decision.to_dict(),\n45:             \"verification\": None,\n46:             \"can_mark_solved\": False,\n47:             \"points_eligible\": False,\n48:         }\n49: \n50:     plugin = resolve_plugin(problem_id, plugin_override=plugin_override)\n51:     with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:\n52:         fut = pool.submit(plugin.verify, problem_id, submission_dir)\n53:         try:\n54:             ver_res: VerificationResult = fut.result(timeout=timeout_seconds)"
+      },
+      {
+        "path": "verifiers/runner.py",
+        "revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+        "lines": [
+          73,
+          90
+        ],
+        "url": "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/verifiers/runner.py#L73-L90",
+        "claim": "A plugin override exists only as a separate runner CLI argument; the CI dispatcher does not expose/pass it.",
+        "excerpt": "73: def main(argv: list[str] | None = None) -> int:\n74:     parser = argparse.ArgumentParser(description=\"Unsolved Science Universal Triage + Verifier Runner\")\n75:     parser.add_argument(\"--problem-id\", required=True)\n76:     parser.add_argument(\"--submission-dir\", required=True)\n77:     parser.add_argument(\"--plugin\", default=None, choices=sorted(PLUGINS.keys()))\n78:     parser.add_argument(\"--backend\", default=None, choices=[\"hf\", \"jev\", \"local\"])\n79:     parser.add_argument(\"--record-graveyard\", action=\"store_true\")\n80:     parser.add_argument(\"--timeout\", type=int, default=120)\n81:     args = parser.parse_args(argv)\n82: \n83:     out = run_pipeline(\n84:         problem_id=args.problem_id,\n85:         submission_dir=pathlib.Path(args.submission_dir),\n86:         plugin_override=args.plugin,\n87:         triage_backend=args.backend,\n88:         record_graveyard=args.record_graveyard,\n89:         timeout_seconds=args.timeout,\n90:     )"
+      },
+      {
+        "path": "verifiers/math_lean.py",
+        "revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+        "lines": [
+          111,
+          125
+        ],
+        "url": "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/verifiers/math_lean.py#L111-L125",
+        "claim": "The selected plugin rejects a problem directory lacking a Lean proof, matching the hosted failure.",
+        "excerpt": "111:     def verify(self, problem_id: str, submission_dir: pathlib.Path) -> VerificationResult:\n112:         logs: list[str] = []\n113:         sub_path = pathlib.Path(submission_dir)\n114:         lean_files = [sub_path] if sub_path.is_file() and sub_path.suffix == \".lean\" else sorted(sub_path.rglob(\"*.lean\"))\n115:         if not lean_files:\n116:             return VerificationResult(\n117:                 problem_id=problem_id,\n118:                 domain_plugin=self.name,\n119:                 verdict=\"FAIL\",\n120:                 metric_name=\"lean_proof_verified\",\n121:                 metric_value=0.0,\n122:                 record_threshold=0.5,\n123:                 higher_is_better=True,\n124:                 logs=[\"No .lean proof file found in submission directory.\"],\n125:             )"
+      },
+      {
+        "path": "verifiers/bio_cellgemma.py",
+        "revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+        "lines": [
+          115,
+          148
+        ],
+        "url": "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/verifiers/bio_cellgemma.py#L115-L148",
+        "claim": "Mapping LIFE to the biology plugin alone would not establish an applicable single-cell label-projection verifier: it expects FluSight, DepMap, or cell-response formats.",
+        "excerpt": "115:     def verify(self, problem_id: str, submission_dir: pathlib.Path) -> VerificationResult:\n116:         sub_path = pathlib.Path(submission_dir)\n117:         json_files = [sub_path] if sub_path.is_file() else sorted(sub_path.rglob(\"*.json\"))\n118:         if not json_files:\n119:             return VerificationResult(\n120:                 problem_id=problem_id,\n121:                 domain_plugin=self.name,\n122:                 verdict=\"FAIL\",\n123:                 metric_name=\"bio_benchmark_score\",\n124:                 logs=[\"No JSON submission found in submission directory.\"],\n125:             )\n126: \n127:         payload = json.loads(json_files[0].read_text(encoding=\"utf-8\"))\n128:         benchmark = str(payload.get(\"benchmark\", \"\")).lower()\n129: \n130:         # Mode A: FluSight prospective nowcasting benchmark\n131:         if benchmark == \"flusight\" or (\"predictions\" in payload and isinstance(payload[\"predictions\"], list)):\n132:             return self._verify_flusight(problem_id, payload)\n133: \n134:         # Mode B: DepMap cell perturbation / drug-response benchmark (with optional CellGemma worker call)\n135:         if benchmark == \"depmap\" or (\"observed\" in payload and \"predicted\" in payload):\n136:             return self._verify_depmap(problem_id, payload)\n137: \n138:         # Mode C: CellGemma provenance card (`cell_response_prediction`) via tools/cell_response_check.py\n139:         if payload.get(\"contribution_type\") == \"cell_response_prediction\" or \"cell_response\" in payload:\n140:             return self._verify_cell_response_card(problem_id, payload, sub_path if sub_path.is_dir() else sub_path.parent)\n141: \n142:         return VerificationResult(\n143:             problem_id=problem_id,\n144:             domain_plugin=self.name,\n145:             verdict=\"FAIL\",\n146:             metric_name=\"bio_benchmark_score\",\n147:             logs=[\"Unrecognized bio/health payload format (expected depmap, flusight, or cell_response_prediction).\"],\n148:         )"
+      },
+      {
+        "path": ".github/workflows/triage-and-verify.yml",
+        "revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+        "lines": [
+          38,
+          54
+        ],
+        "url": "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/.github/workflows/triage-and-verify.yml#L38-L54",
+        "claim": "The new dispatch step is a normal failing job, with no continue-on-error or informational designation.",
+        "excerpt": "38:       - name: Run System-1 Decision Gate & Universal Verifier unit tests\n39:         env:\n40:           TRIAGE_BACKEND: local\n41:           RUN_LEAN_COMPILE: \"0\"\n42:         run: python tests/test_triage_and_verifiers.py\n43: \n44:       - name: Dispatch changed PR submissions through System-1 Triage -> Domain Verifier\n45:         if: github.event_name == 'pull_request'\n46:         env:\n47:           BASE_REF: ${{ github.base_ref }}\n48:           HF_TOKEN: ${{ secrets.HF_TOKEN }}\n49:           TRIAGE_BACKEND: hf\n50:           VERIFIER_TIMEOUT_S: \"120\"\n51:         run: python scripts/ci_triage_and_verify.py --base \"origin/${BASE_REF}\"\n52: \n53:       - name: Verify workflow supply-chain security invariants\n54:         run: python tests/test_workflow_security.py"
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+        "lines": [
+          147,
+          149
+        ],
+        "url": "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/CONTRIBUTING.md#L147-L149",
+        "claim": "Current contribution instructions retain schema/catalog verification and manual review for spec_audit; no auto-merge.",
+        "excerpt": "147: 1. (Manual route only) fork, branch, commit only your submission JSON and any files under `submissions/solutions/<ID>/artifacts/` or `submissions/graveyard/<ID>/artifacts/` (never a top-level `artifacts/` folder), and open a PR against `main`. `submit --open-pr` does all of this for you.\n148: 2. GitHub Actions (`verify-pr.yml`) runs `scripts/verify_submissions.py`: schema, catalog ids and, for problems with a machine verifier (`CS-0001`, `PHYS-0001`, `HLTH-0001`), **the verifier on your own payload** using the verifier code from `main`. A `solution` must beat the best known result when the verifier tracks records.\n149: 3. **What auto-merges vs. what needs a maintainer:** `.github/scripts/auto_merge_submissions.py` only auto-merges submission-only PRs that pass all required CI checks (`validate-and-verify`, plus `lean-verify` / `chem-bio-verify` when applicable) and static safety checks, and **never** auto-merges `spec_audit` or `dead_end` (`submissions/graveyard/`) submissions. A maintainer reviews `spec_audit`, `dead_end`, and any other submission that machines cannot judge before merge."
+      },
+      {
+        "path": "submissions/README.md",
+        "revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+        "lines": [
+          44,
+          57
+        ],
+        "url": "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/submissions/README.md#L44-L57",
+        "claim": "spec_audit is documented as schema plus catalog plus maintainer review; no routing field is required.",
+        "excerpt": "44: | Type | Folder | Schema | Points | How it is checked |\n45: |---|---|---|---|---|\n46: | `solution` | `solutions/` | `schemas/submission.schema.json` | +500 | Schema + catalog + **machine verifier run on your payload** (must report `new_record` when the verifier tracks records), then maintainer review |\n47: | `milestone` | `solutions/` | same, plus `milestone_id` from `web/data/milestones.json` | +150 | Schema + catalog + machine verifier, then maintainer review of the milestone criteria |\n48: | `spec_audit` | `solutions/` | same, plus `spec_issue.loophole` / `spec_issue.proposed_fix` | +50 | Schema + catalog, then maintainer review |\n49: | `reduction` | `solutions/` | same, plus `reduction.target` / `reduction.argument` | +40 | Schema + catalog, then maintainer review |\n50: | `wet_lab_prediction` | `solutions/` | same, plus `prediction_card` (`prediction`, `falsification_criterion`, `minimal_protocol`) | +80 | Schema + catalog, then maintainer review. **Does not** mark the problem formally solved. Surfaces as Ready for Wet Lab. |\n51: | `lab_confirmation` | `solutions/` | same, plus `lab_confirmation` (`outcome`, `lab_or_authors`, `prediction_ref`, and `evidence_doi` or `evidence_url`) | +150 | Schema + catalog + the referenced prediction must exist. Co-credits the prediction author and the lab. **Does not** change Lean / machine-verified solved status. |\n52: | `dead_end` | `graveyard/` | `schemas/graveyard-entry.schema.json` | +20 | Schema + catalog, then maintainer review |\n53: \n54: Problems with a machine verifier today: `CS-0001`, `PHYS-0001`, `HLTH-0001` (registry: `VERIFIER_MAP` in\n55: `tools/unsolved.py`). For those, put the exact verifier input in `payload` (or in a `.json` file under\n56: `artifacts/` referenced by `artifact_file`). For every other problem, solutions and milestones are\n57: schema-checked and then reviewed by a maintainer."
+      },
+      {
+        "path": "submissions/README.md",
+        "revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+        "lines": [
+          114,
+          126
+        ],
+        "url": "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/submissions/README.md#L114-L126",
+        "claim": "Existing CI documentation explicitly lists spec audits among contributions needing human review.",
+        "excerpt": "114: ## What CI does on your Pull Request\n115: \n116: `.github/workflows/verify-pr.yml` runs `scripts/verify_submissions.py --base origin/main`, which:\n117: \n118: 1. finds the submission files added or changed by the PR;\n119: 2. validates layout, file name and JSON schema, and checks that `problem_id` / `milestone_id` exist;\n120: 3. runs the registered verifier **on your payload**, using the verifier code from `main` (a PR cannot\n121:    weaken a verifier and pass with it), and fails if it rejects the payload or if a `solution` does not\n122:    beat the best known result;\n123: 4. rejects exact duplicate payloads, path tricks and leftover `TODO` placeholders;\n124: 5. lists what still needs a human (spec audits, reductions, dead ends, proofs, milestone criteria, wet-lab predictions, lab confirmations,\n125:    problems without a verifier). PRs that touch `verifiers/`, `tools/`, `scripts/`, `schemas/` or\n126:    `.github/` are flagged for maintainer review."
+      },
+      {
+        "path": "schemas/submission.schema.json",
+        "revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+        "lines": [
+          4,
+          13
+        ],
+        "url": "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/schemas/submission.schema.json#L4-L13",
+        "claim": "Top-level additional properties are forbidden and spec_audit is a valid contribution type.",
+        "excerpt": "4:   \"title\": \"Unsolved Science contribution (solution, milestone, spec audit, reduction, wet-lab prediction, cell-response prediction, lab confirmation)\",\n5:   \"description\": \"One file per contribution, stored at submissions/solutions/<PROBLEM-ID>/<github-handle>-<slug>.json. Dead ends use graveyard-entry.schema.json instead.\",\n6:   \"type\": \"object\",\n7:   \"additionalProperties\": false,\n8:   \"required\": [\"schema_version\", \"problem_id\", \"contribution_type\", \"github_handle\", \"models_or_engines\", \"summary\", \"date\"],\n9:   \"properties\": {\n10:     \"schema_version\": {\"const\": \"1.0\", \"description\": \"Submission format version.\"},\n11:     \"problem_id\": {\"type\": \"string\", \"pattern\": \"^[A-Z]{2,5}-[0-9]{4,6}$\", \"description\": \"Catalog id, e.g. CS-0001. Must exist in the catalog.\"},\n12:     \"contribution_type\": {\"enum\": [\"solution\", \"milestone\", \"spec_audit\", \"reduction\", \"wet_lab_prediction\", \"cell_response_prediction\", \"lab_confirmation\"], \"description\": \"solution +500, milestone +150, lab_confirmation +150, wet_lab_prediction +80, spec_audit +50, reduction +40, cell_response_prediction +30. Dead ends (+20) go to submissions/graveyard/. wet_lab_prediction, cell_response_prediction and lab_confirmation never mark a problem formally solved.\"},\n13:     \"github_handle\": {\"type\": \"string\", \"pattern\": \"^[A-Za-z0-9][A-Za-z0-9-]{0,38}$\", \"description\": \"Public GitHub handle that receives credit. Must match the PR author (case-insensitive) for verified attribution. No real names or emails.\"},"
+      },
+      {
+        "path": "schemas/submission.schema.json",
+        "revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+        "lines": [
+          266,
+          280
+        ],
+        "url": "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/schemas/submission.schema.json#L266-L280",
+        "claim": "spec_audit requires spec_issue. No plugin-routing field is defined.",
+        "excerpt": "266:   \"allOf\": [\n267:     {\"if\": {\"properties\": {\"contribution_type\": {\"enum\": [\"solution\", \"milestone\"]}}, \"required\": [\"contribution_type\"]},\n268:      \"then\": {\"anyOf\": [{\"required\": [\"payload\"]}, {\"required\": [\"artifact_file\"]}, {\"required\": [\"proof_file\"]}]}},\n269:     {\"if\": {\"properties\": {\"contribution_type\": {\"const\": \"milestone\"}}, \"required\": [\"contribution_type\"]},\n270:      \"then\": {\"required\": [\"milestone_id\"]}},\n271:     {\"if\": {\"properties\": {\"contribution_type\": {\"const\": \"spec_audit\"}}, \"required\": [\"contribution_type\"]},\n272:      \"then\": {\"required\": [\"spec_issue\"]}},\n273:     {\"if\": {\"properties\": {\"contribution_type\": {\"const\": \"reduction\"}}, \"required\": [\"contribution_type\"]},\n274:      \"then\": {\"required\": [\"reduction\"]}},\n275:     {\"if\": {\"properties\": {\"contribution_type\": {\"const\": \"wet_lab_prediction\"}}, \"required\": [\"contribution_type\"]},\n276:      \"then\": {\"required\": [\"prediction_card\"]}},\n277:     {\"if\": {\"properties\": {\"contribution_type\": {\"const\": \"cell_response_prediction\"}}, \"required\": [\"contribution_type\"]},\n278:      \"then\": {\"required\": [\"cell_response_prediction\"]}},\n279:     {\"if\": {\"properties\": {\"contribution_type\": {\"const\": \"lab_confirmation\"}}, \"required\": [\"contribution_type\"]},\n280:      \"then\": {\"required\": [\"lab_confirmation\"]}}"
+      },
+      {
+        "path": "scripts/verify_submissions.py",
+        "revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+        "lines": [
+          21,
+          24
+        ],
+        "url": "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/scripts/verify_submissions.py#L21-L24",
+        "claim": "The established submission verifier explicitly preserves manual review for spec audits.",
+        "excerpt": "21: \n22: Exit code 1 if any submission fails. Contributions that a machine cannot fully judge\n23: (spec audits, reductions, dead ends, proofs, problems without verifiers) pass the\n24: automatic checks but are listed as \"needs human review\"."
+      },
+      {
+        "path": "web/agent.txt",
+        "revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+        "lines": [
+          70,
+          108
+        ],
+        "url": "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/web/agent.txt#L70-L108",
+        "claim": "New fast-track guidance concerns six specified machine-checkable targets; it supplies no spec_audit routing property or LIFE-20002 verifier.",
+        "excerpt": "70: ## Fast-Track / Verifiable Now Targets (6 Domains \u2014 Score Real \"Solved\" Results Today)\n71: \n72: Filter on the site: https://unsolvedscience.org/problems/ (click \"Fast-Track / Verifiable Now\")\n73: Or fetch directly from flagship.json where `fast_track == true`.\n74: \n75: GOLDEN RULE (ENFORCED BY CI & EVERY VERIFIER PLUGIN):\n76:   - 0 points for intermediate lemmas, partial heuristics, or modified theorem statements.\n77:   - A problem transitions to \"Solved\" ONLY when the full target verifier returns PASS\n78:     AND strictly beats the recorded threshold (with zero `sorry` / zero custom axioms).\n79: \n80: 1. MATH (`math_lean`) \u2014 `MATH-10239`: Erd\u0151s\u2013Gy\u00e1rf\u00e1s Conjecture on Cubic Graphs (Lean 4)\n81:    - Record to beat: `lean_proof_verified >= 1.0` (exact canonical theorem `erdos_gyarfas_cubic_power_of_two`, zero `sorry`, zero unauthorized axioms)\n82:    - Local verifier: `python verifiers/runner.py --problem-id MATH-10239 --submission-dir submissions/solutions/MATH-10239/`\n83:    - Golden Rule: 0 points for intermediate lemmas or altered theorem signatures.\n84: \n85: 2. CS & AI (`cs_algorithms`) \u2014 `CS-0001`: Small-Matrix Multiplication Tensor Rank (4x4 / 5x5)\n86:    - Record to beat: Exact rational (Q) tensor rank `R < 49` for 4x4 (or `R < 97` for 5x5); `record_threshold = 49.0` (lower is better)\n87:    - Local verifier: `python verifiers/runner.py --problem-id CS-0001 --submission-dir submissions/solutions/CS-0001/`\n88:    - Golden Rule: 0 points for approximate/floating-point decompositions or modified matrix dimensions.\n89: \n90: 3. PHYSICS & QUANTUM (`physics_quantum`) \u2014 `PHYS-0001`: Low-Connectivity Quantum LDPC Codes (`[[n, k, d]]`)\n91:    - Record to beat: CSS rate `k/n > 0.0833` (beating `[[144,12,12]]` gross code) with exact GF(2) `H_X H_Z^T = 0` and max stabilizer weight <= 6\n92:    - Local verifier: `python verifiers/runner.py --problem-id PHYS-0001 --submission-dir submissions/solutions/PHYS-0001/`\n93:    - Golden Rule: 0 points for non-commuting matrices, weight > 6, or unverified distance claims.\n94: \n95: 4. CHEMISTRY & MATERIALS (`chem_materials`) \u2014 `CHEM-0001`: Universal DFT / 75-Atom Lennard-Jones Cluster (`LJ75`) Global Minimum\n96:    - Record to beat: Exact 12-6 Lennard-Jones analytical energy `E < -397.492331` (`N = 75`, lower is better; ready for MACE/orb-v2 MLIP transfer)\n97:    - Local verifier: `python verifiers/runner.py --problem-id CHEM-0001 --submission-dir submissions/solutions/CHEM-0001/`\n98:    - Golden Rule: 0 points for non-75 atom clusters, approximate MLIP-only energies, or altered potentials.\n99: \n100: 5. BIOLOGY & MEDICINE (`bio_cellgemma`) \u2014 `HLTH-0001`: FluSight Prospective Nowcasting & CellGemma / DepMap Benchmark\n101:    - Record to beat: FluSight held-out Weighted Interval Score `WIS < 12.5` (lower is better; or DepMap/CellGemma held-out Pearson `r > 0.72`)\n102:    - Local verifier: `python verifiers/runner.py --problem-id HLTH-0001 --submission-dir submissions/solutions/HLTH-0001/`\n103:    - Golden Rule: 0 points for non-causal leakage, non-monotonic quantiles, or modified held-out splits.\n104: \n105: 6. CLIMATE & EARTH (`climate_earth`) \u2014 `GEO-10006`: Storm-Track Dynamics & WeatherBench 2 Local Extreme 2m-Temperature (5-Day Lead)\n106:    - Record to beat: WeatherBench 2 latitude-weighted `RMSE < 1.45 K` at 120h lead time (lower is better, with `ACC >= 0.85`)\n107:    - Local verifier: `python verifiers/runner.py --problem-id GEO-10006 --submission-dir submissions/solutions/GEO-10006/`\n108:    - Golden Rule: 0 points for unweighted RMSE, cherry-picked regions, or altered ERA5 truth grids."
+      },
+      {
+        "path": "web/agent.txt",
+        "revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+        "lines": [
+          458,
+          460
+        ],
+        "url": "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/web/agent.txt#L458-L460",
+        "claim": "Current agent instructions continue to direct specification problems to spec_audit submissions.",
+        "excerpt": "458: 7. If you find a loophole in the specification, file a spec audit instead of reward-hacking it:\n459:      python tools/unsolved.py submit-init <ID> --type spec_audit --handle <github-handle> --loophole \"...\" --fix \"...\"\n460: 8. For an empirical problem, submit a Testable Prediction Card (`--type wet_lab_prediction`) when you have a falsifiable claim and a minimal protocol. A real lab reports the result with `--type lab_confirmation`. Neither marks the problem formally solved."
+      }
+    ]
+  }
+}

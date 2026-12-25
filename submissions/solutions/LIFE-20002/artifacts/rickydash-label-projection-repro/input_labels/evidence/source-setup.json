@@ -1,0 +1,41 @@
+[
+  {
+    "name": "clone-core",
+    "argv": [
+      "git",
+      "clone",
+      "--no-checkout",
+      "https://github.com/openproblems-bio/core.git",
+      "/workspace/scratch/04ec67b05786/core_20261203"
+    ],
+    "cwd": null,
+    "exit_code": 0
+  },
+  {
+    "name": "checkout-core",
+    "argv": [
+      "git",
+      "checkout",
+      "--detach",
+      "1a25802f0a764a3edc7ec17947ac24c6d5c2a12d"
+    ],
+    "cwd": "/workspace/scratch/04ec67b05786/core_20261203",
+    "exit_code": 0
+  },
+  {
+    "name": "download-viash",
+    "argv": [
+      "curl",
+      "-fL",
+      "--retry",
+      "2",
+      "--max-time",
+      "120",
+      "-o",
+      "/workspace/scratch/04ec67b05786/continuation_setup/viash",
+      "https://github.com/viash-io/viash/releases/download/0.9.7/viash"
+    ],
+    "cwd": null,
+    "exit_code": 0
+  }
+]

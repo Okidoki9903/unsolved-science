@@ -1,0 +1,27 @@
+{
+  "candidate_base": "229ab9a6776a88162cc7a96ea3fdc6f68ab1a13a",
+  "command": [
+    "viash",
+    "test",
+    "src/data_processors/process_dataset/config.vsh.yaml",
+    "-c",
+    ".engines := []",
+    "--runner",
+    "executable"
+  ],
+  "config_change": "Retained batch regression and added test_seed.py plus script.py alias process_dataset_script.py",
+  "core_revision": "1a25802f0a764a3edc7ec17947ac24c6d5c2a12d",
+  "exit_code": 0,
+  "log_sha256": "b448089174aefc1d929cd12c32354c4466076c03e940de0ef95928e53fc460b3",
+  "production_change": "if par[\"seed\"]: -> if par[\"seed\"] is not None:",
+  "purpose": "Check runtime coexistence of observed-batch repair and seed-zero repair; not a published combined patch",
+  "scripts_passed": 3,
+  "seed_regression_from": "6b2691d6a8c79134ab4a122e9701de012c49e789",
+  "source_hashes": {
+    "src/data_processors/process_dataset/config.vsh.yaml": "189d53a61fb216ea83f4cc87e2c6dc9d66f83f98a0c0ff43807ca04d401108c3",
+    "src/data_processors/process_dataset/script.py": "928944127a2e26695ee9b7cceaae0cecd41d865da43e009b503f65fd4e9b09d6",
+    "src/data_processors/process_dataset/test_batches.py": "6579853caad7c30bc05bcd67cfbea1d13740f5b6b5a51edc00650d8b92de0c88",
+    "src/data_processors/process_dataset/test_seed.py": "4816881e339ea1906078ede70b1d8ad0095ffc9d3b4ba8221c59154bf206ba66"
+  },
+  "viash_version": "0.9.7"
+}

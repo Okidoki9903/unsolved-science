@@ -1,0 +1,14 @@
+Load data
+Traceback (most recent call last):
+  File "/tmp/viash-run-accuracy-N2NFA8.py", line 42, in <module>
+    assert (input_prediction.obs_names == input_solution.obs_names).all(), "obs_names not the same in prediction and solution inputs"
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/04ec67b05786/metric-env/lib/python3.12/site-packages/pandas/core/ops/common.py", line 76, in new_method
+    return method(self, other)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/04ec67b05786/metric-env/lib/python3.12/site-packages/pandas/core/arraylike.py", line 40, in __eq__
+    return self._cmp_method(other, operator.eq)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/04ec67b05786/metric-env/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 7185, in _cmp_method
+    raise ValueError("Lengths must match to compare")
+ValueError: Lengths must match to compare

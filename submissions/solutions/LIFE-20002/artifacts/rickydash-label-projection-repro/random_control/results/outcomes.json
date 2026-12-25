@@ -1,0 +1,1446 @@
+[
+  {
+    "case": "logistic_regression",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "logistic_regression",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "logistic_regression",
+    "nonfinite_metrics": [],
+    "output": "logistic_regression_accuracy.h5ad",
+    "role": "method",
+    "seed": null,
+    "sha256": "bcdfb3402c0fc11ed9c3fe6e054d73dc0e2f41d80f56c09fc72bdaa51a0cfa53",
+    "values": {
+      "accuracy": 0.47265625
+    }
+  },
+  {
+    "case": "logistic_regression",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "logistic_regression",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "logistic_regression",
+    "nonfinite_metrics": [],
+    "output": "logistic_regression_f1.h5ad",
+    "role": "method",
+    "seed": null,
+    "sha256": "51ae6651b67c3dc9905d03999e1f224cc00448f3107c6778759b464bc6f29a44",
+    "values": {
+      "f1_macro": 0.3282285417758491,
+      "f1_micro": 0.47265625,
+      "f1_weighted": 0.44867298807667827
+    }
+  },
+  {
+    "case": "knn",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "knn",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "knn",
+    "nonfinite_metrics": [],
+    "output": "knn_accuracy.h5ad",
+    "role": "method",
+    "seed": null,
+    "sha256": "3afa981d57a8c5b7ce5ad0692df63ef8e6c2cd9387065899d4880dfa19fc0f8b",
+    "values": {
+      "accuracy": 0.38671875
+    }
+  },
+  {
+    "case": "knn",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "knn",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "knn",
+    "nonfinite_metrics": [],
+    "output": "knn_f1.h5ad",
+    "role": "method",
+    "seed": null,
+    "sha256": "dffcf4d2b0add5525e6c506f41d66b8e0b4eb704c553d3cd4f1a5c7c78f5bb5e",
+    "values": {
+      "f1_macro": 0.21134251452066,
+      "f1_micro": 0.38671875,
+      "f1_weighted": 0.3211704880993108
+    }
+  },
+  {
+    "case": "majority_vote",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "majority_vote",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "majority_vote",
+    "nonfinite_metrics": [],
+    "output": "majority_vote_accuracy.h5ad",
+    "role": "control",
+    "seed": null,
+    "sha256": "734fca0efd04087bb7ef2ad2a577da0db6e1a09bcc6431b4b47ff33076e8d681",
+    "values": {
+      "accuracy": 0.15234375
+    }
+  },
+  {
+    "case": "majority_vote",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "majority_vote",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "majority_vote",
+    "nonfinite_metrics": [],
+    "output": "majority_vote_f1.h5ad",
+    "role": "control",
+    "seed": null,
+    "sha256": "ab804007cc48cc31bd0d9503d045523ded2f43b32e01735300a9ab7d95d782e2",
+    "values": {
+      "f1_macro": 0.009443099273607748,
+      "f1_micro": 0.15234375,
+      "f1_weighted": 0.04028072033898305
+    }
+  },
+  {
+    "case": "true_labels",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "true_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "true_labels",
+    "nonfinite_metrics": [],
+    "output": "true_labels_accuracy.h5ad",
+    "role": "control",
+    "seed": null,
+    "sha256": "1bb762ab26a447002ed3f9f3875d817416ffd7d810d1a7ef724a6d180128cc4d",
+    "values": {
+      "accuracy": 1.0
+    }
+  },
+  {
+    "case": "true_labels",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "true_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "true_labels",
+    "nonfinite_metrics": [],
+    "output": "true_labels_f1.h5ad",
+    "role": "control",
+    "seed": null,
+    "sha256": "aaa8fd87f21c1a66a1cf3607d167dadf1248a42207c0996e2e15c2d58140fb77",
+    "values": {
+      "f1_macro": 1.0,
+      "f1_micro": 1.0,
+      "f1_weighted": 1.0
+    }
+  },
+  {
+    "case": "random_seed_00",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_00_accuracy.h5ad",
+    "role": "control",
+    "seed": 0,
+    "sha256": "f80cd72382465174e531f8433dc7d14232834c6b5fb7565a1f609fcfa99a75ce",
+    "values": {
+      "accuracy": 0.0546875
+    }
+  },
+  {
+    "case": "random_seed_00",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_00_f1.h5ad",
+    "role": "control",
+    "seed": 0,
+    "sha256": "05bdf3a422074220e7e02fdb88fafbbdcadc431f9ee57c04df2729b0517fcf74",
+    "values": {
+      "f1_macro": 0.023448939385921387,
+      "f1_micro": 0.0546875,
+      "f1_weighted": 0.05152817471857173
+    }
+  },
+  {
+    "case": "random_seed_01",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_01_accuracy.h5ad",
+    "role": "control",
+    "seed": 1,
+    "sha256": "fdae472e193d73ac1f2b49de5220a276963e907e7755e8541abfeedc321956cd",
+    "values": {
+      "accuracy": 0.0703125
+    }
+  },
+  {
+    "case": "random_seed_01",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_01_f1.h5ad",
+    "role": "control",
+    "seed": 1,
+    "sha256": "dd27ee7caba5a8fff45e970beb44aa03886abe97309b36eb68e98c1ea13a39bf",
+    "values": {
+      "f1_macro": 0.036266769039642564,
+      "f1_micro": 0.0703125,
+      "f1_weighted": 0.07134889496722137
+    }
+  },
+  {
+    "case": "random_seed_02",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_02_accuracy.h5ad",
+    "role": "control",
+    "seed": 2,
+    "sha256": "fdae472e193d73ac1f2b49de5220a276963e907e7755e8541abfeedc321956cd",
+    "values": {
+      "accuracy": 0.0703125
+    }
+  },
+  {
+    "case": "random_seed_02",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_02_f1.h5ad",
+    "role": "control",
+    "seed": 2,
+    "sha256": "2d67bc6001924ded69ea763a829818fa9501017279ae2533ced8725b58059433",
+    "values": {
+      "f1_macro": 0.046837344789317566,
+      "f1_micro": 0.0703125,
+      "f1_weighted": 0.06331785836571587
+    }
+  },
+  {
+    "case": "random_seed_03",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_03_accuracy.h5ad",
+    "role": "control",
+    "seed": 3,
+    "sha256": "fdae472e193d73ac1f2b49de5220a276963e907e7755e8541abfeedc321956cd",
+    "values": {
+      "accuracy": 0.0703125
+    }
+  },
+  {
+    "case": "random_seed_03",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_03_f1.h5ad",
+    "role": "control",
+    "seed": 3,
+    "sha256": "de62e6c3df999ea8a57fa2f6b30171b8d2373725c6df181d4dddde727fbb1867",
+    "values": {
+      "f1_macro": 0.04907476606823012,
+      "f1_micro": 0.0703125,
+      "f1_weighted": 0.0683903908857953
+    }
+  },
+  {
+    "case": "random_seed_04",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_04_accuracy.h5ad",
+    "role": "control",
+    "seed": 4,
+    "sha256": "3cebb90c1bd445ea903b44fc7461e56260398879a5efeb74458eb64085c8e2fb",
+    "values": {
+      "accuracy": 0.03515625
+    }
+  },
+  {
+    "case": "random_seed_04",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_04_f1.h5ad",
+    "role": "control",
+    "seed": 4,
+    "sha256": "384e3ba0ee832246660d3d04b6b5688faf9bbc0dd913374c01bbdf91a0a3d53a",
+    "values": {
+      "f1_macro": 0.01997128443179611,
+      "f1_micro": 0.03515625,
+      "f1_weighted": 0.03527476698947604
+    }
+  },
+  {
+    "case": "random_seed_05",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_05_accuracy.h5ad",
+    "role": "control",
+    "seed": 5,
+    "sha256": "0021309bdb0b0db76b4fc2a300575cd42314ddedf22b31824efddad77bea8ec4",
+    "values": {
+      "accuracy": 0.04296875
+    }
+  },
+  {
+    "case": "random_seed_05",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_05_f1.h5ad",
+    "role": "control",
+    "seed": 5,
+    "sha256": "028dc29f673d94a6b7a0496692c73260806a657d016595af8aa16ab871c76502",
+    "values": {
+      "f1_macro": 0.023407757745618527,
+      "f1_micro": 0.04296875,
+      "f1_weighted": 0.040118552675090506
+    }
+  },
+  {
+    "case": "random_seed_06",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_06_accuracy.h5ad",
+    "role": "control",
+    "seed": 6,
+    "sha256": "841a1dcd72b6d45364330277abdf544c97e0bb52a6b0dea328b589eae98e4b37",
+    "values": {
+      "accuracy": 0.07421875
+    }
+  },
+  {
+    "case": "random_seed_06",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_06_f1.h5ad",
+    "role": "control",
+    "seed": 6,
+    "sha256": "214ed03f82983e194bb8088014c268d39538e2367caea0670ddf5fc3d0189116",
+    "values": {
+      "f1_macro": 0.031130901648472778,
+      "f1_micro": 0.07421875,
+      "f1_weighted": 0.07106575139451916
+    }
+  },
+  {
+    "case": "random_seed_07",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_07_accuracy.h5ad",
+    "role": "control",
+    "seed": 7,
+    "sha256": "f80cd72382465174e531f8433dc7d14232834c6b5fb7565a1f609fcfa99a75ce",
+    "values": {
+      "accuracy": 0.0546875
+    }
+  },
+  {
+    "case": "random_seed_07",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_07_f1.h5ad",
+    "role": "control",
+    "seed": 7,
+    "sha256": "34e7f95de084a21b436aeb988cde009d793a11e20e81db77201433510a906446",
+    "values": {
+      "f1_macro": 0.028275525514439046,
+      "f1_micro": 0.0546875,
+      "f1_weighted": 0.057475084769671364
+    }
+  },
+  {
+    "case": "random_seed_08",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_08_accuracy.h5ad",
+    "role": "control",
+    "seed": 8,
+    "sha256": "769cfa39fcadca0ac0c66758ce615854f6aea9b589c8398c3ecc6ebfdc090bc6",
+    "values": {
+      "accuracy": 0.046875
+    }
+  },
+  {
+    "case": "random_seed_08",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_08_f1.h5ad",
+    "role": "control",
+    "seed": 8,
+    "sha256": "90ea93f76ae99f09270bb67c75eaad4499d76cc80b8a763f81a91782a4ec4ae6",
+    "values": {
+      "f1_macro": 0.02373294262178124,
+      "f1_micro": 0.046875,
+      "f1_weighted": 0.044862720043514215
+    }
+  },
+  {
+    "case": "random_seed_09",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_09_accuracy.h5ad",
+    "role": "control",
+    "seed": 9,
+    "sha256": "841a1dcd72b6d45364330277abdf544c97e0bb52a6b0dea328b589eae98e4b37",
+    "values": {
+      "accuracy": 0.07421875
+    }
+  },
+  {
+    "case": "random_seed_09",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_09_f1.h5ad",
+    "role": "control",
+    "seed": 9,
+    "sha256": "70b85ab6d1e5735146e9638e017e42705ae3fa8b38745989a13194e2131599b0",
+    "values": {
+      "f1_macro": 0.05956916016414224,
+      "f1_micro": 0.07421875,
+      "f1_weighted": 0.07294083641865899
+    }
+  },
+  {
+    "case": "random_seed_10",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_10_accuracy.h5ad",
+    "role": "control",
+    "seed": 10,
+    "sha256": "7f01b4303a05997e39b4d67270f7064b2d2d2d952a7f4a7ce18fe1e0e71180e2",
+    "values": {
+      "accuracy": 0.078125
+    }
+  },
+  {
+    "case": "random_seed_10",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_10_f1.h5ad",
+    "role": "control",
+    "seed": 10,
+    "sha256": "b2c3d995611d73ab016845b330a6470ad60f6d01ba755dbc62aad6100b1a87d5",
+    "values": {
+      "f1_macro": 0.05458522607478965,
+      "f1_micro": 0.078125,
+      "f1_weighted": 0.07838756359551396
+    }
+  },
+  {
+    "case": "random_seed_11",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_11_accuracy.h5ad",
+    "role": "control",
+    "seed": 11,
+    "sha256": "d4edb34539c11bb7e887c2d27cb8978dc913dad353fed6a93ee0244be9380882",
+    "values": {
+      "accuracy": 0.05078125
+    }
+  },
+  {
+    "case": "random_seed_11",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_11_f1.h5ad",
+    "role": "control",
+    "seed": 11,
+    "sha256": "6473a4363716f9d35d4fcecefccc3f822db0b533a5d410f6ac6202376a456589",
+    "values": {
+      "f1_macro": 0.014798197240809127,
+      "f1_micro": 0.05078125,
+      "f1_weighted": 0.051689496129641764
+    }
+  },
+  {
+    "case": "random_seed_12",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_12_accuracy.h5ad",
+    "role": "control",
+    "seed": 12,
+    "sha256": "7f01b4303a05997e39b4d67270f7064b2d2d2d952a7f4a7ce18fe1e0e71180e2",
+    "values": {
+      "accuracy": 0.078125
+    }
+  },
+  {
+    "case": "random_seed_12",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_12_f1.h5ad",
+    "role": "control",
+    "seed": 12,
+    "sha256": "f952c28dd2d93e651e795749d6fb6654216352308738414abd8b12667c27175b",
+    "values": {
+      "f1_macro": 0.03101726980169813,
+      "f1_micro": 0.078125,
+      "f1_weighted": 0.0671668588465765
+    }
+  },
+  {
+    "case": "random_seed_13",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_13_accuracy.h5ad",
+    "role": "control",
+    "seed": 13,
+    "sha256": "d4edb34539c11bb7e887c2d27cb8978dc913dad353fed6a93ee0244be9380882",
+    "values": {
+      "accuracy": 0.05078125
+    }
+  },
+  {
+    "case": "random_seed_13",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_13_f1.h5ad",
+    "role": "control",
+    "seed": 13,
+    "sha256": "f105bb3ac0359952e5b422c896cd967fd4670c5501fdcbdc293260164bddc767",
+    "values": {
+      "f1_macro": 0.02009645909645909,
+      "f1_micro": 0.05078125,
+      "f1_weighted": 0.04266020437895437
+    }
+  },
+  {
+    "case": "random_seed_14",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_14_accuracy.h5ad",
+    "role": "control",
+    "seed": 14,
+    "sha256": "841a1dcd72b6d45364330277abdf544c97e0bb52a6b0dea328b589eae98e4b37",
+    "values": {
+      "accuracy": 0.07421875
+    }
+  },
+  {
+    "case": "random_seed_14",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_14_f1.h5ad",
+    "role": "control",
+    "seed": 14,
+    "sha256": "072f8aaf8a496dfe6669fa9dbba6ba73912ea8168df38af6094d7c55d0de547f",
+    "values": {
+      "f1_macro": 0.037851900033563875,
+      "f1_micro": 0.07421875,
+      "f1_weighted": 0.0830556875735741
+    }
+  },
+  {
+    "case": "random_seed_15",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_15_accuracy.h5ad",
+    "role": "control",
+    "seed": 15,
+    "sha256": "d4edb34539c11bb7e887c2d27cb8978dc913dad353fed6a93ee0244be9380882",
+    "values": {
+      "accuracy": 0.05078125
+    }
+  },
+  {
+    "case": "random_seed_15",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_15_f1.h5ad",
+    "role": "control",
+    "seed": 15,
+    "sha256": "66ed47d4762d59f0adf208fc2e531678fe2eef7a0a89d593df018e70c49d0bfa",
+    "values": {
+      "f1_macro": 0.026826578439481663,
+      "f1_micro": 0.05078125,
+      "f1_weighted": 0.046997815552503056
+    }
+  },
+  {
+    "case": "random_seed_16",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_16_accuracy.h5ad",
+    "role": "control",
+    "seed": 16,
+    "sha256": "1af8b92bb0cdd7e2663c3889b17b85d6b8704dd72cc7931e38ab358d07300b74",
+    "values": {
+      "accuracy": 0.05859375
+    }
+  },
+  {
+    "case": "random_seed_16",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_16_f1.h5ad",
+    "role": "control",
+    "seed": 16,
+    "sha256": "4b6e8f551c0d54fb56896214afacec1b8814455cc66a73c0d7487143570f7175",
+    "values": {
+      "f1_macro": 0.02346645613981817,
+      "f1_micro": 0.05859375,
+      "f1_weighted": 0.0578511346103482
+    }
+  },
+  {
+    "case": "random_seed_17",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_17_accuracy.h5ad",
+    "role": "control",
+    "seed": 17,
+    "sha256": "0021309bdb0b0db76b4fc2a300575cd42314ddedf22b31824efddad77bea8ec4",
+    "values": {
+      "accuracy": 0.04296875
+    }
+  },
+  {
+    "case": "random_seed_17",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_17_f1.h5ad",
+    "role": "control",
+    "seed": 17,
+    "sha256": "61da98dc50673525763b260e76a2ca89d574c07613bd47b3af41909fc0aca66e",
+    "values": {
+      "f1_macro": 0.020670526103463288,
+      "f1_micro": 0.04296875,
+      "f1_weighted": 0.04475292160325055
+    }
+  },
+  {
+    "case": "random_seed_18",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_18_accuracy.h5ad",
+    "role": "control",
+    "seed": 18,
+    "sha256": "0df63548d6e1f9a72e760f7e657f2f4bbc0d1a9c945f28d3c2d3f15ee82eb2ce",
+    "values": {
+      "accuracy": 0.0625
+    }
+  },
+  {
+    "case": "random_seed_18",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_18_f1.h5ad",
+    "role": "control",
+    "seed": 18,
+    "sha256": "07375e874f7bf01b11ea5b436cfd55a7f7729acb25811302d8906ef89b34ce8a",
+    "values": {
+      "f1_macro": 0.02988203802005354,
+      "f1_micro": 0.0625,
+      "f1_weighted": 0.06142641306258789
+    }
+  },
+  {
+    "case": "random_seed_19",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_19_accuracy.h5ad",
+    "role": "control",
+    "seed": 19,
+    "sha256": "7f01b4303a05997e39b4d67270f7064b2d2d2d952a7f4a7ce18fe1e0e71180e2",
+    "values": {
+      "accuracy": 0.078125
+    }
+  },
+  {
+    "case": "random_seed_19",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_19_f1.h5ad",
+    "role": "control",
+    "seed": 19,
+    "sha256": "a936e94902da5616a68f4b5cfadfdaddefbb52a1a9e3d83412cf1e425c5bd98a",
+    "values": {
+      "f1_macro": 0.03946860982780522,
+      "f1_micro": 0.078125,
+      "f1_weighted": 0.0767679355536306
+    }
+  },
+  {
+    "case": "random_seed_20",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_20_accuracy.h5ad",
+    "role": "control",
+    "seed": 20,
+    "sha256": "769cfa39fcadca0ac0c66758ce615854f6aea9b589c8398c3ecc6ebfdc090bc6",
+    "values": {
+      "accuracy": 0.046875
+    }
+  },
+  {
+    "case": "random_seed_20",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_20_f1.h5ad",
+    "role": "control",
+    "seed": 20,
+    "sha256": "d4fbf9ed4f1308ca7eb8e3d3f688af6f31d87ecb59baa00f59e9772fab0ee3ff",
+    "values": {
+      "f1_macro": 0.02150498357707846,
+      "f1_micro": 0.046875,
+      "f1_weighted": 0.0468683587465419
+    }
+  },
+  {
+    "case": "random_seed_21",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_21_accuracy.h5ad",
+    "role": "control",
+    "seed": 21,
+    "sha256": "3cebb90c1bd445ea903b44fc7461e56260398879a5efeb74458eb64085c8e2fb",
+    "values": {
+      "accuracy": 0.03515625
+    }
+  },
+  {
+    "case": "random_seed_21",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_21_f1.h5ad",
+    "role": "control",
+    "seed": 21,
+    "sha256": "f9409822031adde86db32fecdc60c724c27eed2b9a6b405292b0419a42c9ff31",
+    "values": {
+      "f1_macro": 0.013566794883495692,
+      "f1_micro": 0.03515625,
+      "f1_weighted": 0.03231999654071052
+    }
+  },
+  {
+    "case": "random_seed_22",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_22_accuracy.h5ad",
+    "role": "control",
+    "seed": 22,
+    "sha256": "0021309bdb0b0db76b4fc2a300575cd42314ddedf22b31824efddad77bea8ec4",
+    "values": {
+      "accuracy": 0.04296875
+    }
+  },
+  {
+    "case": "random_seed_22",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_22_f1.h5ad",
+    "role": "control",
+    "seed": 22,
+    "sha256": "b2dcd1799db6b862ff0b3103ed707c741ef723c943bd1e7c5837e660cf208701",
+    "values": {
+      "f1_macro": 0.018696662221239373,
+      "f1_micro": 0.04296875,
+      "f1_weighted": 0.03768235847667914
+    }
+  },
+  {
+    "case": "random_seed_23",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_23_accuracy.h5ad",
+    "role": "control",
+    "seed": 23,
+    "sha256": "25a5b09cb017f14710528ce93d46e22e9d63fd46b521498eb715fc51f2b6a2de",
+    "values": {
+      "accuracy": 0.06640625
+    }
+  },
+  {
+    "case": "random_seed_23",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_23_f1.h5ad",
+    "role": "control",
+    "seed": 23,
+    "sha256": "e89a3f59ea957996f386000bf05e09287cf1f591e9800a716a7fd0851b0d2e66",
+    "values": {
+      "f1_macro": 0.022988968837865272,
+      "f1_micro": 0.06640625,
+      "f1_weighted": 0.06562914447577275
+    }
+  },
+  {
+    "case": "random_seed_24",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_24_accuracy.h5ad",
+    "role": "control",
+    "seed": 24,
+    "sha256": "d4edb34539c11bb7e887c2d27cb8978dc913dad353fed6a93ee0244be9380882",
+    "values": {
+      "accuracy": 0.05078125
+    }
+  },
+  {
+    "case": "random_seed_24",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_24_f1.h5ad",
+    "role": "control",
+    "seed": 24,
+    "sha256": "9aac778d413ad7a9183a4e2a4e97d1d780652ce7a9336640ade1626e702273a3",
+    "values": {
+      "f1_macro": 0.018120540049011296,
+      "f1_micro": 0.05078125,
+      "f1_weighted": 0.0515118195323698
+    }
+  },
+  {
+    "case": "random_seed_25",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_25_accuracy.h5ad",
+    "role": "control",
+    "seed": 25,
+    "sha256": "3cebb90c1bd445ea903b44fc7461e56260398879a5efeb74458eb64085c8e2fb",
+    "values": {
+      "accuracy": 0.03515625
+    }
+  },
+  {
+    "case": "random_seed_25",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_25_f1.h5ad",
+    "role": "control",
+    "seed": 25,
+    "sha256": "258c3a096dc118e1a161ff67d439cd660642c8635f445d9a5212cdc8f38d800b",
+    "values": {
+      "f1_macro": 0.026143142172777956,
+      "f1_micro": 0.03515625,
+      "f1_weighted": 0.03297311011286526
+    }
+  },
+  {
+    "case": "random_seed_26",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_26_accuracy.h5ad",
+    "role": "control",
+    "seed": 26,
+    "sha256": "25a5b09cb017f14710528ce93d46e22e9d63fd46b521498eb715fc51f2b6a2de",
+    "values": {
+      "accuracy": 0.06640625
+    }
+  },
+  {
+    "case": "random_seed_26",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_26_f1.h5ad",
+    "role": "control",
+    "seed": 26,
+    "sha256": "c59caa2e160eb53d6e29f77bc03fa66e951c206b75a4ed0e00c353b1b138396b",
+    "values": {
+      "f1_macro": 0.026677185675036706,
+      "f1_micro": 0.06640625,
+      "f1_weighted": 0.06749475633471241
+    }
+  },
+  {
+    "case": "random_seed_27",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_27_accuracy.h5ad",
+    "role": "control",
+    "seed": 27,
+    "sha256": "1af8b92bb0cdd7e2663c3889b17b85d6b8704dd72cc7931e38ab358d07300b74",
+    "values": {
+      "accuracy": 0.05859375
+    }
+  },
+  {
+    "case": "random_seed_27",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_27_f1.h5ad",
+    "role": "control",
+    "seed": 27,
+    "sha256": "00132292538b528ee3e84ee0efd752ab85caf4ef5b12bddfe89ad8a0c3da26b5",
+    "values": {
+      "f1_macro": 0.023597030209933437,
+      "f1_micro": 0.05859375,
+      "f1_weighted": 0.05760623346560846
+    }
+  },
+  {
+    "case": "random_seed_28",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_28_accuracy.h5ad",
+    "role": "control",
+    "seed": 28,
+    "sha256": "841a1dcd72b6d45364330277abdf544c97e0bb52a6b0dea328b589eae98e4b37",
+    "values": {
+      "accuracy": 0.07421875
+    }
+  },
+  {
+    "case": "random_seed_28",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_28_f1.h5ad",
+    "role": "control",
+    "seed": 28,
+    "sha256": "6f795f4cc1bf5c8b42a20aa6f3109e4afed9f046868fe836bd67bb771c9e715e",
+    "values": {
+      "f1_macro": 0.032894586097771183,
+      "f1_micro": 0.07421875,
+      "f1_weighted": 0.07769742374487948
+    }
+  },
+  {
+    "case": "random_seed_29",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_29_accuracy.h5ad",
+    "role": "control",
+    "seed": 29,
+    "sha256": "d4edb34539c11bb7e887c2d27cb8978dc913dad353fed6a93ee0244be9380882",
+    "values": {
+      "accuracy": 0.05078125
+    }
+  },
+  {
+    "case": "random_seed_29",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_29_f1.h5ad",
+    "role": "control",
+    "seed": 29,
+    "sha256": "53427d35859611c0913f90cec3e7f6456bb3c52dd5909f0d141620193790edf3",
+    "values": {
+      "f1_macro": 0.02761949089998128,
+      "f1_micro": 0.05078125,
+      "f1_weighted": 0.04883583710172962
+    }
+  },
+  {
+    "case": "random_seed_30",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_30_accuracy.h5ad",
+    "role": "control",
+    "seed": 30,
+    "sha256": "0021309bdb0b0db76b4fc2a300575cd42314ddedf22b31824efddad77bea8ec4",
+    "values": {
+      "accuracy": 0.04296875
+    }
+  },
+  {
+    "case": "random_seed_30",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_30_f1.h5ad",
+    "role": "control",
+    "seed": 30,
+    "sha256": "c22db38e5ffab49e98aad608c3b6c665c51fe3589a14120a31d3a7c92f8b133a",
+    "values": {
+      "f1_macro": 0.0168621849288233,
+      "f1_micro": 0.04296875,
+      "f1_weighted": 0.045754780016447366
+    }
+  },
+  {
+    "case": "random_seed_31",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_31_accuracy.h5ad",
+    "role": "control",
+    "seed": 31,
+    "sha256": "d4edb34539c11bb7e887c2d27cb8978dc913dad353fed6a93ee0244be9380882",
+    "values": {
+      "accuracy": 0.05078125
+    }
+  },
+  {
+    "case": "random_seed_31",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_seed_31_f1.h5ad",
+    "role": "control",
+    "seed": 31,
+    "sha256": "a74ec24ae99dde868c24ccfdf99ce21ff4e39ff94d71c435ca350d71b72e3168",
+    "values": {
+      "f1_macro": 0.03504939274857658,
+      "f1_micro": 0.05078125,
+      "f1_weighted": 0.04784630948034562
+    }
+  },
+  {
+    "case": "random_repeat_00",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_repeat_00_accuracy.h5ad",
+    "role": "repeat",
+    "seed": 0,
+    "sha256": "f80cd72382465174e531f8433dc7d14232834c6b5fb7565a1f609fcfa99a75ce",
+    "values": {
+      "accuracy": 0.0546875
+    }
+  },
+  {
+    "case": "random_repeat_00",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_repeat_00_f1.h5ad",
+    "role": "repeat",
+    "seed": 0,
+    "sha256": "05bdf3a422074220e7e02fdb88fafbbdcadc431f9ee57c04df2729b0517fcf74",
+    "values": {
+      "f1_macro": 0.023448939385921387,
+      "f1_micro": 0.0546875,
+      "f1_weighted": 0.05152817471857173
+    }
+  },
+  {
+    "case": "random_repeat_31",
+    "component": "accuracy",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_repeat_31_accuracy.h5ad",
+    "role": "repeat",
+    "seed": 31,
+    "sha256": "d4edb34539c11bb7e887c2d27cb8978dc913dad353fed6a93ee0244be9380882",
+    "values": {
+      "accuracy": 0.05078125
+    }
+  },
+  {
+    "case": "random_repeat_31",
+    "component": "f1",
+    "metadata": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "method_id": "random_labels",
+      "normalization_id": "log_cp10k"
+    },
+    "method": "random_labels",
+    "nonfinite_metrics": [],
+    "output": "random_repeat_31_f1.h5ad",
+    "role": "repeat",
+    "seed": 31,
+    "sha256": "a74ec24ae99dde868c24ccfdf99ce21ff4e39ff94d71c435ca350d71b72e3168",
+    "values": {
+      "f1_macro": 0.03504939274857658,
+      "f1_micro": 0.05078125,
+      "f1_weighted": 0.04784630948034562
+    }
+  }
+]

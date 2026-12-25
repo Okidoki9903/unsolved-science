@@ -1,0 +1,3120 @@
+{
+  "command_verification": {
+    "component_commands": 38,
+    "intentional_nonzero_exits": [
+      "original_regression_expected_failure",
+      "process_candidate_null_query",
+      "process_candidate_null_train",
+      "process_candidate_synthetic"
+    ],
+    "no_recorded_invalid_official_copy_model_or_metric_run": true,
+    "recorded_method_inputs_train_test_only": true,
+    "registered_regression_cases": [
+      "valid_baseline",
+      "training_null",
+      "query_null",
+      "literal_labels",
+      "literal_and_null",
+      "custom_label_unused_nulls",
+      "absent_selected_label",
+      "preserve_existing_outputs"
+    ],
+    "setup_commands": 11
+  },
+  "derived_invalid_cells": {
+    "null_query": {
+      "cell_id": "40428",
+      "missing_labels": 1
+    },
+    "null_train": {
+      "cell_id": "35867",
+      "missing_labels": 1
+    }
+  },
+  "input_sha256": "ebd4d9fb921da72b505e219161f7c418fae9131123411cca635696b538106b5c",
+  "label_support": [
+    {
+      "label": "CD16-negative, CD56-bright natural killer cell, human",
+      "query": 3,
+      "train": 6
+    },
+    {
+      "label": "CD16-positive, CD56-dim natural killer cell, human",
+      "query": 5,
+      "train": 10
+    },
+    {
+      "label": "CD4-positive helper T cell",
+      "query": 3,
+      "train": 7
+    },
+    {
+      "label": "CD8-positive, alpha-beta memory T cell",
+      "query": 2,
+      "train": 7
+    },
+    {
+      "label": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+      "query": 13,
+      "train": 12
+    },
+    {
+      "label": "T follicular helper cell",
+      "query": 8,
+      "train": 23
+    },
+    {
+      "label": "alpha-beta T cell",
+      "query": 2,
+      "train": 12
+    },
+    {
+      "label": "alveolar macrophage",
+      "query": 9,
+      "train": 7
+    },
+    {
+      "label": "animal cell",
+      "query": 0,
+      "train": 7
+    },
+    {
+      "label": "classical monocyte",
+      "query": 10,
+      "train": 19
+    },
+    {
+      "label": "conventional dendritic cell",
+      "query": 2,
+      "train": 3
+    },
+    {
+      "label": "dendritic cell, human",
+      "query": 1,
+      "train": 2
+    },
+    {
+      "label": "effector memory CD4-positive, alpha-beta T cell",
+      "query": 12,
+      "train": 18
+    },
+    {
+      "label": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+      "query": 7,
+      "train": 13
+    },
+    {
+      "label": "erythroid lineage cell",
+      "query": 0,
+      "train": 2
+    },
+    {
+      "label": "gamma-delta T cell",
+      "query": 5,
+      "train": 3
+    },
+    {
+      "label": "germinal center B cell",
+      "query": 2,
+      "train": 3
+    },
+    {
+      "label": "group 3 innate lymphoid cell",
+      "query": 1,
+      "train": 1
+    },
+    {
+      "label": "lymphocyte",
+      "query": 4,
+      "train": 6
+    },
+    {
+      "label": "macrophage",
+      "query": 34,
+      "train": 6
+    },
+    {
+      "label": "mast cell",
+      "query": 1,
+      "train": 1
+    },
+    {
+      "label": "memory B cell",
+      "query": 23,
+      "train": 50
+    },
+    {
+      "label": "mucosal invariant T cell",
+      "query": 4,
+      "train": 16
+    },
+    {
+      "label": "naive B cell",
+      "query": 18,
+      "train": 14
+    },
+    {
+      "label": "naive thymus-derived CD4-positive, alpha-beta T cell",
+      "query": 39,
+      "train": 54
+    },
+    {
+      "label": "naive thymus-derived CD8-positive, alpha-beta T cell",
+      "query": 20,
+      "train": 11
+    },
+    {
+      "label": "non-classical monocyte",
+      "query": 3,
+      "train": 6
+    },
+    {
+      "label": "plasma cell",
+      "query": 9,
+      "train": 7
+    },
+    {
+      "label": "plasmablast",
+      "query": 0,
+      "train": 3
+    },
+    {
+      "label": "progenitor cell",
+      "query": 1,
+      "train": 0
+    },
+    {
+      "label": "regulatory T cell",
+      "query": 15,
+      "train": 15
+    }
+  ],
+  "limitations": [
+    "Recorded arguments and unchanged method sources support the information-flow check; this is not an OS access trace.",
+    "Native Viash evidence does not establish Docker or Nextflow execution.",
+    "Synthetic null handling and one small-resource compatibility check do not establish biological generalization."
+  ],
+  "metrics": [
+    {
+      "accuracy": 0.47265625,
+      "confusion_counts": [
+        {
+          "count": 2,
+          "prediction": "CD16-negative, CD56-bright natural killer cell, human",
+          "truth": "CD16-negative, CD56-bright natural killer cell, human"
+        },
+        {
+          "count": 1,
+          "prediction": "animal cell",
+          "truth": "CD16-negative, CD56-bright natural killer cell, human"
+        },
+        {
+          "count": 1,
+          "prediction": "CD16-negative, CD56-bright natural killer cell, human",
+          "truth": "CD16-positive, CD56-dim natural killer cell, human"
+        },
+        {
+          "count": 2,
+          "prediction": "CD16-positive, CD56-dim natural killer cell, human",
+          "truth": "CD16-positive, CD56-dim natural killer cell, human"
+        },
+        {
+          "count": 2,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "CD16-positive, CD56-dim natural killer cell, human"
+        },
+        {
+          "count": 1,
+          "prediction": "CD16-positive, CD56-dim natural killer cell, human",
+          "truth": "CD4-positive helper T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "CD4-positive helper T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "mucosal invariant T cell",
+          "truth": "CD4-positive helper T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "CD8-positive, alpha-beta memory T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+          "truth": "CD8-positive, alpha-beta memory T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "CD16-positive, CD56-dim natural killer cell, human",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "CD4-positive helper T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "CD8-positive, alpha-beta memory T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 3,
+          "prediction": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 2,
+          "prediction": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "mucosal invariant T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 3,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "CD4-positive helper T cell",
+          "truth": "T follicular helper cell"
+        },
+        {
+          "count": 2,
+          "prediction": "T follicular helper cell",
+          "truth": "T follicular helper cell"
+        },
+        {
+          "count": 1,
+          "prediction": "classical monocyte",
+          "truth": "T follicular helper cell"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "T follicular helper cell"
+        },
+        {
+          "count": 2,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "T follicular helper cell"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "T follicular helper cell"
+        },
+        {
+          "count": 1,
+          "prediction": "CD8-positive, alpha-beta memory T cell",
+          "truth": "alpha-beta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+          "truth": "alpha-beta T cell"
+        },
+        {
+          "count": 4,
+          "prediction": "alveolar macrophage",
+          "truth": "alveolar macrophage"
+        },
+        {
+          "count": 5,
+          "prediction": "classical monocyte",
+          "truth": "alveolar macrophage"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "classical monocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "animal cell",
+          "truth": "classical monocyte"
+        },
+        {
+          "count": 8,
+          "prediction": "classical monocyte",
+          "truth": "classical monocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "classical monocyte",
+          "truth": "conventional dendritic cell"
+        },
+        {
+          "count": 1,
+          "prediction": "conventional dendritic cell",
+          "truth": "conventional dendritic cell"
+        },
+        {
+          "count": 1,
+          "prediction": "classical monocyte",
+          "truth": "dendritic cell, human"
+        },
+        {
+          "count": 2,
+          "prediction": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+          "truth": "effector memory CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 6,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "effector memory CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 2,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "effector memory CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "effector memory CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "regulatory T cell",
+          "truth": "effector memory CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 2,
+          "prediction": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+          "truth": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated"
+        },
+        {
+          "count": 3,
+          "prediction": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+          "truth": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated"
+        },
+        {
+          "count": 1,
+          "prediction": "mucosal invariant T cell",
+          "truth": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated"
+        },
+        {
+          "count": 2,
+          "prediction": "CD16-negative, CD56-bright natural killer cell, human",
+          "truth": "gamma-delta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "gamma-delta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "animal cell",
+          "truth": "gamma-delta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "mucosal invariant T cell",
+          "truth": "gamma-delta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "germinal center B cell",
+          "truth": "germinal center B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "memory B cell",
+          "truth": "germinal center B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "animal cell",
+          "truth": "group 3 innate lymphoid cell"
+        },
+        {
+          "count": 2,
+          "prediction": "CD16-negative, CD56-bright natural killer cell, human",
+          "truth": "lymphocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "naive B cell",
+          "truth": "lymphocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "lymphocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "CD4-positive helper T cell",
+          "truth": "macrophage"
+        },
+        {
+          "count": 10,
+          "prediction": "alveolar macrophage",
+          "truth": "macrophage"
+        },
+        {
+          "count": 1,
+          "prediction": "animal cell",
+          "truth": "macrophage"
+        },
+        {
+          "count": 17,
+          "prediction": "classical monocyte",
+          "truth": "macrophage"
+        },
+        {
+          "count": 5,
+          "prediction": "macrophage",
+          "truth": "macrophage"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "mast cell"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "memory B cell"
+        },
+        {
+          "count": 20,
+          "prediction": "memory B cell",
+          "truth": "memory B cell"
+        },
+        {
+          "count": 2,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "memory B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "CD16-positive, CD56-dim natural killer cell, human",
+          "truth": "mucosal invariant T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+          "truth": "mucosal invariant T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "mucosal invariant T cell",
+          "truth": "mucosal invariant T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "mucosal invariant T cell"
+        },
+        {
+          "count": 8,
+          "prediction": "memory B cell",
+          "truth": "naive B cell"
+        },
+        {
+          "count": 8,
+          "prediction": "naive B cell",
+          "truth": "naive B cell"
+        },
+        {
+          "count": 2,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "naive B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "naive thymus-derived CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 32,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "naive thymus-derived CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 6,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "naive thymus-derived CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 10,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "naive thymus-derived CD8-positive, alpha-beta T cell"
+        },
+        {
+          "count": 10,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "naive thymus-derived CD8-positive, alpha-beta T cell"
+        },
+        {
+          "count": 3,
+          "prediction": "non-classical monocyte",
+          "truth": "non-classical monocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "plasma cell"
+        },
+        {
+          "count": 8,
+          "prediction": "plasma cell",
+          "truth": "plasma cell"
+        },
+        {
+          "count": 1,
+          "prediction": "plasmablast",
+          "truth": "progenitor cell"
+        },
+        {
+          "count": 3,
+          "prediction": "alpha-beta T cell",
+          "truth": "regulatory T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "regulatory T cell"
+        },
+        {
+          "count": 9,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "regulatory T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "regulatory T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "regulatory T cell",
+          "truth": "regulatory T cell"
+        }
+      ],
+      "f1_macro": 0.32822854177584904,
+      "f1_micro": 0.47265625,
+      "f1_weighted": 0.44867298807667827,
+      "method": "logistic_regression",
+      "observed_metric_labels": 30,
+      "per_class": [
+        {
+          "f1": 0.4,
+          "fn": 1,
+          "fp": 5,
+          "label": "CD16-negative, CD56-bright natural killer cell, human",
+          "predicted": 7,
+          "support": 3,
+          "tp": 2
+        },
+        {
+          "f1": 0.4,
+          "fn": 3,
+          "fp": 3,
+          "label": "CD16-positive, CD56-dim natural killer cell, human",
+          "predicted": 5,
+          "support": 5,
+          "tp": 2
+        },
+        {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 3,
+          "label": "CD4-positive helper T cell",
+          "predicted": 3,
+          "support": 3,
+          "tp": 0
+        },
+        {
+          "f1": 0.4,
+          "fn": 1,
+          "fp": 2,
+          "label": "CD8-positive, alpha-beta memory T cell",
+          "predicted": 3,
+          "support": 2,
+          "tp": 1
+        },
+        {
+          "f1": 0.2857142857142857,
+          "fn": 10,
+          "fp": 5,
+          "label": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+          "predicted": 8,
+          "support": 13,
+          "tp": 3
+        },
+        {
+          "f1": 0.4,
+          "fn": 6,
+          "fp": 0,
+          "label": "T follicular helper cell",
+          "predicted": 2,
+          "support": 8,
+          "tp": 2
+        },
+        {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 6,
+          "label": "alpha-beta T cell",
+          "predicted": 6,
+          "support": 2,
+          "tp": 0
+        },
+        {
+          "f1": 0.34782608695652173,
+          "fn": 5,
+          "fp": 10,
+          "label": "alveolar macrophage",
+          "predicted": 14,
+          "support": 9,
+          "tp": 4
+        },
+        {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 5,
+          "label": "animal cell",
+          "predicted": 5,
+          "support": 0,
+          "tp": 0
+        },
+        {
+          "f1": 0.37209302325581395,
+          "fn": 2,
+          "fp": 25,
+          "label": "classical monocyte",
+          "predicted": 33,
+          "support": 10,
+          "tp": 8
+        },
+        {
+          "f1": 0.6666666666666666,
+          "fn": 1,
+          "fp": 0,
+          "label": "conventional dendritic cell",
+          "predicted": 1,
+          "support": 2,
+          "tp": 1
+        },
+        {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "label": "dendritic cell, human",
+          "predicted": 0,
+          "support": 1,
+          "tp": 0
+        },
+        {
+          "f1": 0.5217391304347826,
+          "fn": 6,
+          "fp": 5,
+          "label": "effector memory CD4-positive, alpha-beta T cell",
+          "predicted": 11,
+          "support": 12,
+          "tp": 6
+        },
+        {
+          "f1": 0.42857142857142855,
+          "fn": 4,
+          "fp": 4,
+          "label": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+          "predicted": 7,
+          "support": 7,
+          "tp": 3
+        },
+        {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "label": "gamma-delta T cell",
+          "predicted": 0,
+          "support": 5,
+          "tp": 0
+        },
+        {
+          "f1": 0.6666666666666666,
+          "fn": 1,
+          "fp": 0,
+          "label": "germinal center B cell",
+          "predicted": 1,
+          "support": 2,
+          "tp": 1
+        },
+        {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "label": "group 3 innate lymphoid cell",
+          "predicted": 0,
+          "support": 1,
+          "tp": 0
+        },
+        {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "label": "lymphocyte",
+          "predicted": 0,
+          "support": 4,
+          "tp": 0
+        },
+        {
+          "f1": 0.2564102564102564,
+          "fn": 29,
+          "fp": 0,
+          "label": "macrophage",
+          "predicted": 5,
+          "support": 34,
+          "tp": 5
+        },
+        {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "label": "mast cell",
+          "predicted": 0,
+          "support": 1,
+          "tp": 0
+        },
+        {
+          "f1": 0.7692307692307693,
+          "fn": 3,
+          "fp": 9,
+          "label": "memory B cell",
+          "predicted": 29,
+          "support": 23,
+          "tp": 20
+        },
+        {
+          "f1": 0.2222222222222222,
+          "fn": 3,
+          "fp": 4,
+          "label": "mucosal invariant T cell",
+          "predicted": 5,
+          "support": 4,
+          "tp": 1
+        },
+        {
+          "f1": 0.5925925925925926,
+          "fn": 10,
+          "fp": 1,
+          "label": "naive B cell",
+          "predicted": 9,
+          "support": 18,
+          "tp": 8
+        },
+        {
+          "f1": 0.6736842105263158,
+          "fn": 7,
+          "fp": 24,
+          "label": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "predicted": 56,
+          "support": 39,
+          "tp": 32
+        },
+        {
+          "f1": 0.38461538461538464,
+          "fn": 10,
+          "fp": 22,
+          "label": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "predicted": 32,
+          "support": 20,
+          "tp": 10
+        },
+        {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "label": "non-classical monocyte",
+          "predicted": 3,
+          "support": 3,
+          "tp": 3
+        },
+        {
+          "f1": 0.9411764705882353,
+          "fn": 1,
+          "fp": 0,
+          "label": "plasma cell",
+          "predicted": 8,
+          "support": 9,
+          "tp": 8
+        },
+        {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 1,
+          "label": "plasmablast",
+          "predicted": 1,
+          "support": 0,
+          "tp": 0
+        },
+        {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "label": "progenitor cell",
+          "predicted": 0,
+          "support": 1,
+          "tp": 0
+        },
+        {
+          "f1": 0.11764705882352941,
+          "fn": 14,
+          "fp": 1,
+          "label": "regulatory T cell",
+          "predicted": 2,
+          "support": 15,
+          "tp": 1
+        }
+      ],
+      "variant": "original"
+    },
+    {
+      "accuracy": 0.38671875,
+      "confusion_counts": [
+        {
+          "count": 2,
+          "prediction": "CD16-positive, CD56-dim natural killer cell, human",
+          "truth": "CD16-negative, CD56-bright natural killer cell, human"
+        },
+        {
+          "count": 1,
+          "prediction": "animal cell",
+          "truth": "CD16-negative, CD56-bright natural killer cell, human"
+        },
+        {
+          "count": 3,
+          "prediction": "CD16-positive, CD56-dim natural killer cell, human",
+          "truth": "CD16-positive, CD56-dim natural killer cell, human"
+        },
+        {
+          "count": 2,
+          "prediction": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+          "truth": "CD16-positive, CD56-dim natural killer cell, human"
+        },
+        {
+          "count": 1,
+          "prediction": "CD4-positive helper T cell",
+          "truth": "CD4-positive helper T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "CD4-positive helper T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "CD4-positive helper T cell"
+        },
+        {
+          "count": 2,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "CD16-positive, CD56-dim natural killer cell, human",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 2,
+          "prediction": "CD4-positive helper T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "T follicular helper cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 5,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "plasma cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "T follicular helper cell"
+        },
+        {
+          "count": 1,
+          "prediction": "memory B cell",
+          "truth": "T follicular helper cell"
+        },
+        {
+          "count": 6,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "T follicular helper cell"
+        },
+        {
+          "count": 2,
+          "prediction": "alpha-beta T cell",
+          "truth": "alpha-beta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "alveolar macrophage"
+        },
+        {
+          "count": 6,
+          "prediction": "alveolar macrophage",
+          "truth": "alveolar macrophage"
+        },
+        {
+          "count": 2,
+          "prediction": "classical monocyte",
+          "truth": "alveolar macrophage"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "classical monocyte"
+        },
+        {
+          "count": 9,
+          "prediction": "classical monocyte",
+          "truth": "classical monocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "classical monocyte",
+          "truth": "conventional dendritic cell"
+        },
+        {
+          "count": 1,
+          "prediction": "conventional dendritic cell",
+          "truth": "conventional dendritic cell"
+        },
+        {
+          "count": 1,
+          "prediction": "T follicular helper cell",
+          "truth": "dendritic cell, human"
+        },
+        {
+          "count": 4,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "effector memory CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 8,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "effector memory CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 2,
+          "prediction": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+          "truth": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated"
+        },
+        {
+          "count": 1,
+          "prediction": "mucosal invariant T cell",
+          "truth": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated"
+        },
+        {
+          "count": 3,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated"
+        },
+        {
+          "count": 1,
+          "prediction": "CD16-negative, CD56-bright natural killer cell, human",
+          "truth": "gamma-delta T cell"
+        },
+        {
+          "count": 2,
+          "prediction": "CD16-positive, CD56-dim natural killer cell, human",
+          "truth": "gamma-delta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "gamma-delta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "animal cell",
+          "truth": "gamma-delta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "memory B cell",
+          "truth": "germinal center B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "germinal center B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "group 3 innate lymphoid cell"
+        },
+        {
+          "count": 1,
+          "prediction": "CD16-negative, CD56-bright natural killer cell, human",
+          "truth": "lymphocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "animal cell",
+          "truth": "lymphocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "mucosal invariant T cell",
+          "truth": "lymphocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "lymphocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "macrophage"
+        },
+        {
+          "count": 13,
+          "prediction": "alveolar macrophage",
+          "truth": "macrophage"
+        },
+        {
+          "count": 13,
+          "prediction": "classical monocyte",
+          "truth": "macrophage"
+        },
+        {
+          "count": 7,
+          "prediction": "macrophage",
+          "truth": "macrophage"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "mast cell"
+        },
+        {
+          "count": 1,
+          "prediction": "T follicular helper cell",
+          "truth": "memory B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "memory B cell"
+        },
+        {
+          "count": 17,
+          "prediction": "memory B cell",
+          "truth": "memory B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "naive B cell",
+          "truth": "memory B cell"
+        },
+        {
+          "count": 3,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "memory B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "CD16-positive, CD56-dim natural killer cell, human",
+          "truth": "mucosal invariant T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "CD4-positive helper T cell",
+          "truth": "mucosal invariant T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "T follicular helper cell",
+          "truth": "mucosal invariant T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "mucosal invariant T cell"
+        },
+        {
+          "count": 3,
+          "prediction": "alpha-beta T cell",
+          "truth": "naive B cell"
+        },
+        {
+          "count": 12,
+          "prediction": "memory B cell",
+          "truth": "naive B cell"
+        },
+        {
+          "count": 3,
+          "prediction": "naive B cell",
+          "truth": "naive B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "naive thymus-derived CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "mucosal invariant T cell",
+          "truth": "naive thymus-derived CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 37,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "naive thymus-derived CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 18,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "naive thymus-derived CD8-positive, alpha-beta T cell"
+        },
+        {
+          "count": 2,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "naive thymus-derived CD8-positive, alpha-beta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "classical monocyte",
+          "truth": "non-classical monocyte"
+        },
+        {
+          "count": 2,
+          "prediction": "non-classical monocyte",
+          "truth": "non-classical monocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "memory B cell",
+          "truth": "plasma cell"
+        },
+        {
+          "count": 3,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "plasma cell"
+        },
+        {
+          "count": 4,
+          "prediction": "plasma cell",
+          "truth": "plasma cell"
+        },
+        {
+          "count": 1,
+          "prediction": "plasmablast",
+          "truth": "plasma cell"
+        },
+        {
+          "count": 1,
+          "prediction": "memory B cell",
+          "truth": "progenitor cell"
+        },
+        {
+          "count": 1,
+          "prediction": "T follicular helper cell",
+          "truth": "regulatory T cell"
+        },
+        {
+          "count": 3,
+          "prediction": "alpha-beta T cell",
+          "truth": "regulatory T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "regulatory T cell"
+        },
+        {
+          "count": 9,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "regulatory T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "regulatory T cell"
+        }
+      ],
+      "f1_macro": 0.21134251452066,
+      "f1_micro": 0.38671875,
+      "f1_weighted": 0.3211704880993108,
+      "method": "knn",
+      "observed_metric_labels": 30,
+      "per_class": [
+        {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 2,
+          "label": "CD16-negative, CD56-bright natural killer cell, human",
+          "predicted": 2,
+          "support": 3,
+          "tp": 0
+        },
+        {
+          "f1": 0.42857142857142855,
+          "fn": 2,
+          "fp": 6,
+          "label": "CD16-positive, CD56-dim natural killer cell, human",
+          "predicted": 9,
+          "support": 5,
+          "tp": 3
+        },
+        {
+          "f1": 0.2857142857142857,
+          "fn": 2,
+          "fp": 3,
+          "label": "CD4-positive helper T cell",
+          "predicted": 4,
+          "support": 3,
+          "tp": 1
+        },
+        {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "label": "CD8-positive, alpha-beta memory T cell",
+          "predicted": 0,
+          "support": 2,
+          "tp": 0
+        },
+        {
+          "f1": 0.125,
+          "fn": 12,
+          "fp": 2,
+          "label": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+          "predicted": 3,
+          "support": 13,
+          "tp": 1
+        },
+        {
+          "f1": 0.0,
+          "fn": 8,
+          "fp": 5,
+          "label": "T follicular helper cell",
+          "predicted": 5,
+          "support": 8,
+          "tp": 0
+        },
+        {
+          "f1": 0.23529411764705882,
+          "fn": 0,
+          "fp": 13,
+          "label": "alpha-beta T cell",
+          "predicted": 15,
+          "support": 2,
+          "tp": 2
+        },
+        {
+          "f1": 0.42857142857142855,
+          "fn": 3,
+          "fp": 13,
+          "label": "alveolar macrophage",
+          "predicted": 19,
+          "support": 9,
+          "tp": 6
+        },
+        {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 3,
+          "label": "animal cell",
+          "predicted": 3,
+          "support": 0,
+          "tp": 0
+        },
+        {
+          "f1": 0.5,
+          "fn": 1,
+          "fp": 17,
+          "label": "classical monocyte",
+          "predicted": 26,
+          "support": 10,
+          "tp": 9
+        },
+        {
+          "f1": 0.6666666666666666,
+          "fn": 1,
+          "fp": 0,
+          "label": "conventional dendritic cell",
+          "predicted": 1,
+          "support": 2,
+          "tp": 1
+        },
+        {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "label": "dendritic cell, human",
+          "predicted": 0,
+          "support": 1,
+          "tp": 0
+        },
+        {
+          "f1": 0.36363636363636365,
+          "fn": 8,
+          "fp": 6,
+          "label": "effector memory CD4-positive, alpha-beta T cell",
+          "predicted": 10,
+          "support": 12,
+          "tp": 4
+        },
+        {
+          "f1": 0.0,
+          "fn": 7,
+          "fp": 3,
+          "label": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+          "predicted": 3,
+          "support": 7,
+          "tp": 0
+        },
+        {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "label": "gamma-delta T cell",
+          "predicted": 0,
+          "support": 5,
+          "tp": 0
+        },
+        {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "label": "germinal center B cell",
+          "predicted": 0,
+          "support": 2,
+          "tp": 0
+        },
+        {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "label": "group 3 innate lymphoid cell",
+          "predicted": 0,
+          "support": 1,
+          "tp": 0
+        },
+        {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "label": "lymphocyte",
+          "predicted": 0,
+          "support": 4,
+          "tp": 0
+        },
+        {
+          "f1": 0.34146341463414637,
+          "fn": 27,
+          "fp": 0,
+          "label": "macrophage",
+          "predicted": 7,
+          "support": 34,
+          "tp": 7
+        },
+        {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "label": "mast cell",
+          "predicted": 0,
+          "support": 1,
+          "tp": 0
+        },
+        {
+          "f1": 0.6071428571428571,
+          "fn": 6,
+          "fp": 16,
+          "label": "memory B cell",
+          "predicted": 33,
+          "support": 23,
+          "tp": 17
+        },
+        {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 3,
+          "label": "mucosal invariant T cell",
+          "predicted": 3,
+          "support": 4,
+          "tp": 0
+        },
+        {
+          "f1": 0.2727272727272727,
+          "fn": 15,
+          "fp": 1,
+          "label": "naive B cell",
+          "predicted": 4,
+          "support": 18,
+          "tp": 3
+        },
+        {
+          "f1": 0.5401459854014599,
+          "fn": 2,
+          "fp": 61,
+          "label": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "predicted": 98,
+          "support": 39,
+          "tp": 37
+        },
+        {
+          "f1": 0.17391304347826086,
+          "fn": 18,
+          "fp": 1,
+          "label": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "predicted": 3,
+          "support": 20,
+          "tp": 2
+        },
+        {
+          "f1": 0.8,
+          "fn": 1,
+          "fp": 0,
+          "label": "non-classical monocyte",
+          "predicted": 2,
+          "support": 3,
+          "tp": 2
+        },
+        {
+          "f1": 0.5714285714285714,
+          "fn": 5,
+          "fp": 1,
+          "label": "plasma cell",
+          "predicted": 5,
+          "support": 9,
+          "tp": 4
+        },
+        {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 1,
+          "label": "plasmablast",
+          "predicted": 1,
+          "support": 0,
+          "tp": 0
+        },
+        {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "label": "progenitor cell",
+          "predicted": 0,
+          "support": 1,
+          "tp": 0
+        },
+        {
+          "f1": 0.0,
+          "fn": 15,
+          "fp": 0,
+          "label": "regulatory T cell",
+          "predicted": 0,
+          "support": 15,
+          "tp": 0
+        }
+      ],
+      "variant": "original"
+    },
+    {
+      "accuracy": 0.47265625,
+      "confusion_counts": [
+        {
+          "count": 2,
+          "prediction": "CD16-negative, CD56-bright natural killer cell, human",
+          "truth": "CD16-negative, CD56-bright natural killer cell, human"
+        },
+        {
+          "count": 1,
+          "prediction": "animal cell",
+          "truth": "CD16-negative, CD56-bright natural killer cell, human"
+        },
+        {
+          "count": 1,
+          "prediction": "CD16-negative, CD56-bright natural killer cell, human",
+          "truth": "CD16-positive, CD56-dim natural killer cell, human"
+        },
+        {
+          "count": 2,
+          "prediction": "CD16-positive, CD56-dim natural killer cell, human",
+          "truth": "CD16-positive, CD56-dim natural killer cell, human"
+        },
+        {
+          "count": 2,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "CD16-positive, CD56-dim natural killer cell, human"
+        },
+        {
+          "count": 1,
+          "prediction": "CD16-positive, CD56-dim natural killer cell, human",
+          "truth": "CD4-positive helper T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "CD4-positive helper T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "mucosal invariant T cell",
+          "truth": "CD4-positive helper T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "CD8-positive, alpha-beta memory T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+          "truth": "CD8-positive, alpha-beta memory T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "CD16-positive, CD56-dim natural killer cell, human",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "CD4-positive helper T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "CD8-positive, alpha-beta memory T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 3,
+          "prediction": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 2,
+          "prediction": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "mucosal invariant T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 3,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "CD4-positive helper T cell",
+          "truth": "T follicular helper cell"
+        },
+        {
+          "count": 2,
+          "prediction": "T follicular helper cell",
+          "truth": "T follicular helper cell"
+        },
+        {
+          "count": 1,
+          "prediction": "classical monocyte",
+          "truth": "T follicular helper cell"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "T follicular helper cell"
+        },
+        {
+          "count": 2,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "T follicular helper cell"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "T follicular helper cell"
+        },
+        {
+          "count": 1,
+          "prediction": "CD8-positive, alpha-beta memory T cell",
+          "truth": "alpha-beta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+          "truth": "alpha-beta T cell"
+        },
+        {
+          "count": 4,
+          "prediction": "alveolar macrophage",
+          "truth": "alveolar macrophage"
+        },
+        {
+          "count": 5,
+          "prediction": "classical monocyte",
+          "truth": "alveolar macrophage"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "classical monocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "animal cell",
+          "truth": "classical monocyte"
+        },
+        {
+          "count": 8,
+          "prediction": "classical monocyte",
+          "truth": "classical monocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "classical monocyte",
+          "truth": "conventional dendritic cell"
+        },
+        {
+          "count": 1,
+          "prediction": "conventional dendritic cell",
+          "truth": "conventional dendritic cell"
+        },
+        {
+          "count": 1,
+          "prediction": "classical monocyte",
+          "truth": "dendritic cell, human"
+        },
+        {
+          "count": 2,
+          "prediction": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+          "truth": "effector memory CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 6,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "effector memory CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 2,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "effector memory CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "effector memory CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "regulatory T cell",
+          "truth": "effector memory CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 2,
+          "prediction": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+          "truth": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated"
+        },
+        {
+          "count": 3,
+          "prediction": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+          "truth": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated"
+        },
+        {
+          "count": 1,
+          "prediction": "mucosal invariant T cell",
+          "truth": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated"
+        },
+        {
+          "count": 2,
+          "prediction": "CD16-negative, CD56-bright natural killer cell, human",
+          "truth": "gamma-delta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "gamma-delta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "animal cell",
+          "truth": "gamma-delta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "mucosal invariant T cell",
+          "truth": "gamma-delta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "germinal center B cell",
+          "truth": "germinal center B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "memory B cell",
+          "truth": "germinal center B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "animal cell",
+          "truth": "group 3 innate lymphoid cell"
+        },
+        {
+          "count": 2,
+          "prediction": "CD16-negative, CD56-bright natural killer cell, human",
+          "truth": "lymphocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "naive B cell",
+          "truth": "lymphocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "lymphocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "CD4-positive helper T cell",
+          "truth": "macrophage"
+        },
+        {
+          "count": 10,
+          "prediction": "alveolar macrophage",
+          "truth": "macrophage"
+        },
+        {
+          "count": 1,
+          "prediction": "animal cell",
+          "truth": "macrophage"
+        },
+        {
+          "count": 17,
+          "prediction": "classical monocyte",
+          "truth": "macrophage"
+        },
+        {
+          "count": 5,
+          "prediction": "macrophage",
+          "truth": "macrophage"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "mast cell"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "memory B cell"
+        },
+        {
+          "count": 20,
+          "prediction": "memory B cell",
+          "truth": "memory B cell"
+        },
+        {
+          "count": 2,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "memory B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "CD16-positive, CD56-dim natural killer cell, human",
+          "truth": "mucosal invariant T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+          "truth": "mucosal invariant T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "mucosal invariant T cell",
+          "truth": "mucosal invariant T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "mucosal invariant T cell"
+        },
+        {
+          "count": 8,
+          "prediction": "memory B cell",
+          "truth": "naive B cell"
+        },
+        {
+          "count": 8,
+          "prediction": "naive B cell",
+          "truth": "naive B cell"
+        },
+        {
+          "count": 2,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "naive B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "naive thymus-derived CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 32,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "naive thymus-derived CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 6,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "naive thymus-derived CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 10,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "naive thymus-derived CD8-positive, alpha-beta T cell"
+        },
+        {
+          "count": 10,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "naive thymus-derived CD8-positive, alpha-beta T cell"
+        },
+        {
+          "count": 3,
+          "prediction": "non-classical monocyte",
+          "truth": "non-classical monocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "plasma cell"
+        },
+        {
+          "count": 8,
+          "prediction": "plasma cell",
+          "truth": "plasma cell"
+        },
+        {
+          "count": 1,
+          "prediction": "plasmablast",
+          "truth": "progenitor cell"
+        },
+        {
+          "count": 3,
+          "prediction": "alpha-beta T cell",
+          "truth": "regulatory T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "regulatory T cell"
+        },
+        {
+          "count": 9,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "regulatory T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "regulatory T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "regulatory T cell",
+          "truth": "regulatory T cell"
+        }
+      ],
+      "f1_macro": 0.32822854177584904,
+      "f1_micro": 0.47265625,
+      "f1_weighted": 0.44867298807667827,
+      "method": "logistic_regression",
+      "observed_metric_labels": 30,
+      "per_class": [
+        {
+          "f1": 0.4,
+          "fn": 1,
+          "fp": 5,
+          "label": "CD16-negative, CD56-bright natural killer cell, human",
+          "predicted": 7,
+          "support": 3,
+          "tp": 2
+        },
+        {
+          "f1": 0.4,
+          "fn": 3,
+          "fp": 3,
+          "label": "CD16-positive, CD56-dim natural killer cell, human",
+          "predicted": 5,
+          "support": 5,
+          "tp": 2
+        },
+        {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 3,
+          "label": "CD4-positive helper T cell",
+          "predicted": 3,
+          "support": 3,
+          "tp": 0
+        },
+        {
+          "f1": 0.4,
+          "fn": 1,
+          "fp": 2,
+          "label": "CD8-positive, alpha-beta memory T cell",
+          "predicted": 3,
+          "support": 2,
+          "tp": 1
+        },
+        {
+          "f1": 0.2857142857142857,
+          "fn": 10,
+          "fp": 5,
+          "label": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+          "predicted": 8,
+          "support": 13,
+          "tp": 3
+        },
+        {
+          "f1": 0.4,
+          "fn": 6,
+          "fp": 0,
+          "label": "T follicular helper cell",
+          "predicted": 2,
+          "support": 8,
+          "tp": 2
+        },
+        {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 6,
+          "label": "alpha-beta T cell",
+          "predicted": 6,
+          "support": 2,
+          "tp": 0
+        },
+        {
+          "f1": 0.34782608695652173,
+          "fn": 5,
+          "fp": 10,
+          "label": "alveolar macrophage",
+          "predicted": 14,
+          "support": 9,
+          "tp": 4
+        },
+        {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 5,
+          "label": "animal cell",
+          "predicted": 5,
+          "support": 0,
+          "tp": 0
+        },
+        {
+          "f1": 0.37209302325581395,
+          "fn": 2,
+          "fp": 25,
+          "label": "classical monocyte",
+          "predicted": 33,
+          "support": 10,
+          "tp": 8
+        },
+        {
+          "f1": 0.6666666666666666,
+          "fn": 1,
+          "fp": 0,
+          "label": "conventional dendritic cell",
+          "predicted": 1,
+          "support": 2,
+          "tp": 1
+        },
+        {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "label": "dendritic cell, human",
+          "predicted": 0,
+          "support": 1,
+          "tp": 0
+        },
+        {
+          "f1": 0.5217391304347826,
+          "fn": 6,
+          "fp": 5,
+          "label": "effector memory CD4-positive, alpha-beta T cell",
+          "predicted": 11,
+          "support": 12,
+          "tp": 6
+        },
+        {
+          "f1": 0.42857142857142855,
+          "fn": 4,
+          "fp": 4,
+          "label": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+          "predicted": 7,
+          "support": 7,
+          "tp": 3
+        },
+        {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "label": "gamma-delta T cell",
+          "predicted": 0,
+          "support": 5,
+          "tp": 0
+        },
+        {
+          "f1": 0.6666666666666666,
+          "fn": 1,
+          "fp": 0,
+          "label": "germinal center B cell",
+          "predicted": 1,
+          "support": 2,
+          "tp": 1
+        },
+        {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "label": "group 3 innate lymphoid cell",
+          "predicted": 0,
+          "support": 1,
+          "tp": 0
+        },
+        {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "label": "lymphocyte",
+          "predicted": 0,
+          "support": 4,
+          "tp": 0
+        },
+        {
+          "f1": 0.2564102564102564,
+          "fn": 29,
+          "fp": 0,
+          "label": "macrophage",
+          "predicted": 5,
+          "support": 34,
+          "tp": 5
+        },
+        {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "label": "mast cell",
+          "predicted": 0,
+          "support": 1,
+          "tp": 0
+        },
+        {
+          "f1": 0.7692307692307693,
+          "fn": 3,
+          "fp": 9,
+          "label": "memory B cell",
+          "predicted": 29,
+          "support": 23,
+          "tp": 20
+        },
+        {
+          "f1": 0.2222222222222222,
+          "fn": 3,
+          "fp": 4,
+          "label": "mucosal invariant T cell",
+          "predicted": 5,
+          "support": 4,
+          "tp": 1
+        },
+        {
+          "f1": 0.5925925925925926,
+          "fn": 10,
+          "fp": 1,
+          "label": "naive B cell",
+          "predicted": 9,
+          "support": 18,
+          "tp": 8
+        },
+        {
+          "f1": 0.6736842105263158,
+          "fn": 7,
+          "fp": 24,
+          "label": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "predicted": 56,
+          "support": 39,
+          "tp": 32
+        },
+        {
+          "f1": 0.38461538461538464,
+          "fn": 10,
+          "fp": 22,
+          "label": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "predicted": 32,
+          "support": 20,
+          "tp": 10
+        },
+        {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "label": "non-classical monocyte",
+          "predicted": 3,
+          "support": 3,
+          "tp": 3
+        },
+        {
+          "f1": 0.9411764705882353,
+          "fn": 1,
+          "fp": 0,
+          "label": "plasma cell",
+          "predicted": 8,
+          "support": 9,
+          "tp": 8
+        },
+        {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 1,
+          "label": "plasmablast",
+          "predicted": 1,
+          "support": 0,
+          "tp": 0
+        },
+        {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "label": "progenitor cell",
+          "predicted": 0,
+          "support": 1,
+          "tp": 0
+        },
+        {
+          "f1": 0.11764705882352941,
+          "fn": 14,
+          "fp": 1,
+          "label": "regulatory T cell",
+          "predicted": 2,
+          "support": 15,
+          "tp": 1
+        }
+      ],
+      "variant": "candidate"
+    },
+    {
+      "accuracy": 0.38671875,
+      "confusion_counts": [
+        {
+          "count": 2,
+          "prediction": "CD16-positive, CD56-dim natural killer cell, human",
+          "truth": "CD16-negative, CD56-bright natural killer cell, human"
+        },
+        {
+          "count": 1,
+          "prediction": "animal cell",
+          "truth": "CD16-negative, CD56-bright natural killer cell, human"
+        },
+        {
+          "count": 3,
+          "prediction": "CD16-positive, CD56-dim natural killer cell, human",
+          "truth": "CD16-positive, CD56-dim natural killer cell, human"
+        },
+        {
+          "count": 2,
+          "prediction": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+          "truth": "CD16-positive, CD56-dim natural killer cell, human"
+        },
+        {
+          "count": 1,
+          "prediction": "CD4-positive helper T cell",
+          "truth": "CD4-positive helper T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "CD4-positive helper T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "CD4-positive helper T cell"
+        },
+        {
+          "count": 2,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "CD16-positive, CD56-dim natural killer cell, human",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 2,
+          "prediction": "CD4-positive helper T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "T follicular helper cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 5,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "plasma cell",
+          "truth": "CD8-positive, alpha-beta memory T cell, CD45RO-positive"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "T follicular helper cell"
+        },
+        {
+          "count": 1,
+          "prediction": "memory B cell",
+          "truth": "T follicular helper cell"
+        },
+        {
+          "count": 6,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "T follicular helper cell"
+        },
+        {
+          "count": 2,
+          "prediction": "alpha-beta T cell",
+          "truth": "alpha-beta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "alveolar macrophage"
+        },
+        {
+          "count": 6,
+          "prediction": "alveolar macrophage",
+          "truth": "alveolar macrophage"
+        },
+        {
+          "count": 2,
+          "prediction": "classical monocyte",
+          "truth": "alveolar macrophage"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "classical monocyte"
+        },
+        {
+          "count": 9,
+          "prediction": "classical monocyte",
+          "truth": "classical monocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "classical monocyte",
+          "truth": "conventional dendritic cell"
+        },
+        {
+          "count": 1,
+          "prediction": "conventional dendritic cell",
+          "truth": "conventional dendritic cell"
+        },
+        {
+          "count": 1,
+          "prediction": "T follicular helper cell",
+          "truth": "dendritic cell, human"
+        },
+        {
+          "count": 4,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "effector memory CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 8,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "effector memory CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 2,
+          "prediction": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+          "truth": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated"
+        },
+        {
+          "count": 1,
+          "prediction": "mucosal invariant T cell",
+          "truth": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated"
+        },
+        {
+          "count": 3,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated"
+        },
+        {
+          "count": 1,
+          "prediction": "CD16-negative, CD56-bright natural killer cell, human",
+          "truth": "gamma-delta T cell"
+        },
+        {
+          "count": 2,
+          "prediction": "CD16-positive, CD56-dim natural killer cell, human",
+          "truth": "gamma-delta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "gamma-delta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "animal cell",
+          "truth": "gamma-delta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "memory B cell",
+          "truth": "germinal center B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "germinal center B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "group 3 innate lymphoid cell"
+        },
+        {
+          "count": 1,
+          "prediction": "CD16-negative, CD56-bright natural killer cell, human",
+          "truth": "lymphocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "animal cell",
+          "truth": "lymphocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "mucosal invariant T cell",
+          "truth": "lymphocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "lymphocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "macrophage"
+        },
+        {
+          "count": 13,
+          "prediction": "alveolar macrophage",
+          "truth": "macrophage"
+        },
+        {
+          "count": 13,
+          "prediction": "classical monocyte",
+          "truth": "macrophage"
+        },
+        {
+          "count": 7,
+          "prediction": "macrophage",
+          "truth": "macrophage"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "mast cell"
+        },
+        {
+          "count": 1,
+          "prediction": "T follicular helper cell",
+          "truth": "memory B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "memory B cell"
+        },
+        {
+          "count": 17,
+          "prediction": "memory B cell",
+          "truth": "memory B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "naive B cell",
+          "truth": "memory B cell"
+        },
+        {
+          "count": 3,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "memory B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "CD16-positive, CD56-dim natural killer cell, human",
+          "truth": "mucosal invariant T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "CD4-positive helper T cell",
+          "truth": "mucosal invariant T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "T follicular helper cell",
+          "truth": "mucosal invariant T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "mucosal invariant T cell"
+        },
+        {
+          "count": 3,
+          "prediction": "alpha-beta T cell",
+          "truth": "naive B cell"
+        },
+        {
+          "count": 12,
+          "prediction": "memory B cell",
+          "truth": "naive B cell"
+        },
+        {
+          "count": 3,
+          "prediction": "naive B cell",
+          "truth": "naive B cell"
+        },
+        {
+          "count": 1,
+          "prediction": "alpha-beta T cell",
+          "truth": "naive thymus-derived CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "mucosal invariant T cell",
+          "truth": "naive thymus-derived CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 37,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "naive thymus-derived CD4-positive, alpha-beta T cell"
+        },
+        {
+          "count": 18,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "naive thymus-derived CD8-positive, alpha-beta T cell"
+        },
+        {
+          "count": 2,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "naive thymus-derived CD8-positive, alpha-beta T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "classical monocyte",
+          "truth": "non-classical monocyte"
+        },
+        {
+          "count": 2,
+          "prediction": "non-classical monocyte",
+          "truth": "non-classical monocyte"
+        },
+        {
+          "count": 1,
+          "prediction": "memory B cell",
+          "truth": "plasma cell"
+        },
+        {
+          "count": 3,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "plasma cell"
+        },
+        {
+          "count": 4,
+          "prediction": "plasma cell",
+          "truth": "plasma cell"
+        },
+        {
+          "count": 1,
+          "prediction": "plasmablast",
+          "truth": "plasma cell"
+        },
+        {
+          "count": 1,
+          "prediction": "memory B cell",
+          "truth": "progenitor cell"
+        },
+        {
+          "count": 1,
+          "prediction": "T follicular helper cell",
+          "truth": "regulatory T cell"
+        },
+        {
+          "count": 3,
+          "prediction": "alpha-beta T cell",
+          "truth": "regulatory T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "effector memory CD4-positive, alpha-beta T cell",
+          "truth": "regulatory T cell"
+        },
+        {
+          "count": 9,
+          "prediction": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "truth": "regulatory T cell"
+        },
+        {
+          "count": 1,
+          "prediction": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "truth": "regulatory T cell"
+        }
+      ],
+      "f1_macro": 0.21134251452066,
+      "f1_micro": 0.38671875,
+      "f1_weighted": 0.3211704880993108,
+      "method": "knn",
+      "observed_metric_labels": 30,
+      "per_class": [
+        {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 2,
+          "label": "CD16-negative, CD56-bright natural killer cell, human",
+          "predicted": 2,
+          "support": 3,
+          "tp": 0
+        },
+        {
+          "f1": 0.42857142857142855,
+          "fn": 2,
+          "fp": 6,
+          "label": "CD16-positive, CD56-dim natural killer cell, human",
+          "predicted": 9,
+          "support": 5,
+          "tp": 3
+        },
+        {
+          "f1": 0.2857142857142857,
+          "fn": 2,
+          "fp": 3,
+          "label": "CD4-positive helper T cell",
+          "predicted": 4,
+          "support": 3,
+          "tp": 1
+        },
+        {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "label": "CD8-positive, alpha-beta memory T cell",
+          "predicted": 0,
+          "support": 2,
+          "tp": 0
+        },
+        {
+          "f1": 0.125,
+          "fn": 12,
+          "fp": 2,
+          "label": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+          "predicted": 3,
+          "support": 13,
+          "tp": 1
+        },
+        {
+          "f1": 0.0,
+          "fn": 8,
+          "fp": 5,
+          "label": "T follicular helper cell",
+          "predicted": 5,
+          "support": 8,
+          "tp": 0
+        },
+        {
+          "f1": 0.23529411764705882,
+          "fn": 0,
+          "fp": 13,
+          "label": "alpha-beta T cell",
+          "predicted": 15,
+          "support": 2,
+          "tp": 2
+        },
+        {
+          "f1": 0.42857142857142855,
+          "fn": 3,
+          "fp": 13,
+          "label": "alveolar macrophage",
+          "predicted": 19,
+          "support": 9,
+          "tp": 6
+        },
+        {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 3,
+          "label": "animal cell",
+          "predicted": 3,
+          "support": 0,
+          "tp": 0
+        },
+        {
+          "f1": 0.5,
+          "fn": 1,
+          "fp": 17,
+          "label": "classical monocyte",
+          "predicted": 26,
+          "support": 10,
+          "tp": 9
+        },
+        {
+          "f1": 0.6666666666666666,
+          "fn": 1,
+          "fp": 0,
+          "label": "conventional dendritic cell",
+          "predicted": 1,
+          "support": 2,
+          "tp": 1
+        },
+        {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "label": "dendritic cell, human",
+          "predicted": 0,
+          "support": 1,
+          "tp": 0
+        },
+        {
+          "f1": 0.36363636363636365,
+          "fn": 8,
+          "fp": 6,
+          "label": "effector memory CD4-positive, alpha-beta T cell",
+          "predicted": 10,
+          "support": 12,
+          "tp": 4
+        },
+        {
+          "f1": 0.0,
+          "fn": 7,
+          "fp": 3,
+          "label": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+          "predicted": 3,
+          "support": 7,
+          "tp": 0
+        },
+        {
+          "f1": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "label": "gamma-delta T cell",
+          "predicted": 0,
+          "support": 5,
+          "tp": 0
+        },
+        {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "label": "germinal center B cell",
+          "predicted": 0,
+          "support": 2,
+          "tp": 0
+        },
+        {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "label": "group 3 innate lymphoid cell",
+          "predicted": 0,
+          "support": 1,
+          "tp": 0
+        },
+        {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "label": "lymphocyte",
+          "predicted": 0,
+          "support": 4,
+          "tp": 0
+        },
+        {
+          "f1": 0.34146341463414637,
+          "fn": 27,
+          "fp": 0,
+          "label": "macrophage",
+          "predicted": 7,
+          "support": 34,
+          "tp": 7
+        },
+        {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "label": "mast cell",
+          "predicted": 0,
+          "support": 1,
+          "tp": 0
+        },
+        {
+          "f1": 0.6071428571428571,
+          "fn": 6,
+          "fp": 16,
+          "label": "memory B cell",
+          "predicted": 33,
+          "support": 23,
+          "tp": 17
+        },
+        {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 3,
+          "label": "mucosal invariant T cell",
+          "predicted": 3,
+          "support": 4,
+          "tp": 0
+        },
+        {
+          "f1": 0.2727272727272727,
+          "fn": 15,
+          "fp": 1,
+          "label": "naive B cell",
+          "predicted": 4,
+          "support": 18,
+          "tp": 3
+        },
+        {
+          "f1": 0.5401459854014599,
+          "fn": 2,
+          "fp": 61,
+          "label": "naive thymus-derived CD4-positive, alpha-beta T cell",
+          "predicted": 98,
+          "support": 39,
+          "tp": 37
+        },
+        {
+          "f1": 0.17391304347826086,
+          "fn": 18,
+          "fp": 1,
+          "label": "naive thymus-derived CD8-positive, alpha-beta T cell",
+          "predicted": 3,
+          "support": 20,
+          "tp": 2
+        },
+        {
+          "f1": 0.8,
+          "fn": 1,
+          "fp": 0,
+          "label": "non-classical monocyte",
+          "predicted": 2,
+          "support": 3,
+          "tp": 2
+        },
+        {
+          "f1": 0.5714285714285714,
+          "fn": 5,
+          "fp": 1,
+          "label": "plasma cell",
+          "predicted": 5,
+          "support": 9,
+          "tp": 4
+        },
+        {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 1,
+          "label": "plasmablast",
+          "predicted": 1,
+          "support": 0,
+          "tp": 0
+        },
+        {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "label": "progenitor cell",
+          "predicted": 0,
+          "support": 1,
+          "tp": 0
+        },
+        {
+          "f1": 0.0,
+          "fn": 15,
+          "fp": 0,
+          "label": "regulatory T cell",
+          "predicted": 0,
+          "support": 15,
+          "tp": 0
+        }
+      ],
+      "variant": "candidate"
+    }
+  ],
+  "model_runtime": [
+    {
+      "max_rss_kib": 174972,
+      "name": "predict_original_logistic_regression",
+      "wall_seconds": 0.9656472700000904
+    },
+    {
+      "max_rss_kib": 178080,
+      "name": "predict_original_knn",
+      "wall_seconds": 1.042374043000109
+    },
+    {
+      "max_rss_kib": 175180,
+      "name": "predict_candidate_logistic_regression",
+      "wall_seconds": 0.9620749350001461
+    },
+    {
+      "max_rss_kib": 177688,
+      "name": "predict_candidate_knn",
+      "wall_seconds": 0.9971974459999728
+    }
+  ],
+  "query_cells": 256,
+  "repeat_comparison": {
+    "identical_stable_artifacts": 110,
+    "interpretation": "Repeated executions of the same fixed protocol, not biological replicates",
+    "other_work_dir": "/workspace/scratch/04ec67b05786/input-labels-campaign2-20261203",
+    "verified": true
+  },
+  "scope": "Independent saved-file, source, command and confusion-count verification; no components rerun",
+  "selected_batch": "A29",
+  "source_pins": {
+    "common": "d2678f23bc1ac2ec0a87574b6622bbbc00828e6f",
+    "core": "1a25802f0a764a3edc7ec17947ac24c6d5c2a12d",
+    "task": "f37b6048a071ee81280b05e4b5c582903fa6287b"
+  },
+  "stable_artifact_sha256": {
+    "candidate/LICENSE": "5b6c37405c699f2ee89d46b09dbc1079edb0ff7c1a1a7188c57645cd47eba539",
+    "candidate/_viash.yaml": "44db4eb3c39c42266f186d5ed02416a47cbe5562146a609f54c8e97c946fecf8",
+    "candidate/common/component_tests/run_and_check_output.py": "28f9944f2c061600f583fdc36db847018acb7e03bdc92f1851b850101fb9c403",
+    "candidate/common/helper_functions/subset_h5ad_by_format.py": "05734bbe94feb11f354196ee54977a94d4775bd07499ea7080d3b2e02dde8932",
+    "candidate/src/api/base_method.yaml": "7c35f2909b233370daeb1e98279e5548fc22a201d55821414554000917cd6487",
+    "candidate/src/api/comp_control_method.yaml": "f52a1d0ba63ee98140ae386c07a9d13edf75ae0e3bc8641ffcdedf7ec7ef5bb9",
+    "candidate/src/api/comp_method.yaml": "505e1e2d16469525f1a037c5d150adf51ea9e9d8933f9067ae20f233dd89b460",
+    "candidate/src/api/comp_metric.yaml": "9e5eb1a4cf1bdb73fa2576435041a6ab1705c9f7bebf195633b0776d6d326dc1",
+    "candidate/src/api/comp_process_dataset.yaml": "7e9719fd8dfe86944a1c028e5ce5cfa1d1d2bd9970a8ab7942e05f60d2878efb",
+    "candidate/src/api/file_common_dataset.yaml": "029fe364784de09eeb1eecc7ab8b090ed71d08ef79ecc1d10551f33381287ba4",
+    "candidate/src/api/file_prediction.yaml": "87b5ede623c39ac347d1aba42408f7f4a883cd48868b1a1c631b1b650a112cc2",
+    "candidate/src/api/file_score.yaml": "daee093836d2b685f89abc1659fd44d383860ca9c0bee76e49eb56c7466ff809",
+    "candidate/src/api/file_solution.yaml": "bf81bd9daa2dd80a7b75beb9ca2e081f3b3d088f31f195a345613d11393a659f",
+    "candidate/src/api/file_test.yaml": "f0487cf52175ebe2809de1427098d12a1908aa19cbe6e33cc26db4e25220a305",
+    "candidate/src/api/file_train.yaml": "f3fdc894b8682956578c170251c63fc5d88b7500405ec64f52bc940047da269d",
+    "candidate/src/control_methods/majority_vote/config.vsh.yaml": "4bab5526bbe26d97c98d9b00a295a82ee47fed5b955bc43351cf58262a44370b",
+    "candidate/src/control_methods/majority_vote/script.py": "d647d6475f99f6788b9bca2726311ce8b37616df7599fc9ed3969b2cd58fb1f8",
+    "candidate/src/control_methods/random_labels/config.vsh.yaml": "55ed3ab38d98748aad1e18ec11af45e86ae29529c1436acdf7ef0490598022a2",
+    "candidate/src/control_methods/random_labels/script.py": "3a36c269a40f8eee2832670c5c721d6425909187926ed5333b12ed237a208c2f",
+    "candidate/src/data_processors/process_dataset/config.vsh.yaml": "be23289792d0bc8e1c1392c73cfeb15892d6c845a7439b87d594bb0254e3e4e3",
+    "candidate/src/data_processors/process_dataset/script.py": "e4196855cef304a6874c46d273aaeb2670ef4ebc176a69b66621855cdc0dd788",
+    "candidate/src/data_processors/process_dataset/test_labels.py": "a577ab9eaa81f87e105df66c79b4c5b9fe110e425782cdcd1e119390ee17004d",
+    "candidate/src/methods/knn/config.vsh.yaml": "6c2467f2c7212700d39344d6ab810f93d05f6e993e49651337345b4946c0bb2b",
+    "candidate/src/methods/knn/script.py": "82be8ded8c82e85213676ea273419c7892403651e9cf05f5ebe02d01dc596690",
+    "candidate/src/methods/logistic_regression/config.vsh.yaml": "315bbb02c06c0e6ca638cb3da671c65d6dc1a2b99cf0ba29f10755340642df35",
+    "candidate/src/methods/logistic_regression/script.py": "12df616e523c7a51d3a4ddca42b38f2114fbb149ee719ece6f5118e64f936da5",
+    "candidate/src/metrics/accuracy/config.vsh.yaml": "6ede79c20960d6ab20c7fbdd03249434802ed8963aa2858d17e175fd2f153aa6",
+    "candidate/src/metrics/accuracy/script.py": "b2eb320a6166f90a477392625656dba1353b695cbe17e191b58524c684555aa2",
+    "candidate/src/metrics/f1/config.vsh.yaml": "14858f45607bc235ba1b1b2f8ccb99fd930b62459339f694626159167bbacb33",
+    "candidate/src/metrics/f1/script.py": "5dda1ae24413aa1df8770c093dba53ad4d3ba3466430cfce087379b0a21f8230",
+    "dataset.h5ad": "ebd4d9fb921da72b505e219161f7c418fae9131123411cca635696b538106b5c",
+    "label_alias.h5ad": "861d3b8f10da8bf2b778e9a07ae597fd6ca001af9e0b1bfd37f45977e0e7275d",
+    "null_query.h5ad": "5cf38f82ce295f810870a0df3aa1c8c0a5cafb3121299693b7e5f9472005ec30",
+    "null_train.h5ad": "5cd36d5d9318ff15717a1c253550d6986eff91bad9bdb1278fa9bb2ba942f9e2",
+    "original/LICENSE": "5b6c37405c699f2ee89d46b09dbc1079edb0ff7c1a1a7188c57645cd47eba539",
+    "original/_viash.yaml": "44db4eb3c39c42266f186d5ed02416a47cbe5562146a609f54c8e97c946fecf8",
+    "original/common/component_tests/run_and_check_output.py": "28f9944f2c061600f583fdc36db847018acb7e03bdc92f1851b850101fb9c403",
+    "original/common/helper_functions/subset_h5ad_by_format.py": "05734bbe94feb11f354196ee54977a94d4775bd07499ea7080d3b2e02dde8932",
+    "original/src/api/base_method.yaml": "7c35f2909b233370daeb1e98279e5548fc22a201d55821414554000917cd6487",
+    "original/src/api/comp_control_method.yaml": "f52a1d0ba63ee98140ae386c07a9d13edf75ae0e3bc8641ffcdedf7ec7ef5bb9",
+    "original/src/api/comp_method.yaml": "505e1e2d16469525f1a037c5d150adf51ea9e9d8933f9067ae20f233dd89b460",
+    "original/src/api/comp_metric.yaml": "9e5eb1a4cf1bdb73fa2576435041a6ab1705c9f7bebf195633b0776d6d326dc1",
+    "original/src/api/comp_process_dataset.yaml": "7e9719fd8dfe86944a1c028e5ce5cfa1d1d2bd9970a8ab7942e05f60d2878efb",
+    "original/src/api/file_common_dataset.yaml": "029fe364784de09eeb1eecc7ab8b090ed71d08ef79ecc1d10551f33381287ba4",
+    "original/src/api/file_prediction.yaml": "87b5ede623c39ac347d1aba42408f7f4a883cd48868b1a1c631b1b650a112cc2",
+    "original/src/api/file_score.yaml": "daee093836d2b685f89abc1659fd44d383860ca9c0bee76e49eb56c7466ff809",
+    "original/src/api/file_solution.yaml": "bf81bd9daa2dd80a7b75beb9ca2e081f3b3d088f31f195a345613d11393a659f",
+    "original/src/api/file_test.yaml": "f0487cf52175ebe2809de1427098d12a1908aa19cbe6e33cc26db4e25220a305",
+    "original/src/api/file_train.yaml": "f3fdc894b8682956578c170251c63fc5d88b7500405ec64f52bc940047da269d",
+    "original/src/control_methods/majority_vote/config.vsh.yaml": "4bab5526bbe26d97c98d9b00a295a82ee47fed5b955bc43351cf58262a44370b",
+    "original/src/control_methods/majority_vote/script.py": "d647d6475f99f6788b9bca2726311ce8b37616df7599fc9ed3969b2cd58fb1f8",
+    "original/src/control_methods/random_labels/config.vsh.yaml": "55ed3ab38d98748aad1e18ec11af45e86ae29529c1436acdf7ef0490598022a2",
+    "original/src/control_methods/random_labels/script.py": "3a36c269a40f8eee2832670c5c721d6425909187926ed5333b12ed237a208c2f",
+    "original/src/data_processors/process_dataset/config.vsh.yaml": "e1354cc42001491db3b929f7f3b4665e0670cc29bfc994e0ec8b39e02829d5e8",
+    "original/src/data_processors/process_dataset/script.py": "d96f7cb952848885a17cb98c280a09d029e8da15c8cf4157a493cdafdf480f8b",
+    "original/src/methods/knn/config.vsh.yaml": "6c2467f2c7212700d39344d6ab810f93d05f6e993e49651337345b4946c0bb2b",
+    "original/src/methods/knn/script.py": "82be8ded8c82e85213676ea273419c7892403651e9cf05f5ebe02d01dc596690",
+    "original/src/methods/logistic_regression/config.vsh.yaml": "315bbb02c06c0e6ca638cb3da671c65d6dc1a2b99cf0ba29f10755340642df35",
+    "original/src/methods/logistic_regression/script.py": "12df616e523c7a51d3a4ddca42b38f2114fbb149ee719ece6f5118e64f936da5",
+    "original/src/metrics/accuracy/config.vsh.yaml": "6ede79c20960d6ab20c7fbdd03249434802ed8963aa2858d17e175fd2f153aa6",
+    "original/src/metrics/accuracy/script.py": "b2eb320a6166f90a477392625656dba1353b695cbe17e191b58524c684555aa2",
+    "original/src/metrics/f1/config.vsh.yaml": "14858f45607bc235ba1b1b2f8ccb99fd930b62459339f694626159167bbacb33",
+    "original/src/metrics/f1/script.py": "5dda1ae24413aa1df8770c093dba53ad4d3ba3466430cfce087379b0a21f8230",
+    "results/candidate_knn_accuracy.h5ad": "3afa981d57a8c5b7ce5ad0692df63ef8e6c2cd9387065899d4880dfa19fc0f8b",
+    "results/candidate_knn_f1.h5ad": "dffcf4d2b0add5525e6c506f41d66b8e0b4eb704c553d3cd4f1a5c7c78f5bb5e",
+    "results/candidate_knn_prediction.h5ad": "59c6979d2fadda92a8cd1dbc61b1597fdc4a2b5c2ea086ef362aa75db1d3ffad",
+    "results/candidate_logistic_regression_accuracy.h5ad": "bcdfb3402c0fc11ed9c3fe6e054d73dc0e2f41d80f56c09fc72bdaa51a0cfa53",
+    "results/candidate_logistic_regression_f1.h5ad": "51ae6651b67c3dc9905d03999e1f224cc00448f3107c6778759b464bc6f29a44",
+    "results/candidate_logistic_regression_prediction.h5ad": "d2c6753bab60649f8711ce0beac7c666cfb4bb84cee370df3b9e94c3fda006e4",
+    "results/compatibility.json": "a2d042cb75af63ca0139e29aa16244e8ad77baa4fe481c571019a7a0af2fbbf8",
+    "results/dataset.json": "ab28abdfdc59f10c0e487404e8a9982aeb0cfc31c73203ae3c074c5c7a054ede",
+    "results/label_support.csv": "f2c7c46c2204a62b06ebc7420e9bef6b303bac81683b34cb6ab1416bc6f66449",
+    "results/metrics.csv": "358d53e195f3801fc1c63565b94cce9ea28c00c8256caa0d5e3d7f70cf3a02cb",
+    "results/metrics.json": "dd5fcf079297e40e021061a187c659efbc2028b82d52d773b8f778ddfa3b5163",
+    "results/original_knn_accuracy.h5ad": "3afa981d57a8c5b7ce5ad0692df63ef8e6c2cd9387065899d4880dfa19fc0f8b",
+    "results/original_knn_f1.h5ad": "dffcf4d2b0add5525e6c506f41d66b8e0b4eb704c553d3cd4f1a5c7c78f5bb5e",
+    "results/original_knn_prediction.h5ad": "59c6979d2fadda92a8cd1dbc61b1597fdc4a2b5c2ea086ef362aa75db1d3ffad",
+    "results/original_logistic_regression_accuracy.h5ad": "bcdfb3402c0fc11ed9c3fe6e054d73dc0e2f41d80f56c09fc72bdaa51a0cfa53",
+    "results/original_logistic_regression_f1.h5ad": "51ae6651b67c3dc9905d03999e1f224cc00448f3107c6778759b464bc6f29a44",
+    "results/original_logistic_regression_prediction.h5ad": "d2c6753bab60649f8711ce0beac7c666cfb4bb84cee370df3b9e94c3fda006e4",
+    "results/predictions.csv": "20e52bd09221f41038d38bee3bc66ead8bd6b46eb0c68ed119199860bf3d2025",
+    "results/source_hashes.json": "04b089788b6aae136af103e9cf43dee412b5f5519e1086d285d2289678a1b2b6",
+    "results/split_audit.json": "e1e179fb7874bf4cd9db2be8700c71de11115880f240af0964c1a93f78c957e0",
+    "results/synthetic/finding.json": "ed44d5f1e1bd8544bc24f7682d738911d0d7f9150c88e63344bc9a1881fc5ed2",
+    "results/synthetic/knn_prediction.h5ad": "682a0894b5e6ac61892971e22319e4903bf71f95d98b455f056c17372e9cbc96",
+    "results/synthetic/majority_vote_prediction.h5ad": "ee0aa1877464e61daf2e18304452dbadc3f47853741804d45b852f909f303625",
+    "results/synthetic/random_labels_prediction.h5ad": "5b15d1382e863f2a9674afec51f3ebdf0872ee07f5ccfe86e4681168afb6991f",
+    "results/synthetic/solution.h5ad": "0ba92750f2d0218fcb7889818cb89bc0fe162f5ae9b4b07211e99db63bf6ade4",
+    "results/synthetic/source.h5ad": "efcd23436d4743d19854b533de2e236b67c00d4844b00e02ab1a886c3ba1702d",
+    "results/synthetic/test.h5ad": "c65add0b0cb7c9f9ee91b86ca8df612d476240a9aa7dc39e7332e46577d7ceca",
+    "results/synthetic/train.h5ad": "f4929dffe390666d5960b67c071a6c53ddef6120fe1dc6d94ccfe37e8cf1c81d",
+    "splits/candidate/canonical/solution.h5ad": "b80ff1f17a7f0ed404b55b4d3fdbc2a9f959d1c3f201ca966d9d34e823b73333",
+    "splits/candidate/canonical/test.h5ad": "b81d46e1771e331e9f7ed664e7d4e81d17fb9b3032ae0756892db16c5835fd61",
+    "splits/candidate/canonical/train.h5ad": "ceef87270a21f3320430292ebc1e77f4437cab4c21e7e9271a3029ea79295a95",
+    "splits/candidate/label_alias/solution.h5ad": "b80ff1f17a7f0ed404b55b4d3fdbc2a9f959d1c3f201ca966d9d34e823b73333",
+    "splits/candidate/label_alias/test.h5ad": "b81d46e1771e331e9f7ed664e7d4e81d17fb9b3032ae0756892db16c5835fd61",
+    "splits/candidate/label_alias/train.h5ad": "ceef87270a21f3320430292ebc1e77f4437cab4c21e7e9271a3029ea79295a95",
+    "splits/original/canonical/solution.h5ad": "b80ff1f17a7f0ed404b55b4d3fdbc2a9f959d1c3f201ca966d9d34e823b73333",
+    "splits/original/canonical/test.h5ad": "b81d46e1771e331e9f7ed664e7d4e81d17fb9b3032ae0756892db16c5835fd61",
+    "splits/original/canonical/train.h5ad": "ceef87270a21f3320430292ebc1e77f4437cab4c21e7e9271a3029ea79295a95",
+    "splits/original/label_alias/solution.h5ad": "b80ff1f17a7f0ed404b55b4d3fdbc2a9f959d1c3f201ca966d9d34e823b73333",
+    "splits/original/label_alias/test.h5ad": "b81d46e1771e331e9f7ed664e7d4e81d17fb9b3032ae0756892db16c5835fd61",
+    "splits/original/label_alias/train.h5ad": "ceef87270a21f3320430292ebc1e77f4437cab4c21e7e9271a3029ea79295a95",
+    "splits/original/null_query/solution.h5ad": "2ad4d7219cc0a3cb1b48ee179cfb4b3b7bbf56a43c4bfaf7b0cf777aa8ad7f4a",
+    "splits/original/null_query/test.h5ad": "b81d46e1771e331e9f7ed664e7d4e81d17fb9b3032ae0756892db16c5835fd61",
+    "splits/original/null_query/train.h5ad": "ceef87270a21f3320430292ebc1e77f4437cab4c21e7e9271a3029ea79295a95",
+    "splits/original/null_train/solution.h5ad": "b80ff1f17a7f0ed404b55b4d3fdbc2a9f959d1c3f201ca966d9d34e823b73333",
+    "splits/original/null_train/test.h5ad": "b81d46e1771e331e9f7ed664e7d4e81d17fb9b3032ae0756892db16c5835fd61",
+    "splits/original/null_train/train.h5ad": "19dd2af0844771d97460b09b177d81ffbfcec848682d7a3ef7cb6748bd259b94",
+    "viash": "63f282fa1d49bc6a52fe2e25e265bce8b4223f0d8f521d38094942deb5a1ccc4"
+  },
+  "synthetic_predictions": {
+    "knn": [
+      "nan",
+      "A"
+    ],
+    "majority_vote": [
+      "A",
+      "A"
+    ],
+    "random_labels": [
+      "A",
+      "A"
+    ]
+  },
+  "train_cells": 344,
+  "unseen_query_labels": [
+    "progenitor cell"
+  ],
+  "verified": true,
+  "verifier_sha256": "00378c040b09a3664d1a51372164fd2d3e25eb2caec9fd3192f14154548219ad",
+  "work_dir": "/workspace/scratch/04ec67b05786/input-labels-campaign1-20261203"
+}
