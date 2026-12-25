@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10431",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10431 by taking the cluster-prime definition used in formal-conjectures ErdosProblems/17.lean (every even n ≤ p-3 is a difference of two primes ≤ p) and stating the infinitude conjecture in Lean 4.36.0. The attached file proves that 2, 3, 5 and 23 are cluster primes and that 97 is not, because 88 is not such a difference; it does not prove the conjecture.",
+  "date": "2026-12-02",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-cluster-primes-statement/ClusterPrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement is only the question \"Are there infinitely many cluster primes?\" It never defines a cluster prime, so two close variants could be substituted: Wikipedia requires every even positive integer k ≤ p-3 to be a difference of two primes not exceeding p, while some informal write-ups omit the upper bound on the two primes or start the even numbers at 0 versus 2. Without a pinned predicate the formal statement is not unique.",
+    "proposed_fix": "Adopt the definition already formalized in google-deepmind/formal-conjectures FormalConjectures/ErdosProblems/17.lean (Erdős problem 17, which is the same question): a prime p is a cluster prime if every even natural number n with n ≤ (p-3 : ℤ) can be written as q₁ - q₂ for primes q₁, q₂ ≤ p. This agrees with Wikipedia on every even positive k; the even value 0 is automatic. State the conjecture as {p : ℕ | IsClusterPrime p}.Infinite. The attached Lean 4.36.0 / Mathlib v4.36.0 file records this statement and proves that 2, 3, 5 and 23 (Wikipedia's example) are cluster primes, and that 97 is not, because the even number 88 is not a difference of two primes ≤ 97. It does not prove the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Cluster_prime",
+    "https://www.erdosproblems.com/17",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/17.lean"
+  ]
+}
