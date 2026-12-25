@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10328",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10328 by stating Gilbreath's conjecture in Lean 4.36.0: with row 0 the primes p 0 = 2, p 1 = 3, ... and row k + 1 the absolute differences of consecutive entries of row k, the first entry of every row k >= 1 equals 1. The attached file proves that row 1 is odd at its left end and even afterwards, that every row k >= 1 is even away from its left end, that a row starting with 1 whose other entries are 0 or 2 keeps that shape under further differencing (the stabilization rule behind Odlyzko's verification), and checks that rows 1 to 4 start with 1; it does not prove the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-gilbreath-conjecture-statement/Gilbreath.lean",
+  "spec_issue": {
+    "loophole": "The catalog describes Gilbreath's conjecture only as being about consecutive applications of the unsigned forward difference operator to the primes, without fixing the indexing of the primes (whether the first prime is index 0 or 1), which row is row 0, or from which row the leading entry must be 1. A formalization could also start the difference rows from prime gaps rather than primes, or state the weaker claim that the leading entries are eventually 1.",
+    "proposed_fix": "Index the primes from p 0 = 2 via Nat.nth Nat.Prime, let row 0 be the primes and row k + 1 the absolute differences of consecutive entries of row k, and state the conjecture as: for every k >= 1, the entry at position 0 of row k equals 1, matching formal-conjectures Wikipedia/Gilbreath.lean. Prove the parity pattern (row 1 starts odd, every later entry of every row k >= 1 is even), prove the stabilization rule and that it propagates to all later rows, and check rows 1 to 4 on 2, 3, 5, 7, 11. The file does not prove the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Gilbreath%27s_conjecture",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/Gilbreath.lean"
+  ]
+}
