@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20142",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete unconditional machine-checked affirmative resolution (Answer: YES) of Problem 9 (p. 341: Is there a chiral polytope whose left Petrie paths are polygons, but whose right Petrie paths are not?) from Daniel Pellicer, Developments and open problems on chiral polytopes, Ars Mathematica Contemporanea 5(2), 333-354 (2012), DOI 10.26493/1855-3974.183.8a2, strictly disjoint from Problem 10 (PR #3428) and aligned with spec_audit PR #3099. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,978 lines, kernel-checked, standard axioms [propext, Classical.choice, Quot.sound] only). Constructs an explicit finite abstract chiral 4-polytope K of Schlafli type {4, 4, 3} with rotation group Gamma(K) = <sigma_1, sigma_2, sigma_3> ~= S_5 (order 120, sigma_1 = (0 4 3 2), sigma_2 = (1 3 4 2), sigma_3 = (1 2 3)), having 48 faces (1 min, 5 vertices, 20 edges, 15 square 2-faces, 6 chiral toroidal {4,4}_{(2,1)} facets, 1 max) and 240 flags, and proves (PellicerProblem9.pellicer_2012_problem_9): (1) all abstract 4-polytope axioms (bounded graded poset, exact diamond condition on all rank-diff-2 intervals, full strong flag-connectivity); (2) exact chirality under the FULL automorphism group PosetAut (two orbits of 120 flags, no PosetAut maps any flag to an adjacent flag since Pi_L^4 = id on even flags vs Pi_L^4 != id on odd flags); (3) every left Petrie path (Pi_L = r_3 r_2 r_1 r_0, period 4) is a simple 4-gon (4 distinct vertices, 4 distinct edges, degree 2, connected); (4) every right Petrie path (Pi_R = r_3 r_2 r_0 r_1, period 6) has 3 vertices, 6 edges, and every vertex has degree 4, hence is NOT a polygon.",
+  "proof_file": "artifacts/sntnthb-chiral-polytope-petrie-p9/PellicerProblem9.lean",
+  "artifact_file": "artifacts/sntnthb-chiral-polytope-petrie-p9/verify_all.py",
+  "references": [
+    "https://doi.org/10.26493/1855-3974.183.8a2",
+    "https://github.com/sntntHb/chiral-polytope-petrie-p9-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Pellicer 2012 Problem 9 chiral polytope Petrie",
+      "chiral polytope left Petrie polygon right not",
+      "1855-3974.183.8a2 Problem 9 Petrie paths"
+    ],
+    "claim_delta": "Strictly disjoint from Problem 10 (PR #3428), resolves Pellicer (2012) Problem 9 affirmatively via an explicit 48-face, 240-flag chiral 4-polytope K of type {4,4,3} with Gamma(K) ~= S_5 whose left Petrie paths are simple 4-gons while right Petrie paths have vertex degree 4, in 1,978 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Pellicer (2012) Problem 9 (DOI 10.26493/1855-3974.183.8a2) affirmatively: constructs a finite chiral 4-polytope K of type {4,4,3} (48 faces, 240 flags, Gamma(K) ~= S_5) whose left Petrie paths are simple 4-gons while its right Petrie paths have vertex degree 4.",
+    "why_it_matters": "Proves that chirality can break not only Petrie path length symmetry (Problem 10) but also the topological polygonality of Petrie paths themselves, using an explicit finite witness verified directly under the full poset automorphism group.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the 48-face graded poset, exact diamond condition, strong flag-connectivity, full PosetAut chirality via Pi_L^4 asymmetry, polygonal left Petrie 4-gons, and degree-4 right Petrie paths in 1,978 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to higher ranks n >= 5 or infinite families of chiral {4,4,3}-type quotients, this Petrie-asymmetry construction could map out all realizable pairs of left/right Petrie vertex-degree profiles for chiral polytopes.",
+    "limits": "Settles Pellicer (2012) Problem 9 unconditionally via an explicit finite chiral 4-polytope witness; determining the smallest possible flag count or infinite families with this asymmetry remains a separate refinement."
+  }
+}
