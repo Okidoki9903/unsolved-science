@@ -51,7 +51,18 @@ class ClimateEarthVerifier(DomainVerifier):
         json_files = [sub_path] if sub_path.is_file() else sorted(sub_path.rglob("*.json"))
         if not json_files:
             return VerificationResult(problem_id, self.name, "FAIL", "weatherbench2_lat_rmse", higher_is_better=False, logs=["No JSON forecast submission found."])
-        payload: dict[str, Any] = json.loads(json_files[0].read_text(encoding="utf-8"))
+        forecast_path = json_files[0]
+        try:
+            payload: dict[str, Any] = json.loads(forecast_path.read_text(encoding="utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            return VerificationResult(
+                problem_id=problem_id,
+                domain_plugin=self.name,
+                verdict="FAIL",
+                metric_name="weatherbench2_lat_rmse",
+                higher_is_better=False,
+                logs=[f"Invalid JSON forecast in {forecast_path.name}: {exc}"],
+            )
 
         lats = [float(x) for x in payload.get("latitudes", [])]
         fc = [float(x) for x in payload.get("forecast", [])]
