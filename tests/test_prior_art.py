@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -95,6 +96,47 @@ class PriorArtTests(unittest.TestCase):
         self.assertEqual(rep["action"], "unchecked")
         self.assertNotEqual(rep["status"], "novel")
         self.assertTrue(len(rep["api_errors"]) >= 1)
+
+    def test_invalid_cache_refetches_source_and_keeps_its_hit(self) -> None:
+        title = "Spectral grid invariant bound"
+        calls: list[str] = []
+
+        def fetch(url: str, timeout: float) -> tuple[int, str]:
+            calls.append(url)
+            if "export.arxiv.org" in url:
+                return 200, (
+                    '<feed xmlns="http://www.w3.org/2005/Atom"><entry>'
+                    f"<title>{title}</title><id>https://arxiv.org/abs/0000.00001</id>"
+                    "</entry></feed>"
+                )
+            return 200, "{}"
+
+        with tempfile.TemporaryDirectory() as directory:
+            cache_dir = pathlib.Path(directory)
+            options = dict(
+                problem={}, index_entries=[], online=True, fetcher=fetch,
+                cache_dir=cache_dir, rate_limit_s=0.0,
+            )
+            first = pa.check_prior_art("MATH-99999", title, **options)
+            arxiv_url = next(url for url in calls if "export.arxiv.org" in url)
+            arxiv_cache = next(
+                path for path in cache_dir.glob("*.json")
+                if json.loads(path.read_text(encoding="utf-8"))["url"] == arxiv_url
+            )
+            for invalid_cache in ('{"url":', '{"status":200}'):
+                with self.subTest(invalid_cache=invalid_cache):
+                    arxiv_cache.write_text(invalid_cache, encoding="utf-8")
+                    calls.clear()
+
+                    report = pa.check_prior_art("MATH-99999", title, **options)
+                    self.assertEqual(calls, [arxiv_url])
+                    self.assertEqual(report["api_errors"], [])
+                    self.assertEqual(report["hits"], first["hits"])
+                    self.assertEqual(report["action"], "needs-novelty-review")
+
+                    calls.clear()
+                    self.assertEqual(pa.check_prior_art("MATH-99999", title, **options), report)
+                    self.assertEqual(calls, [])
 
     def test_card_source_answered_suggests_known_reformalization(self) -> None:
         rep = pa.check_prior_art(
