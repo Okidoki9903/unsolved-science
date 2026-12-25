@@ -1,0 +1,129 @@
+{
+  "stim": "1.15.0",
+  "checks": [
+    {
+      "data_period": 10,
+      "n": 2750,
+      "k": 554,
+      "physical_wires": 6050,
+      "physical_ancillas": 3300,
+      "detectors": 26400,
+      "measurements": 29150,
+      "CNOTs": 88000,
+      "absolute_plan": {
+        "rounds": 4,
+        "period": 19,
+        "cnot_span_single": 21,
+        "full_clocks": 80,
+        "occupied_cnot_clocks": 78,
+        "max_ancilla_banks": 6,
+        "lifetime_cross_round_rebindings": 18,
+        "example_mutation": {
+          "omit": [
+            1,
+            "X0",
+            "F1"
+          ],
+          "after": [
+            0,
+            "Z0",
+            "F2"
+          ],
+          "bank": 0,
+          "previous_read": 19,
+          "reset_tick": 20
+        }
+      },
+      "memories": {
+        "X": {
+          "logical_observables": 554,
+          "ideal_every_detector_and_observable_deterministic": true,
+          "observed_clean_signs_all_positive": true,
+          "terminal_flip": "Z",
+          "witness_weight": 10,
+          "zero_detector_syndrome_for_terminal_witness": true,
+          "flipped_logical_parities": 8,
+          "expected_full_parity_vector_sha256": "c323e0783198b1a5f4c587c6142b20f521805477bd723c4b6bac09658000c078",
+          "tested_shots_per_positive_or_terminal_control": 4,
+          "seed": 955010,
+          "missing_single_cross_round_reset_rejected_as_nondeterministic": true
+        },
+        "Z": {
+          "logical_observables": 554,
+          "ideal_every_detector_and_observable_deterministic": true,
+          "observed_clean_signs_all_positive": true,
+          "terminal_flip": "X",
+          "witness_weight": 10,
+          "zero_detector_syndrome_for_terminal_witness": true,
+          "flipped_logical_parities": 114,
+          "expected_full_parity_vector_sha256": "96171ff046f35a2d086c61acb56b78d904d7bf8dc7d374eea9130f2db21e50a6",
+          "tested_shots_per_positive_or_terminal_control": 4,
+          "seed": 955011,
+          "missing_single_cross_round_reset_rejected_as_nondeterministic": true
+        }
+      }
+    },
+    {
+      "data_period": 10,
+      "n": 2750,
+      "k": 554,
+      "physical_wires": 6050,
+      "physical_ancillas": 3300,
+      "detectors": 26400,
+      "measurements": 29150,
+      "CNOTs": 88000,
+      "absolute_plan": {
+        "rounds": 4,
+        "period": 20,
+        "cnot_span_single": 20,
+        "full_clocks": 82,
+        "occupied_cnot_clocks": 80,
+        "max_ancilla_banks": 6,
+        "lifetime_cross_round_rebindings": 18,
+        "example_mutation": {
+          "omit": [
+            1,
+            "X0",
+            "F1"
+          ],
+          "after": [
+            0,
+            "Z0",
+            "F2"
+          ],
+          "bank": 0,
+          "previous_read": 20,
+          "reset_tick": 21
+        }
+      },
+      "memories": {
+        "X": {
+          "logical_observables": 554,
+          "ideal_every_detector_and_observable_deterministic": true,
+          "observed_clean_signs_all_positive": true,
+          "terminal_flip": "Z",
+          "witness_weight": 10,
+          "zero_detector_syndrome_for_terminal_witness": true,
+          "flipped_logical_parities": 8,
+          "expected_full_parity_vector_sha256": "c323e0783198b1a5f4c587c6142b20f521805477bd723c4b6bac09658000c078",
+          "tested_shots_per_positive_or_terminal_control": 4,
+          "seed": 955110,
+          "missing_single_cross_round_reset_rejected_as_nondeterministic": true
+        },
+        "Z": {
+          "logical_observables": 554,
+          "ideal_every_detector_and_observable_deterministic": true,
+          "observed_clean_signs_all_positive": true,
+          "terminal_flip": "X",
+          "witness_weight": 10,
+          "zero_detector_syndrome_for_terminal_witness": true,
+          "flipped_logical_parities": 114,
+          "expected_full_parity_vector_sha256": "96171ff046f35a2d086c61acb56b78d904d7bf8dc7d374eea9130f2db21e50a6",
+          "tested_shots_per_positive_or_terminal_control": 4,
+          "seed": 955111,
+          "missing_single_cross_round_reset_rejected_as_nondeterministic": true
+        }
+      }
+    }
+  ]
+}
