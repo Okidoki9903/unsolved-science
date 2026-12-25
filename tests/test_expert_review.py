@@ -49,6 +49,17 @@ class ExpertReviewPipelineTests(unittest.TestCase):
             online_prior_art=False,
         )
 
+    def test_pilot_impact_appears_in_review_outputs(self) -> None:
+        packet = self._pilot_packet()
+        impact = sl.load_novelty_overrides()[PILOT_PATH]["impact"]
+
+        page = brp.render_packet_html(packet)
+        self.assertIn(impact["what"], page)
+        self.assertIn(impact["if_scaled"], page)
+        self.assertIn(impact["what"], brp.render_review_index_html([packet]))
+        self.assertIn(impact["what"], brp.render_atom_feed([packet]))
+        self.assertIn(impact["what"], brp.generate_external_drafts(packet)["lean-zulip.md"])
+
     def test_pilot_packet_and_drafts_generation_and_zero_vs_one_index(self) -> None:
         pkt = self._pilot_packet()
         with tempfile.TemporaryDirectory() as td:
