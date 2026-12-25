@@ -191,6 +191,8 @@ def open_review_issue_for_packet(
                     "url": iss.get("html_url"),
                     "mentions": mentions,
                 }
+    else:
+        raise RuntimeError(f"Existing expert review issue lookup failed (HTTP {status}, expected a list)")
 
     ensure_label(repo, "expert-review", "5319e7", "Machine-checked discovery awaiting external domain review", req)
     ensure_label(repo, labels[1], "1d76db", f"Domain routing label ({packet.get('domain')})", req)
