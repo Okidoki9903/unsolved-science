@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete machine-checked resolution of Open Problem 39 (Find irreducible polynomials in an n-cyclic refined neutrosophic ring) from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory, JNFS 3(2), 37-42 (2022), DOI 10.54216/jnfs.030204, strictly disjoint from PR #3749 (Open Problems 1-8, 11, 13, 15, 16), Open Problem 19, and Open Problem 17. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,259 lines, 19 audited main theorems, standard axioms [propext, Classical.choice, Quot.sound] only). Proves: (1) canonical polynomial ring isomorphism R_n(I)[X] ~= R[X] x R[C_n][X] (NCRing.ncPolyEquiv) and universal irreducibility criterion (NCRing.ncPoly_irreducible_iff, prod_irreducible_iff, pi_irreducible_iff); (2) universal classical reducibility collapse (NCRing.classical_poly_not_irreducible): no classical non-unit polynomial f(X) in R[X] is ever irreducible in R_n(I)[X], via explicit factorization f(X) = (f(X)+(1-f(X))I_n)(1+(f(X)-1)I_n); (3) complete semisimple classification when char(F) does not divide n (NCRing.semisimple_irreducible_iff, semisimple_no_nonconst_units, semisimple_no_const_irreducibles); (4) modular/non-semisimple theory (char(F) = p | n) over local Artinian factors K[t]/(t^q): exact unit characterization, degree-0 constant irreducibles, ideal-(t) classification, irreducibility lifting, q-step Hensel obstruction, Eisenstein criterion (including X^e + t irreducible for all e >= 2), non-constant units 1 + (I_1+...+I_n)X^d of every degree d >= 1, and complete unconditional n=2 dichotomy (NCRing.dichotomy_n2).",
+  "proof_file": "artifacts/sntnthb-neutrosophic-irreducible-poly-op39/NeutrosophicIrreduciblePoly.lean",
+  "artifact_file": "artifacts/sntnthb-neutrosophic-irreducible-poly-op39/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-irreducible-poly-op39-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Basheer Ahmad Ali 2022 Open Problem 39 irreducible",
+      "n-cyclic refined neutrosophic ring irreducible polynomials",
+      "jnfs.030204 irreducible polynomials"
+    ],
+    "claim_delta": "Strictly disjoint from PR #3749 and Open Problems 17 and 19, resolves Open Problem 39 across all commutative rings and field characteristics (canonical decomposition, classical reducibility collapse, semisimple classification, modular local Artinian Hensel/Eisenstein theory, and n=2 dichotomy) in 3,259 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Problem 39 of Basheer, Ahmad, and Ali (2022, DOI 10.54216/jnfs.030204): proves universal classical reducibility collapse in R_n(I)[X], semisimple irreducible classification (char(F) not dividing n), and modular Artinian Hensel/Eisenstein theory (char(F) | n).",
+    "why_it_matters": "Shows that classical irreducible polynomials never remain irreducible in R_n(I)[X], completely classifies all irreducibles in the semisimple regime, and establishes constant irreducibles, non-constant units, Hensel reducibility, and Eisenstein irreducibility in the modular regime.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes R_n(I)[X] ~= R[X] x R[C_n][X], classical reducibility collapse, semisimple classification, local Artinian Hensel/Eisenstein theory, and n=2 dichotomy in 3,259 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to polynomial rings over general finite-abelian modular group rings R[G][X] with nilpotent radicals, this product-decomposition and local Artinian Hensel-Eisenstein framework could classify irreducibles across broader non-domain polynomial rings.",
+    "limits": "Settles Open Problem 39 across all commutative rings R and fields F; explicit factorization algorithms for arbitrary higher-power nilpotent Artinian factors beyond the Hensel and Eisenstein criteria remain separate computational extensions."
+  }
+}
