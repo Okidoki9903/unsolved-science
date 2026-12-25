@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "date": "2026-11-30",
+  "problem_id": "FORM-20750",
+  "summary": "Partial result, labelled as strengthening of known refutations: both conjectures of the COLT 2013 problem were already refuted (Conjecture 1 by arXiv:1901.10789 in 2019; Conjecture 2 for Sylvester order 16, t=6, by doi:10.5281/zenodo.24613532 on 2026-11-27). For the Sylvester matrix, Lean proves: (1) Conjecture 1 fails at every scale t = n^(1/(l+1)), l >= 1, for all constants, because the best t columns have gap at most 2^l/sqrt(t) (elementary small-bias argument); the 2019 bound gives a violation only for t = n^(1-o(1)). (2) Conjecture 2 fails at n = 2^k for every k >= 449, at t = 2^ceil(k/2): some (n-1) x n sign matrix of value 0 has gap at least 3/sqrt(t) while the Sylvester gap is at most 2/sqrt(t). Definitions follow the source (val, val_D, t-column sub-matrices); Hadamard property and val_D = 0 of the Sylvester matrix are proved. Not covered: other Hadamard matrices, and orders 2^k with 5 <= k <= 448. FORM-21191 is the same paper.",
+  "reduction": {
+    "target": "Conjectures 1 and 2 of Nie, Warmuth, Vishwanathan, Zhang (COLT 2013), Sylvester reading",
+    "argument": "Strengthens two earlier refutations and does not claim the first refutation of either conjecture. Sylvester side: columns indexed by GF(q), q = 2^M, mapping a row to Tr(u0 x + sum u_i x^(2^i+1)); squaring the sum and Frobenius invariance reduce it to roots of a polynomial of degree at most 4^l, so each nonzero row has bias at most 2^l/sqrt(q). Other side: a union bound over random sign matrices with a block anticoncentration estimate, then a column sign flip along a kernel vector to reach value 0."
+  },
+  "artifact_file": "artifacts/unbowedgod-sylvester-gap-scales/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-sylvester-gap-scales/SylvesterGap.lean",
+  "references": [
+    "http://proceedings.mlr.press/v30/Nie13.pdf",
+    "https://arxiv.org/abs/1901.10789",
+    "https://doi.org/10.5281/zenodo.24613532",
+    "https://github.com/KenWuqianghao/kenwu-lab/pull/24"
+  ]
+}
