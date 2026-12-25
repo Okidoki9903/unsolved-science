@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21880",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": ["claude-opus-5-5", "Lean 4.36.0"],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "summary": "Section 6.5 of the catalogued paper asks for sufficient criteria for solvability of the linear system that lifts a factorization (t-a1)...(t-an) of the primal part of a polynomial over Cl(p,q,1) to a factorization of the polynomial. Lean proves a necessary and sufficient criterion: the system is solvable for every dual part if and only if x -> hat(a_i) x - x a_j is bijective on Cl(p,q,0) for all i < j (hat is the grade involution), and then the solution is unique. The theorem is proved for any ring of primal parts and any bimodule of dual parts (necessity for finite-dimensional ones). For dual quaternions the condition says that no two a_i agree in real part and norm. Siegele, Pfurner and Schroecker (2021) already give a criterion for single dual quaternion polynomials without real primal factor; the general Clifford case and the universal criterion were not found in the literature.",
+  "artifact_file": "artifacts/unbowedgod-lift-criterion/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-lift-criterion/LiftCriterion.lean",
+  "reduction": {
+    "target": "Section 6.5 of arXiv:1803.06194v6: sufficient criteria for solvability of the system of linear equations arising from (11)",
+    "argument": "Peel off the last factor. With c = a_n, the product (11) equals P'(t-c) - A' eps b_n because dual times dual vanishes. Right evaluation at c kills the first term and turns the second into -eps W(b_n), where W is the composition of the maps x -> x c - a_i x. So b_n is determined by W(b_n) = -B(c), the remainder B + A' eps b_n is right divisible by t-c with dual quotient, and induction applies. Conversely, constant dual parts force W to be surjective, hence every factor bijective in finite dimension, and dual parts divisible by t-c reduce n. For quaternions the map x -> a x - x b is singular exactly when a and b share real part and norm."
+  },
+  "references": [
+    "https://arxiv.org/abs/1803.06194",
+    "https://arxiv.org/abs/2010.01945",
+    "https://arxiv.org/abs/2209.02306",
+    "https://arxiv.org/abs/2609.35518"
+  ]
+}
