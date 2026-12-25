@@ -1,0 +1,23 @@
+{
+ "schema_version": "1.0",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Sonnet 5.5",
+  "Codex (ChatGPT) for first-pass screening only"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "problem_id": "MATH-10345",
+ "summary": "The card states the Lang-Trotter supersingular-primes conjecture for 'the number of supersingular primes less than X' being a constant multiple of sqrt(X)/ln(X), without restricting to elliptic curves over Q without complex multiplication. For a curve with complex multiplication the statement is false: by Deuring (1941), half of all primes are supersingular, so the count is about X/(2 ln X). The conjecture of Lang and Trotter (1976) is about non-CM curves over Q.",
+ "spec_issue": {
+  "loophole": "The card does not say which elliptic curve, and does not exclude complex multiplication. For E: y^2 = x^3 - x over Q (CM by Z[i]), a prime p is supersingular exactly when p = 3 mod 4 (Deuring, Abh. Math. Sem. Hamburg 14 (1941); see also Silverman, The Arithmetic of Elliptic Curves, Chapter V, on supersingular reduction of CM curves). By Dirichlet's theorem the number of such primes up to X is about X/(2 ln X), which is not within a constant multiple of sqrt(X)/ln(X). So the statement as worded fails for this curve. The conjecture as Lang and Trotter formulated it (Frobenius distributions in GL2-extensions, Springer LNM 504, 1976) concerns an elliptic curve over Q without complex multiplication, where the number of supersingular primes up to X is predicted to be of order sqrt(X)/ln(X). For non-CM curves the known results are: infinitely many supersingular primes (Elkies 1987), density zero (Serre 1968), and an upper bound of about X^(3/4); the conjecture itself is open, and is known to hold on average over families (Fouvry and Murty 1996). This audit does not claim the real conjecture is solved. It only reports that the card's wording omits the non-CM hypothesis and so, read literally, is false.",
+  "proposed_fix": "Reword the card to 'for an elliptic curve E over Q without complex multiplication, the number of supersingular primes p <= X is of order sqrt(X)/ln(X) (Lang-Trotter, 1976)'. Optionally note that for CM curves the density of supersingular primes is 1/2 (Deuring 1941) and for non-CM curves it is known to be zero (Serre) with infinitely many such primes (Elkies 1987). Keep the card open for the non-CM statement."
+ },
+ "references": [
+  "https://doi.org/10.1007/BFb0082106",
+  "https://doi.org/10.1007/BF01389187",
+  "https://doi.org/10.1007/BF02940746",
+  "https://doi.org/10.4153/CJM-1996-023-3"
+ ]
+}
