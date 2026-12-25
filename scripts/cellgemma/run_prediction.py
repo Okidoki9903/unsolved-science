@@ -182,8 +182,8 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(hashes, indent=2))
         return 0
 
-    if args.seed is None or args.seed < 0:
-        print("error: --seed <non-negative integer> is required for reproducible submissions", file=sys.stderr)
+    if args.seed is None or not 0 <= args.seed < 2**64:
+        print("error: --seed must be an integer from 0 to 2**64 - 1 for PyTorch", file=sys.stderr)
         return 2
     if not args.baseline_genes_file or not args.mean_global_genes_file:
         print("error: --baseline-genes-file and --mean-global-genes-file are required", file=sys.stderr)

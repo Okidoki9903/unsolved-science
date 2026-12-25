@@ -231,8 +231,8 @@ def check_cell_response(
     # Sampling seed & bounds
     sampling = crp.get("sampling") if isinstance(crp.get("sampling"), dict) else {}
     seed = sampling.get("seed")
-    if isinstance(seed, bool) or not isinstance(seed, int) or seed < 0:
-        errs.append("cell_response_prediction.sampling.seed must be a non-negative integer")
+    if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed < 2**64:
+        errs.append("cell_response_prediction.sampling.seed must be an integer from 0 to 2**64 - 1")
     max_tok = sampling.get("max_new_tokens")
     if isinstance(max_tok, bool) or not isinstance(max_tok, int) or max_tok < 1:
         errs.append("cell_response_prediction.sampling.max_new_tokens must be a positive integer")
