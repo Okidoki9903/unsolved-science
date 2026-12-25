@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10084",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["openai-codex", "pypdf", "numpy"],
+  "date": "2026-12-01",
+  "summary": "Reconstructs 45 starling acquisitions. Observed speed-correlation scaling is sensitive to flock-size range and error units. The pooled log exponent is 0.621 overall and 0.973 above 10 metres.",
+  "artifact_file": "artifacts/siddsg7-campaign-scaling/results.json",
+  "proof_file": "artifacts/siddsg7-campaign-scaling/README.md",
+  "reduction": {
+    "target": "Campaign-conditioned speed and correlation-length checks for starling flock models",
+    "argument": "Reconstruct all acquisition summaries reported by Cavagna et al. and evaluate proportionality in metres and logs, retaining the three campaign groups and their support. A proportional fit in raw metres has held-out error close to an affine fit. Under relative error, a single exponent of one performs worse than fitted power laws, with an exponent near one again when the smallest flocks are excluded. The weak speed–abundance slope changes sign after adjusting for campaigns. The published summaries therefore yield quantitative checks on flock-size effects and distinguish them from the separate question of propagation mechanisms."
+  },
+  "references": [
+    "https://doi.org/10.1038/s41467-022-29883-4",
+    "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-022-29883-4/MediaObjects/41467_2022_29883_MOESM1_ESM.pdf",
+    "https://doi.org/10.1073/pnas.1005766107"
+  ]
+}
