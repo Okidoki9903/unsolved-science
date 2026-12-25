@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30127",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Unconditionally resolves Part 1 of Problem 5.10 (probl: extension op) of Petr Hajek and Tommaso Russo (arXiv:2402.18442v3, Sept 2025) in ZFC in the negative and strictly separates it from Part 2. Using Ulam's partition of Lim(omega_1) into pairwise disjoint stationary sets (Lambda_k)_{k>=1}, defines inside {0,1}^{omega_1} the canonical copy L = {1_{[0,alpha)}} = [0,omega_1], the spaces K_k = {1_{[0,alpha) U F} : F subset Lambda_k cap (alpha,omega_1), |F| <= k}, and K = union_{k>=1} K_k. Theorem A proves the exact optimal norm of a bounded linear extension operator C(L) -> C(K_k) is 2k + 1 (attained by an explicit telescoping formula and matched from below via k-step Fodor pressing-down on clopen indicator evaluations, avoiding Riesz representation). Theorem B deduces that K is a scattered Valdivia compactum containing L = [0,omega_1] admitting no bounded linear extension operator C(L) -> C(K). Theorem C establishes minimal Cantor-Bendixson height omega_1 + 1, 1-point-off-Corson property, a commutative retractional skeleton, and a P-point. Theorem D constructs explicit continuous q: K ->> [0,omega_1] and section s: [0,omega_1] -> L subset K (q o s = id), yielding a 1-complemented isometric embedding C([0,omega_1]) -> C(K) and separating Part 1 from Part 2. Includes complete proofs and verifier.",
+  "date": "2026-11-30",
+  "references": [
+    "https://arxiv.org/abs/2402.18442v3"
+  ],
+  "artifact_file": "artifacts/s66lem-hajek-russo-5-10-valdivia-extension-operator/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-hajek-russo-5-10-valdivia-extension-operator/Solution.lean",
+  "orcid": "0009-0007-1952-2772"
+}
