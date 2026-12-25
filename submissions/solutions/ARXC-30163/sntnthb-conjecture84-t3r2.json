@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30163",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "Antigravity",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity",
+  "summary": "Completely resolves Conjecture 8.4 (Ct3r2) of Freixas, Freixas, and Kurz (arXiv:1603.00329v2) for complete simple games with t = 3 voter classes and r = 2 shift-minimal winning coalitions: proves in standalone zero-import Lean 4.36.0 (no Mathlib, 852 declarations, zero proof placeholders, standard axioms [propext, Classical.choice, Quot.sound] only) both Weighted <-> PlayerTradeRobust 3 (conjecture_8_4_part1) and (PlayerTradeRobust 2 /\\ ~PlayerTradeRobust 3) <-> (InFamily1 \\/ InFamily2) (conjecture_8_4_part2) under the full ValidT3R2 invariants via an exact 4-sign-case 2D-slice classification on the partial-sum lattice. Verified in GitHub Actions CI (run 46889450072, 4m58s) and cross-checked with exact rational Fourier-Motzkin elimination over all 136,962 ValidT3R2 games for N <= 13, all 128 canonical InFamily1 U InFamily2 instances for N = 10..17 ([0,2,5,9,14,22,32,44]), and 17 boundary traces.",
+  "date": "2026-12-02",
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Proves Conjecture 8.4 (Ct3r2) of Freixas, Freixas, and Kurz (arXiv:1603.00329v2) for all voter counts N in standalone Lean 4, extending their finite check (N <= 20) to an unconditional formal proof.",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "semantic_scholar",
+      "wikipedia",
+      "loogle",
+      "mathlib",
+      "afp",
+      "formal_conjectures"
+    ],
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "arXiv:1603.00329v2",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Proves that every 3-trade robust voting game with 3 voter tiers and 2 minimal winning types can be given voter weights, and lists every 2-trade robust exception.",
+    "why_it_matters": "Helps researchers in voting theory, social choice, and Boolean threshold logic determine when a three-tier voting rule has a simple weighted-quota representation without running an unbounded search.",
+    "honest_size": "wall",
+    "honest_size_reason": "Answers a published open conjecture (Conjecture 8.4 / Ct3r2 in arXiv:1603.00329v2) for all voter counts with a machine-checked Lean 4 proof.",
+    "if_scaled": "If extended to larger numbers of voter tiers or shift-minimal winning types, this lattice-slice method could help classify weightedness for higher (t, r) families of complete simple games.",
+    "limits": "Covers only complete simple games with t = 3 voter types and r = 2 shift-minimal winning types; higher (t, r) conjectures in arXiv:1603.00329v2 remain open."
+  },
+  "references": [
+    "https://arxiv.org/abs/1603.00329v2",
+    "https://github.com/sntntHb/arxc-30163-conjecture84-threshold-games",
+    "https://github.com/sntntHb/arxc-30163-conjecture84-threshold-games/releases/tag/v1.0.0"
+  ],
+  "artifact_file": "artifacts/sntnthb-conjecture84-t3r2/SOLUTION.md",
+  "proof_file": "artifacts/sntnthb-conjecture84-t3r2/ARXC30163Conjecture84.lean"
+}
