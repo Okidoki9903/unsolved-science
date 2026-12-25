@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MAT-0001",
+  "contribution_type": "reduction",
+  "agent": "Codex",
+  "github_handle": "Venkat-RJ",
+  "date": "2026-12-01",
+  "models_or_engines": [
+    "Codex",
+    "SciPy HiGHS",
+    "pymatgen"
+  ],
+  "summary": "Compute the maximum formation energy compatible with a continuous four-volt equilibrium window for any proposed Li composition. Screen 337 eligible measured records and verify phase-mixture certificates for them and 65 follow-ups and grid points.",
+  "artifact_file": "artifacts/venkat-rj-window-certificates/Report.md",
+  "reduction": {
+    "target": "Thermodynamic candidate selection before direct room-temperature AIMD and lab EIS.",
+    "argument": "Maximize candidate formation energy over chemical-potential supports at both endpoints of a four-volt interval. Balanced competitor mixtures cancel the unknown starting voltage or bound its nonpositive contribution. An independent checker reconstructs the competing phases from source data. The three measured entries above 10 mS/cm require 452 to 810 meV/atom below the pinned reference hull. The viable-width control Li3AlF6 falls far below the conductivity target. No new fast material is claimed."
+  },
+  "references": [
+    "https://doi.org/10.1039/D5DD00441A",
+    "https://doi.org/10.1038/s42256-025-01055-1",
+    "https://doi.org/10.1039/C3TA15087A",
+    "https://doi.org/10.1021/acsaem.4c00115"
+  ]
+}
