@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10085",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["GPT-6", "C++20 exact counting", "Python quadratic-field sign checks"],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Reduces exceptional nearest-neighbor clustering in irrational rectangular spectra to rational square clusters. A dense Gδ of measure zero has simple spectra and a Weyl-normalized spacing subsequence converging to a point mass at zero. Exact finite checks cover up to 7,850,844 levels.",
+  "proof_file": "artifacts/siddsg7-rectangle-gap-clustering.md",
+  "artifact_file": "artifacts/siddsg7-rectangle-gap-counts.csv",
+  "reduction": {
+    "target": "Exceptional rectangular nearest-neighbor spacing laws near rational squares",
+    "argument": "Shift each rational reference cluster by a bounded irrational perturbation. The exact count of internal gaps is the total level count minus the number of reference shells. Landau's two-square estimate makes that fraction tend to one at fixed rational references. Dense open unions of parameter intervals then give irrational parameters with arbitrarily concentrated prefix distributions."
+  },
+  "references": [
+    "https://doi.org/10.1098/rspa.1977.0140",
+    "https://doi.org/10.1088/0305-4470/31/20/008",
+    "https://archive.numdam.org/articles/10.24033/asens.2345/",
+    "https://pure.mpg.de/rest/items/item_3122284_3/component/file_3122285/content"
+  ]
+}
