@@ -1,0 +1,22 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30198",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "The cited version of ARXM-30198 (Petrunin, arXiv:2510.11908v2) itself adds postscripts saying that Problems 9, 11 and 13 have been solved. Problem 13 (torus homeomorphisms of unbounded disc norm) is answered yes by refereed work of Bowden, Hensel and Webb (J. Amer. Math. Soc. 2022). Problem 11 relies on the gallery author's own 2026 preprint, and Problem 9 cites only a computer-assisted 'proof candidate'.",
+ "spec_issue": {
+  "loophole": "ARXM-30198 stores the abstract of 'A gallery of open problems in geometry that keep me puzzled and amused' (arXiv:2510.11908v2, revised 7 Sept 2026) as one open target. That same v2 marks three of its problems as no longer open. (a) Problem 13, 'Homeomorphism of the torus': 'Is there a homeomorphism of the 2-dimensional torus with arbitrarily large disc norm?', where the disc norm is the least number of homeomorphisms supported on embedded open discs whose composition is h. The postscript says that Bowden, Hensel and Webb 'constructed unbounded quasimorphisms on the group of homeomorphisms of the torus that are isotopic to the identity, which implies an affirmative answer'. This is Corollary 5.4 of Bowden-Hensel-Webb, 'Quasi-morphisms on surface diffeomorphism groups', J. Amer. Math. Soc. 35 (2022) 211-231, arXiv:1909.07164 (the space of unbounded quasimorphisms on Homeo_0(S) is infinite-dimensional for every closed surface of genus at least one); the same paper states it answers the Burago-Ivanov-Polterovich fragmentation-norm question, a question the gallery says Burago, Ivanov and Polterovich discuss in connection with Problem 13. (b) Problem 11, 'Milnor's cartography problem' (show that a convex domain on S^2 with the area of a round disc of radius alpha < pi/2 has a (1, alpha/sin alpha)-bi-Lipschitz map to the plane), has the postscript 'The problem has since been solved by the author', citing Petrunin, arXiv:2608.20265 (Aug 2026), whose abstract states 'We solve John Milnor's problem'. This audit relies on that preprint only as reported by the source author; it is not yet refereed. (c) Problem 9, 'Octahedron comparison' (does O_3-comparison hold in every geodesic CAT(0) space?), has the postscript 'The problem has been solved by Jihun Kim [28]', but [28] is described as 'an exact computer-assisted proof candidate', version 0.1.0, 2026, so this audit does not treat Problem 9 as resolved. Because the record is one open target with an exact verifier, a writeup of the published Bowden-Hensel-Webb result could be submitted as a 'solution' of ARXM-30198, and the record does not show that its own source now lists these problems as solved. Existing work on the card (merged PRs #614 and #2932, open replication #3344) concerns Problem 14 and does not overlap.",
+  "proposed_fix": "In the ARXM-30198 constituent index, mark Problem 13 as resolved (yes; Bowden-Hensel-Webb, JAMS 35 (2022), Corollary 5.4, as the source's own postscript states) and exclude it from scoring. Mark Problem 11 as 'reported solved by the source author (arXiv:2608.20265, unrefereed)' and Problem 9 as 'reported solved, computer-assisted proof candidate under review', and hold both out of scoring until those results are refereed or independently verified. Keep the record non-scoring as a whole and give any problem that is still open its own record with its exact statement."
+ },
+ "references": [
+  "https://arxiv.org/abs/2510.11908v2",
+  "https://arxiv.org/abs/1909.07164",
+  "https://doi.org/10.1090/jams/981",
+  "https://arxiv.org/abs/2608.20265"
+ ]
+}
