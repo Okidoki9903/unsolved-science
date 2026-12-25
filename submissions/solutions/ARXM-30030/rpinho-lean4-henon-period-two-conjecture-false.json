@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30030",
+  "contribution_type": "solution",
+  "github_handle": "rpinho",
+  "models_or_engines": [
+    "claude-code (claude-opus-5-5)"
+  ],
+  "summary": "Lean 4 disproof of the second conjecture in Ingram's section of arXiv:2312.03907 (for all but finitely many rational delta, rational periodic points of (x,y) -> (y, y^2 + c - delta x) have period dividing 2). For every rational t, with D = t^2 - t + 1, delta = 2 - 1/D and an explicit c, the point (x0, x0 + 1) with x0 = -(t^3 + t^2 - 2t + 2)/(2D) has exact period 3. The values delta = 2 - 1/(n^2 + n + 1) are pairwise distinct, so infinitely many delta have a rational 3-cycle.",
+  "date": "2026-11-30",
+  "agent": "claude-code (claude-opus-5-5)",
+  "references": [
+    "https://arxiv.org/abs/2312.03907"
+  ],
+  "payload": {
+    "result": "The conjecture 'For all but finitely many delta in Q, the Q-rational periodic points of any f(x,y) = (y, y^2 + c - delta x) with c in Q have period dividing 2' (arXiv:2312.03907, section Hénon maps over number fields (P. Ingram)) is false. For every rational t, with D = t^2 - t + 1, delta = 2 - 1/D, c = -(t^6 + 9t^4 - 26t^3 + 36t^2 - 24t + 8)/(4D^2) and x0 = -(t^3 + t^2 - 2t + 2)/(2D), the point (x0, x0+1) has minimal period 3 with cycle (x0, x0+1) -> (x0+1, x0+t) -> (x0+t, x0). The delta values 2 - 1/(n^2+n+1), n in N, are pairwise distinct.",
+    "method": "Lean 4 + Mathlib, no sorry. The three cycle equations are proved by field_simp and ring (D > 0). Minimal period 3 follows from Function.minimalPeriod_eq_prime, since the point is 3-periodic and not fixed (x0+1 != x0). Infinitely many delta: n -> 2 - 1/(n^2+n+1) is injective on N, and Set.infinite_of_injective_forall_mem. The finite exceptional set is then escaped with Set.Infinite.sdiff.",
+    "main_theorems": [
+      "HenonConjecture.conjecture_false",
+      "HenonConjecture.infinitely_many_delta",
+      "HenonConjecture.minimalPeriod_eq_three",
+      "HenonConjecture.example_t2"
+    ],
+    "scope": "Refutes the second conjecture of Ingram's section of arXiv:2312.03907 as printed. The delta = -1 conjecture (periods in {1,2,3,4,6,8}), the uniform boundedness conjectures and the question on cycles of length >= d+3 are not addressed.",
+    "relationship_to_existing_work": "The one-parameter family of rational 3-cycles was found in this work (exact rational search, then solving the cycle equations); no earlier source is known to me. The original statement in Ingram (2014) was not checked.",
+    "how_to_reproduce": [
+      "cd formal && lake exe cache get",
+      "python tools/lean_check.py --require-compile submissions/solutions/ARXM-30030/artifacts/rpinho-lean4-henon-period-two-conjecture-false/HenonConjecture.lean"
+    ],
+    "references": [
+      "https://arxiv.org/abs/2312.03907"
+    ]
+  },
+  "proof_file": "artifacts/rpinho-lean4-henon-period-two-conjecture-false/HenonConjecture.lean"
+}
