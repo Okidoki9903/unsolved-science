@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21612",
+  "contribution_type": "solution",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Answers the one problem posed in K. Sakai, Shadowing properties of hyperbolic homeomorphisms, RIMS Kokyuroku 1107 (1999), p. 18: if a homeomorphism f of a compact metric space (X,d) has the shadowing property, is there an equivalent metric D for which f has the Lipschitz shadowing property? Lean proves that the answer is yes, with no expansiveness assumption. Moreover, for every L > 1 the metric D can be chosen as a function of d so that the Lipschitz shadowing constant is L and both f and its inverse are L-Lipschitz. The converse is also proved, so shadowing is equivalent to Lipschitz shadowing for some equivalent metric. Sakai's theorem covered expansive homeomorphisms only, and arXiv:2311.02882 (2023) restates the general question without an answer. The 2-adic odometer is proved to satisfy the hypothesis without being expansive.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/unbowedgod-sakai-lipschitz-shadowing/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-sakai-lipschitz-shadowing/LipschitzShadowing.lean",
+  "references": [
+    "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1107-4.pdf",
+    "https://arxiv.org/abs/2311.02882",
+    "https://zbmath.org/1612835",
+    "https://arxiv.org/abs/2603.03200"
+  ]
+}
