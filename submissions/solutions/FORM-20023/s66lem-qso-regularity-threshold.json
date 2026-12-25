@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20023",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Unconditionally resolves Problem 12 of R. Ganikhodjaev, F. Mukhamedov, and U. Rozikov (Quadratic Stochastic Operators and Processes: Results and Open Problems, IDAQP 14(2) (2011), 279-335; arXiv:0902.4207v2; FORM-20023 is the umbrella catalog entry for the survey), originally posed by Ganikhodzhaev and Sarymsakov (1988). Proves that for every integer m >= 3, the exact smallest regularity threshold alpha_m such that P_{ij,k} > alpha_m implies every QSO V: S^{m-1} -> S^{m-1} is regular is alpha_m = (1/(2m))(1 - 1/sqrt(m+1)). Specifically: (1) for every alpha in (alpha_m, 1/m), every QSO with P_{ij,k} >= alpha is a uniform Banach contraction on (S_alpha^{m-1}, Phi_s) with respect to the hybrid l_1-Thompson metric Phi_s(u,v) = max(||u-v||_1, 4s max_k |u_k-v_k|/(u_k+v_k)) with explicit contraction factor q(alpha, m) < 1; (2) even at the closed critical boundary alpha = alpha_m, V is non-expansive and V^2 is strictly contractive in Phi_{s_m}, giving regularity and a unique globally attracting fixed point via Edelstein's argument; (3) for every alpha in (0, alpha_m), the explicit period-2 QSO family of Shmalo (Zenodo 10.5281/zenodo.24237325, Nov 2026) proves sharp necessity (with exact rational witnesses arbitrarily close to alpha_m). Closes the entire Fisher-Rao upper-bound gap left open in Shmalo (Nov 2026) to zero for all m >= 3, and includes a self-contained proof of Shmalo's m = 2 value alpha_2 = (3 - sqrt(7))/4 noting the factor-of-2 discrepancy with Theorem 7(2) of arXiv:0902.4207v2. Includes standalone stdlib-only verifier.",
+  "date": "2026-12-01",
+  "references": [
+    "https://arxiv.org/abs/0902.4207",
+    "https://doi.org/10.1142/S0219025711004365",
+    "https://doi.org/10.5281/zenodo.24237325"
+  ],
+  "artifact_file": "artifacts/s66lem-qso-regularity-threshold/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-qso-regularity-threshold/Solution.lean",
+  "orcid": "0009-0007-1952-2772"
+}
