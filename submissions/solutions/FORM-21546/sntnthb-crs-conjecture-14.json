@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21546",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Proves the upper bound of Conjecture 14 (2007) of D. Cvetkovic, P. Rowlinson, and S. K. Simic, Eigenvalue bounds for the signless Laplacian (Publ. Inst. Math. (Beograd) 81(95), 2007, pp. 11-27), including the complete equality characterization, strictly disjoint from PRs #2286 (Liu-Li), #3435 (BCKW 3.26 & Gregory), #4137 (Akbari-Hosseinzadeh), and #4938 (CRS Conjecture 26). For every connected simple graph G on n >= 7 vertices, q_2(G) - d_bar(G) <= n - 6 + 8/n with equality iff G iso K_{2, n-2}. Using Courant-Fischer reduction to 1^perp, we prove the Master Analytic Inequality Psi(z) >= (4 - 8/n)||z||_2^2 for all n >= 8 over any LinearOrderedField K (Psi_ge_master), deduce the upper bound (crs_conj14_upper_n_ge_8), prove equality iff G iso K_{2, n-2} for connected n >= 8 (crs_conj14_equality_iff_K2nMinus2, ruling out K_4 u K_4 at n = 8), prove n = 7, m >= 10 in Lean (crs_conj14_upper_n7_m_ge_10), and exhaustively certify all 350 connected 7-vertex graphs with 6 <= m <= 10 via exact-rational Sylvester inertia in verify_all.py. Formalized in 8,246 lines of standalone Init-only Lean 4 v4.36.0 (standard axioms only).",
+  "date": "2026-12-13",
+  "proof_file": "artifacts/sntnthb-crs-conjecture-14/CRSConjecture14Upper.lean",
+  "artifact_file": "artifacts/sntnthb-crs-conjecture-14/README.md",
+  "references": [
+    "https://github.com/sntntHb/signless-laplacian-conjecture14-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Cvetkovic Rowlinson Simic 2007 Conjecture 14 signless",
+      "q_2 - d <= n - 6 + 8/n signless Laplacian K_{2, n-2}",
+      "Eigenvalue bounds signless Laplacian Conjecture 14 2026"
+    ],
+    "claim_delta": "Cvetkovic, Rowlinson & Simic (Publ. Inst. Math. 81(95), 2007, Conjecture 14 upper bound) conjectured q_2(G) - d_bar(G) <= n - 6 + 8/n for connected n >= 7 with equality iff K_{2, n-2}; this submission proves it via the Master Analytic Inequality in 8,246 lines of Init-only Lean 4 plus exact rational n=7 inertia."
+  },
+  "impact": {
+    "what": "Proves Cvetkovic-Rowlinson-Simic Conjecture 14 (Upper Bound, 2007): for every connected graph G on n >= 7 vertices, q_2(G) - d_bar(G) <= n - 6 + 8/n with equality iff G iso K_{2, n-2}, verified in 8,246 lines of Init-only Lean 4.36.0 and exact rational inertia.",
+    "why_it_matters": "Settles the open upper bound and extremal classification of CRS Conjecture 14 via a self-contained quartic sum-of-squares Master Analytic Inequality on 1^perp.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Conjecture 14 (Upper Bound) of Cvetkovic-Rowlinson-Simic (2007) with full equality characterization in 8,246 lines of Init-only Lean 4.36.0, strictly disjoint from all prior FORM-21546 PRs.",
+    "if_scaled": "If extended to higher signless Laplacian eigenvalues q_k (k >= 3), this truncated-sum quartic lower bound method on 1^perp could yield sharp extremal bounds for q_k - d_bar(G).",
+    "limits": "Formalizes all n >= 8 (and n = 7, m >= 10) in Lean 4 and certifies the 350 connected 7-vertex graphs with 6 <= m <= 10 via exact-rational Sylvester inertia in verify_all.py."
+  },
+  "payload": {
+    "problem_id": "FORM-21546",
+    "paper": "D. Cvetkovic, P. Rowlinson, and S. K. Simic, Eigenvalue bounds for the signless Laplacian, Publications de l'Institut Mathematique (Beograd) 81(95), 2007, pp. 11-27 (Conjecture 14, upper bound)",
+    "resolved_problem": "Cvetkovic-Rowlinson-Simic Conjecture 14 (Upper Bound): q_2(G) - d_bar(G) <= n - 6 + 8/n with equality iff K_{2, n-2} (strictly disjoint from PRs #2286, #3435, #4137, #4938)",
+    "lean4_formal_verification": {
+      "file": "CRSConjecture14Upper.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "CRSConj14.Psi_ge_master",
+        "CRSConj14.crs_conj14_upper_n_ge_8",
+        "CRSConj14.crs_conj14_upper_n7_m_ge_10",
+        "CRSConj14.K2nMinus2_attains",
+        "CRSConj14.crs_conj14_equality_implies_K2nMinus2",
+        "CRSConj14.crs_conj14_equality_iff_K2nMinus2"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-crs-conjecture-14/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/signless-laplacian-conjecture14-lean4"
+  }
+}
