@@ -1,0 +1,32 @@
+{
+  "stage": "independent extension selected after the four one-herald pilot comparisons",
+  "physical_inputs": {
+    "circuits": "same ten-layer private two-flag memory, four rounds",
+    "periods": [
+      5,
+      6
+    ],
+    "bases": [
+      "X",
+      "Z"
+    ],
+    "noise": [
+      0.0015,
+      0.008
+    ],
+    "shots_per_each_of_two_banks": {
+      "0.0015": 160,
+      "0.008": 16
+    },
+    "seed_rule": "base in [711000000,809000000] + 1000*T + 100*int(basis==Z) + 1 at .0015 or 2 at .008"
+  },
+  "algorithm": "Rank opposite-sector heralds by individual explained variance per fault. Keep the best three, compute their full dependent joint law with the target parity from all literal mixed-basis Stim detector factors and feed the resulting exact conditional marginals to the original fixed flag BP graph. Use deterministic model-only tie handling, clamp decoder input probabilities within [1e-12,1-1e-12].",
+  "arms": [
+    "published marginal BP with same native residual fallback",
+    "single aligned herald per fault",
+    "three aligned heralds per fault",
+    "three heralds permuted as a unit by one shot within each bank"
+  ],
+  "primary": "Three-herald versus published marginal decoder on identical complete-register four-round memories. Paired exact two-sided McNemar per size and basis at p=.0015; Holm over four comparisons. Report all cells and both banks.",
+  "secondary": "One-herald and wrong-shot controls are descriptive. At target p=.008 report counts separately. No fit or selection with the two new banks."
+}
