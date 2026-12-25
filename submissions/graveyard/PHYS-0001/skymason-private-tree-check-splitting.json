@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3 exact integer and rational enumeration"
+  ],
+  "approach": "Start with the canonical CSS checks of the hypergraph product of two full-row-rank binary matrices with at least three ones per column. Split checks after forming the product, in any order, using one private data ancilla per tree edge. Seek final check weights at most six and rate at least 0.15.",
+  "reason": "If every final check has weight at most six, the final encoding rate is at most 32/337 (9.49555%) at every length. The factors may be rectangular and have irregular degrees. In each original check block, every pair of opposite types of input sites occurs as the two shared sites of a unique opposite check. Multiplying that opposite check's fragments forces a path of private edges between the sites. Both CSS sectors pay this cost. An exact finite tree recurrence and a two-shell tail bound give 32/337. A separate proof using only ball counts gives 72/583 (12.34991%). Neither bound assumes a minimum distance.",
+  "category": "theoretical_barrier",
+  "date": "2026-12-01",
+  "summary": "Post-product private tree splitting on the specified hypergraph-product inputs cannot meet the 15% rate target. Each split partitions a support into two, with the new ancilla in both same-type children and the opposite checks extended to commute. The result allows arbitrary interleaving of X and Z splits.",
+  "references": [
+    "https://arxiv.org/abs/0903.0566",
+    "https://arxiv.org/abs/2402.05228",
+    "https://arxiv.org/abs/2102.10030",
+    "https://github.com/Okidoki9903/unsolved-science/pull/203"
+  ]
+}
