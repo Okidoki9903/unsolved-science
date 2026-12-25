@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20821",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Complete resolution of Open Problem 11.10 (Nilpotence of the tau-Pure Prime Radical, p. 345) from R. J. Pandey and A. K. Pandey, Purity in Module Theory and Its Relatives: A Survey of Foundations, Recent Advances and Open Problems (Scholars Journal of Physics, Mathematics and Statistics 13(10), 2026, 331-349, DOI 10.36347/sjpms.2026.v13i10.002), strictly disjoint from PR #4975 (Problem 11.2 on commutative tau-Prufer rings), formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,291 lines, zero custom axioms). The master theorem problem_11_10_complete_resolution establishes four results: (1) Positive Relative Levitzki-Herstein-Small Criterion: for any commutative ring R and finite-type hereditary torsion theory tau, N_tau(R) = sqrt(tau(R)) (via self-contained Zorn lemma) and ACC on tau-pure annihilator ideals implies N_tau(R) is tau-nilpotent; (2) Krull dimension cannot be dropped even for nontrivial finite-type FIS-invariant tau, proved via R0 x F2 with R0 = F2[Z[1/2]_{>=0}]/(x^1); (3) Finite type cannot be dropped, proved via the atomless Boolean quotient ring RBool = (Nat -> F2)/FinSupp with the Dickson torsion theory tau_D (tau_D(RBool) = 0 yet N_{tau_D}(RBool) = RBool is not tau_D-nilpotent); (4) Strict separation from tau-Noetherianity and tau-Krull dimension via RSep = F2[x_0, ...][t]/(t^2), which satisfies ACC on tau-pure annihilators yet has an infinite strictly ascending chain of tau-pure prime ideals.",
+  "proof_file": "artifacts/sntnthb-tau-pure-prime-radical/TauPurePrimeRadical.lean",
+  "artifact_file": "artifacts/sntnthb-tau-pure-prime-radical/verify_all.py",
+  "references": [
+    "https://doi.org/10.36347/sjpms.2026.v13i10.002",
+    "https://github.com/sntntHb/tau-pure-prime-radical-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Pandey 2026 Problem 11.10 tau-pure prime radical nilpotent",
+      "Arellano Castro Rios 2021 tau-pure prime radical Krull",
+      "ACC tau-pure annihilator finite type torsion theory radical"
+    ],
+    "claim_delta": "Strictly disjoint from PR #4975 (Problem 11.2), we resolve Open Problem 11.10 of Pandey & Pandey (2026) via four complementary theorems (ACC on tau-pure annihilators criterion, dyadic-chain counterexample, Dickson atomless-Boolean counterexample, and strict separation from tau-Krull dimension) in 3,291 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Pandey & Pandey (2026) Open Problem 11.10 on nilpotence of the tau-pure prime radical N_tau(R): proves ACC on tau-pure annihilators suffices for finite-type tau, shows both Krull/ACC and finite-type hypotheses are sharp, and separates ACC from tau-Krull dimension.",
+    "why_it_matters": "Pinpoints the exact algebraic replacement (ACC on tau-pure annihilator ideals) for relative Krull dimension in the nilpotence of N_tau(R) (following Arellano-Castro-Rios 2021) and proves neither finiteness condition can be omitted.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes all four theorems (Zorn radical equality, relative Levitzki-Herstein-Small theorem, dyadic-chain and Dickson-Boolean counterexamples, and strict separation ring RSep) in 3,291 lines of Init-only Lean 4 (zero custom axioms).",
+    "if_scaled": "If extended to noncommutative rings with FIS-invariant Gabriel filters, this ACC on tau-pure annihilators framework could generalize the relative Levitzki-Herstein-Small criterion beyond commutative rings.",
+    "limits": "Formalizes Open Problem 11.10 for commutative rings with hereditary torsion theories (strictly disjoint from PR #4975 on Problem 11.2); noncommutative one-sided FIS-invariant generalizations remain for future work."
+  }
+}
