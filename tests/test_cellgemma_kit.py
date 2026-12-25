@@ -86,8 +86,7 @@ class CellGemmaKitTests(unittest.TestCase):
 
             # Prompt-only mode succeeds without weights or GPU.
             out_dir = tdp / "out"
-            rc_prompt = rp.main([
-                "--assemble-prompt-only",
+            prompt_args = [
                 "--perturbation-kind", "small_molecule",
                 "--drug-name", "Panobinostat",
                 "--smiles", self.fx["small_molecule"]["smiles"],
@@ -96,7 +95,22 @@ class CellGemmaKitTests(unittest.TestCase):
                 "--mean-global-genes-file", str(mean_f),
                 "--seed", "42",
                 "--output-dir", str(out_dir),
-            ])
+            ]
+            for token_limit in ("0", "-1"):
+                with self.subTest(token_limit=token_limit):
+                    result = subprocess.run(
+                        [
+                            sys.executable, str(KIT_DIR / "run_prediction.py"),
+                            "--assemble-prompt-only", *prompt_args, "--max-new-tokens", token_limit,
+                        ],
+                        capture_output=True,
+                        text=True,
+                    )
+                    self.assertEqual(result.returncode, 2)
+                    self.assertIn("--max-new-tokens must be a positive integer", result.stderr)
+                    self.assertFalse(out_dir.exists())
+
+            rc_prompt = rp.main(["--assemble-prompt-only", *prompt_args, "--max-new-tokens", "1"])
             self.assertEqual(rc_prompt, 0)
             self.assertTrue((out_dir / "prompt.txt").is_file())
 
