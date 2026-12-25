@@ -95,7 +95,9 @@ def _p(t: float) -> Matrix:
 
 def _u3(t: float, phi: float, lam: float) -> Matrix:
     c, s = math.cos(t / 2), math.sin(t / 2)
-    return [[c, -cmath.exp(1j * lam) * s], [cmath.exp(1j * phi) * s, cmath.exp(1j * (phi + lam)) * c]]
+    # Form the phases separately so adding the angles cannot round one away or overflow.
+    phi_phase, lam_phase = cmath.exp(1j * phi), cmath.exp(1j * lam)
+    return [[c, -lam_phase * s], [phi_phase * s, phi_phase * lam_phase * c]]
 
 
 FIXED_1Q: dict[str, Matrix] = {
@@ -266,7 +268,8 @@ def _moonlab_global_phase(circuit: list[dict[str, Any]]) -> complex:
         if op["gate"] == "sx":
             ph *= cmath.exp(0.25j * math.pi)
         elif op["gate"] == "u3":
-            ph *= cmath.exp(0.5j * (op["params"][1] + op["params"][2]))
+            _, phi, lam = op["params"]
+            ph *= cmath.exp(0.5j * phi) * cmath.exp(0.5j * lam)
     return ph
 
 
