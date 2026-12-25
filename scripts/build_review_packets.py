@@ -187,7 +187,8 @@ def build_packet(
             "suggested_class": pa_report.get("suggested_class"),
             "needs_novelty_review": bool(pa_report.get("needs_novelty_review")),
             "hits": pa_report.get("hits") or [],
-            "sources_checked": pa_report.get("sources_checked") or [],
+            "sources_checked": pa_report.get("checked_sources") or [],
+            "api_errors": pa_report.get("api_errors") or [],
         },
         "limitations": _extract_limitations(submission_data, impact),
         "references": [str(r) for r in (submission_data.get("references") or []) if str(r).strip()],
@@ -278,6 +279,15 @@ def render_packet_html(packet: dict[str, Any]) -> str:
         else "<p>None listed.</p>"
     )
     questions_html = "".join(f"<li>{_esc(q)}</li>" for q in (packet.get("reviewer_questions") or []))
+    sources = ", ".join(_esc(source) for source in pa_info.get("sources_checked") or [])
+    errors = pa_info.get("api_errors") or []
+    errors_html = (
+        "<h3>Lookup failures</h3><ul>"
+        + "".join(f"<li><strong>{_esc(e['source'])}</strong> — {_esc(e['error'])}</li>" for e in errors)
+        + "</ul>"
+        if errors
+        else ""
+    )
     hits = pa_info.get("hits") or []
     hits_html = (
         "<ul>"
@@ -332,6 +342,8 @@ def render_packet_html(packet: dict[str, Any]) -> str:
     <section class="card" style="padding:1.25rem;margin-bottom:1rem;">
       <h2>Prior-art check</h2>
       <p>Status: <code>{_esc(pa_info.get('status'))}</code> · Suggested class: <code>{_esc(pa_info.get('suggested_class'))}</code></p>
+      {f'<h3>Sources in this check</h3><p>{sources}</p>' if sources else ''}
+      {errors_html}
       {hits_html}
       <h3>References</h3>
       {refs_html}
