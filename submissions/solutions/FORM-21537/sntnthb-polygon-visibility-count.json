@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21537",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves the Counting Visibility Graphs open problem from Section 4.7 of S. K. Ghosh and P. P. Goswami, Unsolved problems in visibility graphs of points, segments, and polygons (ACM Computing Surveys 46(2), 2013, Article 22; arXiv:1012.5187): 'Improve the lower and upper bounds on the number of non-isomorphic visibility graphs of simple polygons.' Prior to this work, the best lower bound was Ghosh's exponential 2^{n-4} versus Warren's 2^{O(n log n)} upper bound. We construct an explicit integer-coordinate family of x-monotone simple n-gons (n = 4m + r, m >= 3, r >= 0, polynomial coordinate magnitude O(n^3)) with pairwise non-isomorphic vertex visibility graphs, proving 2*V(4m+r) >= (m-1)^m (main_counting_theorem), i.e. V(n) >= ceil((floor(n/4)-1)^{floor(n/4)}/2) = 2^{(1/4) n log_2 n - O(n)}. This strictly beats every single-exponential c^n (beats_any_exponential), strictly improves Ghosh's 2^{n-4} for all n >= 72 (beats_ghosh_bound), and establishes the exact asymptotic order V(n) = 2^{Theta(n log n)}. Formalized in 5,258 lines of standalone Init-only Lean 4 v4.36.0 (exact rationals RatQ and exact vertical ray-casting, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-13",
+  "proof_file": "artifacts/sntnthb-polygon-visibility-count/PolygonVisibilityCount.lean",
+  "artifact_file": "artifacts/sntnthb-polygon-visibility-count/README.md",
+  "references": [
+    "https://github.com/sntntHb/polygon-visibility-count-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Ghosh Goswami 2013 counting visibility graphs simple",
+      "number of visibility graphs of simple polygons lower bound",
+      "visibility graphs simple polygons 2^{n-4} n log n 2026"
+    ],
+    "claim_delta": "Ghosh & Goswami (ACM Comput. Surv. 46(2), 2013, Section 4.7) asked to improve the 2^{n-4} vs. 2^{O(n log n)} bounds on non-isomorphic visibility graphs of simple n-gons; this submission upgrades the lower bound to 2^{(1/4) n log_2 n - O(n)} (settling V(n) = 2^{Theta(n log n)}) in 5,258 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Ghosh & Goswami (2013) Section 4.7 on counting visibility graphs of simple n-gons: proves V(n) >= ceil((floor(n/4)-1)^{floor(n/4)}/2) = 2^{(1/4) n log_2 n - O(n)}, beating 2^{n-4} for n >= 72 and establishing V(n) = 2^{Theta(n log n)} in 5,258 lines of Init-only Lean 4.",
+    "why_it_matters": "Closes the long-standing exponential-vs-super-exponential gap between Ghosh's 2^{n-4} lower bound and Warren's 2^{O(n log n)} upper bound for counting simple-polygon visibility graphs.",
+    "honest_size": "wall",
+    "honest_size_reason": "Upgrades the lower bound on simple-polygon visibility graphs from 2^{n-4} to 2^{Theta(n log n)} via an explicit integer-coordinate construction formally verified in 5,258 lines of Init-only Lean 4.36.0.",
+    "if_scaled": "If refined with denser pocket encodings or sharper real-algebraic upper bounds, this integer-coordinate construction could narrow the leading constant c in V(n) = 2^{(c + o(1)) n log_2 n}.",
+    "limits": "Resolves the asymptotic order V(n) = 2^{Theta(n log n)} (Section 4.7); determining the exact leading constant in the exponent and other unrelated visibility-graph problems in Ghosh & Goswami (2013) remain open."
+  },
+  "payload": {
+    "problem_id": "FORM-21537",
+    "paper": "S. K. Ghosh and P. P. Goswami, Unsolved problems in visibility graphs of points, segments, and polygons, ACM Computing Surveys 46(2), 2013, Article 22 (arXiv:1012.5187), Section 4.7 (Counting Visibility Graphs)",
+    "resolved_problem": "Section 4.7 (Counting Visibility Graphs): Upgrades lower bound on non-isomorphic visibility graphs of simple n-gons from 2^{n-4} to 2^{(1/4) n log_2 n - O(n)}, establishing V(n) = 2^{Theta(n log n)}",
+    "lean4_formal_verification": {
+      "file": "PolygonVisibilityCount.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "PolygonVisibilityCount.main_counting_theorem",
+        "PolygonVisibilityCount.beats_any_exponential",
+        "PolygonVisibilityCount.beats_ghosh_bound"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-polygon-visibility-count/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/polygon-visibility-count-lean4"
+  }
+}
