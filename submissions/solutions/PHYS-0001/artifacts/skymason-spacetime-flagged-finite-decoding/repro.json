@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "title": "Time-resolved, two-flag decoding for three finite weight-six CSS memories",
+  "entrypoint": {
+    "script": "replay.py",
+    "command": "python3 replay.py --workers 2"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "requirements": "requirements.txt",
+    "hardware": "CPU, C++20 compiler and several GiB of RAM for parallel full-circuit replay"
+  },
+  "random_seed": 7310000,
+  "deterministic_notes": "All 24 main cells use the two fixed seed banks, physical measurement sampler, shot counts and LSD prefixes in design.json. Truth bits only enter the evaluator. measured.json stores every wrong-bit count and per-bank detector-stream digest. The optional secondary experiments have separate seed lists. Stim streams may depend on version, CPU and the number of shots per sampling call. The standard-library --stored check is independent of the simulation platform.",
+  "datasets": [
+    {
+      "name": "Public dense native parity checks for the period-ten five-block CSS memory, matched in both sectors",
+      "url": "https://raw.githubusercontent.com/SkyMason/unsolved-science/06269ed3a856f11a3179771b86b4fc417fbd3f5e/submissions/solutions/PHYS-0001/artifacts/skymason-five-block-cayley-distance-ten/solution.json.gz",
+      "version": "06269ed3a856f11a3179771b86b4fc417fbd3f5e",
+      "sha256": "264ca9f7829fd626ea1019dba48f3b4a83f6ddc8557dff5bdce1e6db14487af5",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "STUDY.md",
+      "sha256": "795e493116ac69b8f2c442e42064fd8a854db70002cc64259e3b7394661160cb"
+    },
+    {
+      "path": "backward.py",
+      "sha256": "3178e1d8e51cbac0f38b06fe43e661e66e4519b2b805a85cc1a4a4bd12c8938c"
+    },
+    {
+      "path": "block_readout.py",
+      "sha256": "926d570bd0cc427b661ac34d8430531c1effda0919e674ee2b66160008fbf2c3"
+    },
+    {
+      "path": "design.json",
+      "sha256": "66b94db9c07be13c3211b8613e1ed3f4a40fbf6e8e88840cf98fa847b8aa21b0"
+    },
+    {
+      "path": "family.py",
+      "sha256": "255ac6fe042d35a3ac57c185a151a9653274227380e2d4cb25f9c821a0627fdd"
+    },
+    {
+      "path": "flag_decoder.py",
+      "sha256": "41ff34568e5630623784dabed91d301f0c6c642185fa3f75b0a133e35a78b046"
+    },
+    {
+      "path": "flag_memory.py",
+      "sha256": "4249ac37b820b0691d58d3b6b7704c61b4c7bec0f6054e894aa96aec267619b2"
+    },
+    {
+      "path": "history_model.py",
+      "sha256": "1d6d40ef657938e0ff4bb9e789bed138c5ab66a1b8966ec768239420b5eed8c7"
+    },
+    {
+      "path": "history_replay.py",
+      "sha256": "5dbef93074c2a6cbdfd6a707857d3efad2bb8e8d7160f29670b271825ff5b20e"
+    },
+    {
+      "path": "matched_controls_final.json",
+      "sha256": "eb55ea7832a992dadf98cae25c0617d031019e2d386c07e6d29dabc40047fc82"
+    },
+    {
+      "path": "measured.json",
+      "sha256": "0861bcbe9d4512ce7be10bd5a01bfb937829204934c1118a58d8fc7f6fe73e0b"
+    },
+    {
+      "path": "pair_stats.py",
+      "sha256": "ba75a60a5ee0f8b4bad7d048576bdd16921e575d64574bcf19343709300d391c"
+    },
+    {
+      "path": "physical_dem.py",
+      "sha256": "ec81e711ed1748f4b86dbbd105dc84e427e62e85f4f9e8864615a316e3066a8b"
+    },
+    {
+      "path": "quotient_audit.py",
+      "sha256": "653a96434e079d5820f6aafd95a391d61704b77942008479adc5405d6a3e2cc6"
+    },
+    {
+      "path": "quotient_checks.json",
+      "sha256": "c6c08aa2e02da5ab2575f833b99a0fb74d39ddc7f70ad641482d8a77f562d5fb"
+    },
+    {
+      "path": "replay.py",
+      "sha256": "81a2cccb6686c481b7750405a802e99432fa2a874b525e0bca92055434b3031b"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "7b0518d2cd3a0b9a47d716f085afb9441a496709dedd3263c01d18b9a7f39fb2"
+    },
+    {
+      "path": "run_grid.py",
+      "sha256": "52d86d8180620bc15c55a1c2624a5fe0978ef9e950c2c40dc554ca374a4db40b"
+    },
+    {
+      "path": "sequential_results.json",
+      "sha256": "08d3d3f8226cb8b487b36d73d9b85fe69e52b9b406f4f9a635386394e3ee49ac"
+    },
+    {
+      "path": "soft_flags.py",
+      "sha256": "b5ede1fa965229d528c453b955f0071594714fb53a14b93b46a672580791d565"
+    },
+    {
+      "path": "soft_results.json",
+      "sha256": "5f386256bd187e20702403042640f4a32bee35a31a7ab14f59691200a2dd38cc"
+    },
+    {
+      "path": "solution.json.gz",
+      "sha256": "a7803f7a50be8268710936a15d7af717ba5460355f59dd10b26619da8301b0e1"
+    },
+    {
+      "path": "study.py",
+      "sha256": "e23330c6003f9a33c6e5b393affedd2e82e947674b78067bdf69109ee4930e69"
+    },
+    {
+      "path": "summary.json",
+      "sha256": "f6ea11087fca0bc4d693941dc09cdde1fae383009f0a322cb2189aca46379e85"
+    },
+    {
+      "path": "true_signature_receipt.json",
+      "sha256": "df6b69ba927ed15bd363bea3bc1b947895e92fc1b9bb4ced576c9bc4ec9e5fd8"
+    },
+    {
+      "path": "verify_matched_sizes.py",
+      "sha256": "31ec4d065a7ab9d318c2fc5e752ace09a010e92780346c25841e3cc093ebc8d9"
+    },
+    {
+      "path": "verify_models.py",
+      "sha256": "21577b7de5746b010397ca9cdc34eff535c9933a98e3db356ebcbe32f0b62581"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Physical shots in the three-size, two-basis main comparison",
+      "value": 1536,
+      "output_file": "measured.json"
+    },
+    {
+      "metric": "Physical BP with residual fallback, full-block failures at p=0.0005 across the six strata (384 shots)",
+      "value": 14,
+      "output_file": "summary.json"
+    },
+    {
+      "metric": "Terminal plus flags, full-block failures at p=0.0005 across the same 384 shots",
+      "value": 108,
+      "output_file": "summary.json"
+    },
+    {
+      "metric": "Physical BP with residual fallback, full-block failures at p=0.001 across 384 shots",
+      "value": 208,
+      "output_file": "summary.json"
+    },
+    {
+      "metric": "Terminal plus flags, full-block failures at p=0.001 across the same 384 shots",
+      "value": 383,
+      "output_file": "summary.json"
+    },
+    {
+      "metric": "Physical BP with residual fallback, full-block failures at p=0.008 across 384 shots",
+      "value": 384,
+      "output_file": "summary.json"
+    }
+  ]
+}
