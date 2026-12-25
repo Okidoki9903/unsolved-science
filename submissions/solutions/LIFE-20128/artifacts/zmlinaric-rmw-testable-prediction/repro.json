@@ -1,0 +1,176 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "LIFE-20128",
+ "title": "RM-W version 4 differential-abundance test: frozen evaluation on the audit grid, 44 further settings and real Ixodes scapularis counts",
+ "entrypoint": {
+  "script": "rmw_eval.py",
+  "command": "python rmw_eval.py && python rmw_realdata.py && python rmw_prediction_numbers.py",
+  "expected_runtime_minutes": 250
+ },
+ "environment": {
+  "python": "3.11.16",
+  "requirements": "requirements.txt",
+  "hardware": "any CPU, under 4 GB RAM; blocks can run in parallel (see README)"
+ },
+ "random_seed": 20128,
+ "deterministic_notes": "All random streams come from numpy SeedSequence with fixed master seeds written in the scripts. Blocks B and F and two real-data scenarios were re-run from a clean copy on numpy 2.4.6 / scipy 1.17.1 and reproduced exactly. Streams may differ on other numpy versions.",
+ "datasets": [
+  {
+   "name": "Ixodes scapularis 16S V4 DADA2 sequence table (Paulson et al. 2023)",
+   "url": "https://github.com/damselflywingz/tick_microbiome/blob/380292189cf61c3bc915bbfb1e2792c2174cbce4/16S_microbiome/data/seqtab.nochim_sep5_job10.RDS",
+   "sha256": "966209a42bc1e5cbd0bb78e5226367bbcd9e27fbe2dbbf01a9aa709d927a3dc7",
+   "version": "commit 380292189cf61c3bc915bbfb1e2792c2174cbce4",
+   "license": "CC-BY-4.0"
+  }
+ ],
+ "files": [
+  {
+   "path": "README.md",
+   "sha256": "60b0f03b59493e77a615c2a7b39e20283057479830530425114b4c50aaf5412b"
+  },
+  {
+   "path": "da_audit.py",
+   "sha256": "0f1f7463e203ab4d253dd041c20ae1dcfaca73dadc5e60fbc6d22ab7a7d84a0e"
+  },
+  {
+   "path": "make_tick_table.R",
+   "sha256": "94ef1f05b2bb640030573f42b588bb8d26f41a8422c7602a46f44214eadf22f1"
+  },
+  {
+   "path": "requirements.txt",
+   "sha256": "6afb83d59515deb526c4879fe45c151289c53c8b2bd6c073dfcd3702132e51ac"
+  },
+  {
+   "path": "rmw.py",
+   "sha256": "ec04540f70d3f9195926e4301b19d6d4592a2709c427e6318ce84d1e1b7302fe"
+  },
+  {
+   "path": "rmw_eval.py",
+   "sha256": "ffa8a49ba3bf41f902dd382397810cbb2229aff8ffc0d068c0a92cfd2ff32a9e"
+  },
+  {
+   "path": "rmw_eval_results.json",
+   "sha256": "4e553dcbdd81c594c347a6ecbbc367f83a48c3b4bacc4e90372b712f3acdd29b"
+  },
+  {
+   "path": "rmw_prediction_numbers.json",
+   "sha256": "625dcf0524ae111c88f97313b692dc1a84607d6473e2bdcaacc6e9cb6a629bcc"
+  },
+  {
+   "path": "rmw_prediction_numbers.py",
+   "sha256": "ec2a4622d4a9c5c505e58eee0fd7d7b88f18f8783f7048ec14b0f0aa3ae96e75"
+  },
+  {
+   "path": "rmw_realdata.py",
+   "sha256": "cacba251cc470bbdba3e1a13a53dd24b7818da63354365bb4cecd3864a391d3f"
+  },
+  {
+   "path": "rmw_realdata_results.json",
+   "sha256": "6452e1f8f65d9b2560b28f160cd03ff9a5a961d894dc09187883d74ac2603f51"
+  },
+  {
+   "path": "rmw_v1_eval_results.json",
+   "sha256": "08d5688cbc5e9ce67c139be032b36093ccaa8c9ebb38e326afa5610d09025cad"
+  },
+  {
+   "path": "rmw_v2_eval_results.json",
+   "sha256": "c93248f3ea4155cf96c633359e145b402fa9998db247e6cb14b93732022b38b0"
+  },
+  {
+   "path": "rmw_v3_eval_results.json",
+   "sha256": "2859e05045f7c6b73455ccfae92ec168427639d9aeeadedc2f120c2062940700"
+  },
+  {
+   "path": "rmw_v3_realdata_results.json",
+   "sha256": "215e9a04d97da4a5a9804fb5a777a5dfc827436d2b2df6e086b25337be8c202d"
+  },
+  {
+   "path": "tick_counts_by_tick.csv",
+   "sha256": "bda6fd13da3983af100a2eb167da62e8a90a9e20bb2ad644d6b24d9aa5dcf272"
+  },
+  {
+   "path": "tick_metadata_by_tick.csv",
+   "sha256": "dabc9b0977861733047c28a5fcfaba471bf914d936145a2be5c3458144a38181"
+  }
+ ],
+ "claimed_results": [
+  {
+   "metric": "RM-W v4: grid cells with a detected FDR violation, audit seeds (of 8)",
+   "value": 0,
+   "tolerance": 0,
+   "output_file": "rmw_eval_results.json"
+  },
+  {
+   "metric": "RM-W v4: grid cells with a detected FDR violation, fresh seeds (of 8)",
+   "value": 0,
+   "tolerance": 0,
+   "output_file": "rmw_eval_results.json"
+  },
+  {
+   "metric": "RM-W v4 power minus CLR-W power, grid cell 0, audit seeds",
+   "value": 0.009,
+   "tolerance": 0.002,
+   "output_file": "rmw_eval_results.json"
+  },
+  {
+   "metric": "RM-W v4 power minus CLR-W power, grid cell 0, fresh seeds",
+   "value": 0.0039,
+   "tolerance": 0.002,
+   "output_file": "rmw_eval_results.json"
+  },
+  {
+   "metric": "Audit acceptance rule (items 4-5) satisfied on audit seeds (1 = yes)",
+   "value": 1,
+   "tolerance": 0,
+   "output_file": "rmw_eval_results.json"
+  },
+  {
+   "metric": "Audit acceptance rule (items 4-5) satisfied on fresh seeds (1 = yes)",
+   "value": 1,
+   "tolerance": 0,
+   "output_file": "rmw_eval_results.json"
+  },
+  {
+   "metric": "RM-W v4 power, grid cell 5 (load x10, all up), audit seeds",
+   "value": 0.6139,
+   "tolerance": 0.002,
+   "output_file": "rmw_eval_results.json"
+  },
+  {
+   "metric": "RM-W v4: detected FDR violations among 10 settings never run before (block F)",
+   "value": 1,
+   "tolerance": 0,
+   "output_file": "rmw_eval_results.json"
+  },
+  {
+   "metric": "RM-W v4: detected FDR violations among all 44 settings outside the grid (all are 45% one-directional settings)",
+   "value": 5,
+   "tolerance": 0,
+   "output_file": "rmw_eval_results.json"
+  },
+  {
+   "metric": "Real data, no signal + dominant load x10: mean false discoveries per split, TSS-W",
+   "value": 23.61,
+   "tolerance": 0.05,
+   "output_file": "rmw_realdata_results.json"
+  },
+  {
+   "metric": "Real data, no signal + dominant load x10: mean false discoveries per split, RM-W v4",
+   "value": 0.14,
+   "tolerance": 0.02,
+   "output_file": "rmw_realdata_results.json"
+  },
+  {
+   "metric": "Real data, post hoc 50-fold balanced: RM-W v4 power",
+   "value": 0.7109,
+   "tolerance": 0.002,
+   "output_file": "rmw_realdata_results.json"
+  },
+  {
+   "metric": "Real data, load x10: fraction of assignments where RM-W v4 reports at most 1 unchanged ASV",
+   "value": 0.995,
+   "tolerance": 0.001,
+   "output_file": "rmw_prediction_numbers.json"
+  }
+ ]
+}
