@@ -329,7 +329,7 @@ def build_docker_sandbox_cmd(
     cmd += ["-e", "HOME=/tmp", "-e", "LEAN_ABORT_ON_PANIC=1"]
     if lean_path:
         cmd += ["-e", f"LEAN_PATH={lean_path}"]
-    cmd += [image, "timeout", "--kill-after=5s", f"{COMPILE_TIMEOUT_S}s", lean_exe, *lean_args]
+    cmd += [image, "timeout", "--verbose", "--kill-after=5s", f"{COMPILE_TIMEOUT_S}s", lean_exe, *lean_args]
     return cmd
 
 
