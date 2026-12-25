@@ -223,6 +223,10 @@ def extract_problem_id_from_pr(
         pid = normalize_problem_id(match.group(1))
         if pid:
             return pid
+    prefix, separator, _ = (title or "").partition(":")
+    pid = prefix.strip().upper()
+    if separator and PROBLEM_ID_RE.fullmatch(pid):
+        return pid
     branch = PR_BRANCH_ID_RE.match((head_ref or "").strip())
     if branch:
         pid = normalize_problem_id(branch.group(1))
