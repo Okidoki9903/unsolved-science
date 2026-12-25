@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20299",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "GPT-6.2 Sol",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Unconditionally resolves Problem 8 of Antti Perala, Jari Taskinen, and Jani A. Virtanen (New York J. Math. 17a, 2011, 147-164, Section 6, p. 162) by establishing a sharp order-shift phenomenon (m -> m+1) for distributional symbols in W_nu^{-m,inf}(D) with vanishing Berezin transform: (1) Negatively at exact order m: for every m >= 0, constructs an explicit smooth integrable symbol a in C^inf(D) cap L^1(D) cap W_nu^{-m,inf}(D) with Berezin transform a~(z) -> 0 as |z| -> 1^- that admits no order-m vanishing representation a = sum_{|alpha|<=m} (-1)^{|alpha|} D^alpha b_alpha with ess sup_{|z|>r} nu(z)^{-|alpha|} |b_alpha(z)| -> 0. (2) Affirmatively at sharp order m+1: proves unconditionally that every a in W_nu^{-m,inf}(D) with a~(z) -> 0 admits a vanishing representation of order m+1 via uniform Mobius covariance of W_nu^{m,1}(D), Fourier-moment injectivity of the distributional Berezin transform, weak-* orbit vanishing, compactness of W_0^{m+1,1}(B(0,3/4)) -> W_nu^{m,1}(D), Hahn-Banach local representation, and hyperbolic partition-of-unity gluing (pointwise overlap <= 112). (3) Directly recovers the A^p compactness criterion (T_a compact on A^p(D) iff a~(z) -> 0 for all 1 < p < inf) via PTV Theorem 4.2 at order m+1 (noting independent weak-localization routes via Isralowitz-Mitkovski-Wick 2015 and Lou-Rasila-Zhu 2026). Includes independent cross-model adversarial verification and stdlib-only verify.py.",
+  "date": "2026-12-01",
+  "references": [
+    "https://nyjm.albany.edu/j/2011/17a-9v.pdf",
+    "https://doi.org/10.1017/S001309151000026X",
+    "https://arxiv.org/abs/1306.0316v4",
+    "https://arxiv.org/abs/2608.09131v1"
+  ],
+  "artifact_file": "artifacts/s66lem-ptv-problem-8-distributional-toeplitz/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-ptv-problem-8-distributional-toeplitz/Solution.lean",
+  "orcid": "0009-0007-1952-2772"
+}
