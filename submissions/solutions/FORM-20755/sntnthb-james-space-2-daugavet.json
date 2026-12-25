@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20755",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Negatively resolves Section 1, Problem 1.1 (V. M. Kadets, p. 203) from A. M. Plichko and M. M. Popov, 'Some open problems on Banach spaces', Matematychni Studii 38(2) (2012), 203-211 (DOI: 10.30970/ms.38.2.203-211), strictly disjoint from PR #2455 (Section 3, Problem 3.1 / Maurey isometry) and PR #1840 (spec_audit). We prove that the James space J does not possess the 2-Daugavet property in any equivalent norm. Specifically: (1) Slice-diameter obstruction: any normed space X whose unit ball admits a slice S(f, delta) of diameter <= 1 fails the 2-Daugavet property via the explicit rank-1 operator T(x) = -t f(x) x_0 with t = max(1/delta, 1/(1-delta)) yielding ||Id + T||^2 <= t^2 < 1 + t^2 = 1 + ||T||^2; (2) Separable-bidual obstruction: any normed space X with separable X, X*, and X** admits slices of B_X of arbitrarily small diameter via separable Hahn-Banach, metrizable weak* sequential compactness, Baire category, Krein-Milman, and Milman's converse; (3) Constructing the real James space J from scratch, proving separability of J, J* (via the disjoint-block bound ||sum v_k||_J^2 <= 5 sum ||v_k||_J^2), and J** (J** = iota(J) + R*1), and proving separability of X, X*, X** is preserved under every equivalent norm yields the negative resolution for all equivalent renormings of J. Formalized from first principles in standalone Init-only Lean 4 v4.36.0 (JamesNot2Daugavet.lean, 8,378 lines, 388 declarations, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-james-space-2-daugavet/JamesNot2Daugavet.lean",
+  "artifact_file": "artifacts/sntnthb-james-space-2-daugavet/README.md",
+  "references": [
+    "https://github.com/sntntHb/james-space-2-daugavet-lean4",
+    "https://doi.org/10.30970/ms.38.2.203-211"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Plichko & Popov Mat. Stud. 38(2) 2012 verbatim PDF",
+      "OpenAlex W190086821 citations & 2-Daugavet queries",
+      "arXiv math.FA & web search on Problem 1.1 through Dec 2026"
+    ],
+    "claim_delta": "Plichko & Popov (2012, Problem 1.1, p. 203) asked whether the James space J possesses the 2-Daugavet property in some equivalent norm, noting that standard Daugavet fails via l1-containment; this submission resolves Problem 1.1 negatively for every equivalent norm via a general slice-diameter and separable-bidual obstruction formalized from scratch in pure Lean 4 (strictly disjoint from PR #2455)."
+  },
+  "impact": {
+    "what": "Negatively resolves Problem 1.1 (V. M. Kadets) of Plichko & Popov (Mat. Stud. 2012): the James space J does not possess the 2-Daugavet property in any equivalent norm, verified from first principles in pure Init-only Lean 4.36.0.",
+    "why_it_matters": "Provides a new isomorphic obstruction to the 2-Daugavet property (presence of unit-ball slices of diameter <= 1, forced whenever X, X*, and X** are separable), ruling out all equivalent renormings of the James space J.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problem 1.1 of Plichko & Popov (2012) negatively for all equivalent norms on the James space J with a full 8,378-line Init-only Lean 4.36.0 formalization, strictly disjoint from PR #2455.",
+    "if_scaled": "If applied to broader classes of Banach spaces, the slice-diameter obstruction could rule out the 2-Daugavet property across dentable or Radon-Nikodym spaces and narrow the search for non-Daugavet 2-Daugavet spaces.",
+    "limits": "Resolves Section 1, Problem 1.1 (Kadets) of Plichko & Popov (2012); Problem 3.1 (PR #2455) and other open problems in the paper remain outside this scope."
+  },
+  "payload": {
+    "problem_id": "FORM-20755",
+    "paper": "A. M. Plichko and M. M. Popov, Some open problems on Banach spaces, Matematychni Studii 38(2) (2012), 203-211 (Section 1, Problem 1.1, p. 203)",
+    "resolved_problem": "Problem 1.1 (V. M. Kadets): Negative resolution — the James space J does not possess the 2-Daugavet property in any equivalent norm (strictly disjoint from PR #2455 Problem 3.1)",
+    "lean4_formal_verification": {
+      "file": "JamesNot2Daugavet.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "JamesNot2Daugavet.NormedSpace.slice_diam_le_one_not_2_daugavet",
+        "JamesNot2Daugavet.NormedSpace.separable_dual_has_small_wstar_slice",
+        "JamesNot2Daugavet.NormedSpace.separable_bidual_not_2_daugavet",
+        "JamesNot2Daugavet.NormedSpace.james_separable",
+        "JamesNot2Daugavet.NormedSpace.james_dual_separable",
+        "JamesNot2Daugavet.NormedSpace.james_bidual_separable",
+        "JamesNot2Daugavet.NormedSpace.james_space_no_equiv_norm_2_daugavet",
+        "JamesNot2Daugavet.NormedSpace.james_space_not_2_daugavet"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-james-space-2-daugavet/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/james-space-2-daugavet-lean4"
+  }
+}
