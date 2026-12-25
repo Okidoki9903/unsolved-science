@@ -8,12 +8,14 @@ import re
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "tools"))
 
 import build_community as bc
+import generate_sitemap
 import submission_lib as sl
 
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -28,6 +30,16 @@ def _result(path: str, data: dict) -> sl.Result:
 
 
 class WetLabPageAndExportTests(unittest.TestCase):
+    def test_sitemap_generator_keeps_wet_lab_route(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sitemap = pathlib.Path(tmp) / "sitemap.xml"
+            with mock.patch.object(generate_sitemap, "OUT", sitemap):
+                self.assertEqual(generate_sitemap.main(), 0)
+            self.assertIn(
+                "<loc>https://unsolvedscience.org/wet-lab/</loc>",
+                sitemap.read_text(encoding="utf-8"),
+            )
+
     def test_empty_submissions_yields_zeros_and_fresh_iso_timestamps(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             missing_seed = pathlib.Path(tmp) / "does_not_exist.json"
