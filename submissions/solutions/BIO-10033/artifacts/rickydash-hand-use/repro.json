@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10033",
+  "title": "Across-wave prediction of hand use from infancy into toddlerhood",
+  "entrypoint": {
+    "script": "reproduce.py",
+    "command": "python reproduce.py cache rerun",
+    "expected_runtime_minutes": 2
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 1003301,
+  "deterministic_notes": "The whole-child bootstrap uses seed 1003301 and the within-wave permutation uses seed 1003302, with 10,000 draws each. Fit two waves and test the third. The earlier 38-child published table is evaluated separately.",
+  "datasets": [
+    {
+      "name": "InfantHandPreferencePredicts5yrLang.dat",
+      "url": "https://osf.io/download/wb564/",
+      "sha256": "fc667e482213c1f93fafd72d76bd857446df582bfd5863c1409bfec361e277ff",
+      "license": "Public OSF deposit without an explicit node license. Source files excluded."
+    },
+    {
+      "name": "ToddlerHandPreferencePredicts5yrLang.csv",
+      "url": "https://osf.io/download/9ydpc/",
+      "sha256": "ee85b10b2ef3919e3fdaa7a29d241a5b1850211c2cdfca25ccbf29e01c36a2c8",
+      "license": "Public OSF deposit without an explicit node license. Source files excluded."
+    },
+    {
+      "name": "InfantHandPreferencePredicts5yrLang.inp",
+      "url": "https://osf.io/download/ew9s6/",
+      "sha256": "b0324b8369c42b596a9ee80036b1d621f21256226524833fab216df2bf3138c8",
+      "license": "Public OSF deposit without an explicit node license. Source files excluded."
+    },
+    {
+      "name": "2013-table4.xml",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3615031.1/PMC3615031.1.xml",
+      "sha256": "40ba70f0c9bcd3a30732447b842d6046b4defecdabcfb905bf9824b4676e0b6e",
+      "license": "Published author manuscript; factual table measurements used. Source excluded."
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "1232bd1e6fe5fe31fd71c5675b6ab886507e7d4a3920260adf043740825e0ec6"
+    },
+    {
+      "path": "archive_comparison.json",
+      "sha256": "a8b0bac22f3250a8e946ae27fbbb1d7355737f8d243ed545e59e99aaa5bb6658"
+    },
+    {
+      "path": "archive_comparison.py",
+      "sha256": "54a05b4888e6893ccd7b120b9565facefb7c144040855f2749b0e13dd6dcda87"
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "d4cef0db6a82f2d67ec6295930e777ab3dfd4cd5dfde54694d8021fb8df2cecb"
+    },
+    {
+      "path": "check.py",
+      "sha256": "c287137038abe97dcc3fd9f2c906eeb7595b5cea354a004c9e2a6ec1da42344e"
+    },
+    {
+      "path": "comparison-plan.md",
+      "sha256": "e60be8919b8c13531f4117083c32696d3706f76d4b606f995749c081d1e9717a"
+    },
+    {
+      "path": "figure.py",
+      "sha256": "2894cbbc69d7ab990d78762e8d4598462293e1b4cec84f9d5e6b8d54ab0ff297"
+    },
+    {
+      "path": "hand-use-prediction.png",
+      "sha256": "cd1aa58af65a7e2af1e32094c269dbbbbaa8d77bc729fa121ce1db1377abd978"
+    },
+    {
+      "path": "hand.py",
+      "sha256": "980e138d53e87b4b6099161fdf207026079f986cacb470ce4ce77529c9a177b8"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "371dc30cd8cc42087d27d78857125a56de34f151a62d25590246c2cd835afb9e"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "dfc06ab98e401acbb21b1d10e6193b39365dcebd049679995dc16a8eb31e8de6"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "3f6876f5bc8855f33b5bb8384cb8eee03c820c43b8b485cb09a7e7594402fef4"
+    },
+    {
+      "path": "results.json",
+      "sha256": "8a5671a0cd46c61f08ea3be32797e7f3bef1e99737265765fc0c996dcb7faed7"
+    },
+    {
+      "path": "sources.json",
+      "sha256": "1e0bfe4d535a692441044a0d6a9f1cc585fee1f6c7c1e976a021443d14eeeae3"
+    },
+    {
+      "path": "verification.json",
+      "sha256": "f808add4bbaf497f20a2aca13b98ced59b45ff2c26ef81ab425ce606a8f59d82"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "primary_children",
+      "value": 90,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "primary_rmse_baseline",
+      "value": 0.4988471229229008,
+      "tolerance": 1e-10,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "primary_rmse_early_hand",
+      "value": 0.4522953939622452,
+      "tolerance": 1e-10,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "primary_rmse_gain",
+      "value": 0.04655172896065557,
+      "tolerance": 1e-10,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "gain_interval_low",
+      "value": 0.007519742902734933,
+      "tolerance": 1e-10,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "gain_interval_high",
+      "value": 0.09322706041214744,
+      "tolerance": 1e-10,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "common_children",
+      "value": 88,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "late_task_rmse_gain",
+      "value": 0.21238895205301717,
+      "tolerance": 1e-10,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "earlier_table_rows",
+      "value": 38,
+      "tolerance": 0,
+      "output_file": "benchmark.json"
+    },
+    {
+      "metric": "fit_on_earlier_table_rmse",
+      "value": 0.46957847761650057,
+      "tolerance": 1e-10,
+      "output_file": "benchmark.json"
+    }
+  ]
+}
