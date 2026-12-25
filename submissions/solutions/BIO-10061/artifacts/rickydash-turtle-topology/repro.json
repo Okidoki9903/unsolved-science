@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10061",
+  "title": "Model sensitivity of turtle lineage and Eunotosaurus placements on two fixed anatomical backbones",
+  "entrypoint": {
+    "script": "placement.py",
+    "command": "python placement.py cache rerun && python clade_placement.py cache rerun",
+    "expected_runtime_minutes": 1
+  },
+  "environment": {
+    "python": "3.12.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "Exhaustive deterministic scoring, no random draws. Datasets stay in the caller-selected cache.",
+  "datasets": [
+    {
+      "name": "Morphological character matrix",
+      "url": "https://osf.io/download/89zd7/",
+      "sha256": "d664698f181e01766925d6b3d5cdc467fbdbdf086010c514ad15d5c7f8ee69df",
+      "license": "Public OSF research archive; node-level license unspecified"
+    },
+    {
+      "name": "Parsimony consensus",
+      "url": "https://osf.io/download/nravd/",
+      "sha256": "b9458a26451f4c8b98a36e0ae79715c7370665c29b80d02327b95197eb471822",
+      "license": "Public OSF research archive; node-level license unspecified"
+    },
+    {
+      "name": "Bayesian summary topology",
+      "url": "https://osf.io/download/vp7z6/",
+      "sha256": "efc2f5612c990e21766245c05f4e8dfb9cb66d72de2a81493d37d66cd73b35d8",
+      "license": "Public OSF research archive; node-level license unspecified"
+    }
+  ],
+  "files": [
+    {
+      "path": "CLADE-PROTOCOL.md",
+      "sha256": "7bf2081bf0e6ab2f01071a41934bf03fd875bc3c17ea02aed354824dc3bd04b1"
+    },
+    {
+      "path": "PROTOCOL.md",
+      "sha256": "138f84d407bc4f6edaee9e96d004473cd2bca44ab38e8d35ad4467da323d57f3"
+    },
+    {
+      "path": "README.md",
+      "sha256": "ae8fb4469fbb168bec731526942031588b9292df69b2dcba57dc7e3878705b88"
+    },
+    {
+      "path": "clade-edges.csv",
+      "sha256": "ef503a7d63893e7548dbd2aa4e40eb1f04006d883b0e72014d75e2fa81fd1a1d"
+    },
+    {
+      "path": "clade-results.json",
+      "sha256": "7371fb9f6917502a1cc1c428086fa2985146fb9733294595c32e87422f2e75eb"
+    },
+    {
+      "path": "clade_placement.py",
+      "sha256": "f8de8c17062a936cfdc56172c6f39def53517db588dd7843bae1fdd2a50ac6ff"
+    },
+    {
+      "path": "edges.csv",
+      "sha256": "e3487ea316d3acfdf98a8e6fd3cef49866fac290b481cc1b75e390c2dd194796"
+    },
+    {
+      "path": "placement.py",
+      "sha256": "44d1ebac2056da37edfc60124d0ea392dcea4a3ee95a5048fe2ffdcbd077cce4"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "ecc38b5a8227bf3683c33655a12e6b4cd4342b86748e3ddce8e518578e01ed1c"
+    },
+    {
+      "path": "results.json",
+      "sha256": "f21cf09c4457cd53d59a84c0c0c6693801292d0f96e207802c8f38b0a15c4a5c"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Extra steps for best turtle-associated edge on parsimony backbone",
+      "value": 126,
+      "tolerance": 0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "Extra steps for best turtle-associated edge on bayesian backbone",
+      "value": 124,
+      "tolerance": 0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "parsimony extra steps for the best placement of the turtle clade outside the split",
+      "value": 36,
+      "tolerance": 0,
+      "output_file": "clade-results.json"
+    },
+    {
+      "metric": "bayesian extra steps for the best placement of the turtle clade outside the split",
+      "value": 27,
+      "tolerance": 0,
+      "output_file": "clade-results.json"
+    }
+  ]
+}
