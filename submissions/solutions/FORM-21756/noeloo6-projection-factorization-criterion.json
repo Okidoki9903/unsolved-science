@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21756",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Resolves the Section 6.5 (Eq. 11) projection factorization solvability criterion of Li, Scharler & Schrocker (JCAM 349, 2019; arXiv:1803.06194): proves the general noncommutative two-block twisted Sylvester lemma (Theorem A) and constructive Bezout-Euclidean unique lifting for arbitrary twisted dual algebras D_alpha[eps][t] including all degenerate Clifford algebras Cl_(p,q,1)[t] and non-motion polynomials (Theorem B), proves the exact matrix cokernel obstruction v^T B(lambda) w = 0 and zero-padded nonzero kernel for adjacent and non-adjacent shared eigenvalues over M_m(K) (Theorem C), establishes the exact iff spectral characterization for DH[t] and DS[t] via pairwise coprimality of real norm polynomials nu(t - a_i) in R[t] (Theorem D), and verifies Example 7 impossibility, Example 8's exact sign correction and obstruction, a non-adjacent conjugate kernel witness, and the non-simple Cl_(1,0,0) ~= R x R caveat. Verified in Lean 4.36 (299 decls, leanchecker + standard axioms only) and check.py.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-projection-factorization-criterion/README.md",
+  "proof_file": "artifacts/noeloo6-projection-factorization-criterion/ProjectionFactorization.lean",
+  "paper": "artifacts/noeloo6-projection-factorization-criterion/README.md",
+  "references": [
+    "https://arxiv.org/abs/1803.06194",
+    "https://doi.org/10.1016/j.cam.2018.09.045",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21756/projection-factorization-criterion"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Establishes an exact iff spectral solvability criterion and constructive Bezout-Euclidean lifting algorithm for Eq. (11) projection factorization in twisted dual algebras, dual quaternions, and dual split quaternions, correcting Example 8 of Li-Scharler-Schrocker (2019).",
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "arXiv:1803.06194",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Finds an exact test and step-by-step method to tell when dual-algebra polynomials can be lifted from a known factor, and fixes a sign error in a published example.",
+    "why_it_matters": "Helps robotics and kinematics researchers who use dual quaternion polynomials to design and factor rigid-body linkages.",
+    "honest_size": "wall",
+    "honest_size_reason": "Answers the Section 6.5 open question of Li, Scharler & Schrocker (2019) with an iff criterion and explicit counterexamples.",
+    "if_scaled": "If integrated into symbolic kinematics software, this criterion could automate exact linkage synthesis and detect impossible factorizations early.",
+    "limits": "Covers the dual-algebra lifting criterion and matrix obstructions in Section 6.5; independent external peer review is pending."
+  }
+}
