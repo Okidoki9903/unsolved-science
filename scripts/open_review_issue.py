@@ -70,13 +70,13 @@ def _default_requester(token: str) -> Requester:
 
 
 def load_watchers(path: pathlib.Path | None = None) -> list[dict[str, Any]]:
-    """Load optional `.github/watchers.json`. Returns [] cleanly when absent."""
+    """Load optional `.github/watchers.json`, or return [] if it cannot be read or parsed."""
     target = path or DEFAULT_WATCHERS_PATH
     if not target.is_file():
         return []
     try:
         raw = json.loads(target.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return []
     rows = raw.get("watchers") if isinstance(raw, dict) else raw
     return [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []

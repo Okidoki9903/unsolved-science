@@ -156,6 +156,25 @@ class ExpertReviewPipelineTests(unittest.TestCase):
             self.assertEqual(len(matched), 5)
             self.assertNotIn("unbowedgod", matched)
 
+    def test_invalid_utf8_watchers_falls_back_to_no_mentions(self) -> None:
+        pkt = self._pilot_packet()
+        with tempfile.TemporaryDirectory() as td:
+            watchers_path = pathlib.Path(td) / "watchers.json"
+            kwargs = {"repo": "org/repo", "watchers_path": watchers_path, "dry_run": True}
+            missing = ori.open_review_issue_for_packet(pkt, **kwargs)
+
+            watchers_path.write_bytes(b'{"watchers":[{"handle":"\xff","domains":["*"]}]}')
+            unreadable = ori.open_review_issue_for_packet(pkt, **kwargs)
+            self.assertEqual(unreadable, missing)
+            self.assertEqual(unreadable["mentions"], [])
+
+            watchers_path.write_text(
+                json.dumps({"watchers": [{"handle": "reviewer", "domains": ["*"]}]}),
+                encoding="utf-8",
+            )
+            valid = ori.open_review_issue_for_packet(pkt, **kwargs)
+            self.assertEqual(valid["mentions"], ["reviewer"])
+
     def test_no_external_http_post_anywhere_in_review_generators(self) -> None:
         """Guardrail: review scripts must never POST to any non-GitHub host."""
         for script_rel in ("scripts/build_review_packets.py", "scripts/open_review_issue.py"):
