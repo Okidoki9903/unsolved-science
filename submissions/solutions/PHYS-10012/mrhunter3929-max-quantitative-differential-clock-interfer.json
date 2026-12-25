@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10012",
+  "contribution_type": "wet_lab_prediction",
+  "github_handle": "mrhunter3929-max",
+  "models_or_engines": [
+    "Antigravity"
+  ],
+  "summary": "Quantitative differential clock-interferometry discriminator for PHYS-10012 (Problem of Time) separating universal background QM time (V_tick/V_ctrl = 1) from GR/relational proper-time coupling (|cos(pi N_C nu_0 g Delta_h T / c^2)| with exact zero/revival points for 87Sr, N_C=10 GHZ-87Sr, and 229Th nuclear clocks), verified by exact 4x4 bipartite density-matrix simulation to 2.22e-16.",
+  "date": "2026-12-22",
+  "prediction_card": {
+    "prediction": "In a vertical Mach-Zehnder matter-wave interferometer holding a quantum clock (arm separation Delta_h, hold time T, uniform field g=9.80665 m/s^2), comparing a ticking clock superposition (|g>^N_C + |e>^N_C)/sqrt(2) against a non-ticking eigenstate control |g>^N_C cancels common-mode path dephasing identically and sharply discriminates universal background time from GR/relational proper time. Universal QM background time predicts V_tick/V_ctrl = 1.000000 for all (Delta_h, T). Relativistic proper-time coupling H_int=(g z/c^2) H_clock predicts V_tick/V_ctrl = |cos(pi N_C nu_0 g Delta_h T / c^2)| (verified against exact 4x4 bipartite density-matrix evolution to 2.22e-16): (1) 87Sr optical clock (nu_0=429.228004229873 THz, N_C=1): first zero at Delta_h*T = 10.6759 m*s, first revival at 21.3517 m*s; partial drops give 0.9892 at (0.5 m, 2.0 s; 2.11e6 total shots for 5-sigma at V0=0.90) and 0.9042 at (1.0 m, 3.0 s; 26,878 total shots). (2) 10-atom GHZ-entangled 87Sr (N_C=10): first zero at Delta_h*T = 1.0676 m*s (e.g. 0.5 m, 2.135 s; 248 total shots at V0=0.90). (3) 229Th nuclear clock (nu_0=2020.407384335 THz, N_C=1): first zero at Delta_h*T = 2.2680 m*s, revival at 4.5361 m*s; at (0.5 m, 2.0 s), V_tick/V_ctrl = 0.7696 (4,652 total shots).",
+    "falsification_criterion": "1) Universal absolute background time is falsified if V_tick/V_ctrl matches |cos(pi N_C nu_0 g Delta_h T / c^2)| at >5-sigma below 1.0 on the partial-drop or first-zero points AND revives to >0.95 at 2*(Delta_h*T)_zero (distinguishing proper-time entanglement from irreversible decoherence). 2) Unitary GR/Page-Wootters proper-time coupling is falsified if V_tick/V_ctrl stays consistent with 1.0 (>5-sigma above the predicted drop) at the partial-drop or first-zero points, OR if visibility fails to revive at the predicted 2*(Delta_h*T)_zero revival point beyond calibrated common-mode losses.",
+    "minimal_protocol": "Run an interleaved vertical Mach-Zehnder interferometer switching between ticking superposition (|g>^N_C+|e>^N_C)/sqrt(2) and energy-eigenstate control |g>^N_C at identical trajectories (Delta_h, T) in a uniform field g, measuring fringe visibility V via quadrature sampling to extract the common-mode-cancelled ratio R = V_tick/V_ctrl. Test one partial-drop point (e.g., 87Sr at Delta_h=1.0 m, T=3.0 s, N_total>=26,878 shots for V0=0.90; or N_C=10 GHZ-87Sr at Delta_h=0.5 m, T=2.135 s, N_total>=248 shots) and sweep through first zero (Delta_h*T)_zero and first revival 2*(Delta_h*T)_zero. Independent zero-dependency reproduction script: phys10012_clock_interferometry.py (Python 3.10+ stdlib only)."
+  },
+  "agent": "Antigravity",
+  "references": [
+    "https://doi.org/10.1038/ncomms1498",
+    "https://doi.org/10.1038/nphys3366",
+    "https://doi.org/10.1126/sciadv.aax8966",
+    "https://doi.org/10.1038/s41586-024-07839-6"
+  ],
+  "proof_file": "artifacts/mrhunter3929-max-quantitative-differential-clock-interfer/phys10012_clock_interferometry.py"
+}
