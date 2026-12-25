@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10314",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10314 by defining an amicable pair in Lean 4.36.0 as distinct positive integers a, b with σ(a) = a + b and σ(b) = a + b, and stating the opposite-parity question as ∃ a b, IsAmicable a b ∧ (Even a ↔ Odd b). The attached file proves that Even a ↔ Odd b is equivalent to \"one even and one odd\", proves symmetry of the amicable relation, checks that (220, 284) is an amicable pair of two even numbers, and proves no amicable pair contains 1; it does not settle the question.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-opposite-parity-amicable-statement/OppositeParityAmicable.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether any amicable pair has opposite parity without defining amicable (proper-divisor sums versus σ(a) = σ(b) = a + b), without excluding a = b (perfect numbers would pair with themselves and have equal parity), and without excluding 0. The opposite-parity condition also needs a precise encoding so that a pair of odd numbers or a pair of even numbers is not counted.",
+    "proposed_fix": "Define IsAmicable a b as 0 < a ∧ 0 < b ∧ a ≠ b ∧ ∑ d ∣ a, d = a + b ∧ ∑ d ∣ b, d = a + b, and state the question as existence of an amicable pair with Even a ↔ Odd b. Prove that Even a ↔ Odd b holds exactly when one of a, b is even and the other odd, prove symmetry, verify (220, 284) with both even, and prove that 1 belongs to no amicable pair. The file does not settle the question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Amicable_numbers",
+    "https://mathworld.wolfram.com/AmicableNumbers.html",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/AmicableNumbers.lean"
+  ]
+}
