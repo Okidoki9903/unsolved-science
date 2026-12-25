@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ASTR-10028",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Weighted least squares", "Lipschitz period bounds"],
+  "date": "2026-12-09",
+  "summary": "Across all 60 one-exposure-per-night panels from 43 published SOPHIE measurements, a common velocity zero point gives the roughly 1,302-day window a continuously certified first-place rank. With separate early and late zero points, period-center winners split 43, 9 and 8 across windows 3, 4 and 5.",
+  "artifact_file": "artifacts/siddsg7-tabby-rv-window-stability/results.json",
+  "proof_file": "artifacts/siddsg7-tabby-rv-window-stability/README.md",
+  "reduction": {
+    "target": "Determine how robust the published Tabby’s Star period-window ordering is under nightly exposure selection and alternate velocity zero-point models",
+    "argument": "Compare all 60 choices of one measurement per night using phase-locked circular templates and weighted velocity projections. Bound the scores continuously inside each published period interval and independently check the regression identities."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Quantifies the exact exposure-choice ranking sensitivity to an early and late velocity zero point, and encloses the signed score continuously within each published period window.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "Tabby SOPHIE velocity alias and zero-point searches"],
+    "prior_art": [
+      {"source": "other", "ref": "https://doi.org/10.1093/mnras/stag1273", "relation": "related"},
+      {"source": "other", "ref": "https://github.com/Okidoki9903/unsolved-science/pull/860", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Shows which published period-window rankings survive arbitrary selections from the multiply sampled nights and which depend on the adopted zero points.",
+    "why_it_matters": "Makes explicit how a specific nuisance choice limits what the sparse published velocities say about competing long-period windows.",
+    "honest_size": "ant",
+    "honest_size_reason": "A conditional sensitivity result for one public table and fixed test models.",
+    "if_scaled": "The same interval comparison could guide placement of new nights that separate the candidate velocity templates even after fitting offsets.",
+    "limits": "Conditions on circular fixed-phase templates and fixed jitter. It does not establish a calibration jump, a companion or a global detection significance."
+  },
+  "references": ["https://doi.org/10.1093/mnras/stag1273", "https://arxiv.org/abs/2607.20643"]
+}
