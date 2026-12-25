@@ -161,6 +161,7 @@ class LeanResult:
     errors: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     declarations: int | None = None
+    comparator_checked: bool = False
 
     def fail(self, msg: str) -> None:
         self.ok = False
@@ -487,6 +488,7 @@ def compile_and_audit(
                     "lake", ["comparator", *isolation, "--challenge-from-export=Challenge.ndjson",
                              "--solution-from-export=Submission.ndjson"], root,
                 )
+                res.comparator_checked = True
                 if rc:
                     res.fail(f"lake comparator failed (exit {rc}): {out[-1500:]}")
                 else:

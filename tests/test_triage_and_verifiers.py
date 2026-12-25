@@ -160,6 +160,16 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
             self.assertFalse(r_nocompile.points_eligible)
             self.assertEqual(r_nocompile.details.get("stage"), "kernel_and_comparator_required")
 
+            with (
+                mock.patch.dict(os.environ, {"RUN_LEAN_COMPILE": "1"}),
+                mock.patch.object(math_lean.lean_check, "lean_bin", return_value="/usr/bin/lake"),
+                mock.patch.object(math_lean.lean_check, "lean_toolchain_prefix", return_value=None),
+            ):
+                r_toolchain_error = plugin.verify("MATH-10329", pinned)
+            self.assertEqual(r_toolchain_error.verdict, "FAIL")
+            self.assertFalse(r_toolchain_error.details["kernel_checked"])
+            self.assertFalse(r_toolchain_error.details["comparator_checked"])
+
             def fake_compile_and_audit(path, src, res, lake, *, reference=None, is_reference=False, **kw):
                 self.assertIsNotNone(reference)
                 res.compiled = True
