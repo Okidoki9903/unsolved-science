@@ -413,10 +413,12 @@ def verify(payload: dict[str, Any], backend: str | None = None, qs_cls: Any = "l
     if unknown:
         raise PayloadError(f"unknown claim type(s): {sorted(unknown)}; supported: {sorted(known)}")
 
+    requested = backend or os.environ.get("UNSOLVED_QUANTUM_BACKEND") or payload.get("backend")
+    if requested is not None and not isinstance(requested, str):
+        raise PayloadError("backend must be a string")
     if qs_cls == "load":
         qs_cls = load_moonlab()
-    requested = (backend or os.environ.get("UNSOLVED_QUANTUM_BACKEND") or payload.get("backend") or "auto").lower()
-    used = choose_backend(n, requested, qs_cls)
+    used = choose_backend(n, (requested or "auto").lower(), qs_cls)
     state = simulate_reference(n, circuit) if used == "reference" else simulate_moonlab(n, circuit, qs_cls)
 
     report: dict[str, Any] = {"verifier": NAME, "num_qubits": n, "gate_count": len(circuit), "backend": used,
