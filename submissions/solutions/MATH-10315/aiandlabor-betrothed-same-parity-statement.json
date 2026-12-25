@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10315",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10315 by defining proper divisor sums s(n), full divisor sums σ(n), betrothed (quasi-amicable) pairs (positive, distinct, s(a) = b + 1 and s(b) = a + 1), and same-parity betrothed pairs in Lean 4.36.0. The attached file proves equivalence with σ(a) = σ(b) = a + b + 1, symmetry, and equivalence with an ordered formulation a < b, and checks that (48, 75) and (140, 195) are betrothed pairs of opposite parity; it does not settle the question.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-betrothed-same-parity-statement/BetrothedSameParity.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are any pairs of betrothed numbers of the same parity without defining betrothed numbers (s(a) = b + 1 and s(b) = a + 1, or σ(a) = σ(b) = a + b + 1), requiring positivity and distinctness (a = b would be a quasi-perfect number), or formalizing same parity.",
+    "proposed_fix": "Define IsBetrothedPair a b as 0 < a ∧ 0 < b ∧ a ≠ b ∧ properDivisorSum a = b + 1 ∧ properDivisorSum b = a + 1, and ExistsSameParityBetrothedPair as ∃ a b, IsBetrothedPair a b ∧ (Even a ↔ Even b). Prove equivalence with the full divisor-sum and ordered a < b formulations, prove symmetry, and check (48, 75) and (140, 195). The file does not settle the question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Betrothed_numbers",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
