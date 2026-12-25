@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HUM-20071",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Exact rational subset bounds", "Independent bipartite matching checks"],
+  "date": "2026-12-09",
+  "summary": "In the expanded Natural History of Song corpus, every maximum matching of dance and lullaby excerpts by Glottocode and region has 33 pairs with mean spectral entropy difference 0.04492 to 0.06613. Across 3,072 alternative codings formed from actual metadata disagreements, the exact mean difference stays positive at 0.04448 to 0.07146.",
+  "artifact_file": "artifacts/siddsg7-matched-song-entropy/results.json",
+  "proof_file": "artifacts/siddsg7-matched-song-entropy/README.md",
+  "reduction": {
+    "target": "Test the published dance and lullaby acoustic contrast with within-languoid and region matches insensitive to arbitrary record selection",
+    "argument": "Compute extreme matched means by sorting each category within strata, and independently check favorable and nonfavorable matching sizes. Enumerate all observed label choices for records with conflicting context, region or Glottocode across three releases."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Gives exact within-languoid-and-region pairing bounds for the published spectral entropy feature, including robustness to disputed provenance labels and regional omission.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "Cross-cultural dance and lullaby spectral entropy"],
+    "prior_art": [
+      {"source": "other", "ref": "https://doi.org/10.1162/opmi.a.4", "relation": "related"},
+      {"source": "other", "ref": "https://doiserbia.nb.rs/Article.aspx?id=1450-98141927015S", "relation": "related"},
+      {"source": "other", "ref": "https://github.com/Okidoki9903/unsolved-science/pull/127", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Shows that a recorded acoustic difference survives fine linguistic and geographic matching and arbitrary choices among released labels.",
+    "why_it_matters": "Separates a robust corpus contrast from dependence on repeated regional contexts and particular hand-picked pairs.",
+    "honest_size": "ant",
+    "honest_size_reason": "A sharp benchmark on one published corpus and one released acoustic feature.",
+    "if_scaled": "The same exact pairing bounds could test which acoustic contrasts survive alternate catalog annotations in other cross-cultural corpora.",
+    "limits": "The recorded labels vary in linguistic depth. The result does not identify causal effects of song function or extend to unrecorded traditions."
+  },
+  "references": [
+    "https://doi.org/10.1162/opmi.a.4",
+    "https://github.com/themusiclab/nhs-expanded/tree/a9233d12fa7b7fbe3f6ebc422caed4655d057b12",
+    "https://github.com/D-PLACE/dplace-dataset-ccmc/tree/a350265d9befa96dc5c9faa73c9068cf457b4778"
+  ]
+}
