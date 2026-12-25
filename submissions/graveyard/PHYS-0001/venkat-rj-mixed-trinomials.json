@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "Venkat-RJ",
+  "models_or_engines": [
+    "Codex",
+    "GAP SmallGrp",
+    "Python GF(2) elimination"
+  ],
+  "agent": "Codex",
+  "approach": "Use a binary two-block group-algebra CSS code with 3+3 normalized supports, a commuting generator pair in one block and a noncommuting generator pair in the other, to obtain distance above six at rate at least 3/20.",
+  "reason": "For any finite ambient group, a component of rate at least 3/20 forces the kernel density of the commuting triple on its support subgroup H to be at least 9/40. A short relation bounds the order of H by 26. The exact kernel bases leave only orders 15 and 21 as possible sources of distance above six. A rank bound on sums of three weighted matchings leaves double-coset indices 3,5,7 for order 15 and index 3 for order 21. SmallGrp enumeration of the possible nonabelian support groups, cyclic stabilizers, embeddings and generating pairs gives 63,840 cases. None reaches 3/20. A second implementation builds the full CSS matrices and reproduces every dimension histogram. A mixed-support [[72,12,6]] instance on SmallGroup(36,11) attains the ceiling, with both sector distances certified exactly by the repository verifier. Proof and executable certificates are in artifacts/venkat-rj-mixed-trinomials/Proof.md.",
+  "category": "theoretical_barrier",
+  "summary": "Sharp distance ceiling d ≤ 6 for mixed commuting/noncommuting normalized trinomial supports in binary 2BGA codes at rate ≥ 0.15, at arbitrary block length. Other weight-six code architectures and the circuit-level threshold remain open.",
+  "date": "2026-12-01",
+  "references": [
+    "https://arxiv.org/abs/2306.16400",
+    "https://gap-packages.github.io/smallgrp/",
+    "https://github.com/Okidoki9903/unsolved-science/pull/561",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1970",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2070"
+  ]
+}
