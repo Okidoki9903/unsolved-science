@@ -1,0 +1,36 @@
+﻿{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20501",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Machine-checked proof of Conjecture 5 (p. 314) of G. Ladas, G. Lugo, and F. J. Palladino, Open problems and conjectures on rational systems in three dimensions (Sarajevo J. Math. 8(21), No. 2, 2012, DOI 10.5644/SJM.08.2.11), simultaneously settling Special Cases #68 (A = 0) and #141 (A > 0) of Kulenovic-Ladas (2001), strictly disjoint from PR #3807 (Conjecture 8). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 7,532 lines, zero custom axioms, #print axioms Conjecture5.conjecture5_ladas_lugo_palladino_2012 = [propext, Classical.choice, Quot.sound]). Over any Archimedean ordered field with square roots (RealField R, including R), for z_{n+1} = (alpha + beta z_n)/(A + z_n + C z_{n-1}) with alpha, beta, C > 0, A >= 0, and z_{-1}, z_0 >= 0 (nonzero denominators), every solution converges to the unique positive equilibrium zbar > 0 via an exhaustive 3-regime split: Case 1 (b <= d+1, Cayley-Mobius contraction), Case 2 (b > d+1, a > d, parametric Lyness Lyapunov function with kernel-checked 2-step certificates check_2i and check_2ii), and Case 3 (b > d+1, a <= d, classic Lyness invariant with kernel-checked crossing certificates check_3up and check_3dn).",
+  "proof_file": "artifacts/sntnthb-conjecture5-global-convergence/Conjecture5.lean",
+  "artifact_file": "artifacts/sntnthb-conjecture5-global-convergence/verify_all.py",
+  "references": [
+    "https://doi.org/10.5644/sjm.08.2.11",
+    "https://github.com/sntntHb/rational-difference-conjecture5-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Ladas Lugo Palladino 2012 Conjecture 5 rational",
+      "Kulenovic Ladas Special Case 68 141 global convergence",
+      "z_{n+1} = (alpha + beta z_n)/(A + z_n + C z_{n-1})"
+    ],
+    "claim_delta": "Strictly disjoint from PR #3807 (Conjecture 8), proves global convergence of Conjecture 5 (p. 314) across the full parameter space alpha, beta, C > 0, A >= 0 via Lyness Lyapunov functions and kernel-verified multivariate polynomial certificates in 7,532 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Conjecture 5 of Ladas-Lugo-Palladino (2012) and Kulenovic-Ladas (2001) Special Cases #68 and #141: every nonnegative solution of z_{n+1} = (alpha + beta z_n)/(A + z_n + C z_{n-1}) with alpha, beta, C > 0, A >= 0 converges to the unique positive equilibrium.",
+    "why_it_matters": "Closes a 25-year-old global attractivity conjecture in second-order rational difference equations across all parameter regimes using exact algebraic Lyness Lyapunov drops and kernel-checked positivity certificates over any Archimedean ordered field with square roots.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes RealField, two polynomial reflection engines, all three parameter regimes (Case 1 Mobius, Cases 2-3 Lyness Lyapunov), and conjecture5_ladas_lugo_palladino_2012 in 7,532 lines of Init-only Lean 4.",
+    "if_scaled": "If paired with rational-system decoupling reductions, this Lyness Lyapunov and dense polynomial reflection engine could help prove global convergence for higher-order and 3D rational difference systems.",
+    "limits": "Proves Conjecture 5 (Special Cases #68 and #141) in full generality for alpha, beta, C > 0, A >= 0; other open conjectures in Ladas-Lugo-Palladino (2012) are outside scope."
+  }
+}
