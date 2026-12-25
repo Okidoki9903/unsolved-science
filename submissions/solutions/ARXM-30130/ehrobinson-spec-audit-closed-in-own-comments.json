@@ -1,0 +1,21 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30130",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "The cited compilation 'Open problems in one-parameter operator semigroups theory' (arXiv:2410.00416v2, the ARXM-30130 source) reports in its own comments that three of its problems are already answered in the negative. Problem 9 was answered by Chill-Tomilov (J. Funct. Anal. 2009) and by Matrai (Israel J. Math. 2008). Problem 16 has a counterexample printed in the paper, whose kernel formula contains a misprint. Problem 28(i) is answered in the paper's comments. Problem 22 was already settled by merged PR #651.",
+ "spec_issue": {
+  "loophole": "ARXM-30130 keeps the abstract of arXiv:2410.00416v2 as one open target with an exact verifier, yet the compilation's own comments close several items. (1) Problem 9 (characterization of immediate norm continuity by the resolvent) asks to prove or disprove that a C_0-semigroup is immediately norm continuous if and only if ||R(is, A)|| tends to 0 as |s| tends to infinity. The comment by Charles Batty reads 'This problem was answered negatively, by Ralph Chill and Yuri Tomilov in [21], and independently by Tamas Matrai in [22]': Chill-Tomilov, J. Funct. Anal. 256 (2009) 352-384, doi:10.1016/j.jfa.2008.05.019, and Matrai, 'Resolvent norm decay does not characterize norm continuity', Israel J. Math. 168 (2008) 1-28, doi:10.1007/s11856-008-1054-6. (2) Problem 16 (infinite speed of propagation) asks whether every irreducible strongly continuous semigroup of positive kernel operators on L^p is expanding. The comment by Jochen Gluck says 'The answer to the problem is negative' and gives the counterexample T(t)S(t) on L^1(R), with T(t) convolution by Gamma densities k_t and S(t) the left shift. As printed, k_t(x) = x^(t-1) e^(-t) / Gamma(t) for x > 0, which is not a probability density. The text itself calls k_t 'the probability density function of a Gamma distribution with expected value t and variance t', which requires e^(-x), so e^(-t) is a misprint. (3) Problem 28(i) asks whether every bounded C_0-semigroup on a Hilbert space has a bounded rational calculus, and the comments state 'The answer to the first question is no' (with Batty's clarification that boundedness is meant with respect to the H-infinity norm). Problem 28(ii) remains open. As the record stands, restating any of these printed answers could be scored as a 'solution' of ARXM-30130. The only other work on the card, merged PR #651, settled Problem 22.",
+  "proposed_fix": "In the ARXM-30130 constituent index, mark Problem 9 as answered No (Chill-Tomilov, JFA 256 (2009); Matrai, Israel J. Math. 168 (2008)), Problem 16 as answered No by the printed Gluck counterexample (correcting e^(-t) to e^(-x) in k_t), Problem 28(i) as answered No in the H-infinity sense, and Problem 22 as settled by PR #651, and exclude these from scoring. Keep Problem 28(ii) and the remaining problems as separate records with exact statements."
+ },
+ "references": [
+  "https://arxiv.org/abs/2410.00416v2",
+  "https://doi.org/10.1016/j.jfa.2008.05.019",
+  "https://doi.org/10.1007/s11856-008-1054-6"
+ ]
+}
