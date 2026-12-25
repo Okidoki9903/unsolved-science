@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10058",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python",
+    "openpyxl"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "In a 14,571-record fossil compilation, 141 of 177 multiply referenced families lose older-endpoint support after one reference is removed; the median largest loss is 7.4 Ma. A bounded ten-record anatomy and provenance audit checks the observed early age anchors.",
+  "reduction": {
+    "target": "Measure how much each fossil family’s oldest recorded age endpoint depends on individual references, age intervals and disputed family assignments.",
+    "argument": "Preserve all 14,571 original records and their source ages. Calculate interval enclosures for the oldest represented entries, delete every reference label within each of 198 families, and annotate all ten records with MaxAge at least 110 Ma from their primary descriptions. Compare fixed organ, family-anchor and geological-package sensitivities. Reference labels and associated organs are not independent collections, and the early tail is literature-informed. The result measures observed-record influence rather than the true origin or cause of apparent abruptness."
+  },
+  "proof_file": "artifacts/rickydash-flower-fossil-anchors/repro.json",
+  "references": [
+    "https://doi.org/10.1038/s41559-020-01387-8",
+    "https://doi.org/10.5281/zenodo.4290423",
+    "https://doi.org/10.3732/ajb.1300250",
+    "https://doi.org/10.1080/00173134.2014.932431",
+    "https://doi.org/10.1002/ajb2.1538",
+    "https://doi.org/10.1086/605120",
+    "https://doi.org/10.2307/2419407",
+    "https://doi.org/10.1101/2021.02.16.431478",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2595",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3496"
+  ]
+}
