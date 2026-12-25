@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10079",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": ["GPT-6.2", "Python 3 standard library exact decimal", "SQLite"],
+  "date": "2026-12-01",
+  "summary": "In 1,752 published grass species records, transferring the cited eudicot area cutoffs to grass flags 409 and 110 extra species relative to the paired grass width thresholds. An optimally recalibrated area cutoff retaining all width positives still gives at least 133 and 26 extra positives. A common-garden check finds disjoint top-three area and width rankings.",
+  "reduction": {
+    "target": "Identify the size information required to evaluate width-based upper leaf-size thresholds in grasses.",
+    "argument": "Hold the same species and trait table fixed and compare the paired published area and width rules. Prove the exact full-recall and zero-extra-positive tradeoffs over monotone area rules by locating the extremal positive and negative area values. Equal-area widths differ by up to 12.5-fold, giving a sharp multiplicative area-only minimax error factor of sqrt(12.5) on the table. Exact pair comparisons quantify ranking reversals globally, within pathway and similar-climate strata, and in a 27-species common-garden trait panel."
+  },
+  "artifact_file": "artifacts/siddsg7-grass-area-width/README.md",
+  "references": [
+    "https://doi.org/10.1038/s41586-021-03370-0",
+    "https://doi.org/10.1126/science.aal4760",
+    "https://github.com/smuel-tylor/grass-leaf-size-/blob/51408f0ef2d3e3a4254ed2c3a5755c1e6b4755e5/Kew/data.newclimate.csv",
+    "https://github.com/smuel-tylor/grass-leaf-size-/blob/51408f0ef2d3e3a4254ed2c3a5755c1e6b4755e5/LA27/Grasses_27sp_traits.csv"
+  ]
+}
