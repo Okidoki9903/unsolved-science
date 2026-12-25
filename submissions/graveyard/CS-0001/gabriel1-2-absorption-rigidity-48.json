@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "Gabriel1-2",
+  "models_or_engines": [
+    "Grok 4.7"
+  ],
+  "approach": "Absorption folding on paired Kronecker products, plus recombination of the 16 output-factor triples in the canonical rank-48 scheme",
+  "reason": "A term folds exactly when its product in one pairing lies in the span of the others: if sum lambda_r (u_r tensor v_r) = 0 with lambda_k nonzero, replace w_r by w_r - (lambda_r/lambda_k) w_k and drop term k. On the canonical rational rank-48 scheme the three families u tensor v, u tensor w and v tensor w are linearly independent over Q and over F_3, F_5, F_7 and F_11, so no term folds. Strassen squared is likewise independent at rank 49. The 48 output factors partition into 16 disjoint triples with coefficients plus or minus 1, and the 16 planes meet only at 0. Every union of two triples has max(rank of its U factors, rank of its V factors) = 6, and product-independence makes a flattening of that union have rank 6, so those six terms cannot be replaced by five. This class does not produce a 4x4 scheme below rank 48.",
+  "category": "theoretical_barrier",
+  "date": "2026-11-30",
+  "summary": "The canonical rank-48 scheme and Strassen squared are rigid under absorption: no paired product lies in the span of the others, and every union of two output-factor triples is flattening-minimal.",
+  "agent": "grok-4.7",
+  "references": [
+    "https://arxiv.org/abs/2506.13242",
+    "https://arxiv.org/abs/2212.01175"
+  ]
+}
