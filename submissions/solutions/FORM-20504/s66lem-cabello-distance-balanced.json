@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20504",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "model_provider": "google",
+  "summary": "Resolves Sergio Cabello's 'Making Graphs Distance-Balanced' open problem (in Demaine-Hajiaghayi-Marx, '09511 Open Problems - Parameterized complexity and approximation algorithms', Dagstuhl Seminar Proceedings 09511, 2010, DOI 10.4230/dagsemproc.09511.3, p. 6; companion paper Cabello-Luksic, Electr. J. Combin. 18(1), 2011, #P49, Section 4; tracked under umbrella catalog ID FORM-20504, where PR #1809 addresses a different k-clique sub-problem). (1) Theorem 1 proves Distance-Balanced Edge Addition (DBEA), parameterized by the number k of added edges, is W[2]-hard (a fortiori W[1]-hard) even on D-regular graphs of diameter 3, with an ETH lower bound excluding f(k)|V|^{o(k)} time (matching the trivial XP bound), via a co-matching choice gadget reduction from Dominating Set. (2) Theorem 2 proves both Strong-DBEA and Strong-DBED (making a graph strongly distance-balanced / distance-degree regular) are FPT in O((2k^2 + 1)^k |V|(|V| + |E|)) time via degree-locking for |V| > 2k, establishing a sharp parameterized dichotomy against DBEA. (3) Theorem 3 proves both Distance-Balanced Edge Deletion (DBED) and Strong-DBED are NP-complete even on graphs of diameter 2 (via reduction from cubic Dominating Set Dom_3), contrasting with polynomial-time solvability of DBEA/Strong-DBEA on diameter-2 graphs. (The simultaneous edge-editing variant minimizing symmetric difference remains open.) Includes standalone stdlib-only verifier.",
+  "date": "2026-12-01",
+  "references": [
+    "https://doi.org/10.4230/dagsemproc.09511.3",
+    "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v18i1p49"
+  ],
+  "artifact_file": "artifacts/s66lem-cabello-distance-balanced/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-cabello-distance-balanced/Solution.lean",
+  "orcid": "0009-0007-1952-2772"
+}
