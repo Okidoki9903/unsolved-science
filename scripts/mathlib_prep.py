@@ -293,6 +293,7 @@ def write_pack(root: Path, reports: list[dict[str, Any]], output_dir: Path) -> d
         shutil.rmtree(lean_dir)
     lean_dir.mkdir()
     for report in ready:
+        report["issue_url"] = issue_url(report)
         src = root / report["proof_path"]
         dest = lean_dir / f"{report['problem_id']}-{src.name}"
         if report["line_count"] <= MAX_COPY_LINES and src.is_file():
@@ -325,7 +326,7 @@ def write_pack(root: Path, reports: list[dict[str, Any]], output_dir: Path) -> d
         "ready": ready,
         "reports": reports,
         "primary": primary,
-        "primary_issue_url": issue_url(primary) if primary else None,
+        "primary_issue_url": primary["issue_url"] if primary else None,
     }
 
 
@@ -348,8 +349,7 @@ def render_markdown(ready: list[dict[str, Any]], reports: list[dict[str, Any]]) 
         lines.append("No ready candidates in this run (see the notes below).")
         lines.append("")
     for i, report in enumerate(ready, 1):
-        url = issue_url(report)
-        report["issue_url"] = url
+        url = report.get("issue_url") or issue_url(report)
         lines.append(
             f"{i}. **{report['problem_id']}** — {report.get('title')} "
             f"({report['line_count']} lines, score {report['score']}, @{report.get('handle')})"
