@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30131",
+  "contribution_type": "reduction",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "summary": "Core Lean 4.36.0 formalization (v4.0.0) of Wei Luo (2005) inclusion depth reductions and decidable classes for non-erasing pattern languages (phi(p) = 2|p| - #var(p)): unconditional lower bound, Question 2 <-> Conjecture 1 equivalence, dead-end bug witness, regular q, 2|q| <= |p|, large alphabets, #var(p) <= 5, #singleVars(q) <= 2 at d=1, #var(q) <= 3, #var(p) <= 7 at d >= 2, 4*#var(q) <= d, constant-free all-distinct p at d=1, maximal single-var block compression (T1: #singleBlockHeads(q) <= |Sigma| at d=1), binary two-block / Negative Binomial bounds (T2-T5: b=0 r<=d, b<=1 r<=d, b<=1 r<=5, b<=2 r<=1, 4(b-1)+2r<=d), ternary |Sigma|>=3 (T6a-T6b: 2(b-1)+r<=d, b<=3 r<=8), quaternary |Sigma|>=4 (T7a-T7c: 2(b-1)+r<=2d, b<=4 r<=23, b+r<=6 at d>=2), constant-free q structural 2-coloring (T8: r=1 at d=1 over arbitrary |Sigma|>=2; T8b: b+r<=6 over |Sigma|>=4), and binary non-substitution witness.",
+  "date": "2026-12-02",
+  "agent": "antigravity",
+  "proof_file": "artifacts/sntnthb-inclusion-depth-reduction/Proof.lean",
+  "reduction": {
+    "target": "Question 2 (ID_Sigma(p) = 2|p| - #var(p) - 1) & Conjecture 1 (L(p) < L(q) => phi(p) > phi(q)), Wei Luo (COLT 2005, |Sigma| >= 2)",
+    "argument": "In standalone core Lean 4.36.0 (10,763 lines, 579 non-internal declarations / 1,922 env entries audited with zero imports, zero sorry, standalone leanchecker exit 0, and only [propext, Classical.choice, Quot.sound] in artifacts/sntnthb-inclusion-depth-reduction/Proof.lean, accompanied by the 5-criterion verifier artifacts/sntnthb-inclusion-depth-reduction/verify_adversarial_traces.py covering 39 proved theorem classes), we prove over alphabets |alpha| >= 2: (1) unconditional_lower_bound; (2) dead_end_bug_witness; (3) question2_iff_conjecture1; (4) unbounded-length Conjecture 1 classes covering equal length, non-erasing pattern substitutions, constant-count monotonicity, regular q, 2|q| <= |p|, large alphabets, #var(p) <= 5, #singleVars(q) <= 2 at d=1, #var(q) <= 3, #var(p) <= 7 at d >= 2, 4*#var(q) <= d, constant-free all-distinct p at d=1, plus v4.0.0 block-compression, Negative Binomial two-block, and constant-free 2-coloring extensions (T1-T8b): conjecture1_of_singleBlocks_le_alpha_diff_one (#singleBlockHeads(q)<=|Sigma| at d=1), binary two-block bounds conjecture1_of_no_singleVars_repVars_le_diff (b=0, r<=d), conjecture1_of_singleBlocks_le_one_repVars_le_diff (b<=1, r<=d), conjecture1_of_singleBlocks_le_one_repVars_le_five (b<=1, r<=5), conjecture1_of_singleBlocks_le_two_one_repVar (b<=2, r<=1), conjecture1_of_diff_ge_four_blocks_two_repVars (4(b-1)+2r<=d at d>=2), ternary conjecture1_of_diff_ge_two_blocks_add_repVars_of_alpha_ge_three (2(b-1)+r<=d) & conjecture1_of_singleBlocks_le_three_repVars_le_eight_of_alpha_ge_three (b<=3, r<=8), quaternary conjecture1_of_two_blocks_add_repVars_le_two_diff_of_alpha_ge_four (2(b-1)+r<=2d), conjecture1_of_singleBlocks_le_four_repVars_le_23_of_alpha_ge_four (b<=4, r<=23) & conjecture1_of_blocks_add_repVars_le_six_diff_ge_two_of_alpha_ge_four (b+r<=6 at d>=2), and constant-free q 2-coloring theorems conjecture1_of_one_repVar_constFree_diff_one (r=1 at d=1, arbitrary |Sigma|>=2) & conjecture1_of_blocks_add_repVars_le_six_constFree_of_alpha_ge_four (b+r<=6 over |Sigma|>=4); and (5) binary non-substitution strict inclusion witness non_subst_binary_inclusion. Narrowed open boundary: general non-regular q over small alphabets (|Sigma| < #var(p)) outside the v4.0.0 strata remains open (binary: b=1 r>=6 r>d, b=2 r>=2, or b>=3 with 4(b-1)+2r>d outside T1/T8; ternary: b>=4 or r>=9 with 2(b-1)+r>d outside T1/T8; |Sigma|>=4 outside b<=4&r<=23, b+r<=6&d>=2, b+r<=6&constFree q, 2(b-1)+r<=2d, T1/T8)."
+  },
+  "references": [
+    "https://arxiv.org/abs/2605.30389v1",
+    "https://github.com/sntntHb/arxc-30131-inclusion-depth",
+    "https://zenodo.org/records/24740920"
+  ]
+}
