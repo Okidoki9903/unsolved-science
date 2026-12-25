@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked resolution of Open Problem 30 (Can we generalize the representation theory of groups from a classical vector space V to the corresponding n-cyclic refined neutrosophic vector space?) from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory, JNFS 3(2), 37-42 (2022), DOI 10.54216/jnfs.030204, strictly disjoint from PR #3749 (Open Problems 1-8, 11, 13, 15, 16) and Open Problems 10, 12, 17, 18, 19, 25, 28, 29, 34, 35, and 39. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,993 lines, 23 audited main theorems, standard axioms [propext, Classical.choice, Quot.sound] only) for arbitrary fields F, all n >= 1, arbitrary vector spaces V, and arbitrary groups G. Proves: (1) universal functorial decomposition Rep_{F_n(I)}(G, V_n(I)) ~= Rep_F(G, V) x Rep_{F[C_n]}(G, V[C_n]) and intertwiner bijection (rep_toProd_ofProd, intertwiner_toProd_ofProd, liftClassicalRep_real_proj); (2) universal reducibility V_n(I) = (1-e_0)V_n(I) oplus e_0 V_n(I) and failure of Schur's lemma on V_n(I) for every V != 0 (universal_reducibility, schur_lemma_fails); (3) exact Maschke complete reducibility dichotomy (maschke_dichotomy): holds iff char(F) does not divide n and char(F) does not divide |G|, with constructive double-Maschke average and explicit non-splittable obstructions in both failure regimes; (4) split-field DFT categorical equivalence Rep_{F_n(I)}(G, V_n(I)) ~= (Rep_F(G, V))^{n+1} via n+1 orthogonal central primitive idempotents; (5) full neutrosophic character theory (class-function invariance, direct-sum additivity, tensor-product multiplicativity, and DFT compatibility).",
+  "proof_file": "artifacts/sntnthb-neutrosophic-group-representations-op30/OpenProblem30.lean",
+  "artifact_file": "artifacts/sntnthb-neutrosophic-group-representations-op30/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-group-representations-op30-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Basheer Ahmad Ali 2022 Open Problem 30 representation",
+      "representation theory groups n-cyclic refined neutrosophic",
+      "jnfs.030204 group representation vector space"
+    ],
+    "claim_delta": "Strictly disjoint from PR #3749 and Open Problems 10, 12, 17, 18, 19, 25, 28, 29, 34, 35, and 39, resolves Open Problem 30 completely across all fields F, n >= 1, and groups G (functorial decomposition, universal reducibility, Schur failure, exact Maschke dichotomy, DFT equivalence, and character theory) in 3,993 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Problem 30 of Basheer, Ahmad, and Ali (2022, DOI 10.54216/jnfs.030204): decomposes Rep_{F_n(I)}(G, V_n(I)) ~= Rep_F(G, V) x Rep_{F[C_n]}(G, V[C_n]), proves exact Maschke dichotomy (char F nmid n,|G|), Schur failure, DFT equivalence, and character theory.",
+    "why_it_matters": "Determines exactly which theorems of classical group representation theory generalize to n-cyclic refined neutrosophic vector spaces V_n(I) and which fail structurally (universal reducibility, Schur's lemma failure, and double-divisibility Maschke threshold).",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes functorial representation/intertwiner decomposition, universal reducibility, Schur failure, double-Maschke dichotomy with obstructions, DFT equivalence, and character theory across 23 theorems in 3,993 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to modular representation theory when char(F) | n or general finite-abelian group rings F[H], this double-Maschke and central-idempotent framework could classify representations over broader commutative group-algebra rings.",
+    "limits": "Settles Open Problem 30 completely for arbitrary fields F, n >= 1, and groups G (finite G for Maschke); modular Brauer character theory in the char(F) | n*|G| failure regime remains a separate extension."
+  }
+}
