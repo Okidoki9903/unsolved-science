@@ -319,7 +319,7 @@ class SyncMissingTests(unittest.TestCase):
             self.assertFalse(any(c["method"] == "POST" and str(c["url"]).rstrip("/").endswith("depositions") for c in fake.calls))
             self.assertEqual(dois.lookup_doi(dois.load_doi_registry(root), PHYS)["doi"], PHYS_DOI)
 
-    def test_existing_zenodo_record_is_reused_not_minted(self) -> None:
+    def test_existing_zenodo_record_is_reused_after_a_failed_query(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "repo"
             _copy_phys_tree(root, "CS-0001")
@@ -327,6 +327,12 @@ class SyncMissingTests(unittest.TestCase):
             dois.save_doi_registry(root, dois.empty_registry())
             known = "10.5281/zenodo.4242"
             fake = SyncFakeHTTP(existing={"CS-0001": {"doi": known, "id": 4242, "url": "https://zenodo.org/record/4242"}})
+
+            def request(method: str, url: str, **kwargs) -> tuple[int, object]:
+                if method == "GET" and "related.identifier" in url:
+                    raise zp.ZenodoPublishError("Zenodo records lookup failed with HTTP 503")
+                return fake(method, url, **kwargs)
+
             with mock.patch.dict(os.environ, {"ZENODO_TOKEN": "test-token"}):
                 code = zp.main(
                     [
@@ -339,7 +345,7 @@ class SyncMissingTests(unittest.TestCase):
                         "--output-dir",
                         str(Path(tmp) / "out"),
                     ],
-                    http_request=fake,
+                    http_request=request,
                 )
             self.assertEqual(code, 0)
             result = json.loads((Path(tmp) / "out" / "zenodo-result.json").read_text(encoding="utf-8"))
@@ -350,6 +356,44 @@ class SyncMissingTests(unittest.TestCase):
         self.assertFalse(fake.published_ids)
         self.assertTrue(any(c["method"] == "GET" for c in fake.calls))
         self.assertFalse(any(str(c["url"]).endswith("/actions/publish") for c in fake.calls))
+
+    def test_sync_defers_minting_after_an_incomplete_lookup(self) -> None:
+        fake = SyncFakeHTTP()
+
+        def request(method: str, url: str, **kwargs) -> tuple[int, object]:
+            if method == "GET" and "related.identifier" in url and "CS-0001" in url:
+                raise zp.ZenodoPublishError("Zenodo records lookup failed with HTTP 503")
+            if method == "GET" and "/deposit/depositions" in url and "HLTH-0001" in url:
+                raise zp.ZenodoPublishError("Zenodo depositions lookup failed with HTTP 503")
+            return fake(method, url, **kwargs)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            entry = _copy_phys_tree(root, "CS-0001")
+            _write_feed(root, [entry, dict(entry, problem_id="HLTH-0001"), dict(entry, problem_id="PHYS-0001")])
+            dois.save_doi_registry(root, dois.empty_registry())
+            result = zp.sync_missing_dois(
+                root,
+                sha=FIXED_SHA,
+                output_dir=Path(tmp) / "out",
+                dry_run=False,
+                sandbox=False,
+                publish=True,
+                max_per_run=3,
+                commit_registry=False,
+                token="test-token",
+                http_request=request,
+            )
+            registry = dois.load_doi_registry(root)
+
+        self.assertEqual(
+            [(action["problem_id"], action["action"]) for action in result["actions"]],
+            [("CS-0001", "error"), ("HLTH-0001", "error"), ("PHYS-0001", "published")],
+        )
+        self.assertEqual(len(result["errors"]), 2)
+        self.assertEqual(result["minted"], 1)
+        self.assertEqual(len(fake.published_ids), 1)
+        self.assertEqual(set(registry["entries"]), {"PHYS-0001"})
 
     def test_publish_mints_and_records_with_max_per_run_cap(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
