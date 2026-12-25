@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10304",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10304 by formalizing Lehmer's totient problem with the necessary domain guard n ≥ 2 in Lean 4.36.0. The attached file proves that every prime p satisfies φ(p) ∣ p - 1 (giving an equivalent biconditional and no-composite formulation), proves that n = 0 and n = 1 both satisfy φ(n) ∣ n - 1 in ℕ while failing to be prime, and checks small composites 4, 6, 9, and 15; it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-lehmer-totient-statement/LehmerTotientProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks 'if φ(n) divides n - 1, must n be prime?' without excluding n = 1 (where φ(1) = 1 divides 0 = 1 - 1, yet 1 is not prime) or n = 0 (where in ℕ, 0 - 1 = 0 and φ(0) = 0 divides 0 vacuously).",
+    "proposed_fix": "State LehmerTotientConjecture as ∀ n : ℕ, 2 ≤ n → Nat.totient n ∣ n - 1 → n.Prime. Prove the converse for primes, prove equivalence with the biconditional and no-composite formulations, exhibit n = 0 and n = 1 as the boundary non-primes, and check small composites 4, 6, 9, 15. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Lehmer%27s_totient_problem",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
