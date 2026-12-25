@@ -56,6 +56,21 @@ class RegistryUnitTests(unittest.TestCase):
         self.assertNotIn("doi", entries[1])
         self.assertNotIn("doi_url", entries[1])
 
+    def test_load_rejects_problem_ids_that_collide_after_trimming(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = dois.doi_registry_path(root)
+            path.parent.mkdir(parents=True)
+            records = [
+                ("CS-0001", {"doi": "10.5281/zenodo.111"}),
+                (" CS-0001 ", {"doi": "10.5281/zenodo.222"}),
+            ]
+            for order in (records, records[::-1]):
+                with self.subTest(first_key=order[0][0]):
+                    path.write_text(json.dumps({"entries": dict(order)}), encoding="utf-8")
+                    with self.assertRaisesRegex(dois.DoiRegistryError, r"duplicate problem ID CS-0001"):
+                        dois.load_doi_registry(root)
+
     def test_record_and_roundtrip(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
