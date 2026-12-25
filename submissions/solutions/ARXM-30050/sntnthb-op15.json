@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30050",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Negatively resolves Open Problem (OP15) (first occurrence, Section 2.5, lines 1114-1121) of Marco Abate, Open problems in local discrete holomorphic dynamics (arXiv:1107.4876v1), in every complex dimension n >= 2 and every odd multiplicity nu = 2d - 1 >= 3. Completely disjoint from Open Problems OP6, OP7, and OP9 (open PRs #2380, #2879, #3251). OP15 asks whether every germ f(z) = z + P_nu(z) + O(||z||^{nu+1}) in End(C^n, O) with all characteristic directions non-degenerate is topologically locally conjugated to the time-1 map g = exp(P_nu). On C^2 (nu = 3), define P_3(z,w) = (-w^3, z^3), Q_5(z,w) = (z(z^4+w^4), w(z^4+w^4)), X = P_3 + Q_5, U = {|z| < 1/4, |w| < 1/4}, g = exp(P_3), and f = exp(X). Both f and g are holomorphic on U with f(z,w) = (z,w) + P_3(z,w) + O(||(z,w)||^5), and P_3 has 4 distinct, Fuchsian, non-degenerate characteristic directions [1 : zeta] (zeta^4 = -1, P_3^{-1}(O) = {O}). On R^2 subset C^2, P_3 is Hamiltonian with first integral x^4 + y^4 = r^4 and exact period T_0 / r^2 (T_0 = Gamma(1/4)^2 / sqrt(pi)), so g = exp(P_3) has non-trivial m-periodic orbits staying inside every open neighborhood of O. Along any integral curve of X on [0, m], u(t) = z(t)^4 + w(t)^4 satisfies u'(t) = 4 u(t)^2, giving (1 - 4 t u(0)) u(t) = u(0); periodicity forces u(0) = 0, hence u === 0, hence w === zeta z, hence v'(t) = (-2 zeta^3) v(t)^2 for v = z^2, forcing z(0) = 0. Thus f = exp(X) has no non-trivial periodic orbits in U, so f and g are not topologically locally conjugated. Generalizes directly to all n >= 2 and all odd nu = 2d - 1 >= 3. Formalized in 786 lines of standalone Init-only Lean 4.36.0 (11 exported theorems, standard axioms only).",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Negatively resolves Abate's Open Problem (OP15) in arXiv:1107.4876v1 in all complex dimensions n >= 2 and all odd multiplicities nu = 2d - 1 >= 3 via an explicit Hamiltonian-vs-aperiodic polynomial vector field pair, formalized in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Abate's Open Problem (OP15) in every dimension n >= 2 and odd multiplicity nu = 2d - 1 >= 3 by constructing f = exp(P_3 + Q_5) with no non-trivial periodic orbits versus g = exp(P_3) with accumulating periodic orbits.",
+    "why_it_matters": "Shows that Camacho's 1D topological conjugacy theorem fails in every dimension n >= 2 even when all characteristic directions are generic, distinct, Fuchsian, and non-degenerate.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 786-line standalone Init-only Lean 4.36.0 formalization proving non-degeneracy, Lie derivatives, quadratic ODE closed form, non-periodicity in all dimensions n >= 2, and topological non-conjugacy (11 theorems).",
+    "if_scaled": "The same Hamiltonian first-integral breaking perturbation could be used to classify topological conjugacy invariants for higher-dimensional parabolic germs with real Hamiltonian subdynamics.",
+    "limits": "Resolves the first occurrence of Open Problem (OP15) (Section 2.5, lines 1114-1121) of arXiv:1107.4876v1 for odd nu >= 3 and all n >= 2 (excluding OP6, OP7, OP9); even nu and other problems in the survey remain separate."
+  },
+  "proof_file": "artifacts/sntnthb-op15/OP15Counterexample.lean",
+  "artifact_file": "artifacts/sntnthb-op15/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1107.4876",
+    "https://github.com/sntntHb/abate-op15-counterexample-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30050",
+    "subproblem": "Negative resolution of Open Problem (OP15) (Section 2.5, lines 1114-1121) in all dimensions n >= 2 and odd nu = 2d - 1 >= 3 in arXiv:1107.4876v1 (excludes OP6, OP7, OP9)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "OP15Counterexample.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "ARXM30050.P3_nondegenerate",
+        "ARXM30050.Xvf_quartic_lie_deriv",
+        "ARXM30050.quadratic_ode_closed_form",
+        "ARXM30050.Xvf_nd_no_nontrivial_periodic_orbit",
+        "ARXM30050.op15_negative_resolution"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-op15/verify_all.py"
+  }
+}
