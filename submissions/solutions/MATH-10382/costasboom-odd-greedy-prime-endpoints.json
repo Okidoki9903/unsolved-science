@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10382",
+  "contribution_type": "reduction",
+  "github_handle": "costasboom",
+  "models_or_engines": [
+    "Lean 4.36.0"
+  ],
+  "summary": "Lean formalization of Pihko’s arbitrarily long terminating odd-greedy runs",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "proof_file": "artifacts/costasboom-odd-greedy-prime-endpoints/OddGreedyRuns.lean",
+  "reduction": {
+    "target": "Termination and prescribed reduced numerator sequence on explicit denominator progressions",
+    "argument": "For every a>1 and prime p>a, select a positive multiplier t for which 2(a⋯(p−1))t≡1 modulo p. For every j≥0, the odd denominator b=2(a⋯(p−1))(t+pj)−1 gives reduced numerator trace a,a+1,…,p−1,1, after which the next subtraction is exact. Lean verifies the least permitted odd denominator at each step, the arithmetic of the reduced remainder, and the final reduction to a unit fraction. Unbounded primes give arbitrarily long terminating trajectories from each fixed numerator a>1. This formalizes Pihko’s published family and leaves general termination open."
+  },
+  "references": [
+    "https://www.fq.math.ca/Papers1/48-3/Pihko.pdf",
+    "https://www.erdosproblems.com/282"
+  ]
+}
