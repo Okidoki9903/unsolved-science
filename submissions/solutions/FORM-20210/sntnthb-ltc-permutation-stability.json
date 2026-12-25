@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20210",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "First-principles proof and 2,195-line standalone pure Lean 4 (Init-only, zero external imports, zero custom axioms) formalization of three sharp infinite-family theorems advancing Problem 6.10 ('Locally testable codes with permutation coefficients') from M. Chapman and A. Lubotzky ('Stability of Homomorphisms, Coverings and Cocycles II: Examples, Applications and Open problems', arXiv:2311.06706, Advances in Mathematics 2025). Proves: (1) Exact Orbit-Dual Syndrome Identity and Strict Degree-Preserving Stability Transfer (orbit_syndrome_identity, small_defect_exact_rounding, ltc_strict_permutation_stability, ltc_multiorbit_strict_stability): for every (p/q)-locally testable binary code A with minimum distance d <= n and every finite disjoint union of commuting-involution orbits of arbitrary total degree N, there exists a strict degree-N homomorphism phi in Hom(P_A, Sym(N)) with d_h(psi, phi) <= (6/(kappa*delta)) * eps_lin(psi), uniformly independent of n, m, N (and 1/kappa with zero loss in the small-defect regime); (2) Sharp Constant-Distance Flexible Instability of the unconstrained presentation P_0 (er_order_two, er_comm_defect, er_flexible_dist_lower_bound): via extraspecial 2-groups E_r, eps_ord = 0 and eps_comm = 1/(2r) -> 0 while d_h(f_r, Hom(F_2^{2r}, Sym)) >= 1/4 for all M >= 2^{2r+1}; and (3) 2-Step Nilpotent Blocking by Code Minimum Distance (nilpotent_blocking_delta_sq): any nonzero 2-step nilpotent commutator pairing satisfies eps_comm >= delta^2.",
+  "date": "2026-12-09",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:2311.06706 (Chapman-Lubotzky, Problem 6.10)",
+      "LTC permutation stability literature through Dec 2026",
+      "unsolved-science FORM-20210 (zero open solution PRs)"
+    ],
+    "claim_delta": "Proves strict degree-preserving LTC permutation stability transfer for multi-orbit commuting involutions, sharp 1/4 flexible instability of P_0, and delta^2 2-step nilpotent blocking in standalone Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Standalone Lean 4 proof of strict multi-orbit LTC stability transfer, sharp 1/4 flexible instability of P_0 via extraspecial 2-groups, and delta^2 2-step nilpotent blocking for Problem 6.10.",
+    "why_it_matters": "Advances Chapman-Lubotzky Problem 6.10 by establishing uniform degree-preserving permutation stability for commuting involutions and completely ruling out 2-step nilpotent obstructions for linear-distance codes.",
+    "honest_size": "brick",
+    "honest_size_reason": "Proves strict multi-orbit stability for commuting involutions, sharp 1/4 flexible instability of P_0, and delta^2 2-step nilpotent blocking in standalone Lean 4; arbitrary non-commuting maps (Problem 6.8) remain open.",
+    "if_scaled": "The orbit-dual syndrome identity and 2-step nilpotent blocking bounds could potentially guide stability analyses for general non-commuting maps on asymptotically good LTCs.",
+    "limits": "Covers all multi-orbit commuting-involution actions and all 2-step nilpotent lifts for Problem 6.10, plus sharp flexible instability of P_0; extending stability to arbitrary non-commuting maps f: S -> Sym(N) (which would solve Problem 6.8) remains open."
+  },
+  "proof_file": "artifacts/sntnthb-ltc-permutation-stability/Form20210.lean",
+  "artifact_file": "artifacts/sntnthb-ltc-permutation-stability/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2311.06706",
+    "https://github.com/sntntHb/ltc-permutation-stability-lean4"
+  ],
+  "payload": {
+    "lean_version": "4.36.0",
+    "main_theorems": [
+      "Form20210.orbit_syndrome_identity",
+      "Form20210.small_defect_exact_rounding",
+      "Form20210.ltc_strict_permutation_stability",
+      "Form20210.ltc_multiorbit_strict_stability",
+      "Form20210.er_order_two",
+      "Form20210.er_comm_defect",
+      "Form20210.er_flexible_dist_lower_bound",
+      "Form20210.nilpotent_blocking_delta_sq"
+    ],
+    "standalone_repo": "https://github.com/sntntHb/ltc-permutation-stability-lean4"
+  }
+}
