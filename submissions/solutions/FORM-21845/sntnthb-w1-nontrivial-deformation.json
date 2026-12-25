@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21845",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Question 10 (affirmatively, with complete pure Lean 4 formalization) and Question 12 of Ballico, Gasparim, and Rubilar (arXiv:2004.11299, Sao Paulo J. Math. Sci. 15, 2021). Constructs an explicit globally C^infty-trivial holomorphic deformation pi : Wtilde -> C of the formally rigid resolved conifold W_1 = Tot(O(-1) + O(-1)) via Wtilde = {(p,t) in W_1 x C : |t|^2 rho(p) < 1}, proving pi is a surjective holomorphic submersion with central fiber W_1, explicit all-order C^infty inverse trivializations Phi and Psi in R^8, and that every fiber X_t (t != 0) admits no surjective holomorphic map from W_1 (since bounded holomorphic functions on W_1 are constant by Liouville's Theorem while g = u_1 = w*v_1 is nonconstant and bounded on X_t). Formalized from scratch in standalone Init-only Lean 4 v4.36.0 (W1NontrivialDeformation.lean, 7,937 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-w1-nontrivial-deformation/W1NontrivialDeformation.lean",
+  "artifact_file": "artifacts/sntnthb-w1-nontrivial-deformation/README.md",
+  "references": [
+    "https://github.com/sntntHb/w1-nontrivial-deformation-lean4",
+    "https://arxiv.org/abs/2004.11299",
+    "https://doi.org/10.1007/s40863-021-00239-w"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Ballico-Gasparim-Rubilar arXiv:2004.11299 verbatim TeX",
+      "Gasparim-Rubilar arXiv:1908.09045 Def 9 verbatim TeX",
+      "arXiv, OpenAlex, and web search through Dec 2026"
+    ],
+    "claim_delta": "Prior work (GKRS) proved W_1 is formally rigid (H^1(W_1, TW_1) = 0), leaving Question 10 open; this submission constructs an explicit globally C^infty-trivial nontrivial holomorphic deformation of W_1 over C and proves all axioms and non-biholomorphism of every nonzero fiber from first principles in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Question 10 of Ballico, Gasparim, and Rubilar (arXiv:2004.11299) by constructing an explicit globally C^infty-trivial nontrivial holomorphic deformation of the formally rigid resolved conifold W_1, formalized from scratch in pure Lean 4.",
+    "why_it_matters": "Demonstrates sharply that formal rigidity (H^1(X, TX) = 0) does not prevent genuine global C^infty-trivial nontrivial complex-analytic deformations of noncompact compactifiable Calabi-Yau threefolds such as W_1.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves Question 10 (formally verified in Lean 4) and Question 12 (mathematically) out of the 20 open questions in arXiv:2004.11299, while other questions in the paper remain open.",
+    "if_scaled": "If extended to other local Calabi-Yau bundles W_k = Tot(O(-k) + O(k-2)), this radial Hermitian truncation and bounded-holomorphic obstruction method could help classify non-formal analytic deformations of formally rigid noncompact manifolds.",
+    "limits": "Formalizes Question 10 completely in Lean 4 and documents Question 12 mathematically; Questions 1-9, 11, and 13-20 of arXiv:2004.11299 remain open."
+  },
+  "payload": {
+    "problem_id": "FORM-21845",
+    "paper": "E. Ballico, E. Gasparim, F. Rubilar, 20 Open questions about deformations of compactifiable manifolds, arXiv:2004.11299 (Sao Paulo J. Math. Sci. 15, 2021, 661-681)",
+    "resolved_problem": "Question 10 (Answer: YES, formally verified in Lean 4) and Question 12 (Answer: YES, documented in REPORT.md)",
+    "construction": {
+      "manifold": "W_1 = Tot(O_{P^1}(-1) + O_{P^1}(-1)) glued from U_0, U_1 = C^3 by w = z^-1, v_1 = z*u_1, v_2 = z*u_2",
+      "deformation": "Wtilde = {(p, t) in W_1 x C : |t|^2 * (1+|z|^2)(|u_1|^2+|u_2|^2) < 1}, pi(p, t) = t",
+      "trivialization": "Global C^infty-trivialization over C via fiberwise radial diffeomorphisms Phi (lam = (1+|t|^2 rho)^-1/2) and Psi (mu = (1-|t|^2 rho)^-1/2)",
+      "nontriviality": "Bounded holomorphic functions on W_1 are constant (Liouville), while g = u_1 = w*v_1 is nonconstant and bounded (|g| < |t|^-1) on every fiber X_t (t != 0)"
+    },
+    "lean4_formal_verification": {
+      "file": "W1NontrivialDeformation.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "W1Deformation.question10_W1_nontrivial_deformation"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-w1-nontrivial-deformation/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/w1-nontrivial-deformation-lean4"
+  }
+}
