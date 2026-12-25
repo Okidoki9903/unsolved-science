@@ -14,6 +14,7 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -36,7 +37,10 @@ def check(cond: bool, label: str) -> None:
 
 
 def run(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run([PY, *args], cwd=ROOT, capture_output=True, text=True)
+    env = os.environ.copy()
+    # Keep fixture verification tables out of the GitHub Actions step summary.
+    env.pop("GITHUB_STEP_SUMMARY", None)
+    return subprocess.run([PY, *args], cwd=ROOT, capture_output=True, text=True, env=env)
 
 
 def put(rel: str, obj) -> pathlib.Path:
