@@ -1,0 +1,148 @@
+{
+ "what": "Pre-registered stress test of the merged HLTH-0001 v3 nowcaster + interval surge alarm (q05 > 1.0 x trailing 4-week baseline mean)",
+ "preregistration_md": "# HLTH-0001 stress test of the merged v3 interval surge alarm \u2014 pre-registration\nWritten 2026-12-01 ~08:37 (America/Buenos_Aires, UTC-3), before any of the E1-E3 runs below (only the author's own seeds had been re-run).\n\nModel under test: `causal_nowcast_as_of` + v3 alarm (alert iff q05 > 1.0 x trailing baseline mean),\nimported unchanged from submissions/solutions/HLTH-0001/artifacts/darylmartis-hlth0001-solution-20261130/solve_hlth0001_v3.py.\n\nE1 Out-of-sample replication: the author's two generators (A, B), new seeds 31000001..31000008.\n   Bars (the author's own): pooled WIS <= 25, coverage >= 0.80, pooled FPR < 0.05 per generator, pooled recall >= 0.60.\n\nE2 Flat-null false-alarm grid (no surge anywhere, so every alert is a false alarm):\n   mu in {150, 1500}; NegBin dispersion k in {35, 10}; delay in {slow=[0.46,0.28,0.14,0.08,0.04], fast=[0.85,0.10,0.03,0.01,0.01]};\n   1 country per cell, 40 weeks, warmup 10, seeds 32000001..32000008, PR #38 triangle builder, no drift, no holidays.\n   Bar: pooled FPR < 0.05 in every cell. Hypothesis: FPR exceeds 0.05 where week-to-week process noise is large relative\n   to nowcast uncertainty (fast reporting and/or high counts / low k), because the alarm compares q05 against a 4-week\n   trailing mean using only nowcast uncertainty.\n\nE3 Surge-correlated reporting backlog: gen B 'single_wave' incidence, delay starts at slow profile and during\n   surge weeks (16..23) lag-0 share falls to 0.25 (mass moved to lags 2-4), seeds 33000001..33000008.\n   Bar: coverage >= 0.80 on surge weeks; recall >= 0.60. Compare against the same incidence with no backlog.\n\nNo constant will be changed after seeing results. Whatever comes out is reported.\n",
+ "preregistration_sha256": "4aefe1c5b6e9a9f88559df3c42ecc886b8bd56434de4d693b77ab6e0eb6f5b62",
+ "results": {
+  "preregistration_sha256": "4aefe1c5b6e9a9f88559df3c42ecc886b8bd56434de4d693b77ab6e0eb6f5b62",
+  "E1_out_of_sample": {
+   "A": {
+    "n": 960,
+    "mean_wis": 9.711,
+    "coverage_90": 0.9583,
+    "non_surge_weeks": 776,
+    "false_positives": 13,
+    "fpr": 0.0168,
+    "surge_weeks": 184,
+    "recall": 0.8913,
+    "surge_week_coverage": 0.9348
+   },
+   "B": {
+    "n": 1040,
+    "mean_wis": 14.391,
+    "coverage_90": 0.9298,
+    "non_surge_weeks": 760,
+    "false_positives": 38,
+    "fpr": 0.05,
+    "surge_weeks": 280,
+    "recall": 0.4893,
+    "surge_week_coverage": 0.9464
+   }
+  },
+  "E2_flat_null": {
+   "mu150_k35_slow": {
+    "n": 240,
+    "mean_wis": 9.89,
+    "coverage_90": 0.975,
+    "non_surge_weeks": 240,
+    "false_positives": 11,
+    "fpr": 0.0458,
+    "surge_weeks": 0,
+    "recall": null,
+    "surge_week_coverage": null
+   },
+   "mu150_k35_fast": {
+    "n": 240,
+    "mean_wis": 6.806,
+    "coverage_90": 0.9417,
+    "non_surge_weeks": 240,
+    "false_positives": 32,
+    "fpr": 0.1333,
+    "surge_weeks": 0,
+    "recall": null,
+    "surge_week_coverage": null
+   },
+   "mu150_k10_slow": {
+    "n": 240,
+    "mean_wis": 11.928,
+    "coverage_90": 0.9208,
+    "non_surge_weeks": 240,
+    "false_positives": 39,
+    "fpr": 0.1625,
+    "surge_weeks": 0,
+    "recall": null,
+    "surge_week_coverage": null
+   },
+   "mu150_k10_fast": {
+    "n": 240,
+    "mean_wis": 10.215,
+    "coverage_90": 0.8417,
+    "non_surge_weeks": 240,
+    "false_positives": 61,
+    "fpr": 0.2542,
+    "surge_weeks": 0,
+    "recall": null,
+    "surge_week_coverage": null
+   },
+   "mu1500_k35_slow": {
+    "n": 240,
+    "mean_wis": 73.054,
+    "coverage_90": 0.8625,
+    "non_surge_weeks": 240,
+    "false_positives": 37,
+    "fpr": 0.1542,
+    "surge_weeks": 0,
+    "recall": null,
+    "surge_week_coverage": null
+   },
+   "mu1500_k35_fast": {
+    "n": 240,
+    "mean_wis": 57.754,
+    "coverage_90": 0.8417,
+    "non_surge_weeks": 240,
+    "false_positives": 50,
+    "fpr": 0.2083,
+    "surge_weeks": 0,
+    "recall": null,
+    "surge_week_coverage": null
+   },
+   "mu1500_k10_slow": {
+    "n": 240,
+    "mean_wis": 115.294,
+    "coverage_90": 0.7042,
+    "non_surge_weeks": 240,
+    "false_positives": 67,
+    "fpr": 0.2792,
+    "surge_weeks": 0,
+    "recall": null,
+    "surge_week_coverage": null
+   },
+   "mu1500_k10_fast": {
+    "n": 240,
+    "mean_wis": 106.901,
+    "coverage_90": 0.6292,
+    "non_surge_weeks": 240,
+    "false_positives": 83,
+    "fpr": 0.3458,
+    "surge_weeks": 0,
+    "recall": null,
+    "surge_week_coverage": null
+   }
+  },
+  "E3_surge_backlog": {
+   "backlog_off": {
+    "n": 208,
+    "mean_wis": 11.199,
+    "coverage_90": 0.9856,
+    "non_surge_weeks": 144,
+    "false_positives": 11,
+    "fpr": 0.0764,
+    "surge_weeks": 64,
+    "recall": 0.7969,
+    "surge_week_coverage": 0.9844
+   },
+   "backlog_on": {
+    "n": 208,
+    "mean_wis": 30.931,
+    "coverage_90": 0.851,
+    "non_surge_weeks": 144,
+    "false_positives": 13,
+    "fpr": 0.0903,
+    "surge_weeks": 64,
+    "recall": 0.0312,
+    "surge_week_coverage": 0.5312
+   }
+  }
+ },
+ "reproduce": "Save 'script_source' as stress_v3.py anywhere inside a clone of the repo and run: python3 stress_v3.py 4aefe1c5b6e9a9f88559df3c42ecc886b8bd56434de4d693b77ab6e0eb6f5b62  (pure Python 3 stdlib; imports the merged model unchanged from submissions/solutions/HLTH-0001/artifacts/darylmartis-hlth0001-solution-20261130/solve_hlth0001_v3.py)",
+ "script_source": "#!/usr/bin/env python3\n\"\"\"Stress test of the merged HLTH-0001 v3 nowcaster + interval alarm. See PREREGISTRATION.md.\nImports the model unchanged from solve_hlth0001_v3.py (copied verbatim from the repo).\"\"\"\nimport json, math, random, sys\nimport os, pathlib\n_HERE=pathlib.Path(__file__).resolve()\nfor _p in [_HERE.parent]+list(_HERE.parents):\n    _c=_p/'submissions/solutions/HLTH-0001/artifacts/darylmartis-hlth0001-solution-20261130'\n    if _c.is_dir(): sys.path.insert(0,str(_c)); break\nsys.path.insert(0,str(_HERE.parent))\nimport solve_hlth0001_v3 as m\n\nSLOW=[0.46,0.28,0.14,0.08,0.04]; FAST=[0.85,0.10,0.03,0.01,0.01]\n\ndef run_country(true, tri, surge, warmup):\n    rows=[]\n    for t in range(warmup, len(true)):\n        p=m.causal_nowcast_as_of(m.as_of_triangle(tri,t)); y=float(true[t])\n        alert = p[\"base_mean\"] is not None and p[\"q05\"] > 1.0*p[\"base_mean\"]\n        rows.append(dict(t=t,y=y,wis=m.wis(y,p),cov=int(p[\"q05\"]<=y<=p[\"q95\"]),alert=alert,surge=surge[t]))\n    return rows\n\ndef summ(rows):\n    ns=[r for r in rows if not r[\"surge\"]]; s=[r for r in rows if r[\"surge\"]]\n    return dict(n=len(rows), mean_wis=round(sum(r[\"wis\"] for r in rows)/len(rows),3),\n        coverage_90=round(sum(r[\"cov\"] for r in rows)/len(rows),4),\n        non_surge_weeks=len(ns), false_positives=sum(r[\"alert\"] for r in ns),\n        fpr=round(sum(r[\"alert\"] for r in ns)/max(1,len(ns)),4),\n        surge_weeks=len(s), recall=round(sum(r[\"alert\"] for r in s)/max(1,len(s)),4) if s else None,\n        surge_week_coverage=round(sum(r[\"cov\"] for r in s)/len(s),4) if s else None)\n\nout={\"preregistration_sha256\":sys.argv[1] if len(sys.argv)>1 else None}\n# E1\ne1={}\nfor gname,fn,wu in ((\"A\",m.gen_a,m.GEN_A_WARMUP),(\"B\",m.gen_b,m.GEN_B_WARMUP)):\n    rows=[]\n    for seed in range(31000001,31000009):\n        for c,(tr,tri,sg) in fn(seed).items(): rows+=run_country(tr,tri,sg,wu)\n    e1[gname]=summ(rows)\nout[\"E1_out_of_sample\"]=e1\n# E2\ne2={}\nfor mu in (150,1500):\n  for k in (35.0,10.0):\n    for dname,d in ((\"slow\",SLOW),(\"fast\",FAST)):\n        rows=[]\n        for seed in range(32000001,32000009):\n            rng=random.Random(seed)\n            tr=[m.negbin_sample(rng,mu,dispersion_k=k) for _ in range(40)]\n            tri=m.build_reporting_triangle(rng,tr,d)\n            rows+=run_country(tr,tri,[False]*40,10)\n        e2[f\"mu{mu}_k{int(k)}_{dname}\"]=summ(rows)\nout[\"E2_flat_null\"]=e2\n# E3\ndef backlog_tri(rng,true,surge,on):\n    tri=[]\n    for s,y in enumerate(true):\n        p=list(SLOW)\n        if on and surge[s]:\n            p=[0.25,0.28,0.22,0.15,0.10]\n        noisy=[max(0.01,q*math.exp(rng.gauss(0,0.12))) for q in p]\n        tri.append(m.multinomial_split(rng,y,noisy))\n    return tri\ne3={}\nfor on in (False,True):\n    rows=[]\n    for seed in range(33000001,33000009):\n        rng=random.Random(seed)\n        mus=[80.0+240.0*math.exp(-0.5*((s-22)/4.2)**2) for s in range(36)]\n        sg=[16<=s<=23 for s in range(36)]\n        tr=[m.negbin_sample(rng,mu,dispersion_k=35.0) for mu in mus]\n        rows+=run_country(tr,backlog_tri(rng,tr,sg,on),sg,10)\n    e3[\"backlog_on\" if on else \"backlog_off\"]=summ(rows)\nout[\"E3_surge_backlog\"]=e3\nprint(json.dumps(out,indent=1))\n"
+}
