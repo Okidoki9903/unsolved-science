@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21600",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "Gemini 3.1 Pro",
+    "Lean 4.36.0 (pure core)",
+    "Python 3.14"
+  ],
+  "summary": "Negative resolution of Open Problem 2 ('If L(G) is graceful, is G graceful?') from Kulkarni, Chakraborty, and Bagga (arXiv:2602.05059, Section 2.1): exhibits the minimal 2-connected 6-vertex, 10-edge simple graph G = K2^c + 2K2 whose line graph L(G) (10 vertices, 24 edges) has the explicit graceful labeling [22, 20, 15, 4, 0, 24, 23, 10, 19, 3] while G is not graceful, and proves Rosa's parity obstruction plus the general Eulerian line-graph parity invariance |E(L(G))| = |E(G)| (mod 4) in pure Lean 4.36.0 core (complete kernel-checked proof with no placeholders, standard axioms only).",
+  "date": "2026-12-04",
+  "proof_file": "artifacts/sntnthb-form-21600-graceful-line-graph/GracefulLineGraph.lean",
+  "paper": "artifacts/sntnthb-form-21600-graceful-line-graph/README.md",
+  "doi": "10.5281/zenodo.24805221",
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Exhibits and formally verifies in pure Lean 4.36.0 the minimum-order connected counterexample G = K2^c + 2K2 (n=6, m=10; L(G) has n=10, m=24) refuting Open Problem 2 of arXiv:2602.05059 ('If L(G) is graceful, is G graceful?'), together with a general Eulerian line-graph parity invariance theorem showing no connected counterexample exists for n <= 5.",
+    "searched": [
+      "arxiv",
+      "mathlib",
+      "afp",
+      "formal_conjectures",
+      "zenodo"
+    ],
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2602.05059 (Kulkarni, Chakraborty, and Bagga 2026, Section 2.1, Problem 2)",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "A. Rosa (1967), On certain valuations of the vertices of a graph; J. A. Gallian, A Dynamic Survey of Graph Labeling (DS6)",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Disproves the open question 'If L(G) is graceful, is G graceful?' (arXiv:2602.05059 Problem 2) via a minimal 2-connected 6-vertex, 10-edge graph G whose 24-edge line graph L(G) is graceful while G is not, verified in pure Lean 4.36.0.",
+    "why_it_matters": "Resolves the open converse direction in graceful line-graph theory and establishes a general parity invariance theorem showing why no Eulerian Rosa-obstructed graph (and no connected graph with at most 5 vertices) can serve as a counterexample.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves a published open graph-labeling question (Problem 2 of arXiv:2602.05059) with a minimal connected counterexample, a general parity theorem, and a complete Lean 4 kernel proof.",
+    "if_scaled": "The symmetry-reduced kernel verification and line-graph parity framework could be used to classify larger non-graceful graphs with graceful line graphs or construct infinite counterexample families.",
+    "limits": "Disproves the universal implication 'L(G) graceful implies G graceful' with a minimal connected counterexample (n=6, m=10); full characterization of all graphs whose line graphs are graceful remains open."
+  },
+  "references": [
+    "https://arxiv.org/abs/2602.05059",
+    "https://github.com/sntntHb/graceful-line-graph-lean4"
+  ]
+}
