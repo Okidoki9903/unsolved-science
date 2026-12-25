@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10027",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "H0DN V00 GLS", "SciPy maximum flow and linear programming"],
+  "date": "2026-12-09",
+  "summary": "The published V00 network requires seven changed equations to reach H0=67.24 from 73.49875 while every fitted residual stays fixed. Across the 250 ladder equations alone, the minimum support is 2, 60 or 236 as the per-row magnitude cap passes the thresholds 0.19326135, 0.09663067 and 0.06442045 mag. Fixing the group ties raises the last minimum to 237.",
+  "artifact_file": "artifacts/siddsg7-h0dn-residual-frontier/results.json",
+  "proof_file": "artifacts/siddsg7-h0dn-residual-frontier/README.md",
+  "reduction": {
+    "target": "Quantify the exact residual-preserving observational perturbations in the published V00 fit",
+    "argument": "A residual-preserving observation perturbation belongs to the design column space. After scaling the intercept and megamaser rows, V00 is a signed incidence graph. Shortest paths certify the smallest row box, and integer flows with checked cuts certify the minimum altered rows in every feasible magnitude interval."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Provides the exact support versus amplitude frontier and marginal-error-scaled box optima on the published baseline equations with the entire residual vector fixed.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "H0DN coherent offsets and residual constraints"],
+    "prior_art": [
+      {"source": "other", "ref": "https://doi.org/10.1051/0004-6361/202557993", "relation": "related"},
+      {"source": "arxiv", "ref": "2607.24443", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Quantifies how restrictive a small per-equation cap is when the local network's fit diagnostics must remain identical.",
+    "why_it_matters": "Separates algebraically hidden coordinated shifts from published single-variant robustness tests.",
+    "honest_size": "ant",
+    "honest_size_reason": "A sharp sensitivity calculation for the publicly released baseline model and a fixed early-universe target.",
+    "if_scaled": "The same certificates could compare residual-preserving calibration sensitivity across alternative network configurations.",
+    "limits": "The result concerns compressed baseline equations and freely coordinated shifts. The feasible graph offsets do not identify a physical systematic or a probability."
+  },
+  "references": [
+    "https://doi.org/10.1051/0004-6361/202557993",
+    "https://doi.org/10.3847/2041-8213/ae9d80",
+    "https://github.com/StefCas789/H0DN/tree/cc0a4b9f36e65470d514f254a3c5cffa463fbd94"
+  ]
+}
