@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete machine-checked negative resolution of the explicit nilpotent/solvable realization subquestion of Question 36 (q:der, Realisation of derivation algebras: Can every nilpotent or solvable Lie algebra be realised as Der(A)?) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from all 15 prior FORM-20857 PRs (#2287-#4997, including PR #4215 on semisimple Conjecture 5). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 5,412 lines, 3 audited main theorems, zero custom axioms). Over any algebraically closed field K of characteristic 0: (1) der_nilpotent_class_le_three proves that every nilpotent derivation Lie algebra Der(A) of a finite-dimensional evolution K-algebra A has nilpotency class at most 3 (every 4-fold commutator vanishes); (2) filiform5_not_realizable proves that the 5-dimensional nilpotent (hence solvable) filiform Lie algebra f_5 of class 4 is not realizable as Der(A); (3) classThreeEvoAlg_exact_class_three proves sharpness of class 3 via an explicit 8-dimensional Q-rational evolution algebra with dim Der = 8 and LCS 8 > 4 > 2 > 0.",
+  "proof_file": "artifacts/sntnthb-evolution-derivation-q36/EvolutionDerivationObstruction.lean",
+  "artifact_file": "artifacts/sntnthb-evolution-derivation-q36/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/evolution-derivation-nilpotency-class-q36-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Question 36 derivation solvable",
+      "nilpotency class derivation algebra evolution algebra",
+      "filiform Lie algebra derivation algebra evolution"
+    ],
+    "claim_delta": "Strictly disjoint from all 15 prior FORM-20857 PRs (#2287-#4997), negatively resolves the nilpotent/solvable realization subquestion of Question 36 via a sharp universal nilpotency-class <= 3 obstruction and an explicit 8D class-3 witness in 5,412 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Negatively resolves the nilpotent/solvable realization subquestion of Question 36 (q:der) of arXiv:2610.22248: in char 0, any nilpotent Der(A) of a finite-dimensional evolution algebra has nilpotency class <= 3 (sharp at dim 8), so f_5 is not realizable.",
+    "why_it_matters": "Uncovers a universal structural obstruction (4-fold commutators vanish) on nilpotent derivation Lie algebras of evolution algebras, sharply separating realizable classes (<= 3) from non-realizable nilpotent and solvable Lie algebras (>= 4).",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes der_nilpotent_class_le_three, filiform5_not_realizable, and the 8-dimensional sharpness witness classThreeEvoAlg_exact_class_three from scratch in 5,412 lines of Init-only Lean 4.",
+    "if_scaled": "If combined with Levi decomposition and semisimple realization results (Conjecture 5), this class-3 nilradical obstruction could guide a full classification of finite-dimensional derivation algebras of evolution algebras.",
+    "limits": "Settles the nilpotent/solvable realization subquestion of Question 36 in characteristic 0; full classification of all realizable Lie algebras of class <= 3 and positive-characteristic behavior remain open."
+  }
+}
