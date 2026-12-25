@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21546",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Complete unconditional proof of the Akbari-Hosseinzadeh Conjecture (2020; Liu-Ning arXiv:2305.10290, Section 17, conj:energy-max-min-degrees): for every finite simple graph G with maximum degree Delta and minimum degree delta whose adjacency matrix A(G) is non-singular (det A(G) != 0), the graph energy satisfies E(G) >= Delta + delta with equality if and only if G is a complete graph K_n (n >= 2). Proved via exhaustive verification for n <= 6, structural induction for disconnected graphs, lambda_2 > 0 and complement twin-elimination (Delta(Gbar) >= 2) reductions, AM-GM on |det A| >= 1 settling Delta + delta <= n, Hong-Shu-Fang Perron bound plus Weyl rank-1 interlacing, a pointwise tangent-secant inequality on (0, M], rigorous scaled-integer interval verification across all 857,178 parameter triples for 5 <= n <= 219, and closed-form analytic bounds covering all n >= 200. Formalized in pure Lean 4.36.0 core (836 lines, zero external imports, standard axioms only) and verified in pure Python.",
+  "date": "2026-12-03",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathscinet",
+      "zbmath"
+    ],
+    "claim_delta": "Gives the first unconditional proof of the Akbari-Hosseinzadeh non-singular graph energy conjecture E(G) >= Delta + delta (conj:energy-max-min-degrees in FORM-21546) across all finite simple graphs, including the previously open dense regime."
+  },
+  "impact": {
+    "what": "Proves that every finite simple graph with an invertible adjacency matrix has total eigenvalue energy at least Delta + delta, with equality strictly for complete graphs.",
+    "why_it_matters": "Resolves Akbari-Hosseinzadeh's 2020 open spectral graph theory conjecture (Section 17 of Liu-Ning arXiv:2305.10290), closing the dense regime left open after bipartite, planar, and sparse average-degree results.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves conj:energy-max-min-degrees unconditionally for all orders n >= 2, backed by 836 lines of pure Lean 4 proof, 857,178 rigorous interval checks, and exhaustive verification up to n = 6.",
+    "if_scaled": "If extended with refined determinant or eigenvalue-multiplicity estimates, similar pointwise tangent-secant bounds could help attack the stronger Akbari-Dabirian-Ghasemi average-degree energy conjecture E(G) >= n - 1 + dbar.",
+    "limits": "Applies to finite simple undirected unweighted graphs with non-singular adjacency matrix; singular graphs (such as unbalanced complete bipartite graphs) and signed/weighted adjacency matrices are outside scope."
+  },
+  "proof_file": "artifacts/sntnthb-form-21546-akbari-hosseinzadeh-energy/AkbariHosseinzadeh.lean",
+  "artifact_file": "artifacts/sntnthb-form-21546-akbari-hosseinzadeh-energy/README.md",
+  "references": [
+    "https://arxiv.org/abs/2305.10290",
+    "https://arxiv.org/abs/2207.04599",
+    "https://github.com/sntntHb/akbari-hosseinzadeh-energy-lean4"
+  ],
+  "payload": {
+    "problem_id": "FORM-21546",
+    "subproblem": "Section 17, Conjecture (conj:energy-max-min-degrees, Akbari-Hosseinzadeh 2020): E(G) >= Delta(G) + delta(G) for non-singular graphs, equality iff complete",
+    "status": "SOLVED_COMPLETE",
+    "lean4_formal_verification": {
+      "file": "AkbariHosseinzadeh.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "SGraph.deg_plus_compl",
+        "SGraph.compl_unit_edge_singular",
+        "OrdField.hsf_rearrange",
+        "OrdField.disconnected_strict_ineq",
+        "OrdField.list_sum_tangent_bound",
+        "OrdField.energy_excess_ge_psi",
+        "fin2_non_singular_is_complete",
+        "fin3_non_singular_is_complete",
+        "psi_pos_5",
+        "psi_pos_7_to_15"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-form-21546-akbari-hosseinzadeh-energy/verify_all.py"
+  }
+}
