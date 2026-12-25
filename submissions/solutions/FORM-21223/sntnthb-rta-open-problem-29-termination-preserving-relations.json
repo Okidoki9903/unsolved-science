@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked resolution of RTA Open Problem #29 (Jean-Pierre Jouannaud, April 1991; https://www.cs.tau.ac.il/~nachumd/rtaloop/problems/29.html) from The RTA List of Open Problems, settling BOTH Question 1 (fully invariant relations preserving termination under union with any terminating rewrite relation) and Question 2 (without full invariance, encompassment) plus refuting the Remark in standalone pure Lean 4 (v4.36.0, Init-only, 2,548 lines, 7 audited main theorems, standard axioms [propext, Classical.choice, Quot.sound] only): (1) Question 1 (RTA29.rta29_question1_resolution): over every signature Sigma with T(Sigma) != empty, the ground-subterm relation s >_grd t iff forall ground substitution sigma, s sigma > t sigma is the unique coarsest (greatest) fully invariant relation whose union with any terminating rewrite relation is terminating. Exact Dichotomy: if Sigma has >= 2 distinct constants, >_grd = > (strict subterm itself, refuting Problem #29's parenthetical claim); if Sigma has a unique constant and a symbol of arity >= 1, > is strictly finer than >_grd. Even without constants, no relation in P_fi can introduce a fresh RHS variable (RTA29.fully_invariant_no_extra_var), refuting the variable-separation Remark. (2) Question 2 (RTA29.rta29_question2_resolution): Answer: No. Strict encompassment lies in P but is not maximal; P has no coarsest element over any signature; and even among renaming-invariant relations over any signature with two distinct unary symbols a, b, P has no coarsest element, witnessed by the renaming-closure R_loop of (b(a(a(b(x)))), a(b(a(x)))) and the terminating 1-rule TRS a(b(a(x))) -> b(a(a(b(b(x))))).",
+  "proof_file": "artifacts/sntnthb-rta-open-problem-29-termination-preserving-relations/RTA29.lean",
+  "artifact_file": "artifacts/sntnthb-rta-open-problem-29-termination-preserving-relations/verify_all.py",
+  "references": [
+    "https://www.cs.tau.ac.il/~nachumd/rtaloop/problems/29.html",
+    "https://github.com/sntntHb/rta-open-problem-29-termination-preserving-relations-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "RTA Open Problem 29 Jouannaud terminating rewrite relation",
+      "rtaloop problems 29 encompassment coarsest relation",
+      "coarsest fully invariant relation termination subterm"
+    ],
+    "claim_delta": "First complete machine-checked resolution of 35-year-old RTA Open Problem #29 (Jouannaud 1991), identifying the ground-subterm relation as the unique coarsest fully invariant termination-preserving relation with exact 1-vs-2-constant dichotomy, refuting the variable-separation Remark, and proving non-existence of a coarsest relation without full invariance (even under renaming invariance) in 2,548 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves both questions and the Remark of RTA Open Problem #29 (Jouannaud 1991): characterizes the unique coarsest fully invariant termination-preserving relation as ground-subterm and proves no coarsest relation exists without full invariance.",
+    "why_it_matters": "Settles a 35-year-old foundational problem in term-rewriting termination theory, correcting the problem statement's parenthetical remark on strict subterm and its variable-separation remark while ruling out any coarsest relation even under renaming invariance.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves Question 1 (unique coarsest ground-subterm + constant dichotomy), refutes the Remark, and proves Question 2 (no coarsest element even under renaming invariance) across 2,548 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to higher-order rewriting or modulo-AC rewriting, the ground-subterm characterization and 1-rule TRS loop witness technique provide a template for classifying termination-preserving auxiliary relations.",
+    "limits": "Settles RTA Open Problem #29 completely for first-order term rewriting over arbitrary signatures; the unique-coarsest characterization in Question 1 assumes T(Sigma) != empty (at least one ground term), while the Remark refutation and Question 2 non-existence hold over arbitrary signatures."
+  }
+}
