@@ -117,7 +117,7 @@ NEGATIVE_SURVEY_RE = re.compile(
     r"\b(?:survey\s+of|overview\s+of|review\s+article|tutorial\s+on|editorial|book\s+chapter)\b",
     re.I,
 )
-ARXIV_ID_RE = re.compile(r"([0-9]{4}\.[0-9]{4,5}(?:v[0-9]+)?|[a-z-]+/[0-9]{7}(?:v[0-9]+)?)", re.I)
+ARXIV_ID_RE = re.compile(r"([0-9]{4}\.[0-9]{4,5}|[a-z-]+/[0-9]{7})(?:v[0-9]+)?", re.I)
 
 ATOM_NS = {
     "atom": "http://www.w3.org/2005/Atom",
@@ -170,9 +170,7 @@ def normalize_arxiv_id(raw: str) -> str:
     """Extract canonical arXiv identifier (strip URL prefix and version suffix)."""
     text = (raw or "").strip()
     m = ARXIV_ID_RE.search(text)
-    if not m:
-        return ""
-    return re.sub(r"v\d+$", "", m.group(1), flags=re.I)
+    return m.group(1) if m else ""
 
 
 def build_arxiv_query_url(
@@ -223,8 +221,11 @@ def parse_arxiv_xml(
         if raw_id.partition("#")[0] in ("http://arxiv.org/api/errors", "https://arxiv.org/api/errors"):
             summary = entry.findtext("atom:summary", default="", namespaces=ATOM_NS).strip()
             raise ValueError(f"arXiv API error: {summary or raw_id}")
-        paper_id = normalize_arxiv_id(raw_id)
-        if not paper_id or paper_id in seen_ids:
+        id_match = ARXIV_ID_RE.search(raw_id)
+        if not id_match:
+            continue
+        paper_id = id_match.group(1)
+        if paper_id in seen_ids:
             continue
 
         title = re.sub(r"\s+", " ", (entry.findtext("atom:title", default="", namespaces=ATOM_NS) or "").strip())
@@ -257,11 +258,21 @@ def parse_arxiv_xml(
         if not primary_cat and cats:
             primary_cat = cats[0]
 
+        source_id = id_match.group(0)
+        alternate = entry.find("atom:link[@rel='alternate']", ATOM_NS)
+        if source_id == paper_id and alternate is not None:
+            link_match = re.fullmatch(
+                rf"https?://arxiv\.org/abs/({re.escape(paper_id)}v[0-9]+)",
+                alternate.get("href", ""),
+            )
+            if link_match:
+                source_id = link_match.group(1)
+
         seen_ids.add(paper_id)
         papers.append(
             {
                 "paper_id": paper_id,
-                "arxiv_url": f"https://arxiv.org/abs/{paper_id}",
+                "arxiv_url": f"https://arxiv.org/abs/{source_id}",
                 "title": title,
                 "abstract": abstract,
                 "authors": authors,
