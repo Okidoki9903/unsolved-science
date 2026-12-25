@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21022",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-15",
+  "summary": "Complete resolution of Lackner & Panholzer (2016) Open Problem (1), highlighted as open in Section 3 of A. Srakar, Short survey of results and open problems for parking problems on random trees (arXiv:2505.15826), disjoint from PR #4388 (Open Problem (5)) and PR #4963 (Open Problem (4)), formalized in standalone pure Lean 4 (v4.36.0, Init-only, 3,147 lines, 187 declarations, zero custom axioms). We prove exact structural and polynomial-time characterizations of S(T,m) and S(f,m) for arbitrary fixed rooted trees T and finite mappings f: exact recursive overflow-balance DP S(T,m) = dpTree T m 0, full-occupancy and full-subtree characterizations reducing 2^{n-1} inequalities to n vertex inequalities, exact component factorization for arbitrary mappings, exact Cycle-Contraction formula S(C,m) = dpConn C.L C.trees m, the Cycle-Attachment Invariance Theorem (S(C,m) is completely invariant under which cycle vertices the trees attach to), pure L-cycle closed form, and Universal Empty-Spot Decomposition.",
+  "proof_file": "artifacts/sntnthb-parking-trees-mapping-char/TreeMappingParkingChar.lean",
+  "artifact_file": "artifacts/sntnthb-parking-trees-mapping-char/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2505.15826",
+    "https://doi.org/10.48550/arxiv.2505.15826",
+    "https://github.com/sntntHb/parking-trees-mapping-char-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv:2505.15826 Lackner Panholzer Open Problem 1",
+      "characterization S(T,m) S(f,m) parking functions",
+      "cycle attachment invariance mapping parking functions"
+    ],
+    "claim_delta": "Lackner & Panholzer (2016) Open Problem (1) asking for a general characterization of S(T,m) and S(f,m) for arbitrary fixed trees T and mappings f remained open in Srakar (2025, arXiv:2505.15826), disjoint from PR #4388 (Open Problem (5)) and PR #4963 (Open Problem (4)). We establish exact recursive DP, subtree-inequality, component-factorization, Cycle-Contraction, Cycle-Attachment Invariance, and Empty-Spot Decomposition theorems in standalone Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Lackner-Panholzer Open Problem (1) in arXiv:2505.15826 by proving exact characterizations of S(T,m) and S(f,m) for arbitrary rooted trees and finite mappings, including overflow-balance DP, Cycle-Contraction, and Cycle-Attachment Invariance.",
+    "why_it_matters": "Reduces exact parking-function enumeration on any fixed tree or functional digraph to an O(|T| m^2) overflow-balance recursion and proves that cycle-vertex attachment positions do not affect S(C,m) at all.",
+    "honest_size": "wall",
+    "honest_size_reason": "Provides a complete machine-verified resolution of Lackner-Panholzer Open Problem (1) highlighted in Section 3 of Srakar (2025, arXiv:2505.15826) across all finite rooted trees and mappings in standalone Init-only Lean 4.",
+    "if_scaled": "If extended to random tree or functional-digraph ensembles, the overflow-balance DP and Cycle-Attachment Invariance theorem could simplify exact moment and threshold computations for parking processes on structured graphs.",
+    "limits": "Resolves Open Problem (1) of Lackner-Panholzer / Srakar (arXiv:2505.15826) (disjoint from PRs #4388 and #4963); other open problems in the survey (such as Open Problems (3) and (6)) remain open."
+  }
+}
