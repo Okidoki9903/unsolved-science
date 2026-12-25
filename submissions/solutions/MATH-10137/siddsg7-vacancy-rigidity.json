@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10137",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["openai-codex", "Python exact rational arithmetic"],
+  "date": "2026-12-01",
+  "summary": "Proves a uniform local isolation bound for the triangular lattice with any one point removed. In a fixed side-m equilateral triangle, any distinct packing with the same labelled sites at mutual distances at least one moves some site by at least 1/[12 m^2 (2m+3)].",
+  "artifact_file": "artifacts/siddsg7-vacancy-rigidity/results.json",
+  "proof_file": "artifacts/siddsg7-vacancy-rigidity/README.md",
+  "reduction": {
+    "target": "Restrict strict-packing searches to configurations outside explicit neighborhoods of every triangular one-vacancy packing",
+    "argument": "A cavity triangulation gives positive cotangent contact stresses and outward wall reactions. Noncontact chords carry zero stress. A corner vacancy uses one extra contact stress to restore equilibrium along the original walls. Expanding the distance inequalities bounds every contact projection and wall normal by a term quadratic in maximal displacement. Boundary chains and two intact coordinate lines per site bound maximal displacement by those projection errors. This yields an explicit radius for any vacancy and leaves the global conjecture open."
+  },
+  "references": [
+    "https://doi.org/10.4153/cmb-1961-018-7",
+    "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v2i1a1/pdf/",
+    "https://doi.org/10.1080/10586458.1993.10504266"
+  ]
+}
