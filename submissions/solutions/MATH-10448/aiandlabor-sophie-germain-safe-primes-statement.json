@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10448",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10448 by defining Sophie Germain primes (p prime with 2p + 1 prime) and safe primes (q prime with q = 2p + 1 for some prime p) in Lean 4.36.0. The attached file proves that p ↦ 2p + 1 maps Sophie Germain primes bijectively onto safe primes, proves that infinitude of Sophie Germain primes is equivalent to infinitude of safe primes and to unboundedness, and checks small examples; it does not settle the question.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-sophie-germain-safe-primes-statement/SophieGermainSafePrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks in one sentence whether there are infinitely many safe and Sophie Germain primes without defining either class or formally linking the two infinitude claims, leaving ambiguity over whether both primes must be verified and whether the two statements are equivalent.",
+    "proposed_fix": "Define IsSophieGermainPrime p as p.Prime ∧ (2 * p + 1).Prime and IsSafePrime q as q.Prime ∧ ∃ p, p.Prime ∧ q = 2 * p + 1. Prove that safe primes are the image of Sophie Germain primes under the injective map p ↦ 2 * p + 1, deduce equivalence of their infinitude and unboundedness, and verify small examples. The file does not settle the question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Safe_and_Sophie_Germain_primes",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
