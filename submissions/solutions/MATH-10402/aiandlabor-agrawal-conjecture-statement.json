@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10402",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10402 by formalizing Agrawal's conjecture in Lean 4.36.0 as divisibility (X^r - 1) ∣ ((X - 1)^n - (X^n - 1)) in (ZMod n)[X] for coprime positive integers n and r, concluding n.Prime ∨ n^2 ≡ 1 [MOD r]. The attached file proves that every prime p satisfies the congruence for all r, proves the boundary cases n = 1 and r = 1, and verifies the composite non-counterexample (n, r) = (4, 7); it does not prove the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-agrawal-conjecture-statement/Agrawal.lean",
+  "spec_issue": {
+    "loophole": "The catalog title is truncated (\"Agrawal's conjecture that given coprime positive integers n and r, if (X - 1)^n ≡ X^n - 1...\") and the double-modulus congruence (mod n, X^r - 1) is never formally defined, leaving open whether it means ideal membership in ℤ[X]/(n, X^r - 1) or divisibility by X^r - 1 in (ZMod n)[X]. It also does not clarify the boundary cases n = 1 or r = 1, where n^2 ≡ 1 (mod r) holds trivially. The card is misfiled under Algebra rather than Number Theory.",
+    "proposed_fix": "Define AgrawalCongruence n r as (X^r - 1 : (ZMod n)[X]) ∣ ((X - 1)^n - (X^n - 1)) (equivalently ideal membership in (n, X^r - 1) ⊆ ℤ[X]) and state Agrawal's conjecture as: for all positive integers n, r with Nat.Coprime n r, AgrawalCongruence n r → n.Prime ∨ n^2 ≡ 1 [MOD r]. Recategorize the entry under Number Theory. The attached Lean 4.36.0 / Mathlib v4.36.0 file records this statement, proves that every prime p satisfies the congruence via Frobenius in (ZMod p)[X], checks the boundary cases n = 1 and r = 1, and proves that (4, 7) fails both the congruence and the conclusion. It does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Agrawal%27s_conjecture",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/AgrawalConjecture.lean"
+  ]
+}
