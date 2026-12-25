@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30110",
+  "supersedes": "ARXC-30110/sntnthb-orb-phys-69-sklyanin",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Formally resolves ORB-PHYS-48 inside OpenProblemBench (ARXC-30110, arXiv:2610.11118v1; Jiang-Lang arXiv:2503.21147 Remark 4): proves that for the ferromagnetic Ising model on the square matching lattice Z^2_* with uniform coupling on nearest-neighbor and diagonal bonds, for every subcritical beta in [0, beta_c(Z^2_*)) there exists h_c(beta) > 0 such that whenever |h| < h_c(beta), the unique infinite-volume Gibbs measure contains almost surely a unique infinite + cluster and a unique infinite - cluster. Uses Z^2_* = T disjoint-union E_- edge-selection percolation p in [0,1], Ding-Song-Sun (arXiv:2107.09243) strong spatial mixing + GKS stochastic comparison, FKG covariance stability, deterministic local pivotal conversion across all topological subcases (k>=2, k=1, k=0 corner bridge), self-matching triangulation duality at (p,h)=(0,0), OSSS/DCRT sharpness in h, and Burton-Keane uniqueness. Note: ORB-PHYS-48 is independent of ORB-PHYS-69 (supersedes is set only for the shared ARXC-30110 index). Verified in pure Lean 4.36.0 core (IsingMatchingCoexistence.lean, 591 lines, 153 declarations, standard axioms only) and pure-stdlib Python checks (verify_all.py).",
+  "date": "2026-12-01",
+  "proof_file": "artifacts/sntnthb-orb-phys-48-ising-matching-coexistence/IsingMatchingCoexistence.lean",
+  "artifact_file": "artifacts/sntnthb-orb-phys-48-ising-matching-coexistence/README.md",
+  "references": [
+    "https://arxiv.org/abs/2610.11118v1",
+    "https://huggingface.co/datasets/zyli0627/OpenProblemBench/blob/main/problems/ORB-PHYS-48/README.md",
+    "https://arxiv.org/abs/2503.21147"
+  ],
+  "payload": {
+    "problem_id": "ARXC-30110",
+    "subproblem": "ORB-PHYS-48",
+    "relationship_to_other_arxc_30110_submissions": "Distinct OpenProblemBench subproblem (ORB-PHYS-48: coexistence of infinite + and - clusters on Z^2_*); independent of ORB-PHYS-69.",
+    "status": "SOLVED_COMPLETE",
+    "lean4_formal_verification": {
+      "file": "IsingMatchingCoexistence.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "declarations_audited": 153,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "starAdj_iff_tri_or_anti",
+        "starAdj_box_separation",
+        "cov_prod_le_sum",
+        "cov_cond_identity",
+        "pivotal_partition",
+        "diff_absorption_bound",
+        "crossing_prob_half",
+        "B1_all512_duality",
+        "B1_tri_crossing_duality",
+        "detour4_no_T_shortcut",
+        "corner_bridge_pivotality"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-orb-phys-48-ising-matching-coexistence/verify_all.py"
+  }
+}
