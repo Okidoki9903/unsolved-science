@@ -1,0 +1,12 @@
+name = "unsolved-science-heartbeat"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+GITHUB_REPO = "Okidoki9903/unsolved-science"
+GITHUB_REF = "main"
+MIN_RATE_LIMIT = "300"
+WORKFLOWS = "auto-merge-submissions.yml,live-counter.yml"
