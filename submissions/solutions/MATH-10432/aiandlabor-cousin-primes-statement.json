@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10432",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10432 by defining cousin prime pairs (p, p + 4) and stating the infinitude conjecture in Lean 4.36.0 as Set.Infinite {p : ℕ | p.Prime ∧ (p + 4).Prime}. The attached file proves that counting cousin prime pairs is equivalent to counting primes that belong to a cousin pair, proves that (3, 7) is the unique non-consecutive cousin prime pair (since 3 ∣ p + 2 for all p > 3), and checks the first five pairs; it does not prove the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-cousin-primes-statement/CousinPrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement is only the six-word question \"Are there infinitely many cousin primes?\" It never defines a cousin prime (primes differing by 4, as opposed to twin primes differing by 2 or sexy primes differing by 6), does not say whether the count is over pairs (p, p + 4) or over individual primes belonging to a cousin pair, and does not clarify whether p and p + 4 must be consecutive primes (they need not be, as (3, 7) has 5 between them). The card is also misfiled under Analysis & PDEs rather than Number Theory.",
+    "proposed_fix": "Define IsCousinPrimeLesser p := p.Prime ∧ (p + 4).Prime (without requiring p and p + 4 to be consecutive) and state the question as Set.Infinite {p : ℕ | IsCousinPrimeLesser p}. Recategorize the entry under Number Theory. The attached Lean 4.36.0 / Mathlib v4.36.0 file records both the pair form and the individual-prime form, proves they are logically equivalent, proves that for every cousin pair with p > 3 the midpoint p + 2 is divisible by 3 and therefore composite (making (3, 7) the sole non-consecutive pair), and verifies the first five pairs (3, 7), (7, 11), (13, 17), (19, 23), and (37, 41). It does not prove the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Cousin_prime",
+    "https://oeis.org/A023200",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
