@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10181",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10181 by defining a Jordan curve in Lean 4.36.0 as a continuous injection Circle → ℝ × ℝ and an inscribed square as four vertices in Set.range γ forming a non-degenerate (possibly rotated) square with nonzero side vector v. The attached file proves that non-degenerate squares have equal positive side lengths and diagonals of length √2 times the side length, rules out the degenerate (p, p, p, p) loophole, and verifies the unit circle case; it does not prove the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-inscribed-square-statement/InscribedSquare.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether every Jordan curve has an inscribed square without defining either \"Jordan curve\" or \"inscribed square\". This leaves three classic formalization loopholes: (1) omitting non-degeneracy allows the trivial four-coincident-points tuple (p, p, p, p) to \"inscribe\" a zero-side square in every nonempty curve; (2) restricting to axis-aligned squares strengthens the problem into a false statement; and (3) \"inscribed\" could be misread as requiring the edges of the square to lie inside the curve's interior rather than only requiring the four vertices to lie on the curve. The card is also misfiled under Optimization & Operations Research rather than Geometry & Topology.",
+    "proposed_fix": "Define IsJordanCurve γ for γ : Circle → ℝ × ℝ as Continuous γ ∧ Function.Injective γ (automatically a topological embedding since Circle is compact and ℝ × ℝ is Hausdorff). Define IsNonDegenerateSquare a b c d via a nonzero side vector v : ℝ × ℝ with b = a + v, c = a + v + rot90 v, d = a + rot90 v (allowing arbitrary rotations while excluding zero side length), and require only that a, b, c, d ∈ Set.range γ. Recategorize under Geometry & Topology. The attached Lean 4.36.0 / Mathlib v4.36.0 file records this statement, proves the side-length and diagonal identities, proves ¬ IsNonDegenerateSquare p p p p, and verifies that the unit circle is a Jordan curve with an inscribed square. It does not prove the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Inscribed_square_problem",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
