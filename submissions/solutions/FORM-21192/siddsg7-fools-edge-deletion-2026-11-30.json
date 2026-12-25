@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21192",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["GPT-6", "C++20", "Python"],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Answers the eventual-existence question for decreasing edge deletions in fool’s solitaire. Such connected graphs exist at every order n>=4, and a matching-based construction gives at least 2^(n^2/4-O(n log n)) affected graph classes. Exact enumeration finds no drop larger than one through order nine.",
+  "proof_file": "artifacts/siddsg7-fools-edge-deletion.md",
+  "artifact_file": "artifacts/siddsg7-fools-edge-deletion-counts.csv",
+  "acknowledges": ["FORM-21192/aghilliotti-chorded-odd-cycle-peg-solitaire"],
+  "reduction": {
+    "target": "Beeler and Rodriguez Section 5(ii), existence and counting of decreasing edge deletions",
+    "argument": "Complementing and reversing jumps reduces the terminal-set test to single-peg reachability. Two universal cross-part vertices and a fixed matching turn arbitrary choices of the remaining cross edges into graphs with an exact one-peg drop, giving a direct counting lower bound."
+  },
+  "payload": {
+    "source_question": "Beeler and Rodriguez 2012, Section 5(ii), whether decreasing edge deletions disappear at sufficiently large order. Also bounds the size of decreases through order nine for Section 5(i).",
+    "connected_graphs_checked": 273192,
+    "connected_deletions_checked": 4836080,
+    "decreasing_deletions": 3218,
+    "largest_decrease_through_order_nine": 1,
+    "counted_family_lower_bound": "2^((a-2)(b-1))/(a!b!), where b=floor((n-2)/2) and a=n-b, valid for n>=6"
+  },
+  "references": [
+    "https://doi.org/10.2140/involve.2012.5.473",
+    "https://faculty.etsu.edu/beelerr/cumberlandtalk.pdf",
+    "https://arxiv.org/abs/1402.7105",
+    "https://users.cecs.anu.edu.au/~bdm/data/graphs.html",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1244"
+  ]
+}
