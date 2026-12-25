@@ -236,6 +236,26 @@ def _write_feed(root: Path, entries: list[dict]) -> None:
 
 
 class SyncMissingTests(unittest.TestCase):
+    def test_dry_run_rejects_registry_entry_without_a_doi(self) -> None:
+        for entry in ({"record_id": 999}, {"doi": "  ", "record_id": 999}):
+            with self.subTest(entry=entry), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                _write_feed(root, [{"problem_id": "CS-0001"}])
+                registry_path = dois.doi_registry_path(root)
+                registry_path.write_text(
+                    json.dumps({"entries": {"CS-0001": entry}}), encoding="utf-8"
+                )
+                output_dir = root / "output"
+                stderr = io.StringIO()
+                with mock.patch("sys.stderr", stderr), mock.patch("sys.stdout", io.StringIO()):
+                    code = zp.main([
+                        "--sync-missing", "--dry-run", "--commit", FIXED_SHA,
+                        "--root", str(root), "--output-dir", str(output_dir),
+                    ])
+                self.assertEqual(code, 1)
+                self.assertIn("DOI registry entry for CS-0001 is missing doi", stderr.getvalue())
+                self.assertFalse((output_dir / "zenodo-result.json").exists())
+
     def test_dry_run_on_real_repo_skips_phys_0005_and_writes_nothing(self) -> None:
         before = (ROOT / "web" / "data" / "dois.json").read_text(encoding="utf-8")
         with tempfile.TemporaryDirectory() as tmp:

@@ -85,9 +85,6 @@ def normalize_registry(payload: Any, *, source: str = "registry") -> dict[str, A
             continue
         if not isinstance(rec, dict):
             raise DoiRegistryError(f"Invalid DOI registry entry for {pid}: expected an object")
-        doi = str(rec.get("doi") or "").strip()
-        if not doi:
-            continue
         entries[pid] = normalize_record(pid, rec)
     return {
         "updated_at": str(payload.get("updated_at") or ""),
