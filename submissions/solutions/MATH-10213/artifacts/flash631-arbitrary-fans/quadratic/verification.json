@@ -1,0 +1,210 @@
+{
+  "python": "3.12.14",
+  "logicalProcessors": 1,
+  "baseCommit": "3efdf206eec99d16252d80cb01cc153aeff865a8",
+  "lean": {
+    "command": "python -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10213/artifacts/flash631-arbitrary-fans/Orbits.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "elapsedSeconds": 8.127114,
+    "compiled": true,
+    "kernelRechecked": true,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "quadratic/check_balance.py": {
+      "command": "python -I -O -B quadratic/check_balance.py",
+      "elapsedSeconds": 1.857751,
+      "result": {
+        "orderedParentHistories": 124,
+        "nonzeroWeightAssignments": 56312,
+        "designatedLargestVertices": 250134,
+        "sharpExampleColorings": 2040
+      }
+    },
+    "quadratic/check_tree.py": {
+      "command": "python -I -O -B quadratic/check_tree.py",
+      "elapsedSeconds": 0.322449,
+      "result": [
+        "5733 exact allocations from the bounded inventory; 273 cases satisfying the mass hypothesis"
+      ]
+    },
+    "quadratic/check_guard.py": {
+      "command": "python -I -O -B quadratic/check_guard.py",
+      "elapsedSeconds": 0.693245,
+      "result": {
+        "examples": [
+          {
+            "g": 61,
+            "q": 4,
+            "startingA": 152,
+            "prepended": 1220,
+            "pivots": 61,
+            "finalA": 4117,
+            "seedTriangles": 4109,
+            "coreTriangles": 1,
+            "finalOrder": 37049,
+            "hooked": false,
+            "pairOrbits": 31,
+            "treeAllocation": false,
+            "labelsInVacantStrip": 1,
+            "loads": {
+              "0": 4138,
+              "61": 63,
+              "105560": 32847
+            }
+          },
+          {
+            "g": 1,
+            "q": 0,
+            "startingA": 4,
+            "prepended": 12,
+            "pivots": 1,
+            "finalA": 50,
+            "seedTriangles": 50,
+            "coreTriangles": 1,
+            "finalOrder": 454,
+            "hooked": true,
+            "pairOrbits": 1,
+            "treeAllocation": false,
+            "labelsInVacantStrip": 1,
+            "loads": {
+              "0": 49,
+              "1": 3,
+              "1289": 401
+            }
+          },
+          {
+            "g": 61,
+            "q": 4,
+            "startingA": 152,
+            "prepended": 1220,
+            "pivots": 61,
+            "finalA": 4117,
+            "seedTriangles": 4109,
+            "coreTriangles": 3,
+            "finalOrder": 37049,
+            "hooked": false,
+            "pairOrbits": 31,
+            "treeAllocation": true,
+            "labelsInVacantStrip": 14,
+            "loads": {
+              "0": 16106,
+              "61": 7000,
+              "105438": 4500,
+              "105560": 6500,
+              "105621": 2940
+            }
+          }
+        ],
+        "missingPivotsRejected": 2
+      }
+    },
+    "quadratic/check_threshold.py": {
+      "command": "python -I -O -B quadratic/check_threshold.py",
+      "elapsedSeconds": 0.397237,
+      "result": {
+        "thresholdCases": 1728,
+        "exactSideMassCases": 1305,
+        "noSingletonCasesRejected": 1
+      }
+    },
+    "check_seed.py": {
+      "command": "python -I -O -B check_seed.py",
+      "elapsedSeconds": 0.438867,
+      "result": {
+        "ordinary": [
+          {
+            "g": 1,
+            "q": 0,
+            "p": 40,
+            "lowEnd": 364,
+            "seedOrder": 364
+          },
+          {
+            "g": 61,
+            "q": 4,
+            "p": 1000,
+            "lowEnd": 9112,
+            "seedOrder": 9104,
+            "extendedEffectiveOrder": 37057,
+            "extendedPhysicalOrder": 37049,
+            "finalOrderForBulk": 38757,
+            "modularBulk": 28
+          },
+          {
+            "g": 61,
+            "q": 200,
+            "p": 4804,
+            "lowEnd": 48640,
+            "seedOrder": 48240
+          }
+        ],
+        "hookedPaddingPhysicalOrder": 14,
+        "completeResidueCases": 2420,
+        "corruptionsRejected": 4
+      }
+    },
+    "check_lift.py": {
+      "command": "python -I -O -B check_lift.py",
+      "elapsedSeconds": 2.05195,
+      "result": [
+        "g=11 d=7: 1723 checked orbit allocations; all 572 triangles assigned and full difference interval verified",
+        "g=17 d=8: 3070 checked orbit allocations; all 1020 triangles assigned and full difference interval verified",
+        "g=31 d=7: 4853 checked orbit allocations; all 1612 triangles assigned and full difference interval verified"
+      ]
+    },
+    "check_complete.py": {
+      "command": "python -I -O -B check_complete.py",
+      "elapsedSeconds": 2.260476,
+      "result": {
+        "combined": {
+          "order": 333509,
+          "coreBlocks": 3,
+          "markedVertices": 7,
+          "modulus": 61,
+          "seedBlocks": 37049,
+          "freeTriangles": 296460,
+          "allocatedDoubleOrbits": 9,
+          "actualAddedLoads": {
+            "0": 160146,
+            "1586": 9723,
+            "1708": 14587,
+            "7259": 1620,
+            "8967": 19452,
+            "938515": 4879,
+            "939308": 123099
+          },
+          "rejectedCorruptions": 2
+        },
+        "pruning": {
+          "arbitraryMarkedSets": 54592,
+          "cutVertexSets": 114
+        },
+        "thresholdCases": 864
+      }
+    }
+  },
+  "sha256": {
+    "CUBIC.md": "6d5e4bd684edf9d3d2346953c1b46a75975be2355ccadb0b8f021e5e0220d997",
+    "LIFT.md": "3ed86638f80754a317a4959e31d23d251a270dd614ecc12e2b54d1a6f4d94a6c",
+    "Orbits.lean": "6ea1c92550fe0b4c6a1676979094945e93e594cf4303190f8cfc8e90befac5c1",
+    "README.md": "fe17a35341a7358ce3759cd8824c8f856bfa7da6611c9ace4b233695216e8f24",
+    "SEED.md": "94ca88168028a7e170f9d7f27cd7a422c55c9d10c1059f7962c6e01cb7bbaa25",
+    "check_complete.py": "3805e8feec97f1610a8f47e647bc4ba7ad4e103ddcbb01465a44802fd9622c30",
+    "check_lift.py": "48dba9304671944d5756b7adc903efe493f359f2480194a5ec47af729411142f",
+    "check_seed.py": "c926963062b6acd23aad759e5b9ffad1d60b06e1e6feca170dcf3d5ae2b4bf76",
+    "quadratic/BALANCE.md": "5be493b62f304198d2403080b5e7d5a661116cceed95fbaa88aeb4c873dd20ab",
+    "quadratic/GUARD.md": "44e80a5b552a83ac5e46a9baa11febd3d24b5ca7beae9a7a125e560c9f5ce5b0",
+    "quadratic/TREE.md": "c0de8a317444a32b88a11c46587e9542b7b86fe63cbe2f1e5fb4c4c706cbc17c",
+    "quadratic/check_balance.py": "a84b3156f7848f2c39b10920f298c2a3ab61fcc9067ece3d1d4e36812c2d9a76",
+    "quadratic/check_guard.py": "c230cad02613739352360c900d63bb218a70d624e487132f877e66674bf785bc",
+    "quadratic/check_threshold.py": "2f0f80fa1823d8255e24515e4093a106cb3fd5b1d71d958dfee045131c414d9b",
+    "quadratic/check_tree.py": "5ff1418615fb552713af8df64ea001d7d2a7fc635f58361d1d77eb11b377c85d",
+    "verification.json": "2a2343a886e13446832adc448540ec35ed8a03dc941504fcc12cb5baa6ff9a96",
+    "flash631-arbitrary-fans.json": "93b8815f210206870f4dbc38da2999d80147147f3bb92f46a2a6c2b3f34ff056"
+  }
+}

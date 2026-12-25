@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10213",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "agent": "Codex",
+  "models_or_engines": ["OpenAI Codex", "Python 3.12", "Lean 4.36.0"],
+  "date": "2026-12-02",
+  "summary": "Give Rosa labelings for every split of added bare triangles among k prescribed vertices of an e-triangle cactus whenever the final order is at least 36000000 e k^2. Any mark tied for the largest fan can receive zero. The result gives an explicit finite range for each fixed number of cut vertices and a positive lower density of triangles missed by any fixed number of vertices in growing counterexamples. The full conjecture remains open.",
+  "artifact_file": "artifacts/flash631-arbitrary-fans/README.md",
+  "proof_file": "artifacts/flash631-arbitrary-fans/Orbits.lean",
+  "reduction": {
+    "target": "Reduce Rosa's conjecture to an explicit finite range for each fixed number of cut vertices by a uniform construction for arbitrarily many marked vertices.",
+    "argument": "A weighted three-coloring balances the two placement types while keeping the largest fan at zero. A modular seed with vacant initial high slots lets every orbit of an inflated Langford pairing split freely between its two assigned opposite-type hubs. A bipartite tree then allocates the orbits to meet all prescribed loads. The order bound is 36000000 e k^2. Removing bare triangles bounds the retained core by k-1 blocks when the marks are all cut vertices, or by 2d+2(k-1) when d blocks miss the chosen marks. The artifact also retains the earlier cubic construction and its checks."
+  },
+  "references": [
+    "https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p151.pdf",
+    "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+    "https://doi.org/10.1016/0012-365X(83)90008-0",
+    "https://doi.org/10.1016/j.ejc.2015.11.004",
+    "https://bica.the-ica.org/Volumes/84/Reprints/BICA2018-24-Main-Reprint.pdf#page=10",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3754",
+    "https://github.com/Okidoki9903/unsolved-science/pull/3765"
+  ],
+  "novelty": {
+    "class": "special_case",
+    "claim_delta": "For any fixed number k of cut vertices, the construction reduces possible exceptions to a finite range, with a 36,000,000 e k^2 sufficient bound for prescribed fans. PR #3754 has smaller bounds for up to three marks; #3765 covers up to four cut vertices at every order.",
+    "searched": [
+      "2025 AJC source paper",
+      "2026-12-02 web search",
+      "GitHub MATH-10213 PRs",
+      "prior_art.py online: partial; 429 and 404",
+      "local prior-art index absent"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://ajc.maths.uq.edu.au/pdf/91/ajc_v91_p242.pdf",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://doi.org/10.1016/j.ejc.2015.11.004",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3754",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3765",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3794",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Limits possible failures to a finite range when the number of cut vertices is fixed.",
+    "why_it_matters": "This turns each fixed-cut-count case into a finite, though potentially very large, set of checks.",
+    "honest_size": "brick",
+    "honest_size_reason": "The bound applies to any fixed cut count; related submissions cover smaller or differently shaped classes.",
+    "if_scaled": "Smaller bounds or new constructions could make more fixed-count cases practical to check.",
+    "limits": "The bound does not settle all fixed-cut-count cases or the general conjecture. Lean checks selected arithmetic, while the graph proof is written."
+  }
+}
