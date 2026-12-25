@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "GEO-10009",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": ["GPT-6", "Python 3.12", "UVic ESCM v2.9 archived output", "PyCO2SYS 1.8.3.4"],
+  "date": "2026-11-30",
+  "summary": "A replay of 27 UVic snapshots finds opposite pH and aragonite-threshold recovery rankings at 1,000–3,000 m in year 2501, and shows pathway convergence can precede recovery toward the historical baseline.",
+  "spec_issue": {
+    "loophole": "A recovery timescale can change with the selected depth, baseline, or carbonate metric even in the same archived model and forcing scenario. In year 2501 the 1,000–3,000 m overshoot band has 1.32 percentage points less aragonite-undersaturated volume than the reference while its mean pH is 0.0113 lower and 31.1% of the band is over 0.02 pH units lower cellwise. By 3001 the overshoot mean in that band is 0.0076 higher than the reference but 0.0853 lower than the historical 1755 benchmark.",
+    "proposed_fix": "Define the scenario, model ensemble, baseline, depth boundaries, spatial support, carbonate metric, tolerance and required persistence. Report recovery to the historical baseline and convergence to a contemporaneous reference explicitly, along with paired spatial exceedance and the sampling or censoring resolution."
+  },
+  "acknowledges": ["GEO-10009/0jz-spec-audit-acidification-recovery-path-free"],
+  "artifact_file": "artifacts/siddsg7-depth-recovery/README.md",
+  "references": [
+    "https://doi.org/10.1029/2020GL088507",
+    "https://doi.org/10.20383/101.0248",
+    "https://doi.org/10.5194/gmd-15-15-2022",
+    "https://www.teos-10.org/pubs/gsw/html/gsw_contents.html"
+  ]
+}
