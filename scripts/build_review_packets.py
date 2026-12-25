@@ -454,6 +454,7 @@ def render_atom_feed(
         '<feed xmlns="http://www.w3.org/2005/Atom">\n'
         f"  <id>{SITE_BASE}{_esc(feed_path)}</id>\n"
         f"  <title>{_esc(title)}</title>\n"
+        "  <author><name>Unsolved Science</name></author>\n"
         f"  <link href=\"{SITE_BASE}{_esc(feed_path)}\" rel=\"self\" />\n"
         f"  <link href=\"{SITE_BASE}/review/\" />\n"
         f"  <updated>{_esc(updated)}</updated>\n"
