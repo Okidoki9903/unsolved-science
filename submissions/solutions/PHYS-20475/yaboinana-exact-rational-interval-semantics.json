@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20475",
+  "contribution_type": "spec_audit",
+  "github_handle": "yaboinana",
+  "models_or_engines": ["codex"],
+  "agent": "codex",
+  "summary": "Define exact verification for approximate CCUS inputs and show how midpoint substitution can reverse a benchmark verdict.",
+  "date": "2026-11-30",
+  "acknowledges": ["PHYS-20475/unbowedgod-spec-audit-ccus-carbon-accounting-boundary"],
+  "references": ["https://doi.org/10.3389/fenrg.2014.00055"],
+  "proof_file": "artifacts/yaboinana-exact-rational-interval-semantics/verify_spec_audit.py",
+  "spec_issue": {
+    "loophole": "The earlier audit identifies a missing lifecycle boundary and recommends uncertainty ranges. This audit addresses the quantifier and numeric encoding after that boundary is fixed. The source gives an estimated building-materials reduction of 1.6 Gt CO2/year, about 5% of global emissions as of 2011. Their literal quotient is 32 Gt CO2/year, while the storage section separately describes annual emissions as on the order of 30. These approximate statements can coexist and need not refer to identical accounting periods. Neither statement defines a rational interval or tells the verifier which scenarios must pass. Even with the same boundary, target and uncertainty intervals, evaluating midpoint inputs instead of all admissible inputs can reverse the verdict. The attached synthetic ledger demonstrates this with net avoided CO2 of 6/5 at the midpoint and 4/5 in the worst case, against a target of 1.",
+    "proposed_fix": "For a benchmark under the preceding audit's lifecycle boundary, publish a versioned instance with units, horizon, counterfactual, provenance, fixed target and a Cartesian product of closed rational intervals. Specify whether this box is the intended scenario set or a conservative outer bound. It does not assert statistical independence. Each number is an integer or a reduced fraction with a positive denominator. Freeze all bounds and the set of permitted routes before evaluation. Candidates provide fixed nonnegative rational allocations on those routes. For these allocations, publish mass-balance residuals, capacity slacks and net avoided CO2 as affine functions of the uncertain coefficients. Require both the minimum and maximum of each balance residual to equal zero, every minimum capacity slack to be nonnegative, and the minimum net avoided CO2 to meet the target. To minimize an affine expression on the box, use each lower endpoint for a nonnegative coefficient and each upper endpoint for a negative coefficient. Reverse the choices for a maximum. Use the same coordinate for repeated occurrences of a shared input and combine its coefficients before taking endpoints. Exclude dependent scenario sets and non-affine expressions from the endpoint rule unless a different exact verifier is specified. The exact verdict applies to the published model and scenario set. Empirical uncertainty remains in the choice of that set."
+  },
+  "payload": {
+    "source_literal_arithmetic": {
+      "storage_capacity_upper_figure_gt": "11000",
+      "annual_emissions_order_of_magnitude_gt_per_year": "30",
+      "literal_capacity_divided_by_annual_emissions_years": "1100/3",
+      "building_materials_reduction_gt_per_year": "8/5",
+      "building_materials_share_of_global_emissions": "1/20",
+      "literal_implied_annual_emissions_gt_per_year": "32"
+    },
+    "synthetic_example": {
+      "units": "Tonnes of CO2 per benchmark year for flows, capacities and target. Tonnes retained or emitted per tonne allocated for route coefficients.",
+      "boundary": "One source and two routes. The baseline vents the captured portion. The retained fraction accounts for reversals within the fixed horizon, and each route's emissions factor covers additional process and transport emissions.",
+      "captured": "2",
+      "source_capacity": ["2", "5/2"],
+      "routes": {
+        "storage": {"allocation": "3/2", "capacity": ["3/2", "2"], "retention": ["4/5", "1"], "emissions": ["1/10", "1/5"]},
+        "utilization": {"allocation": "1/2", "capacity": ["1/2", "1"], "retention": ["0", "1/2"], "emissions": ["0", "1/5"]}
+      },
+      "target": "1",
+      "expected": {"minimum": "4/5", "midpoint": "6/5", "maximum": "8/5", "midpoint_pass": true, "robust_pass": false}
+    },
+    "reproduction": "From the repo root, run python submissions/solutions/PHYS-20475/artifacts/yaboinana-exact-rational-interval-semantics/verify_spec_audit.py with Python 3.10 or newer. The test reads this JSON from the submission directory and needs no third-party packages."
+  }
+}
