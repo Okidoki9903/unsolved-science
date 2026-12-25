@@ -479,9 +479,13 @@ def verify(payload: dict[str, Any], backend: str | None = None, qs_cls: Any = "l
     for item in _as_list(claims.get("entanglement_entropy"), "entanglement_entropy"):
         if not isinstance(item, dict) or "subsystem" not in item or "value" not in item:
             raise PayloadError("entanglement_entropy items need 'subsystem' and 'value'")
-        e = entropy_bits(state, item["subsystem"], n)
-        add("entanglement_entropy", str(item["subsystem"]), item["value"], e,
-            abs(e - _num(item["value"], "entropy")) <= max(tol, 1e-7))
+        subsystem = item["subsystem"]
+        e = entropy_bits(state, subsystem, n)
+        claimed = _num(item["value"], "entropy")
+        max_entropy = min(len(subsystem), n - len(subsystem))
+        if not 0 <= claimed <= max_entropy:
+            raise PayloadError(f"entropy must be in [0, {max_entropy}] bits")
+        add("entanglement_entropy", str(subsystem), item["value"], e, abs(e - claimed) <= max(tol, 1e-7))
     for item in _as_list(claims.get("expectations"), "expectations"):
         if not isinstance(item, dict) or not isinstance(item.get("pauli"), str) or "value" not in item:
             raise PayloadError("expectations items need 'pauli' (str) and 'value'")
