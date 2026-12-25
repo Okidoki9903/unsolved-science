@@ -90,11 +90,11 @@ def verify_nowcast(payload: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
         if med == y:
             exact_medians += 1
 
-    mean_wis = round(sum(week_wis.values()) / len(week_wis), 4)
+    mean_wis = sum(week_wis.values()) / len(week_wis)
     cov90 = round(coverage_90 / len(GROUND_TRUTH), 4)
-    split_wis = {name: round(sum(week_wis[w] for w in weeks) / len(weeks), 4) for name, weeks in SPLITS.items()}
+    split_wis = {name: sum(week_wis[w] for w in weeks) / len(weeks) for name, weeks in SPLITS.items()}
     lo, hi = min(split_wis.values()), max(split_wis.values())
-    split_ratio = round(hi / lo, 4) if lo > 0 else None
+    split_ratio = hi / lo if lo > 0 else None
     cross_split_ok = hi <= BASELINE_WIS_THRESHOLD and (split_ratio is None or split_ratio <= SPLIT_RATIO_MAX)
     suspected_overfit = mean_wis < OVERFIT_WIS_FLOOR or exact_medians > EXACT_MEDIAN_WEEKS_MAX
     ok = mean_wis <= BASELINE_WIS_THRESHOLD and cov90 >= 0.80 and cross_split_ok and not suspected_overfit
