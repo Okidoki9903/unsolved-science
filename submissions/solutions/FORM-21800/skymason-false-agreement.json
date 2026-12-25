@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21800",
+  "contribution_type": "spec_audit",
+  "github_handle": "SkyMason",
+  "date": "2026-12-01",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Node.js / ECMAScript"
+  ],
+  "summary": "For a four-worker ring with initial mean 1, enumerate a +1 error on one directed transmission at each of the first 12 pair exchanges. In 22 of 24 cases all four values come within 0.01 of one another while each is more than 0.05 from 1 within 24 exchanges. The earliest witness fires at exchange 17. The uncorrupted control never satisfies both conditions.",
+  "artifact_file": "artifacts/skymason-false-agreement/README.md",
+  "spec_issue": {
+    "loophole": "Agreement among replicas can be used as a correctness verdict without checking the target aggregate. Pair averaging converges around the mass present after a receive-side corruption, so a small spread alone accepts inaccurate answers.",
+    "proposed_fix": "Specify the intended original mean, the fault location and units, the horizon, and separate spread and accuracy predicates. Replay a no-fault control and enumerate all eligible receive positions. Report time to false agreement and censored cases separately."
+  },
+  "references": [
+    "https://doi.org/10.1177/1094342018762531"
+  ],
+  "payload": {
+    "cases": 24,
+    "hits": 22,
+    "first_exchange": 17
+  }
+}
