@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10233",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10233 by removing the broken wiki markup (\"{{citation\") and formalizing the degree-57 girth-5 Moore graph existence problem in Lean 4.36.0 on Fin 3250 via the exact combinatorial characterization: 57-regular, triangle-free, and every pair of distinct non-adjacent vertices has a unique common neighbor. The attached file proves that every girth-5 Moore graph has no 4-cycles and verifies that C_5 on Fin 5 is a degree-2 girth-5 Moore graph; it does not settle the d = 57 case.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-moore-graph-deg57-statement/MooreGraph57.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement ends with raw unparsed wiki markup (\"Does a Moore graph with girth 5 and degree 57 exist?{{citation\") and never defines a Moore graph, girth 5, or degree 57. Without pinning the graph to be simple, undirected, finite, 57-regular, and achieving the Moore bound |V| = d^2 + 1 = 3250 with girth 5 (equivalently srg(3250, 57, 0, 1)), a formalization could allow multigraphs, loops, infinite 57-regular trees of infinite girth, or larger graphs of girth 5 that miss the Moore bound.",
+    "proposed_fix": "Clean the statement to remove \"{{citation\" and define IsMooreGraphGirth5 V G d for a finite simple undirected graph G on V as: Fintype.card V = d^2 + 1, G.IsRegularOfDegree d, triangle-free (no 3-cycles), and every pair of distinct non-adjacent vertices has a unique common neighbor (which enforces both diameter 2 and no 4-cycles). State the open problem as ∃ (G : SimpleGraph (Fin 3250)) (_ : DecidableRel G.Adj), IsMooreGraphGirth5 (Fin 3250) G 57. The attached Lean 4.36.0 / Mathlib v4.36.0 file records this definition, proves that it forbids 4-cycles, and verifies the d = 2 sanity check C_5 on Fin 5. It does not settle d = 57."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Hoffman%E2%80%93Singleton_theorem",
+    "https://en.wikipedia.org/wiki/Moore_graph",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
