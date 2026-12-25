@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20794",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0",
+    "Python exact fractions"
+  ],
+  "date": "2026-11-30",
+  "summary": "Refutes Banderier's Dreidel Conjecture 3. Under the printed first-ruin rules, two players starting with three tokens give E[T]^2/Var(T) = 1374778084/1023145823, distinct from 2/3.",
+  "proof_file": "artifacts/aghilliotti-dreidel-first-ruin-ratio/SOLUTION.md",
+  "payload": {
+    "source_scope": "Demaine, Fleischer, Fraenkel and Nowakowski, Open Problems at the 2002 Dagstuhl Seminar on Algorithmic Combinatorial Game Theory, item 6, version 2, Banderier Conjecture 3, Theoretical Computer Science 313 (2004), 539–543.",
+    "result": "At two players and three tokens each, the expected spin count is 74156/17895 and its second moment is 3197231876/106743675. The squared mean divided by the variance is 1374778084/1023145823, whereas Conjecture 3 predicts 2/3.",
+    "secondary_check": "The UBC page's separate floor-half and one-token Shin game with ruin on an unaffordable mandatory payment likewise yields a counterexample, 826129952/539980127 at two starting tokens each.",
+    "method": "Exact rational first-step equations on the ten reachable nonterminal states. A sequence of at most two spins leads to ruin from each state, giving invertibility of the moment systems.",
+    "verification_scope": "The written first-step proof identifies the exact rational moments. Python enumerates both chains and solves their moment systems with fractions. The supplementary Lean certificate checks transitions, absorption paths, equations and ratios. The companion asymptotic note is a separate written argument."
+  },
+  "references": [
+    "https://erikdemaine.org/papers/DagstuhlGames2002Open/paper.pdf#page=3",
+    "https://www.cs.ubc.ca/labs/algorithms/tpsg/dreidel.html",
+    "https://arxiv.org/abs/math/0403404",
+    "https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/dreidel.pdf",
+    "https://doi.org/10.1080/10236198.2019.1691541"
+  ],
+  "artifact_file": "artifacts/aghilliotti-dreidel-first-ruin-ratio/check.py"
+}
