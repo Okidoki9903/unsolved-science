@@ -20,7 +20,7 @@ from typing import Any
 
 HONESTY_LABEL = "Computational prediction, not a lab result, and not for clinical use."
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
-MUTABLE_REVISIONS = frozenset({"main", "master", "latest", "head", "trunk", "default"})
+COMMIT_SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 STAGE1_TOKEN_RE = re.compile(r"^[+-][A-Z0-9][A-Z0-9._-]{0,31}$")
 GENE_SYMBOL_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$")
 
@@ -180,8 +180,8 @@ def check_cell_response(
     sub_dir = submission_path.parent
     model_id = str(crp.get("model_id") or "").strip()
     revision = str(crp.get("revision") or "").strip()
-    if not revision or revision.lower() in MUTABLE_REVISIONS:
-        errs.append(f"cell_response_prediction.revision must be a pinned git SHA or immutable tag (got {revision!r})")
+    if not COMMIT_SHA_RE.fullmatch(revision):
+        errs.append(f"cell_response_prediction.revision must be a full 40-character lowercase hex commit SHA (got {revision!r})")
 
     # Weights list + SHA-256 format
     weights = crp.get("weights")
