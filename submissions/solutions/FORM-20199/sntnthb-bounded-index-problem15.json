@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20199",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Problem 15 negatively from A. I. Bandura and O. B. Skaskiv, Open problems for entire functions of bounded index in direction (Matematychni Studii 43(1), 2015, pp. 103-109), strictly disjoint from PRs #4891 (Problems 8 & 9), #4904 (Problem 11 / Conjecture 3), #4912 (Problem 16 / Conjecture 4), #4916 (Problem 14), and #4935 (Problem 7 / Conjecture 2). For every n, m >= 1 and every nonzero b^(1) in C^n and b^(2) in C^m, setting h(w) = prod_{k>=1} (1 - w/4^(k^2))^k, g(w) = int_0^w exp(h(zeta)) d(zeta), F(z', z'') = exp(xi_1(z')) - exp(g(xi_2(z''))), L_1 = 1, and L_2(z'') = 1 + M_E(|xi_2(z'')| + 1) |exp(-(h + g)(xi_2(z'')))|, we prove that F has uniformly bounded L_1-index <= 1 in direction b_1 = (b^(1), 0) and uniformly bounded L_2-index <= 1 in direction b_2 = (0, b^(2)), yet for every positive function L : C^{n+m} -> (0, infty) (even without continuity), F is not of bounded L-index in direction b = (b^(1), b^(2)), because at (g(a_M) b^(1), a_M b^(2)) the directional slice vanishes to exact finite order M + 1. Formalized in 8,558 lines of standalone Init-only Lean 4 v4.36.0 (Problem15.problem15_negative_resolution, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-12",
+  "proof_file": "artifacts/sntnthb-bounded-index-problem15/Problem15Resolution.lean",
+  "artifact_file": "artifacts/sntnthb-bounded-index-problem15/README.md",
+  "references": [
+    "https://github.com/sntntHb/bounded-index-problem15-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Bandura Skaskiv 2015 Problem 15 bounded index direction",
+      "uniformly bounded L_1-index L_2-index combined direction",
+      "Skaskiv 2018 Hural 2019 Problem 15 bounded index 2026"
+    ],
+    "claim_delta": "Bandura & Skaskiv (Mat. Stud. 43(1), 2015, Problem 15) asked for a weight L making F of bounded L-index in b = (b^(1), b^(2)) from uniform bounded L_1- and L_2-index in (b^(1), 0) and (0, b^(2)); this submission proves unconditionally for all n, m >= 1 that no such positive L exists in 8,558 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 15 of Bandura & Skaskiv (2015) negatively for all n, m >= 1 and nonzero directions: constructs entire F with uniform L_1- and L_2-index <= 1 in orthogonal blocks yet unbounded L-index in the combined direction for every L > 0 in 8,558 lines of Init-only Lean 4.",
+    "why_it_matters": "Demonstrates that uniform bounded directional index in complementary coordinate subspaces does not imply bounded directional index in their sum direction for any positive weight function L.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problem 15 of Bandura & Skaskiv (2015) unconditionally for all n, m >= 1 and all positive weights L in 8,558 lines of Init-only Lean 4.36.0, strictly disjoint from prior FORM-20199 PRs.",
+    "if_scaled": "If supplemented with joint oscillation or growth-coupling conditions between L_1 and L_2, this construction could help pinpoint the minimal extra regularity needed for directional index stability under vector addition.",
+    "limits": "Proves no universal weight L exists under the hypotheses of Problem 15 alone; identifying additional hypotheses on F, L_1, L_2 guaranteeing bounded L-index in b = b_1 + b_2 remains open."
+  },
+  "payload": {
+    "problem_id": "FORM-20199",
+    "paper": "A. I. Bandura and O. B. Skaskiv, Open problems for entire functions of bounded index in direction, Matematychni Studii 43(1), 2015, pp. 103-109 (Problem 15)",
+    "resolved_problem": "Problem 15 (Unconditional negative resolution for all n, m >= 1, all nonzero directions, and all positive L, strictly disjoint from PRs #4891, #4904, #4912, #4916, #4935)",
+    "lean4_formal_verification": {
+      "file": "Problem15Resolution.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Problem15.problem15_negative_resolution"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-bounded-index-problem15/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/bounded-index-problem15-lean4"
+  }
+}
