@@ -26,6 +26,7 @@ import subprocess
 import sys
 import time
 import zipfile
+from datetime import date
 from pathlib import Path
 from typing import Any, Callable, Iterable
 from urllib.error import HTTPError, URLError
@@ -921,6 +922,17 @@ def _extract_url(record: dict[str, Any], *, sandbox: bool, dep_id: Any, publishe
     return f"{host}/uploads/{dep_id}"
 
 
+def _extract_publication_date(record: dict[str, Any]) -> str | None:
+    metadata = record.get("metadata")
+    publication_date = metadata.get("publication_date") if isinstance(metadata, dict) else None
+    if not isinstance(publication_date, str):
+        return None
+    try:
+        return date.fromisoformat(publication_date).isoformat()
+    except ValueError:
+        return None
+
+
 def append_github_summary(result: dict[str, Any]) -> None:
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not path:
@@ -1052,6 +1064,7 @@ def existing_zenodo_doi(
                 "deposition_id": record.get("id"),
                 "source": "records",
                 "published": True,
+                "publication_date": _extract_publication_date(record),
             }
     if not token:
         return None
@@ -1076,6 +1089,7 @@ def existing_zenodo_doi(
                 "deposition_id": record.get("id"),
                 "source": "depositions",
                 "published": True,
+                "publication_date": _extract_publication_date(record),
             }
     return None
 
@@ -1244,7 +1258,7 @@ def sync_missing_dois(
                 pid,
                 doi=str(existing["doi"]),
                 doi_url=str(existing.get("url") or ""),
-                published=dois.utc_today(),
+                published=existing["publication_date"],
                 environment="sandbox" if sandbox else "production",
             )
             reused += 1
