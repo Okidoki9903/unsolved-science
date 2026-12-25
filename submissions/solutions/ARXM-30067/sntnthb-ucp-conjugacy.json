@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30067",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Problem 32 (source/main.tex lines 430-432) of S. Kunnawalkam Elayavalli, 50 Open Problems: Ultraproduct II_1 factors (arXiv:2511.20377v3, August 2026): whether two embeddings pi_1, pi_2 : M -> N^U of a separable subfactor M into a II_1 factor ultrapower N^U conjugated by an ultraproduct Phi = (varphi_n)_U of unital completely positive maps varphi_n : N -> N must be unitarily conjugate in N^U. The answer is NO unconditionally in ZFC for every non-principal ultrafilter U on N (no CH required), even when every varphi_n is a trace-preserving star automorphism of a separable Connes-embeddable II_1 factor N and Phi is a trace-preserving star automorphism of N^U. Taking N = M = L(F_2) (or proper subfactor M = L(F_2) < L(F_3) = N), alpha_0 the generator-flip automorphism swapping a and b, alpha the induced automorphism of L(F_2), pi_1 = diag, pi_2 = diag o alpha, and varphi_n = alpha gives Phi o pi_1 = pi_2 (Phi_conjugates_pi1_to_pi2). Under the twisted conjugation action g . y = alpha_0(g) y g^{-1} on all of F_2 (including e), the set E of reduced words starting with b or b^{-1} satisfies a . (F_2 \\ E) <= E while E, b . E, b^2 . E are pairwise disjoint (twisted_a_compl_subset_E, twisted_b_E_disjoint_E, twisted_b2_E_disjoint_E, twisted_b_E_disjoint_b2_E), yielding the explicit quantitative L^2 obstruction max(||u lambda(a) u* - lambda(b)||_2, ||u lambda(b) u* - lambda(a)||_2) >= 1/18 for every unitary u in L(F_2) and hence the same >= 1/18 obstruction for every unitary U in L(F_2)^U (paradoxical_lower_bound, unitary_conjugation_obstruction_in_N, no_unitary_in_ultrapower_conjugates). All problems marked solved in v3 or in 2026 preprints are excluded. Formalized in 990 lines of standalone Init-only Lean 4.36.0 (standard axioms only) plus portable Python verification.",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Disproves Problem 32 of arXiv:2511.20377v3 in ZFC for every non-principal ultrafilter U via a twisted-conjugation paradoxical decomposition of F_2 giving an explicit 1/18 L^2 unitary-conjugacy obstruction in L(F_2)^U, formalized in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Problem 32 of arXiv:2511.20377v3 unconditionally in ZFC for all non-principal ultrafilters via L(F_2) generator-flip and a Lean-4-verified 1/18 L^2 unitary-conjugacy obstruction.",
+    "why_it_matters": "Resolves an open lifting/conjugacy problem from the August 2026 ultraproduct II_1 factors problem list, showing ucp-conjugacy (even by a constant star automorphism) does not imply unitary conjugacy in N^U.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 990-line standalone Init-only Lean 4.36.0 formalization of free-group reduced words, twisted conjugation, paradoxical decomposition of F_2, exact 1/18 L^2 bound, and ultrapower lifting obstruction.",
+    "if_scaled": "The twisted-conjugation paradoxical-decomposition method could be used to obtain quantitative L^2 obstructions to approximate innerness for broader classes of non-inner automorphisms of group von Neumann algebras.",
+    "limits": "Resolves Problem 32 (lines 430-432 of arXiv:2511.20377v3); none of the other 49 problems are claimed. For N = R (hyperfinite), automorphisms are approximately inner, though general ucp maps still separate disjoint embeddings as noted in the remark."
+  },
+  "proof_file": "artifacts/sntnthb-ucp-conjugacy/Problem32Counterexample.lean",
+  "artifact_file": "artifacts/sntnthb-ucp-conjugacy/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/2511.20377v3",
+    "https://github.com/sntntHb/ultraproduct-ii1-ucp-conjugacy-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30067",
+    "subproblem": "Problem 32 of S. Kunnawalkam Elayavalli (arXiv:2511.20377v3 lines 430-432): UCP-map conjugacy vs unitary conjugacy of separable subfactor embeddings into N^U",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "Problem32Counterexample.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "Problem32Counterexample.Phi_conjugates_pi1_to_pi2",
+        "Problem32Counterexample.twisted_a_compl_subset_E",
+        "Problem32Counterexample.twisted_b_E_disjoint_E",
+        "Problem32Counterexample.twisted_b2_E_disjoint_E",
+        "Problem32Counterexample.twisted_b_E_disjoint_b2_E",
+        "Problem32Counterexample.paradoxical_lower_bound",
+        "Problem32Counterexample.unitary_conjugation_obstruction_in_N",
+        "Problem32Counterexample.no_unitary_in_ultrapower_conjugates"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-ucp-conjugacy/verify_all.py"
+  }
+}
