@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20675",
+  "contribution_type": "reduction",
+  "github_handle": "RickyDash",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "NumPy",
+    "SciPy"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-02",
+  "summary": "Across 80 native-cartilage regions from ten ponies, whole-animal held-out equilibrium-modulus RMSE was 0.419 MPa for region and study group, 0.363 with T2 and 0.396 with continuous-wave T1ρ. A shifted-region control limits evidence for exact-site specificity.",
+  "reduction": {
+    "target": "Quantify how accurately ex vivo MRI of native cartilage adjacent to repaired defects predicts independently measured mechanical modulus in an unseen animal.",
+    "argument": "Compare region and study-group controls with separate, equal-complexity T2 and T1ρ models. Keep both legs out of training for each test animal. Evaluate whole-animal uncertainty, cross-group transfer, a shifted-region alignment control and within-group permutations of whole MRI bundles. The inference is limited to the measured adjacent and control tissue."
+  },
+  "proof_file": "artifacts/rickydash-cartilage-mri/repro.json",
+  "references": [
+    "https://doi.org/10.3390/surgeries2030029",
+    "https://doi.org/10.1002/jor.24780",
+    "https://doi.org/10.5281/zenodo.3893218",
+    "https://doi.org/10.1002/jmri.28353",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1911"
+  ]
+}
