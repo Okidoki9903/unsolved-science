@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10393",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10393 by stating the Erdos-Moser problem in Lean 4.36.0: for positive integers k and m, the equation 1^k + ... + (m-1)^k = m^k holds only when k = 1 and m = 3. The attached file proves that m = 0 satisfies the equation for every positive exponent, so the positivity hypothesis on m is needed, and checks the known solution (1, 3) together with the non-solutions (2, 3), (1, 2), (1, 4) and (3, 3); it does not settle the problem.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-erdos-moser-statement/ErdosMoser.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether 1^1 + 2^1 = 3^1 is the only solution of the Erdos-Moser equation without writing the equation or saying that k and m are positive integers. If m = 0 is allowed, the empty sum equals 0^k for positive k, giving extra solutions, so the range of m must be fixed.",
+    "proposed_fix": "Define powerSum k m as the sum of i^k over i from 1 to m-1, require 0 < k and 0 < m, and state the conjecture as: powerSum k m = m^k implies k = 1 and m = 3. Prove that m = 0 is a solution for every positive k, and check (1, 3) and several non-solutions. The file does not settle the problem."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93Moser_equation",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/ErdosMoser.lean"
+  ]
+}
