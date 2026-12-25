@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22027",
+  "contribution_type": "spec_audit",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-12-01",
+  "summary": "Spec audit of FORM-22027 (Thomassen, weak 3-flow and weak circular flow conjectures). Both titled conjectures are theorems of the source paper, so the entry is not open. Lean proves, for finite multigraphs, the boundary facts a restatement must respect: for an even modulus no edge-connectivity at all gives a modulo orientation, so 'odd' cannot be dropped; prescribed outdegrees modulo k must sum to the number of edges; with prescribed outdegrees edge-connectivity k-2 is not enough for any k >= 2; and for every p >= 1 the complete graph on 4p vertices is simple, (4p-1)-edge-connected and has no modulo (2p+1)-orientation, so no threshold below 4p is possible. These facts are standard and not claimed as new; not a solution claim. Tutte's 3-flow conjecture itself stays open and is not addressed. We read a summary of the published abstract and the author's 2014 paper, which restates the result as a theorem, not the full text of the source.",
+  "proof_file": "artifacts/unbowedgod-modulo-orientation-traps/ModOrientation.lean",
+  "spec_issue": {
+    "loophole": "The title names two conjectures that the source proves: its abstract says the result implies the weak 3-flow conjecture and a weakened circular flow conjecture, and Thomassen (doi:10.1016/j.jctb.2014.01.002) restates it as a theorem, with the bound 2k^2+k improved to 3k-3. The entry is nevertheless marked open with a boilerplate statement. (1) A known theorem could be refiled as a solution. (2) Wording trap: if 'odd' is dropped from the modulus, the weak circular flow conjecture is false at every edge-connectivity (already noted in Thomassen 2014; Lean: even_modulus_fails, two vertices with an odd number of parallel edges), so a refutation could be filed against a misquoted statement. (3) If the sum condition on prescribed outdegrees is dropped, the statement is trivially false (prescribed_needs_sum). (4) Thresholds: 'weak' hides the constant. Lean shows that k-2 is too small for prescribed outdegrees (prescribed_lower_bound) and that 4p-1 is too small for modulus 2p+1, even for simple graphs (complete_no_modOrientation). Partial bounds in either direction could be presented as progress although the literature has moved: Jaeger's threshold 4p was refuted for p >= 3 by Han, Li, Wu and Zhang (doi:10.1016/j.jctb.2018.01.002), and a 2026 preprint (arXiv:2610.07034, not checked by us) claims the exact threshold 4p+2 for p >= 5.",
+    "proposed_fix": "Mark the two titled conjectures as settled by the source. If an open entry is wanted, use one record per statement, with a truth value and the current bounds: Tutte's 3-flow conjecture (every 4-edge-connected graph has a nowhere-zero 3-flow), Jaeger's case p = 2 (every 8-edge-connected graph has a modulo 5-orientation), and the exact edge-connectivity threshold for modulo (2p+1)-orientations for p = 3 and p = 4. State that graphs are finite and may have parallel edges but no loops, that the modulus is odd, and that for prescribed outdegrees the sum must agree with the number of edges modulo k. Re-check arXiv:2610.07034 before opening them. The theorems in the attached file earn no solution credit."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.jctb.2011.09.003",
+    "https://orbit.dtu.dk/en/publications/the-weak-3-flow-conjecture-and-the-weak-circular-flow/",
+    "https://doi.org/10.1016/j.jctb.2014.01.002",
+    "https://doi.org/10.1016/j.jctb.2018.01.002",
+    "https://arxiv.org/abs/2610.07034"
+  ]
+}
