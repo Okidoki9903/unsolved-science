@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HUM-20052",
+  "contribution_type": "spec_audit",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": ["GPT-6.2", "copy-level facsimile collation"],
+  "date": "2026-12-01",
+  "summary": "Collates four early digital copies of Rousseau's Social Contract at the title, civil-marriage note, conclusion and catalogue. The newly digitized Madrid copy matches Gagnebin's 202-page counterfeit with a crowned ornament. Paris and Toronto preserve both endings in independently set copies.",
+  "spec_issue": {
+    "loophole": "A copy record with one state for the final leaves, or a scan importer that uses printed page number as a unique key, loses one ending even in a canonically identified copy. The Paris scan interleaves two settings numbered 321–324. The Toronto pirate repeats 211–212.",
+    "proposed_fix": "Record physical copy, scan frame, printed page, and setting separately. Permit two reading sequences in one copy. Verify the terminal settings against the note, conclusion, and catalogue. Test the Madrid setting independently using the crowned ornament and preliminary collation."
+  },
+  "acknowledges": ["HUM-20052/davegoldblatt-rousseau-plate-eighteen"],
+  "artifact_file": "artifacts/siddsg7-rousseau-final-leaves/README.md",
+  "references": [
+    "https://doi.org/10.2307/3731506",
+    "https://catalogue.bnf.fr/ark:/12148/cb32588839b",
+    "https://doi.org/10.3931/e-rara-7948",
+    "https://archive.org/details/jducontractsocia00rous",
+    "https://simurg.csic.es/view/2209148",
+    "https://fr.wikisource.org/wiki/Discussion:Du_contrat_social"
+  ]
+}
