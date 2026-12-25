@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20490",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "Antigravity",
+    "lean4"
+  ],
+  "summary": "Pure core Lean 4.36.0 proof (22415 lines, 0 imports, 4131 decls / 1717 non-internal checked by leanchecker, only [propext, Classical.choice, Quot.sound]) + 21-criterion trace verifier solving core open problems on H_p^n and S_p^n from Hinz (ENDM 63, 2017) (Zenodo v7.0.0 DOI: 10.5281/zenodo.24735811; concept DOI: 10.5281/zenodo.24711642): (1) COMPLETE 4-peg Frame-Stewart Conjecture for ALL n>=1 via Bousch (2014) (hanoi_4_frame_stewart_optimal, hanoi_4_ext_dist_exact); (2) exact diameter diam(H_p^n)=2n-1 for ALL 1<=n<p (hanoi_diameter_exact_lt_p, hanoi_n3_diameter_exact, hanoi_n4_diameter_exact); (3) exists_perfectCode_hanoi_iff & exists_perfectCode_sierpinski; (4) hanoi_strict_sphere_packing, exact gamma(S_p^n), gamma(H_4^3)=13, gamma(H_5^3)<=19 (domination_H53_le_19), and complete (p,n) domination trichotomy; (5) chromatic_exact (=p), diam/dim(S_p^n), S_3^n~=H_3^n, & H_p^n FS optimality (n<=p(p-1)/2) + super-linear hierarchy; (6) exact H_p^2 & complete H_4^3 triple (gamma=13, diam=5/dim=4, chi_d=17 via dominator_chromatic_H43_exact); and (7) complete exact chi_d(S_p^n) & chi_d(H_3^n). Open frontier: p>=5 FS beyond n<=p(p-1)/2, diam(H_p^n) for p>=5,n>=p, general gamma/dim/chi_d(H_p^n) beyond H_4^3.",
+  "date": "2026-12-02",
+  "agent": "Antigravity",
+  "references": [
+    "https://doi.org/10.1016/j.endm.2017.10.058",
+    "https://doi.org/10.5281/zenodo.24735811"
+  ],
+  "artifact_file": "artifacts/sntnthb-hanoi-sierpinski-classification/verify_adversarial_traces.py",
+  "proof_file": "artifacts/sntnthb-hanoi-sierpinski-classification/Proof.lean"
+}
