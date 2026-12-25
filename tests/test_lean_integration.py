@@ -13,6 +13,9 @@ import shutil
 import subprocess
 import sys
 import unittest
+from contextlib import redirect_stderr
+from io import StringIO
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -200,6 +203,26 @@ class StaticGate(unittest.TestCase):
                 os.environ.pop("UNSOLVED_LEAN_STATIC_ONLY", None)
             self.assertFalse(res.ok, "proof missing pinned catalog objects must fail")
             self.assertTrue(any("riemannZeta" in e for e in res.errors), res.errors)
+
+    def test_plan_reports_unreadable_pinned_challenge(self) -> None:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp).resolve()
+            proof = root / "submissions/solutions/MATH-99999/artifacts/Proof.lean"
+            ref = root / "formal/challenges/MATH-99999.lean"
+            proof.parent.mkdir(parents=True)
+            ref.parent.mkdir(parents=True)
+            proof.write_text("def n : Nat := 1\n", encoding="utf-8")
+            ref.write_bytes(b"\xff")
+            output = root / "github-output"
+            stderr = StringIO()
+            with patch.object(lean_check, "ROOT", root), redirect_stderr(stderr):
+                result = lean_check.main([str(proof), "--plan", str(output)])
+            self.assertEqual(result, 1)
+            self.assertIn(ref.relative_to(root).as_posix(), stderr.getvalue())
+            self.assertIn("utf-8", stderr.getvalue().lower())
+            self.assertFalse(output.exists())
 
     def test_all_existing_lean_files_pass_static_and_vacuity_gate(self) -> None:
         bad = []

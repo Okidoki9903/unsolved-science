@@ -603,15 +603,24 @@ def main(argv: list[str] | None = None) -> int:
         paths += all_lean()
     paths = sorted(set(paths))
     if a.plan:
-        def needs_mathlib(path: pathlib.Path) -> bool:
-            if path.is_relative_to(ROOT) and path.resolve() != path:
-                return False
-            if path.is_file() and needs_mathlib_src(path.read_text(encoding="utf-8", errors="replace")):
-                return True
-            ref = reference_path(path.relative_to(ROOT).as_posix()) if path.is_relative_to(ROOT) else None
-            return ref is not None and needs_mathlib_src(read_reference(ref, base) or "")
-
-        mathlib = any(needs_mathlib(p) for p in paths)
+        mathlib = False
+        try:
+            for path in paths:
+                source = path
+                if path.is_relative_to(ROOT) and path.resolve() != path:
+                    continue
+                if path.is_file() and needs_mathlib_src(path.read_text(encoding="utf-8", errors="replace")):
+                    mathlib = True
+                    break
+                ref = reference_path(path.relative_to(ROOT).as_posix()) if path.is_relative_to(ROOT) else None
+                if ref is not None:
+                    source = ref
+                    if needs_mathlib_src(read_reference(ref, base) or ""):
+                        mathlib = True
+                        break
+        except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+            print(f"could not read {source} for Lean verification plan: {exc}", file=sys.stderr)
+            return 1
         with open(a.plan, "a", encoding="utf-8") as fh:
             fh.write(f"files={len(paths)}\nmathlib={'true' if mathlib else 'false'}\n")
         print(f"plan: {len(paths)} .lean file(s), Mathlib needed: {mathlib}")
