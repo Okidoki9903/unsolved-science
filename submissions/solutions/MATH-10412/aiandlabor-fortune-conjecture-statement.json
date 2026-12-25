@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10412",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10412 by defining the n-th Fortunate number in Lean 4.36.0, with n 0-based, as the smallest integer m > 1 such that the product of the first n+1 primes plus m is prime, and stating Fortune's conjecture as: every Fortunate number is prime. The attached file proves that such an m always exists, that the Fortunate number is greater than 1 and is minimal, proves that the conjecture is equivalent to no Fortunate number being composite, and checks that the first four Fortunate numbers are 3, 5, 7 and 13; it does not prove the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-fortune-conjecture-statement/Fortune.lean",
+  "spec_issue": {
+    "loophole": "The catalog says no Fortunate number is composite without defining a Fortunate number, the primorial it is attached to, whether m > 1 is required, or whether the index starts at the first primorial 2. A composite number is a natural number greater than 1 that is not prime, so the condition m > 1 is part of the definition and should be explicit.",
+    "proposed_fix": "Define fortunateNumber n as the least m > 1 such that primorial of the n-th prime plus m is prime, using Nat.nth Nat.Prime and primorial, so fortunateNumber 0 = 3. State the conjecture as every fortunateNumber n being prime, and prove it is equivalent to no Fortunate number being composite. Check the values 3, 5, 7 and 13. The file does not prove the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Fortune%27s_conjecture",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/FortuneConjecture.lean"
+  ]
+}
