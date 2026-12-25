@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete constructive machine-checked resolution of Question 24 (q:autotopy, Autotopy group schemes: Describe the autotopy group scheme of a perfect evolution algebra by an exact sequence analogous to the Elduque-Labra sequence with terms depending only on the graph, and relate it to the group scheme of ternary automorphisms) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from all 23 prior FORM-20857 PRs and Zenodo items. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,998 lines, 16 audited theorems, purely constructive axioms [propext, Quot.sound] only). Proves for every n >= 0, every commutative unital ring R (arbitrary characteristic), and every n-dimensional perfect evolution algebra A over R: (1) canonical group-scheme isomorphism Atp(A) ~= Taut(A) via (f, g, h) |-> (h, f, g); (2) natural split short exact sequence 1 -> G_m^{2n} -> Atp(A) -> S_n -> 1 yielding Atp(A) ~= Taut(A) ~= (G_m^n x G_m^n) rtimes S_n ~= G_m^2 wr S_n, depending only on |V(Gamma)| = n; (3) exact algebraic correction to MRS26 (arXiv:2405.10241, Theorem 3.6): for every n >= 2 and every R with a unit u != 1, G_m^{2n}(R) is NOT central in Atp(A)(R), so the group-scheme structure is strictly the semidirect product rather than a direct product; (4) strong autotopies SAtp(A) ~= G_m^n rtimes S_n and Elduque-Labra compatibility; (5) infinitesimal Lie(S_n) = 0 in all characteristics including char 2 and explicit ternary derivation characterization.",
+  "proof_file": "artifacts/sntnthb-evolution-autotopy-group-scheme-q24/AutotopyGroupScheme.lean",
+  "artifact_file": "artifacts/sntnthb-evolution-autotopy-group-scheme-q24/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/evolution-autotopy-group-scheme-q24-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Question 24 autotopy group scheme",
+      "autotopy group scheme perfect evolution algebra exact",
+      "2405.10241 ternary automorphisms evolution algebra"
+    ],
+    "claim_delta": "Strictly disjoint from all 23 prior FORM-20857 PRs and Zenodo items, resolves Question 24 (q:autotopy) constructively over arbitrary commutative rings R, establishes Atp(A) ~= Taut(A) ~= G_m^{2n} rtimes S_n, and proves the semidirect-vs-direct correction to MRS26 Theorem 3.6 in 1,998 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Question 24 (q:autotopy) of arXiv:2610.22248: establishes 1 -> G_m^{2n} -> Atp(A) -> S_n -> 1 and Atp(A) ~= Taut(A) ~= G_m^{2n} rtimes S_n over all commutative rings R, correcting MRS26 Theorem 3.6 (semidirect, not direct, product).",
+    "why_it_matters": "Provides a characteristic-free, prime-ideal-free constructive proof of the Elduque-Labra-type split exact sequence for autotopy and ternary automorphism group schemes, revealing that they depend solely on |V(Gamma)| = n and correcting the direct-product misstatement in MRS26.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes idempotent-matrix functoriality over arbitrary commutative rings, Atp(A) ~= Taut(A) ~= G_m^{2n} rtimes S_n, non-centrality of G_m^{2n} for n >= 2, SAtp(A), and Lie(S_n) = 0 in 1,998 lines of constructive Init-only Lean 4.",
+    "if_scaled": "If extended to non-perfect evolution algebras with non-unique natural bases, this functor-of-points idempotent method could clarify autotopy group schemes beyond the invertible-structure-matrix regime.",
+    "limits": "Settles Question 24 completely for all finite-dimensional perfect evolution algebras over arbitrary commutative rings R (and all fields K); non-perfect autotopy group schemes remain a separate extension."
+  }
+}
