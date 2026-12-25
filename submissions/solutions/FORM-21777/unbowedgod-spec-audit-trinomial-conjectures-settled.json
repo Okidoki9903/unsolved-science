@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21777",
+  "contribution_type": "spec_audit",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Source-verified audit. All seven numbered conjectures of arXiv:2106.12065 (3.5, 4.1, 4.2, 4.5, 4.7, 4.10, 4.11) were settled by Shi, Lu, Zhou, Xu and Zhu in arXiv:2204.12433. Lean checks three of the points: Conjecture 4.10 is false as literally printed (trivial codes); with trivial codes excluded it is true for all lengths, by a short proof using that a binary dual-containing code contains the all-one word; and Conjecture 4.11 fails for X+1 | X³+X−1 over F_3. No novelty is claimed for the conjectures.",
+  "artifact_file": "artifacts/unbowedgod-trinomial-codes-audit-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-trinomial-codes-audit-lean4/TrinomialAudit.lean",
+  "references": [
+    "https://arxiv.org/abs/2106.12065",
+    "https://arxiv.org/abs/2204.12433",
+    "https://doi.org/10.1007/s10623-022-01038-y",
+    "https://arxiv.org/abs/2503.04498"
+  ],
+  "spec_issue": {
+    "loophole": "The entry is listed as open, but every numbered conjecture of its source is settled in arXiv:2204.12433 (Finite Fields Appl. 91, 2023): 3.5, 4.2 and 4.11 are refuted, and 4.1, 4.5, 4.7 and 4.10 are proved. Several statements are also loose as printed. Conjecture 4.10 ('there is no self-dual or self-orthogonal or dual-containing polycyclic codes over the binary field') is literally false, since the divisor g = 1 generates the whole space, which contains its dual, and the divisor g = x^n+x^i+1 generates the zero code; it also omits that only codes associated with trinomials are meant. Conjectures 3.5, 4.1, 4.2 and 4.5 use 'equivalent' and 'isodual' without saying permutation or monomial equivalence, which are different notions over fields with more than two elements. A trivial code or an already published counterexample could be submitted as a solution.",
+    "proposed_fix": "Mark the entry as settled and cite arXiv:2204.12433 for each conjecture. If a child entry is wanted, state it with: a field F_q, 0 < i < n, nonzero a and b, a divisor g of x^n − a x^i − b with 0 < deg g < n (no trivial codes), and an explicit choice of permutation or monomial equivalence. Candidates after a separate status check: a necessary and sufficient condition for isoduality over F_2 (the stated condition g² = x^n − a x^i − b is only sufficient), and a characterization of prime lengths n for which a nontrivial dual-containing trinomial code exists. The attached Lean file fixes the definitions of code and dual and proves the corrected binary statement for all n and i."
+  },
+  "payload": {
+    "theorems": [
+      "TrinomialAudit.literal_conjecture_4_10_false",
+      "TrinomialAudit.no_self_orthogonal",
+      "TrinomialAudit.no_dual_containing",
+      "TrinomialAudit.conjecture_4_11_false"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-21777/artifacts/unbowedgod-trinomial-codes-audit-lean4/TrinomialAudit.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
