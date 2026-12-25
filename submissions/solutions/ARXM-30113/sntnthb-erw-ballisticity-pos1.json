@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30113",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Problem 5.3 of Elena Kosygina and Martin P. W. Zerner, Excited random walks: results, methods, open problems (Bull. Inst. Math. Acad. Sin. 8(1), 2013, arXiv:1204.1895v2, source/KosyginaZerner.tex line 1157): whether the bounded-stack assumption (BD) in Theorem 5.2 (d=1 ballisticity: v = 0 for delta in [-2, 2], v > 0 for delta > 2) can be replaced by (POS_1). The answer is YES, unconditionally under (IID), (POS_1), and (WEL) with no tail-decay or moment assumption on stack heights M(z). For delta in [0, 1], (WEL) and Theorem 3.7 yield recurrence hence v = 0. For delta in (2, infinity], monotone convergence yields an M-truncation with delta_M > 2 preserving (IID), (BD), (WEL), giving v >= v_M > 0 by Theorem 5.2 and monotonicity (truncation_properties, partialSum_mono). For the core unbounded-stack regime delta in (1, 2], we prove universal linear and quadratic factorial moment lower bounds for every positive cookie stack p in [1/2, 1]^N with Delta < infinity: E[F_{x+1}] >= x + 1 - Delta and E[F_{x+1}(F_{x+1}-1)] >= x(x-1) + 2x(2 - Delta) + max(0, 2 - 2*Delta) (linear_drift_lower_bound, quadratic_factorial_lower_bound). Averaging over P with delta <= 2 shows f(V_k) = V_k(V_k - 1) is a nonnegative submartingale with c_1 = E_0[f(V_1)] > 0 under (WEL); stopping at tau_K = sigma^V and T_K plus the strong Markov property gives E_0[A^V 1_{T_K < sigma^V}] >= c_1 / 2 > 0 for all K >= 2, forcing E_0[A^V] = infinity and v = 0 (averaged_drift_and_submartingale, area_lower_bound_from_y, submartingale_tail_contradiction). Problem 3.9 (line 832, PR #3091) is excluded. Formalized in 1,006 lines of Init-only Lean 4.36.0 (standard axioms [propext, Classical.choice, Quot.sound]) and cross-checked in Python.",
+  "date": "2026-12-08",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Unconditionally resolves Problem 5.3 of Kosygina & Zerner (2012) under (IID), (POS_1), and (WEL) without any stack-height tail decay, via universal positive-cookie factorial moment bounds and a submartingale stopping argument in Lean 4."
+  },
+  "impact": {
+    "what": "Proves that under (IID), (POS_1), and (WEL) for 1D excited random walks (no bounded-stack or tail-decay assumption), v = 0 for delta in [0, 2] and v > 0 for delta > 2, formalizing all core moment and stopping steps in Lean 4.",
+    "why_it_matters": "Resolves Problem 5.3 of Kosygina & Zerner (arXiv:1204.1895v2), removing all stack-height boundedness and tail-decay hypotheses from the d=1 ballisticity characterization under positive cookies.",
+    "honest_size": "wall",
+    "honest_size_reason": "A 1,006-line standalone Init-only Lean 4.36.0 formalization of universal linear/quadratic factorial moment bounds for arbitrary positive cookie stacks, submartingale drift, area lower bounds, and truncation monotonicity.",
+    "if_scaled": "The same universal factorial moment bounds for positive stacks could be tested for extending limiting-law and exit-time tail estimates to unbounded (POS_1) cookie environments.",
+    "limits": "Resolves Problem 5.3 of arXiv:1204.1895v2 under (IID), (POS_1), and (WEL); Problem 3.9 (line 832) is excluded. Standard probability-theoretic bridges (MCT, DCT, strong Markov) are stated analytically alongside the Lean-checked core inequalities."
+  },
+  "proof_file": "artifacts/sntnthb-erw-ballisticity-pos1/BallisticityPOS1.lean",
+  "artifact_file": "artifacts/sntnthb-erw-ballisticity-pos1/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/1204.1895v2",
+    "https://github.com/sntntHb/erw-ballisticity-pos1-lean4"
+  ],
+  "payload": {
+    "problem_id": "ARXM-30113",
+    "subproblem": "Problem 5.3 of Kosygina & Zerner (arXiv:1204.1895v2 line 1157): Replacing (BD) by (POS_1) in Theorem 5.2 (d=1 ERW ballisticity; excludes Problem 3.9)",
+    "status": "SOLVED_PART",
+    "lean4_formalization": {
+      "file": "BallisticityPOS1.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "BallisticityPOS1.linear_drift_lower_bound",
+        "BallisticityPOS1.quadratic_factorial_lower_bound",
+        "BallisticityPOS1.quadratic_factorial_clean",
+        "BallisticityPOS1.averaged_drift_and_submartingale",
+        "BallisticityPOS1.wel_strict_positivity",
+        "BallisticityPOS1.area_lower_bound_from_y",
+        "BallisticityPOS1.submartingale_tail_contradiction",
+        "BallisticityPOS1.truncation_properties",
+        "BallisticityPOS1.partialSum_mono"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-erw-ballisticity-pos1/verify_all.py"
+  }
+}
