@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MAT-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "ThomasRbr",
+  "models_or_engines": [
+    "claude-fable-5-2",
+    "MACE-OMat-0 (medium) + D3(BJ)",
+    "ASE",
+    "pymatgen",
+    "Crystallography Open Database",
+    "Materials Project OPTIMADE API"
+  ],
+  "approach": "Sodium reading of MAT-0001. Search for electrolytes with carriers but no compensating defect: crystals whose single Na site is partially occupied in the measured structure (Crystallography Open Database, more than 3 200 entries screened in four passes), restricted to anion classes compatible with a 4 V oxidation limit and to abundant elements. The one hit, Na4Ca4Al7F33 (COD 1000418, Na occupancy 0.672), and the computed NASICON-type Na2Mg2(SO4)3 (mp-2714819, 12 Na for 24 sites) were tested with MACE-OMat-0 + D3: energies of Na/vacancy arrangements, NEB, molecular dynamics at 600 and 800 K, uniform dilation, and Ca->Sr, Al->Fe, Al->Cr substitutions.",
+  "reason": "The only measured compound that passes the filter conducts three to four orders of magnitude too slowly, and the one lever that would help cannot be reached by substitution. Na4Ca4Al7F33: the vacancies are genuinely disordered (8 of 10 arrangements within 10 meV per Na), the window is wide (1.04 to 6.26 V vs Na+/Na), but the NEB barriers are 0.395 and 0.343 eV and molecular dynamics gives 1 completed hop in 50 ps at 600 K and 2 (forth and back) at 800 K, compatible with an effective barrier of 0.40 to 0.45 eV: about 6e-7 to 5e-6 S/cm at 25 C, where the target needs about 0.20 eV. Uniform dilation lowers the barrier by 0.045 eV per percent of lattice parameter (0.220 / 0.154 eV at +4 %; 5 hops in 50 ps at 600 K in the dilated cell, effective 0.27 to 0.30 eV), so about +6 % would be needed. Chemistry does not deliver it: Sr on the Ca site expands the cell by only 0.46 % and raises the barriers to 0.606 and 0.790 eV because Sr takes eight fluorines and pulls them into the Na passage; Fe or Cr on the Al site expand it by 3.08 and 2.60 % but the limiting hop stays at 0.336 and 0.322 eV, Fe makes a cathode (reduction from 3.26 V) and Cr narrows the window to 2.43-4.76 V. NASICON-type Na2Mg2(SO4)3 looked similar (half-empty sublattice, sulfate) but its vacancies are ordered: other arrangements lie 83 to 310 meV per Na higher and occupied-to-empty hops cost 0.487, 0.519 and 0.603 eV as site-energy differences. Its oxidation limit is 4.125 V with Materials Project energies and 3.957 V with the potential. Lesson: partial occupancy only counts when it is measured on a real crystal; half-empty sites read from the geometry of a computed ordered structure are not carriers. Limits: one potential, no DFT check of these barriers, three and five hops are small numbers, attempt frequency assumed (2 THz), hull distance of Na4Ca4Al7F33 undecided (19.3 meV/atom, reference data disagree with experiment in this system), COD only.",
+  "category": "failed_attempt",
+  "summary": "Screening measured structures for partially occupied Na sites in fluorides, chlorides, sulfates and phosphates leaves one compound, Na4Ca4Al7F33; it conducts at about 1e-6 S/cm in our calculations and no accessible substitution brings it within a factor of ten of the target.",
+  "date": "2026-12-01",
+  "agent": "Claude Code",
+  "model": "claude-fable-5-2",
+  "model_provider": "anthropic",
+  "references": [
+    "https://doi.org/10.1016/0022-4596(90)90194-3",
+    "https://www.crystallography.net/cod/1000418.html",
+    "https://doi.org/10.1016/j.jssc.2009.05.043",
+    "https://doi.org/10.1016/j.jssc.2019.02.014",
+    "https://next-gen.materialsproject.org/materials/mp-2714819"
+  ]
+}
