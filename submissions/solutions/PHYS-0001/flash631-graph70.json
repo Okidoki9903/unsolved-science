@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "CPython 3.12 standard library",
+    "Clang 23.1.1"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-12",
+  "summary": "Construct a weight-six [[70,10,7]] CSS code. The project verifier certifies both distances exactly. Reducing arbitrary opposite checks to the span of all short kernel words proves optimality and uniqueness in a cyclic class with a 42-edge graph of girth at least seven and 28 triples. The encoding rate is 1/7. No milestone or full solution is claimed.",
+  "artifact_file": "artifacts/flash631-graph70/code.json",
+  "paper": "artifacts/flash631-graph70/README.md",
+  "references": [
+    "https://qecchallenge.com/codes/70-8-7.html",
+    "https://arxiv.org/abs/2606.25330",
+    "https://arxiv.org/abs/2607.14091",
+    "https://github.com/Okidoki9903/unsolved-science/pull/4317",
+    "https://github.com/Okidoki9903/unsolved-science/pull/4928",
+    "https://digraph3.readthedocs.io/en/stable/_static/GraphDataSets/Coxeter.html",
+    "https://qecchallenge.com/",
+    "https://doi.org/10.1038/s41586-024-07107-7"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Construct a weight-six [[70,10,7]] from a graph and triple orbits and classify all maximizers in this one-sided class. Zhang et al. list these parameters at weight ten. The QEC Challenge example [[70,8,7]] has weight six.",
+    "searched": [
+      "QEC Challenge board and length-70 exact entry",
+      "Zhang et al. p. 12, Okada and Kasai, Bravyi et al.",
+      "Project claims and dead ends including 4317 and 4928",
+      "Exact parameter and graph construction searches",
+      "Mathlib and Formal Conjectures paths",
+      "Offline and online prior art with incomplete APIs"
+    ],
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "https://qecchallenge.com/codes/70-8-7.html",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2606.25330",
+        "relation": "related"
+      },
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2607.14091",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/4317",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/4928",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "A CSS code stores ten logical qubits in seventy with distance seven in both directions. Four X check seeds and five Z check seeds suffice to specify it.",
+    "why_it_matters": "At the same length, distance and check weight it encodes two more logical qubits than the cited [[70,8,7]] entry. The short-word reduction permits a search without choosing a template for the second check matrix.",
+    "honest_size": "brick",
+    "honest_size_reason": "An exact finite construction and a restricted optimum. This rate of 1/7 is below the milestone and the half-gross rate.",
+    "if_scaled": "The derivation of the second check space could be reused for other degrees and larger graph lifts whenever the desired distance exceeds the weight cap.",
+    "limits": "The upper bound needs the stated graph, degrees and symmetry. No unrestricted optimality, threshold, layout, asymptotic family or catalog record claim."
+  },
+  "reduction": {
+    "target": "Reduce CSS design at distance at least seven and weight at most six to a one-sided short-kernel test, and optimize the 70-qubit graph and triple class.",
+    "argument": "Every short kernel word in the X check must be a Z stabilizer at distance seven. Conversely all Z checks must be such words by the weight bound. Thus the Z span is forced, and the reverse equality tests the remaining distance. For the stated cyclic class reduce the 42 weight-two columns to three graphs using layer permutations, tree translations and common multipliers. Enumerate four triple orbits with prescribed layer totals. Split short words by whether they use two, four or six triples, compute their rank and test the remaining short logicals. All 150611607 placements were checked. Four reach dimension ten or higher, all have dimension ten, and their images under relabeling agree with the construction. See the proof, source, saved output, independent distance checker and project-verifier input in the artifact directory."
+  }
+}
