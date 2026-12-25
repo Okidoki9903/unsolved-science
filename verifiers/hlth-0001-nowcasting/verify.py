@@ -26,6 +26,7 @@ Usage :
 from __future__ import annotations
 
 import json
+import math
 import pathlib
 import sys
 from typing import Any
@@ -77,8 +78,10 @@ def verify_nowcast(payload: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
         p = preds[w]
         try:
             q05, q25, med, q75, q95 = (float(p[k]) for k in ("q05", "q25", "median", "q75", "q95"))
-        except (KeyError, TypeError, ValueError) as exc:
+        except (KeyError, TypeError, ValueError, OverflowError) as exc:
             return False, {"problem_id": "HLTH-0001", "error": f"bad quantiles for {w}: {exc}", "verified": False}
+        if not all(math.isfinite(value) for value in (q05, q25, med, q75, q95)):
+            return False, {"problem_id": "HLTH-0001", "error": f"quantiles for {w} must be finite", "verified": False}
         if not (q05 <= q25 <= med <= q75 <= q95):
             return False, {"problem_id": "HLTH-0001", "error": f"non-monotone quantiles for {w}", "verified": False}
         if q95 - q05 <= 0:
