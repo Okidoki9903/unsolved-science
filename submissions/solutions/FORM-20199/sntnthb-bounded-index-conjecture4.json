@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20199",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Problem 16 (Conjecture 4, p. 108) of A. I. Bandura and O. B. Skaskiv, Open problems for entire functions of bounded index in direction (Mat. Stud. 43(1), 2015, pp. 103-109), strictly disjoint from PR #2365 (Problems 10 & 12), PR #4891 (Problems 8 & 9), and PR #4904 (Problem 11 / Conjecture 3). Conjecture 4 asks whether an entire function F on C^n (n >= 2) with bounded l_j-index in directions e_1,...,e_{n-1} whose every z_n-slice has bounded l_n-index must have bounded l_n-index in direction e_n. We answer NO in every dimension n >= 2 even for constant weight l = 1 via the explicit entire function F(z_1,...,z_n) = e^{z_1} psi(z_n) + h(z_n), where psi(z) = e^z - e^{-z} + i e^{iz} - i e^{-iz} and h(z) = (1/25) prod_{k=1}^infty (1 - z/16^k)^k: F has bounded 1-index <= 1 along e_1,...,e_{n-1}, every z_n-slice has bounded 1-index (via exterior domination plus 2D nested square bisection and the identity theorem), yet F has unbounded 1-index along e_n (witnessed at z_n = 16^d and z_1 = -(N+1) -> -infty). Formalized in standalone Init-only Lean 4 v4.36.0 (BanduraSkaskiv2015Problem16.lean, 9,241 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-11",
+  "proof_file": "artifacts/sntnthb-bounded-index-conjecture4/BanduraSkaskiv2015Problem16.lean",
+  "artifact_file": "artifacts/sntnthb-bounded-index-conjecture4/README.md",
+  "references": [
+    "https://github.com/sntntHb/bounded-index-conjecture4-lean4",
+    "https://doi.org/10.15330/ms.43.1.103-109"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Bandura Skaskiv 2015 Problem 16 Conjecture 4",
+      "Skaskiv 2018 Mat. Stud. 49(1) progress survey",
+      "Bounded l-index slice hypothesis C^n literature Dec 2026"
+    ],
+    "claim_delta": "Bandura & Skaskiv (2015, p. 108) asked in Problem 16 whether Conjecture 4 holds (bounded directional index along e_1,...,e_{n-1} plus slicewise boundedness in z_n implies bounded index along e_n); this submission refutes it in every dimension n >= 2 with l = 1 in 9,241 lines of Init-only Lean 4, strictly disjoint from PRs #2365, #4891, and #4904."
+  },
+  "impact": {
+    "what": "Disproves Problem 16 (Conjecture 4) of Bandura & Skaskiv (Mat. Stud. 43(1), 2015) in every dimension n >= 2: constructs F(z_1,...,z_n) = e^{z_1} psi(z_n) + h(z_n) with bounded 1-index along e_1,...,e_{n-1} and every z_n-slice yet unbounded along e_n, in Init-only Lean 4.36.0.",
+    "why_it_matters": "Shows that pointwise slicewise bounded index along the last coordinate cannot be upgraded to uniform directional bounded index along e_n even when all other coordinate directions have index <= 1 and l = 1.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves named open Problem 16 (Conjecture 4) of Bandura & Skaskiv (2015) negatively in every dimension n >= 2 in 9,241 lines of Init-only Lean 4.36.0, strictly disjoint from PRs #2365, #4891, and #4904.",
+    "if_scaled": "If paired with uniform slice-index bounds or non-vanishing lower bounds on leading coefficients, this decoupling mechanism could pinpoint exact criteria for uniform directional boundedness from slices.",
+    "limits": "Refutes Conjecture 4 for all n >= 2 with constant weight l = 1; determining minimal uniformity conditions on slices that force bounded directional index remains open."
+  },
+  "payload": {
+    "problem_id": "FORM-20199",
+    "paper": "A. I. Bandura and O. B. Skaskiv, Open problems for entire functions of bounded index in direction, Matematychni Studii 43(1), 2015, pp. 103-109 (Problem 16 / Conjecture 4)",
+    "resolved_problem": "Problem 16 / Conjecture 4 (Negative resolution in every dimension n >= 2): F(z_1,...,z_n) = e^{z_1} psi(z_n) + h(z_n) has bounded 1-index <= 1 along e_1,...,e_{n-1} and on every z_n-slice yet unbounded 1-index along e_n (strictly disjoint from PRs #2365, #4891, #4904)",
+    "lean4_formal_verification": {
+      "file": "BanduraSkaskiv2015Problem16.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "BanduraSkaskiv2015P16.problem16_conjecture4_disproved",
+        "BanduraSkaskiv2015P16.F16_isEntire",
+        "BanduraSkaskiv2015P16.F16_bounded_ej",
+        "BanduraSkaskiv2015P16.F16_slice_bounded_en",
+        "BanduraSkaskiv2015P16.F16_unbounded_en"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-bounded-index-conjecture4/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/bounded-index-conjecture4-lean4"
+  }
+}
