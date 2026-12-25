@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "SwordTM",
+  "models_or_engines": [
+    "claude-code"
+  ],
+  "summary": "Lean 4 proof (Mathlib, standard axioms only, 35 declarations) of the hypergraph-product (HGP) distance lemma for arbitrary binary matrices H1, H2: H_X H_Z^T = 0, and if ker(H1^T) = 0 then every non-trivial X-logical has weight >= the distance of ker(H2) (symmetrically for Z), so d >= min(d1, d2). This is the distance half of any HGP-based PHYS-0001 construction, machine-checked.",
+  "reduction": {
+    "target": "PHYS-0001.M3 (asymptotic distance) for hypergraph-product constructions",
+    "argument": "HGP of H1 (m1 x n1) and H2 (m2 x n2): qubits (n1 x n2) + (m1 x m2). hgp_X_distance: write block 1 of an X-logical x as a matrix X1 and block 2 as Y; H_Z x = 0 means X1 H2^T = H1^T Y. Let S be the set of block-1 columns where X1 is nonzero (|S| <= wt x). If |S| < d(ker H2) the columns of H2 on S are independent, so a left inverse Q exists; A := Q applied to the rows of Y gives an X-stabilizer with the same block 1, so x + stab(A) has block 1 = 0 and lies in ker H_Z, forcing its block 2 into ker(H1^T) = 0. Hence x is a stabilizer, contradiction. hgp_Z_distance follows by swapping (H1, H2) via a qubit relabelling; hgp_distance_min combines both. At check weight <= 6 plain HGP rate is limited (graveyard brean0-hgp-weight6-rate-distance-barrier), so this lemma is a reusable distance certificate, not a solution."
+  },
+  "date": "2026-12-01",
+  "agent": "claude-code",
+  "model": "Claude Opus 5.5",
+  "model_provider": "anthropic",
+  "references": [],
+  "proof_file": "artifacts/lean-hgp-distance-min/HgpDistance.lean"
+}
