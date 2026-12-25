@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "SkyMason",
+  "models_or_engines": [
+    "Codex"
+  ],
+  "approach": "Start from the canonical CSS hypergraph product of two full-row-rank binary LDPC parity-check matrices. Split individual checks after forming the product, in any X/Z order, using one new private qubit per binary split. Allow a positive fraction of degree-one or degree-two columns in either seed. Seek final generator weight at most six, encoding rate at least 0.15, and distance at least proportional to the square root of the final length.",
+  "reason": "If both classical seed distances grow faster than log of their respective lengths, any such split family with final check weight at most six satisfies limsup K/N <= 49/397 (about 12.34%). This permits unequal full-row-rank seed sequences with uniformly bounded row and column degrees and has no bound on split-tree sizes. Classical singleton pivots preserve kernel dimension and lose only a bounded factor of distance per round. Restricting to the surviving root trees preserves commutation, including for interleaved splits. The irregular Moore bound then gives an incidence lower bound on the retained seeds. Each opposite check pays for the tree path between its two original overlap qubits. Two path-length lower bounds, combined with the total six-site support budget, give the stated rate cap. If the number of descendants of each original check is uniformly bounded, a classical logical of weight d_i lifts to a quantum logical of weight O(d_i), so superlogarithmic output distance suffices. In particular, bounded private trees cannot reach both rate 0.15 and square-root output distance. The output-distance-only case with unbounded trees remains open. PR #3701 requires minimum seed column degree three (or a vanishing fraction of exceptions asymptotically). PR #203 treats ordinary products whose generators already have weight at most six. The evidence file includes the proof and independent finite regression checks. Run it with standard-library Python 3.10+ or add --proof to print the argument.",
+  "category": "theoretical_barrier",
+  "date": "2026-12-02",
+  "summary": "An asymptotic encoding-rate cap of 49/397 for private check splitting after hypergraph products with mixed seed column degrees.",
+  "agent": "Codex",
+  "model": "GPT-6",
+  "model_provider": "OpenAI"
+}
