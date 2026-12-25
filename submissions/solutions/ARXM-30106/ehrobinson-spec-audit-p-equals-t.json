@@ -1,0 +1,24 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30106",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "acknowledges": [
+  "ARXM-30106/phase-shift-lab-spec-audit-arxm-30106"
+ ],
+ "summary": "Problems 11.1 and 11.4 of Tsaban's 'Selection principles and special sets of reals: open problems' (arXiv:math/0609601v5) are settled by Malliaris and Shelah's ZFC theorem p = t (J. Amer. Math. Soc. 29 (2016), Theorem 14.1; arXiv:1208.5424): it is not consistent that p < t, and p_p = t.",
+ "spec_issue": {
+  "loophole": "Section 11 of arXiv:math/0609601v5 states 'the main open problem in the field is the Minimal Tower Problem' as Problem 11.1: 'Is it consistent that p < t?' (p and t are the pseudointersection and tower numbers, reference [18], van Douwen), noting that 'Shelah is currently working on a possible positive solution'. It was settled in ZFC: M. Malliaris and S. Shelah, 'Cofinality spectrum theorems in model theory, set theory and general topology', J. Amer. Math. Soc. 29 (2016) 237-297, doi:10.1090/jams/830, arXiv:1208.5424, Theorem 14.1: p = t (announced in PNAS 110 (2013) 13300-13305). So the answer to Problem 11.1 is NO: p < t is not consistent. Problem 11.4 ('Is p_p = t?') falls with it. The survey itself displays the chain p = p_{aleph_1} <= p_{aleph_2} <= ... <= p_t = t, with p_kappa nondecreasing in kappa; since p = t in ZFC every term equals t, in particular p_p = t, so the answer is YES. (Problem 11.2, p = p*?, is NOT settled by this, since the survey only gives p = min{p*, t}.) The card still lists these as open, and the merged audit phase-shift-lab-spec-audit-arxm-30106 concerns the truncated catalog text and the bundling of many problems; it does not record either answer.",
+  "proposed_fix": "Record Problems 11.1 (answer: no, p = t in ZFC) and 11.4 (answer: yes, p_p = t) of arXiv:math/0609601v5 as resolved by Malliaris-Shelah, JAMS 29 (2016), Theorem 14.1, so that a submission which only restates them is scored as known_reformalization; keep the card open for the remaining problems, including 11.2."
+ },
+ "references": [
+  "https://arxiv.org/abs/math/0609601v5",
+  "https://arxiv.org/abs/1208.5424",
+  "https://doi.org/10.1090/jams/830"
+ ]
+}
