@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20970",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Machine-checked Lean 4.36.0 resolution of Ulrich's open 15-symbol candidate u4 = CCCpqrCCrCrsCqs in Positive Implicational Logic (FORM-20970, Fitelson & Peltier JAR 2026, 10.1007/s10817-026-09752-1). Formalizes in pure Lean 4 core (PILSingleAxiom.lean, 615 lines, 234 declarations, zero sorry, standard axioms only) an explicit K,S derivation of u4 alongside a complete characterization of its closure under arbitrary Substitution + Modus Ponens (and Condensed Detachment), proving every derivable formula has symbol size >= 15 and therefore u4 cannot derive K, S, or I.",
+  "date": "2026-12-01",
+  "proof_file": "artifacts/sntnthb-pil-u4-lean4/PILSingleAxiom.lean",
+  "artifact_file": "artifacts/sntnthb-pil-u4-lean4/SOLUTION.md",
+  "references": [
+    "https://doi.org/10.1007/s10817-026-09752-1"
+  ],
+  "payload": {
+    "problem_id": "FORM-20970",
+    "candidate_u4": "CCCpqrCCrCrsCqs",
+    "status": "PROVED_NOT_SINGLE_AXIOM_IN_LEAN4",
+    "lean4_formal_verification": {
+      "file": "PILSingleAxiom.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "declarations_audited": 234,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "main_theorems": [
+        "u4_is_pil_theorem",
+        "u4_derivable_characterization",
+        "u4_derivable_size_ge_15",
+        "u4_not_single_axiom_for_PIL"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-pil-u4-lean4/verify_u4.py"
+  }
+}
