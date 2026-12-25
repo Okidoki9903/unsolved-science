@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10422",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10422 by stating Schinzel's hypothesis H in Lean 4.36.0 for finite sets of polynomials in ℤ[X]: each polynomial nonconstant, irreducible, with positive leading coefficient, and either infinitely many n at which all values are positive primes, or a fixed integer m > 1 dividing the product of the values for every n. The attached file proves that the fixed-divisor condition is equivalent to the prime form, and checks that X^2 + 1 and the twin-prime pair X, X + 2 have no fixed prime divisor while (X + 4)(X + 7) is always even; it does not prove the hypothesis.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-schinzel-hypothesis-h-statement/Schinzel.lean",
+  "spec_issue": {
+    "loophole": "The catalog title is truncated (\"Schinzel's hypothesis H that for every finite collection {f_1, …, f_k} of nonconstant...\"), and the statement leaves several choices open. It does not say whether the polynomials are irreducible over ℤ or over ℚ, whether the empty collection is allowed, whether n ranges over positive integers or all natural numbers, or whether a negative value can count as prime. It also phrases the fixed divisor as some m > 1 which, for all n, divides some f_i(n); a formalization could instead require m to divide the product, and for composite m those readings differ unless m is replaced by a prime factor. formal-conjectures packages the hypothesis differently, assuming Bunyakovsky and Schinzel conditions and concluding infinitely many n with all |f_i(n)| prime. The card is misfiled under Analysis & PDEs rather than Number Theory.",
+    "proposed_fix": "State: for every finite set fs of polynomials in ℤ[X] such that each f is nonconstant, irreducible in ℤ[X], and has positive leading coefficient, either {n : ℕ | ∀ f ∈ fs, 0 < f(n) ∧ (f(n)).natAbs.Prime} is infinite, or there is an integer m > 1 such that m divides ∏ f(n) for every n : ℕ. The product form is equivalent to the prime form: some prime p divides at least one value f_i(n) for every n. Count a value as prime only when it is positive. Recategorize the entry under Number Theory. The attached Lean 4.36.0 / Mathlib v4.36.0 file records this statement, proves the equivalence of the two fixed-divisor forms, and checks small examples: X^2 + 1 and {X, X + 2} have no fixed prime divisor, and (X + 4)(X + 7) always has the fixed divisor 2. It does not prove the hypothesis."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Schinzel%27s_hypothesis_H",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/Schinzel.lean"
+  ]
+}
