@@ -1,0 +1,1055 @@
+{
+  "change_direction": "training_cells minus all_cells",
+  "datasets": {
+    "human_immune": {
+      "dataset_id": "cxg_immune_cell_atlas_subsample",
+      "dataset_truth_universe": [
+        "CD16-negative, CD56-bright natural killer cell, human",
+        "CD16-positive, CD56-dim natural killer cell, human",
+        "CD4-positive helper T cell",
+        "CD8-positive, alpha-beta memory T cell",
+        "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+        "T follicular helper cell",
+        "alpha-beta T cell",
+        "alveolar macrophage",
+        "animal cell",
+        "classical monocyte",
+        "conventional dendritic cell",
+        "dendritic cell, human",
+        "effector memory CD4-positive, alpha-beta T cell",
+        "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+        "erythroid lineage cell",
+        "gamma-delta T cell",
+        "germinal center B cell",
+        "group 3 innate lymphoid cell",
+        "lymphocyte",
+        "macrophage",
+        "mast cell",
+        "memory B cell",
+        "mucosal invariant T cell",
+        "naive B cell",
+        "naive thymus-derived CD4-positive, alpha-beta T cell",
+        "naive thymus-derived CD8-positive, alpha-beta T cell",
+        "non-classical monocyte",
+        "plasma cell",
+        "plasmablast",
+        "progenitor cell",
+        "regulatory T cell"
+      ],
+      "equal_batch_means": {
+        "knn": {
+          "class_set_component": {
+            "denominator": 45953354046600,
+            "numerator": 91374802187,
+            "value": 0.0019884250906765017
+          },
+          "dataset_truth_fixed": {
+            "denominator": 12931845898954209186960,
+            "numerator": -867335806145833021601,
+            "value": -0.06706976041339728
+          },
+          "official": {
+            "denominator": 4730552661101313941294400,
+            "numerator": -344382928276466598333823,
+            "value": -0.072799724038225
+          },
+          "primary_fixed": {
+            "denominator": 4730552661101313941294400,
+            "numerator": -353789277880566945816631,
+            "value": -0.07478814912890151
+          }
+        },
+        "logistic_regression": {
+          "class_set_component": {
+            "denominator": 1,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "dataset_truth_fixed": {
+            "denominator": 361908578255764082400,
+            "numerator": -29062977732982198877,
+            "value": -0.08030474953937988
+          },
+          "official": {
+            "denominator": 25742206937224509732000,
+            "numerator": -2254054787335049093803,
+            "value": -0.0875626084753275
+          },
+          "primary_fixed": {
+            "denominator": 25742206937224509732000,
+            "numerator": -2254054787335049093803,
+            "value": -0.0875626084753275
+          }
+        }
+      },
+      "pairs": [
+        {
+          "batch": "A29",
+          "class_set_component": {
+            "denominator": 1,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "labels_only_in_all_cells_official": [],
+          "labels_only_in_training_cells_official": [],
+          "method": "logistic_regression",
+          "query_cells": 256,
+          "scores": {
+            "dataset_truth_fixed": {
+              "all_cells": {
+                "denominator": 121656598245,
+                "numerator": 38643065651,
+                "value": 0.31764052429920875
+              },
+              "delta": {
+                "denominator": 5727592645374600,
+                "numerator": -440257855813271,
+                "value": -0.0768661256258871
+              },
+              "training_cells": {
+                "denominator": 1930432303800,
+                "numerator": 464798677127,
+                "value": 0.24077439867332165
+              }
+            },
+            "official": {
+              "all_cells": {
+                "denominator": 117732191850,
+                "numerator": 38643065651,
+                "value": 0.32822854177584904
+              },
+              "delta": {
+                "denominator": 5542831592298000,
+                "numerator": -440257855813271,
+                "value": -0.07942832981341666
+              },
+              "training_cells": {
+                "denominator": 1868160294000,
+                "numerator": 464798677127,
+                "value": 0.24880021196243238
+              }
+            },
+            "primary_fixed": {
+              "all_cells": {
+                "denominator": 117732191850,
+                "numerator": 38643065651,
+                "value": 0.32822854177584904
+              },
+              "delta": {
+                "denominator": 5542831592298000,
+                "numerator": -440257855813271,
+                "value": -0.07942832981341666
+              },
+              "training_cells": {
+                "denominator": 1868160294000,
+                "numerator": 464798677127,
+                "value": 0.24880021196243238
+              }
+            }
+          },
+          "set_sizes": {
+            "all_cells_official": 30,
+            "all_cells_predictions": 24,
+            "dataset_truth_fixed": 31,
+            "primary_fixed": 30,
+            "training_cells_official": 30,
+            "training_cells_predictions": 21,
+            "truth": 28
+          }
+        },
+        {
+          "batch": "A29",
+          "class_set_component": {
+            "denominator": 15317784682200,
+            "numerator": 91374802187,
+            "value": 0.005965275272029506
+          },
+          "labels_only_in_all_cells_official": [
+            "plasmablast"
+          ],
+          "labels_only_in_training_cells_official": [],
+          "method": "knn",
+          "query_cells": 256,
+          "scores": {
+            "dataset_truth_fixed": {
+              "all_cells": {
+                "denominator": 629092990680,
+                "numerator": 128665252759,
+                "value": 0.20452501405225162
+              },
+              "delta": {
+                "denominator": 2397450111040824840,
+                "numerator": -88975247292612539,
+                "value": -0.03711244996626227
+              },
+              "training_cells": {
+                "denominator": 545806120860,
+                "numerator": 91374802187,
+                "value": 0.16741256408598934
+              }
+            },
+            "official": {
+              "all_cells": {
+                "denominator": 608799668400,
+                "numerator": 128665252759,
+                "value": 0.21134251452066002
+              },
+              "delta": {
+                "denominator": 22427759103285135600,
+                "numerator": -726306300376059751,
+                "value": -0.03238425635977484
+              },
+              "training_cells": {
+                "denominator": 510592822740,
+                "numerator": 91374802187,
+                "value": 0.17895825816088518
+              }
+            },
+            "primary_fixed": {
+              "all_cells": {
+                "denominator": 608799668400,
+                "numerator": 128665252759,
+                "value": 0.21134251452066002
+              },
+              "delta": {
+                "denominator": 2320113010684669200,
+                "numerator": -88975247292612539,
+                "value": -0.038349531631804344
+              },
+              "training_cells": {
+                "denominator": 528199471800,
+                "numerator": 91374802187,
+                "value": 0.17299298288885567
+              }
+            }
+          },
+          "set_sizes": {
+            "all_cells_official": 30,
+            "all_cells_predictions": 21,
+            "dataset_truth_fixed": 31,
+            "primary_fixed": 30,
+            "training_cells_official": 29,
+            "training_cells_predictions": 18,
+            "truth": 28
+          }
+        },
+        {
+          "batch": "A31",
+          "class_set_component": {
+            "denominator": 1,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "labels_only_in_all_cells_official": [],
+          "labels_only_in_training_cells_official": [],
+          "method": "logistic_regression",
+          "query_cells": 181,
+          "scores": {
+            "dataset_truth_fixed": {
+              "all_cells": {
+                "denominator": 2027404954575,
+                "numerator": 620517293791,
+                "value": 0.30606480091249333
+              },
+              "delta": {
+                "denominator": 110831470850100,
+                "numerator": -13763095217863,
+                "value": -0.12418038948953082
+              },
+              "training_cells": {
+                "denominator": 73969835940,
+                "numerator": 13453960073,
+                "value": 0.18188441142296252
+              }
+            },
+            "official": {
+              "all_cells": {
+                "denominator": 1831204475100,
+                "numerator": 620517293791,
+                "value": 0.33885745815311763
+              },
+              "delta": {
+                "denominator": 100105844638800,
+                "numerator": -13763095217863,
+                "value": -0.13748543122055198
+              },
+              "training_cells": {
+                "denominator": 66811464720,
+                "numerator": 13453960073,
+                "value": 0.20137202693256565
+              }
+            },
+            "primary_fixed": {
+              "all_cells": {
+                "denominator": 1831204475100,
+                "numerator": 620517293791,
+                "value": 0.33885745815311763
+              },
+              "delta": {
+                "denominator": 100105844638800,
+                "numerator": -13763095217863,
+                "value": -0.13748543122055198
+              },
+              "training_cells": {
+                "denominator": 66811464720,
+                "numerator": 13453960073,
+                "value": 0.20137202693256565
+              }
+            }
+          },
+          "set_sizes": {
+            "all_cells_official": 28,
+            "all_cells_predictions": 22,
+            "dataset_truth_fixed": 31,
+            "primary_fixed": 28,
+            "training_cells_official": 28,
+            "training_cells_predictions": 22,
+            "truth": 28
+          }
+        },
+        {
+          "batch": "A31",
+          "class_set_component": {
+            "denominator": 1,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "labels_only_in_all_cells_official": [],
+          "labels_only_in_training_cells_official": [],
+          "method": "knn",
+          "query_cells": 181,
+          "scores": {
+            "dataset_truth_fixed": {
+              "all_cells": {
+                "denominator": 22342320,
+                "numerator": 4288069,
+                "value": 0.1919258608774738
+              },
+              "delta": {
+                "denominator": 1943781840,
+                "numerator": -113414857,
+                "value": -0.058347523711817374
+              },
+              "training_cells": {
+                "denominator": 88353720,
+                "numerator": 11802143,
+                "value": 0.1335783371656564
+              }
+            },
+            "official": {
+              "all_cells": {
+                "denominator": 20180160,
+                "numerator": 4288069,
+                "value": 0.21248934597148883
+              },
+              "delta": {
+                "denominator": 1755673920,
+                "numerator": -113414857,
+                "value": -0.06459904410951209
+              },
+              "training_cells": {
+                "denominator": 79803360,
+                "numerator": 11802143,
+                "value": 0.14789030186197674
+              }
+            },
+            "primary_fixed": {
+              "all_cells": {
+                "denominator": 20180160,
+                "numerator": 4288069,
+                "value": 0.21248934597148883
+              },
+              "delta": {
+                "denominator": 1755673920,
+                "numerator": -113414857,
+                "value": -0.06459904410951209
+              },
+              "training_cells": {
+                "denominator": 79803360,
+                "numerator": 11802143,
+                "value": 0.14789030186197674
+              }
+            }
+          },
+          "set_sizes": {
+            "all_cells_official": 28,
+            "all_cells_predictions": 20,
+            "dataset_truth_fixed": 31,
+            "primary_fixed": 28,
+            "training_cells_official": 28,
+            "training_cells_predictions": 16,
+            "truth": 28
+          }
+        },
+        {
+          "batch": "A35",
+          "class_set_component": {
+            "denominator": 1,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "labels_only_in_all_cells_official": [],
+          "labels_only_in_training_cells_official": [],
+          "method": "logistic_regression",
+          "query_cells": 163,
+          "scores": {
+            "dataset_truth_fixed": {
+              "all_cells": {
+                "denominator": 2024557920,
+                "numerator": 478622819,
+                "value": 0.23640855826935295
+              },
+              "delta": {
+                "denominator": 26319252960,
+                "numerator": -1049288963,
+                "value": -0.03986773350272173
+              },
+              "training_cells": {
+                "denominator": 338520,
+                "numerator": 66533,
+                "value": 0.1965408247666312
+              }
+            },
+            "official": {
+              "all_cells": {
+                "denominator": 1763324640,
+                "numerator": 478622819,
+                "value": 0.2714320483833312
+              },
+              "delta": {
+                "denominator": 22923220320,
+                "numerator": -1049288963,
+                "value": -0.045774064392013834
+              },
+              "training_cells": {
+                "denominator": 294840,
+                "numerator": 66533,
+                "value": 0.2256579839913173
+              }
+            },
+            "primary_fixed": {
+              "all_cells": {
+                "denominator": 1763324640,
+                "numerator": 478622819,
+                "value": 0.2714320483833312
+              },
+              "delta": {
+                "denominator": 22923220320,
+                "numerator": -1049288963,
+                "value": -0.045774064392013834
+              },
+              "training_cells": {
+                "denominator": 294840,
+                "numerator": 66533,
+                "value": 0.2256579839913173
+              }
+            }
+          },
+          "set_sizes": {
+            "all_cells_official": 27,
+            "all_cells_predictions": 22,
+            "dataset_truth_fixed": 31,
+            "primary_fixed": 27,
+            "training_cells_official": 27,
+            "training_cells_predictions": 19,
+            "truth": 25
+          }
+        },
+        {
+          "batch": "A35",
+          "class_set_component": {
+            "denominator": 1,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "labels_only_in_all_cells_official": [],
+          "labels_only_in_training_cells_official": [],
+          "method": "knn",
+          "query_cells": 163,
+          "scores": {
+            "dataset_truth_fixed": {
+              "all_cells": {
+                "denominator": 1196910,
+                "numerator": 281459,
+                "value": 0.23515468999339967
+              },
+              "delta": {
+                "denominator": 182589817410,
+                "numerator": -19308746759,
+                "value": -0.1057493075621122
+              },
+              "training_cells": {
+                "denominator": 468179019,
+                "numerator": 60584885,
+                "value": 0.12940538243128746
+              }
+            },
+            "official": {
+              "all_cells": {
+                "denominator": 1042470,
+                "numerator": 281459,
+                "value": 0.2699924218442737
+              },
+              "delta": {
+                "denominator": 159029840970,
+                "numerator": -19308746759,
+                "value": -0.12141587164538808
+              },
+              "training_cells": {
+                "denominator": 407768823,
+                "numerator": 60584885,
+                "value": 0.1485765501988856
+              }
+            },
+            "primary_fixed": {
+              "all_cells": {
+                "denominator": 1042470,
+                "numerator": 281459,
+                "value": 0.2699924218442737
+              },
+              "delta": {
+                "denominator": 159029840970,
+                "numerator": -19308746759,
+                "value": -0.12141587164538808
+              },
+              "training_cells": {
+                "denominator": 407768823,
+                "numerator": 60584885,
+                "value": 0.1485765501988856
+              }
+            }
+          },
+          "set_sizes": {
+            "all_cells_official": 27,
+            "all_cells_predictions": 21,
+            "dataset_truth_fixed": 31,
+            "primary_fixed": 27,
+            "training_cells_official": 27,
+            "training_cells_predictions": 18,
+            "truth": 25
+          }
+        }
+      ],
+      "source_sha256": "ebd4d9fb921da72b505e219161f7c418fae9131123411cca635696b538106b5c"
+    },
+    "mouse_pancreatic_islet": {
+      "dataset_id": "cxg_mouse_pancreas_atlas_subsample",
+      "dataset_truth_universe": [
+        "endothelial cell",
+        "hematopoietic cell",
+        "native cell",
+        "pancreatic A cell",
+        "pancreatic D cell",
+        "pancreatic PP cell",
+        "pancreatic acinar cell",
+        "pancreatic ductal cell",
+        "pancreatic endocrine cell",
+        "pancreatic stellate cell",
+        "type B pancreatic cell"
+      ],
+      "equal_batch_means": {
+        "knn": {
+          "class_set_component": {
+            "denominator": 1,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "dataset_truth_fixed": {
+            "denominator": 202278140578800,
+            "numerator": -13976333938001,
+            "value": -0.06909463325107214
+          },
+          "official": {
+            "denominator": 91944609354000,
+            "numerator": -8193219668083,
+            "value": -0.08911038641251846
+          },
+          "primary_fixed": {
+            "denominator": 91944609354000,
+            "numerator": -8193219668083,
+            "value": -0.08911038641251846
+          }
+        },
+        "logistic_regression": {
+          "class_set_component": {
+            "denominator": 523068,
+            "numerator": 14551,
+            "value": 0.027818562787247546
+          },
+          "dataset_truth_fixed": {
+            "denominator": 204580436500440,
+            "numerator": 3445594223761,
+            "value": 0.016842246906407347
+          },
+          "official": {
+            "denominator": 132844439286000,
+            "numerator": 7667057723341,
+            "value": 0.05771455519364749
+          },
+          "primary_fixed": {
+            "denominator": 929911075002000,
+            "numerator": 27800614436887,
+            "value": 0.029895992406399945
+          }
+        }
+      },
+      "pairs": [
+        {
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "class_set_component": {
+            "denominator": 174356,
+            "numerator": 14551,
+            "value": 0.08345568836174264
+          },
+          "labels_only_in_all_cells_official": [
+            "pancreatic acinar cell"
+          ],
+          "labels_only_in_training_cells_official": [],
+          "method": "logistic_regression",
+          "query_cells": 266,
+          "scores": {
+            "dataset_truth_fixed": {
+              "all_cells": {
+                "denominator": 9321,
+                "numerator": 3875,
+                "value": 0.4157279261881772
+              },
+              "delta": {
+                "denominator": 49112349,
+                "numerator": 448759,
+                "value": 0.009137396380694395
+              },
+              "training_cells": {
+                "denominator": 68497,
+                "numerator": 29102,
+                "value": 0.4248653225688716
+              }
+            },
+            "official": {
+              "all_cells": {
+                "denominator": 74568,
+                "numerator": 42625,
+                "value": 0.5716258985087437
+              },
+              "delta": {
+                "denominator": 250026504,
+                "numerator": 24007447,
+                "value": 0.09601960838519744
+              },
+              "training_cells": {
+                "denominator": 43589,
+                "numerator": 29102,
+                "value": 0.6676455068939411
+              }
+            },
+            "primary_fixed": {
+              "all_cells": {
+                "denominator": 74568,
+                "numerator": 42625,
+                "value": 0.5716258985087437
+              },
+              "delta": {
+                "denominator": 35718072,
+                "numerator": 448759,
+                "value": 0.012563920023454793
+              },
+              "training_cells": {
+                "denominator": 24908,
+                "numerator": 14551,
+                "value": 0.5841898185321985
+              }
+            }
+          },
+          "set_sizes": {
+            "all_cells_official": 8,
+            "all_cells_predictions": 7,
+            "dataset_truth_fixed": 11,
+            "primary_fixed": 8,
+            "training_cells_official": 7,
+            "training_cells_predictions": 6,
+            "truth": 7
+          }
+        },
+        {
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13974",
+          "class_set_component": {
+            "denominator": 1,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "labels_only_in_all_cells_official": [],
+          "labels_only_in_training_cells_official": [],
+          "method": "knn",
+          "query_cells": 266,
+          "scores": {
+            "dataset_truth_fixed": {
+              "all_cells": {
+                "denominator": 42328,
+                "numerator": 13861,
+                "value": 0.32746645246645245
+              },
+              "delta": {
+                "denominator": 20698392,
+                "numerator": -1833349,
+                "value": -0.08857446510820743
+              },
+              "training_cells": {
+                "denominator": 5379,
+                "numerator": 1285,
+                "value": 0.23889198735824502
+              }
+            },
+            "official": {
+              "all_cells": {
+                "denominator": 26936,
+                "numerator": 13861,
+                "value": 0.5145901395901396
+              },
+              "delta": {
+                "denominator": 1881672,
+                "numerator": -261907,
+                "value": -0.13918844517004025
+              },
+              "training_cells": {
+                "denominator": 3423,
+                "numerator": 1285,
+                "value": 0.37540169442009935
+              }
+            },
+            "primary_fixed": {
+              "all_cells": {
+                "denominator": 26936,
+                "numerator": 13861,
+                "value": 0.5145901395901396
+              },
+              "delta": {
+                "denominator": 1881672,
+                "numerator": -261907,
+                "value": -0.13918844517004025
+              },
+              "training_cells": {
+                "denominator": 3423,
+                "numerator": 1285,
+                "value": 0.37540169442009935
+              }
+            }
+          },
+          "set_sizes": {
+            "all_cells_official": 7,
+            "all_cells_predictions": 5,
+            "dataset_truth_fixed": 11,
+            "primary_fixed": 7,
+            "training_cells_official": 7,
+            "training_cells_predictions": 5,
+            "truth": 7
+          }
+        },
+        {
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "class_set_component": {
+            "denominator": 1,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "labels_only_in_all_cells_official": [],
+          "labels_only_in_training_cells_official": [],
+          "method": "logistic_regression",
+          "query_cells": 123,
+          "scores": {
+            "dataset_truth_fixed": {
+              "all_cells": {
+                "denominator": 244530,
+                "numerator": 95021,
+                "value": 0.38858626753363595
+              },
+              "delta": {
+                "denominator": 15758600,
+                "numerator": 199597,
+                "value": 0.01266590940819616
+              },
+              "training_cells": {
+                "denominator": 574200,
+                "numerator": 230399,
+                "value": 0.40125217694183213
+              }
+            },
+            "official": {
+              "all_cells": {
+                "denominator": 222300,
+                "numerator": 95021,
+                "value": 0.42744489428699955
+              },
+              "delta": {
+                "denominator": 14326000,
+                "numerator": 199597,
+                "value": 0.013932500349015775
+              },
+              "training_cells": {
+                "denominator": 522000,
+                "numerator": 230399,
+                "value": 0.44137739463601533
+              }
+            },
+            "primary_fixed": {
+              "all_cells": {
+                "denominator": 222300,
+                "numerator": 95021,
+                "value": 0.42744489428699955
+              },
+              "delta": {
+                "denominator": 14326000,
+                "numerator": 199597,
+                "value": 0.013932500349015775
+              },
+              "training_cells": {
+                "denominator": 522000,
+                "numerator": 230399,
+                "value": 0.44137739463601533
+              }
+            }
+          },
+          "set_sizes": {
+            "all_cells_official": 10,
+            "all_cells_predictions": 6,
+            "dataset_truth_fixed": 11,
+            "primary_fixed": 10,
+            "training_cells_official": 10,
+            "training_cells_predictions": 6,
+            "truth": 10
+          }
+        },
+        {
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13975",
+          "class_set_component": {
+            "denominator": 1,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "labels_only_in_all_cells_official": [],
+          "labels_only_in_training_cells_official": [],
+          "method": "knn",
+          "query_cells": 123,
+          "scores": {
+            "dataset_truth_fixed": {
+              "all_cells": {
+                "denominator": 21516,
+                "numerator": 6527,
+                "value": 0.3033556423126975
+              },
+              "delta": {
+                "denominator": 275942700,
+                "numerator": -33368507,
+                "value": -0.12092549286500422
+              },
+              "training_cells": {
+                "denominator": 38475,
+                "numerator": 7019,
+                "value": 0.1824301494476933
+              }
+            },
+            "official": {
+              "all_cells": {
+                "denominator": 19560,
+                "numerator": 6527,
+                "value": 0.3336912065439673
+              },
+              "delta": {
+                "denominator": 250857000,
+                "numerator": -33368507,
+                "value": -0.13301804215150465
+              },
+              "training_cells": {
+                "denominator": 384750,
+                "numerator": 77209,
+                "value": 0.20067316439246263
+              }
+            },
+            "primary_fixed": {
+              "all_cells": {
+                "denominator": 19560,
+                "numerator": 6527,
+                "value": 0.3336912065439673
+              },
+              "delta": {
+                "denominator": 250857000,
+                "numerator": -33368507,
+                "value": -0.13301804215150465
+              },
+              "training_cells": {
+                "denominator": 384750,
+                "numerator": 77209,
+                "value": 0.20067316439246263
+              }
+            }
+          },
+          "set_sizes": {
+            "all_cells_official": 10,
+            "all_cells_predictions": 5,
+            "dataset_truth_fixed": 11,
+            "primary_fixed": 10,
+            "training_cells_official": 10,
+            "training_cells_predictions": 4,
+            "truth": 10
+          }
+        },
+        {
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "class_set_component": {
+            "denominator": 1,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "labels_only_in_all_cells_official": [],
+          "labels_only_in_training_cells_official": [],
+          "method": "logistic_regression",
+          "query_cells": 211,
+          "scores": {
+            "dataset_truth_fixed": {
+              "all_cells": {
+                "denominator": 20790,
+                "numerator": 6091,
+                "value": 0.292977392977393
+              },
+              "delta": {
+                "denominator": 39189150,
+                "numerator": 1125647,
+                "value": 0.02872343493033148
+              },
+              "training_cells": {
+                "denominator": 311025,
+                "numerator": 100057,
+                "value": 0.3217008279077245
+              }
+            },
+            "official": {
+              "all_cells": {
+                "denominator": 9450,
+                "numerator": 6091,
+                "value": 0.6445502645502645
+              },
+              "delta": {
+                "denominator": 17813250,
+                "numerator": 1125647,
+                "value": 0.06319155684672927
+              },
+              "training_cells": {
+                "denominator": 141375,
+                "numerator": 100057,
+                "value": 0.7077418213969938
+              }
+            },
+            "primary_fixed": {
+              "all_cells": {
+                "denominator": 9450,
+                "numerator": 6091,
+                "value": 0.6445502645502645
+              },
+              "delta": {
+                "denominator": 17813250,
+                "numerator": 1125647,
+                "value": 0.06319155684672927
+              },
+              "training_cells": {
+                "denominator": 141375,
+                "numerator": 100057,
+                "value": 0.7077418213969938
+              }
+            }
+          },
+          "set_sizes": {
+            "all_cells_official": 5,
+            "all_cells_predictions": 5,
+            "dataset_truth_fixed": 11,
+            "primary_fixed": 5,
+            "training_cells_official": 5,
+            "training_cells_predictions": 5,
+            "truth": 5
+          }
+        },
+        {
+          "batch": "mouse_pancreatic_islet_atlas_Hrovatin__Fltp_2y__MUC13976",
+          "class_set_component": {
+            "denominator": 1,
+            "numerator": 0,
+            "value": 0.0
+          },
+          "labels_only_in_all_cells_official": [],
+          "labels_only_in_training_cells_official": [],
+          "method": "knn",
+          "query_cells": 211,
+          "scores": {
+            "dataset_truth_fixed": {
+              "all_cells": {
+                "denominator": 2640,
+                "numerator": 331,
+                "value": 0.12537878787878787
+              },
+              "delta": {
+                "denominator": 335280,
+                "numerator": 743,
+                "value": 0.0022160582199952277
+              },
+              "training_cells": {
+                "denominator": 5588,
+                "numerator": 713,
+                "value": 0.1275948460987831
+              }
+            },
+            "official": {
+              "all_cells": {
+                "denominator": 1200,
+                "numerator": 331,
+                "value": 0.2758333333333333
+              },
+              "delta": {
+                "denominator": 152400,
+                "numerator": 743,
+                "value": 0.004875328083989501
+              },
+              "training_cells": {
+                "denominator": 2540,
+                "numerator": 713,
+                "value": 0.2807086614173228
+              }
+            },
+            "primary_fixed": {
+              "all_cells": {
+                "denominator": 1200,
+                "numerator": 331,
+                "value": 0.2758333333333333
+              },
+              "delta": {
+                "denominator": 152400,
+                "numerator": 743,
+                "value": 0.004875328083989501
+              },
+              "training_cells": {
+                "denominator": 2540,
+                "numerator": 713,
+                "value": 0.2807086614173228
+              }
+            }
+          },
+          "set_sizes": {
+            "all_cells_official": 5,
+            "all_cells_predictions": 3,
+            "dataset_truth_fixed": 11,
+            "primary_fixed": 5,
+            "training_cells_official": 5,
+            "training_cells_predictions": 3,
+            "truth": 5
+          }
+        }
+      ],
+      "source_sha256": "a7d5b80c9c6c523935266a88eb0ade94a78cf0e4749f77edeb4fdc4883fb3c0e"
+    }
+  },
+  "predeclaration_commit": "3da7a21aa1e00a3767bfcfb15ce908e3c8e7fe02",
+  "predeclared_after_commit": "6aaa252a6bf05bac311033a72c72e65200c1bc09",
+  "software": {
+    "h5py": "3.13.0",
+    "numpy": "2.2.6",
+    "python": "3.12.16",
+    "scikit_learn": "1.6.1"
+  }
+}
