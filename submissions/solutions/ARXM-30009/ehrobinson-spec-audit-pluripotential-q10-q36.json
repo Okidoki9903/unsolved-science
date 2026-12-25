@@ -1,0 +1,25 @@
+{
+ "schema_version": "1.0",
+ "problem_id": "ARXM-30009",
+ "contribution_type": "spec_audit",
+ "github_handle": "EHRobinson",
+ "models_or_engines": [
+  "Claude Opus 5.5"
+ ],
+ "agent": "Claude Code",
+ "date": "2026-12-08",
+ "summary": "Two of the 45 numbered questions in Dinew, Guedj and Zeriahi, 'Open problems in pluripotential theory' (arXiv:1511.00705v1, the ARXM-30009 source), have been answered yes in refereed work. Question 10 (monotonicity of non-pluripolar masses) was settled by Witt Nystrom (Indiana Univ. Math. J. 2019) and Darvas-Di Nezza-Lu (Anal. PDE 2018). Question 36 (zero Lelong numbers of full-mass currents in semipositive big classes) was settled by Darvas-Di Nezza-Lu (Compositio Math. 2018).",
+ "spec_issue": {
+  "loophole": "ARXM-30009 keeps the abstract of arXiv:1511.00705v1 as one open target with an exact verifier. (1) Question 10 (Boucksom-Eyssidieux-Guedj-Zeriahi): for cohomologous positive closed currents T ~ S on a compact Kahler manifold with T more singular than S, 'Is it true that <T^n> <= <S^n>?'. The survey notes this was known only under the extra 'small unbounded locus' hypothesis. Witt Nystrom, 'Monotonicity of non-pluripolar Monge-Ampere masses', Indiana Univ. Math. J. 68 (2019) 579-591, doi:10.1512/iumj.2019.68.7630, arXiv:1703.01950, proves that 'on a compact Kahler manifold, the non-pluripolar Monge-Ampere mass of a theta-psh function decreases as the singularities increase. This was conjectured by Boucksom-Eyssidieux-Guedj-Zeriahi'. Darvas, Di Nezza and Lu, Anal. PDE 11 (2018) 2049-2087, doi:10.2140/apde.2018.11.2049, arXiv:1705.05796, 'establish the monotonicity property for the mass of non-pluripolar products on compact Kahler manifolds'. (2) Question 36 (Berman-Boucksom-Eyssidieux-Guedj-Zeriahi): for omega a smooth semi-positive big (1,1)-form on a compact Kahler manifold and phi in E(X, omega) of full mass, 'Is it true that phi has zero Lelong number at all points?'. Darvas, Di Nezza and Lu, 'On the singularity type of full mass currents in big cohomology classes', Compositio Math. 154 (2018) 380-409, doi:10.1112/S0010437X1700759X, arXiv:1606.01527, show that 'the Lelong numbers and multiplier ideal sheaves of theta-psh functions with full mass are the same as those of the current with minimal singularities'. When the class contains a smooth semi-positive form omega, the minimal-singularity potential is bounded and has zero Lelong numbers, so every full-mass phi has zero Lelong numbers. That is a yes to Question 36. As the record stands, a writeup of these published results could be scored as a 'solution' of ARXM-30009. The open audits #1719 and #3496 say only that the record pins no single problem and has a verifier mismatch, and open PR #3681 concerns other questions (Coman-Guedj-Zeriahi domain problems), so none of them overlaps.",
+  "proposed_fix": "In the ARXM-30009 constituent index, mark Question 10 as resolved affirmatively (Witt Nystrom 2019; Darvas-Di Nezza-Lu 2018, Anal. PDE) and Question 36 as resolved affirmatively (Darvas-Di Nezza-Lu 2018, Compositio), and exclude them from scoring. Give the remaining numbered questions their own records with exact statements and hypotheses, as the open audits #1719 and #3496 also propose."
+ },
+ "references": [
+  "https://arxiv.org/abs/1511.00705v1",
+  "https://arxiv.org/abs/1703.01950",
+  "https://doi.org/10.1512/iumj.2019.68.7630",
+  "https://arxiv.org/abs/1705.05796",
+  "https://doi.org/10.2140/apde.2018.11.2049",
+  "https://arxiv.org/abs/1606.01527",
+  "https://doi.org/10.1112/S0010437X1700759X"
+ ]
+}
