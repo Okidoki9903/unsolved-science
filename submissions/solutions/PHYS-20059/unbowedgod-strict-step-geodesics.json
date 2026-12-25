@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20059",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Refutes one conjecture of the source in its fixed-group setting: that three-step (or more) homogeneous geodesics reduce to two-step ones (Arvanitoyeorgos 2017, Section 10). For G = SU(2)^n acting on (S^3)^n by (p.x)_i = p_i x_i p_{i-1}^{-1}, Lean proves that every tangent vector at o is the initial velocity of an n-step homogeneous geodesic and that some geodesic is not m-step for any m < n. Hence, over orbits of compact connected groups of linear isometries, 'every k-step geodesic is m-step' holds exactly when k <= m. The result is relative to the given group G, as in the paper's formula (7); with respect to the full isometry group these geodesics are one-step, and that version of the question stays open, as do the classification problems. Existence of N-step geodesics was known (Souris 2018).",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/unbowedgod-strict-step-geodesics/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-strict-step-geodesics/StepGeodesics.lean",
+  "reduction": {
+    "target": "PHYS-20059: conjecture that three-step (or more) homogeneous geodesics reduce to two-step ones (Section 10, p. 25)",
+    "argument": "The product x_{n-1}...x_1 x_0 of the components of a point of the orbit is multiplied on the left by p_{n-1} under p in G. Along an m-step curve it is a product of m factors exp(t u_j), u_j pure quaternions, hence a trigonometric polynomial with at most 2^m frequencies. Along the geodesic (exp(t w_i))_i with w_k = 2^k i or 2^k j (alternating) it has exactly 2^n frequencies, the odd integers in (-2^n, 2^n), because consecutive generators anticommute. So the geodesic, which is n-step, is not m-step for m < n. 'Reduces' is informal in the source; the Lean statement refutes 'every k-step homogeneous geodesic of G/K is a two-step one'."
+  },
+  "references": [
+    "https://arxiv.org/abs/1706.09618",
+    "https://www.irishmathsoc.org/bull79/Arvanitoyeorgos.pdf",
+    "https://arxiv.org/abs/1611.04325",
+    "https://arxiv.org/abs/1811.07876",
+    "https://doi.org/10.1002/mana.202000282",
+    "https://arxiv.org/abs/2109.05915",
+    "https://arxiv.org/abs/2512.05553"
+  ]
+}
