@@ -160,6 +160,31 @@ class CellResponsePredictionTests(unittest.TestCase):
         self.assertTrue(res.ok, res.errors)
         self.assertTrue(any("computational prediction, not a lab result" in h.lower() for h in res.human_review))
 
+    def test_no_decoder_requires_stage1_only(self) -> None:
+        stage1_only = {
+            "decoder_name": "none",
+            "decoder_rationale": "Stage 1 only. No expression decoder was run.",
+            "weights": [
+                {"path": f"model-{shard:05d}-of-00003.safetensors", "sha256": FAKE_WEIGHT_SHA}
+                for shard in range(1, 4)
+            ],
+        }
+        stage1_path, _ = self._write_fixture("no-decoder", override_crp=stage1_only)
+        stage1 = sl.check_submission(stage1_path, lambda _pid: None)
+        self.assertTrue(stage1.ok, stage1.errors)
+
+        stage2_path, _ = self._write_fixture(
+            "no-decoder-with-stage2",
+            stage2_obj={"genes": ["TEST1"], "lfc": [0.5]},
+            override_crp=stage1_only,
+        )
+        stage2 = sl.check_submission(stage2_path, lambda _pid: None)
+        self.assertFalse(stage2.ok)
+        self.assertIn(
+            "cell_response_prediction.decoder_name must identify a decoder for Stage 2 outputs",
+            stage2.errors,
+        )
+
     def test_rejects_mutable_revision_missing_seed_missing_smiles_bad_hash_and_prose(self) -> None:
         # 1. Mutable revision ("main")
         p1, _ = self._write_fixture("bad-rev", override_crp={"revision": "main"})
