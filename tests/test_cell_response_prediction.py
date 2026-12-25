@@ -95,6 +95,8 @@ class CellResponsePredictionTests(unittest.TestCase):
             "license": "Apache-2.0",
             "weights": [
                 {"path": "model-00001-of-00003.safetensors", "sha256": FAKE_WEIGHT_SHA},
+                {"path": "model-00002-of-00003.safetensors", "sha256": "c" * 64},
+                {"path": "model-00003-of-00003.safetensors", "sha256": "d" * 64},
                 {"path": "decoders/tahoe/model.safetensors", "sha256": "b" * 64},
             ],
             "decoder_name": "tahoe",
@@ -159,6 +161,24 @@ class CellResponsePredictionTests(unittest.TestCase):
         res = sl.check_submission(sub_path, lambda _pid: None)
         self.assertTrue(res.ok, res.errors)
         self.assertTrue(any("computational prediction, not a lab result" in h.lower() for h in res.human_review))
+
+    def test_pinned_cellgemma_revision_requires_all_base_weight_shards(self) -> None:
+        weights = [
+            {"path": "model-00001-of-00003.safetensors", "sha256": FAKE_WEIGHT_SHA},
+            {"path": "decoders/tahoe/model.safetensors", "sha256": "b" * 64},
+        ]
+        sub_path, _ = self._write_fixture("missing-shards", override_crp={"weights": weights})
+        res = sl.check_submission(sub_path, lambda _pid: None)
+        self.assertFalse(res.ok)
+        for shard in ("model-00002-of-00003.safetensors", "model-00003-of-00003.safetensors"):
+            self.assertTrue(any(shard in error for error in res.errors), res.errors)
+
+        other_path, _ = self._write_fixture(
+            "other-revision-shards",
+            override_crp={"weights": weights, "revision": "1" * 40},
+        )
+        other = sl.check_submission(other_path, lambda _pid: None)
+        self.assertTrue(other.ok, other.errors)
 
     def test_rejects_mutable_revision_missing_seed_missing_smiles_bad_hash_and_prose(self) -> None:
         # 1. Mutable revision ("main")
