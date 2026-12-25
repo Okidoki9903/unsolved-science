@@ -1,0 +1,79 @@
+{
+  "python": "3.12.14",
+  "command": "python -S -B linear.py",
+  "replaySeconds": 1.994125,
+  "layout": {
+    "prefix": "4*ceil(7*e/4)",
+    "seedOrder": "9*p+4",
+    "totalThreshold": "27*p+13",
+    "coreThresholdUpper": "189*e+94",
+    "offHubThresholdUpper": "378*d+94"
+  },
+  "controls": {
+    "parentRangeChecks": 356,
+    "allRootedShapesByOrder": {
+      "0": 1,
+      "1": 1,
+      "2": 2,
+      "3": 5,
+      "4": 13,
+      "5": 37,
+      "6": 111,
+      "7": 345,
+      "8": 1105
+    },
+    "compactShapeChecks": 1624,
+    "literalChecks": 1622,
+    "compactLargeCores": {
+      "path_256": 256,
+      "branched_255": 255,
+      "reused_negative_parent": 130,
+      "multiple_hub_and_negative_parents": 10
+    },
+    "negativeCMarksByControl": {
+      "path_256": 1,
+      "branched_255": 1,
+      "reused_negative_parent": 1,
+      "multiple_hub_and_negative_parents": 3
+    },
+    "literalFinalOrder": 1957,
+    "invalidControlsRejected": 4
+  },
+  "sharedLean": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "checkerCommand": "python -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10213/artifacts/flash631-bounded-pendants/Extend.lean",
+    "compiled": true,
+    "kernelRechecked": true,
+    "declarations": 179,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "022c92a9bdc11100613736a73f3b6ab4a3cc4049530bf066986fa4660617f57b"
+  },
+  "isolatedAudit": {
+    "lean": {
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "command": "python -B tools/lean_check.py --require-compile --require-kernel-recheck --json LinearBounds.lean",
+      "compiled": true,
+      "kernelRechecked": true,
+      "declarations": 39,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "sha256": {
+      "README.md": "06503bc81444b821ceb5fb1a07622dc567ce11bcea3888af5a0c78831238e455",
+      "linear.py": "3593e11f85a9cf661dafab24438ea24f54358e96da3a5cda63afff74ceb7b813",
+      "LinearBounds.lean": "644cc24d42959282b47081598be20a22d917e855367505037d4204495c93dce9"
+    },
+    "sourceTheoremSha256": "a8f2ac79005a20fe9259285abf38a5c0806814a8a96736f8657be9d053b1ab10"
+  },
+  "sha256": {
+    "README.md": "e34faf36524a26c7b1b4f888ebad184ddb0a44000a39d4b0d3323f837c92a2cb",
+    "linear.py": "3593e11f85a9cf661dafab24438ea24f54358e96da3a5cda63afff74ceb7b813"
+  }
+}
