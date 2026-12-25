@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10109",
+  "contribution_type": "reduction",
+  "github_handle": "flash631",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3.12 standard library",
+    "Lean 4.36.0",
+    "NumPy, SciPy and SymPy during exploration"
+  ],
+  "agent": "Codex",
+  "date": "2026-12-12",
+  "summary": "A 32-step construction gives a strict lower bound of 2.22965686416 on the ternary cap-set growth constant. A new one-sided score excludes compatible triples. Lean checks synchronization and two integer algorithms verify the walk count. The dimension-eight maximum remains open.",
+  "artifact_file": "artifacts/flash631-walk32/README.md",
+  "proof_file": "artifacts/flash631-walk32/Sync.lean",
+  "paper": "artifacts/flash631-walk32/README.md",
+  "payload": {
+    "question": "How fast can progression-free sets in the ternary vector spaces grow as the dimension tends to infinity?",
+    "result": "For r3(n) the maximum cap size, lim r3(n)^(1/n) > 2.22965686416. The comparison is with the growth bound in PR 4821. No claim for a cap above 512 in dimension eight.",
+    "formal_scope": "TernaryWalk.synchronize proves equality of three accepted compatible periodic walks on the explicit 27 rows. Lu's two-color gluing, filling theorem, matrix interpretation and spectral argument remain written mathematics. Exact numerical certificates are checked separately in Python.",
+    "reproduction": "From the artifact directory run python -B certify.py and python -B runs.py. From the repository root run python -I -X utf8 -B tools/lean_check.py --require-compile --require-kernel-recheck submissions/solutions/MATH-10109/artifacts/flash631-walk32/Sync.lean.",
+    "finite_verification": "All 19,683 ordered row triples, 640 coefficients by two counts, four rounds starting at 2 and exact comparisons for the main and both tilted matrices."
+  },
+  "references": [
+    "https://arxiv.org/abs/2611.30110v1",
+    "https://github.com/Jacklinge12/capset-capacity-bound/tree/9e6632aea4ba76622e99885651350e9079aebe4c",
+    "https://github.com/Okidoki9903/unsolved-science/pull/4821",
+    "https://github.com/alexanderlvdi/capset-lower-bound-/tree/aa3817c",
+    "https://teorth.github.io/optimizationproblems/constants/4a.html",
+    "https://doi.org/10.1038/s41586-023-06924-6"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Use an inequality on mixed triples of Linge's rows, with a strict correction at one time, to obtain a 32-step synchronized family and a higher asymptotic cap-set bound.",
+    "searched": [
+      "Lu Sections 2 to 5 and Appendices A and C",
+      "LaVerdi and Linge, pinned constructions and checkers",
+      "PR 4821 and claims 1928, 4123, 4919, 3994",
+      "Constant 4a, GitHub and the FunSearch source",
+      "Offline and online prior art, incomplete API coverage",
+      "Mathlib and Formal Conjectures paths"
+    ],
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "https://arxiv.org/abs/2611.30110v1",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Jacklinge12/capset-capacity-bound/tree/9e6632aea4ba76622e99885651350e9079aebe4c",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/Okidoki9903/unsolved-science/pull/4821",
+        "relation": "related"
+      },
+      {
+        "source": "other",
+        "ref": "https://github.com/alexanderlvdi/capset-lower-bound-/tree/aa3817c",
+        "relation": "related"
+      }
+    ]
+  },
+  "impact": {
+    "what": "A 32-step synchronization rule raises the lower bound for the exponential growth constant. It uses one distinguished row and two small integer sums.",
+    "why_it_matters": "The construction applies across unbounded dimensions. Its certified value exceeds the 33-step bound of PR 4821 by more than 0.00000725.",
+    "honest_size": "brick",
+    "honest_size_reason": "The numerical improvement is small. The construction reuses Lu's seven-dimensional filling and Linge's row family.",
+    "if_scaled": "One-sided inequalities could also work on row families where a common conserved score is unavailable or inefficient.",
+    "limits": "No matching upper bound or improvement to the eight-dimensional record. The Lean proof covers synchronization. The growth estimate uses Lu's filling result and finite arithmetic checks."
+  },
+  "reduction": {
+    "target": "Reduce a strict lower bound on asymptotic ternary cap-set growth to synchronization of a finite walk family and exact two-by-two spectral inequalities.",
+    "argument": "Take 32 steps on Linge's 27 rows, with one scalar deleted and one recursive slot, for a net gain of 1144 dimensions. Compatible mixed triples have either one or two source ones at every step. The first state would require 64 zero sources across the three walks, but each allows at most 21. For the other state subtract the indicator of row weight different from four from the zero-source indicator. This score sums to at most zero on every such triple and falls strictly short of the threshold sum on the initial triple. Row 236 blocks both states. Lean proves synchronization. Apply Lu's two-color gluing and seven-dimensional filling with four price rounds starting from 2. Exact walk matrices and two tilted tail comparisons prove the stated strict lower bound."
+  }
+}
