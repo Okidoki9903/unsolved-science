@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30058",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Lean 4.36.0 with pinned Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "Answers Cao’s Question 4.7. Baireness of the Wijsman hyperspace for every compatible metric implies Baireness of the metrizable base.",
+  "payload": {
+    "source_question": "Jiling Cao, Three open problems on the Wijsman topology, arXiv:1609.03119, §4 Question 4.7, PDF page 7. If the Wijsman hyperspace is Baire for every compatible metric on a metrizable space, must the base be Baire?",
+    "scope": "Affirmative for every metrizable space. The contrapositive constructs a compatible metric on the original underlying set with a non-Baire Wijsman hyperspace.",
+    "method": "A missing completion point yields separated centers in one meagre ball. A bounded coordinate augmentation then makes countably many closed nowhere dense sets in a disjoint ball detectable by strict distance inequalities. These inequalities give a sequence of dense open subsets of a nonempty Wijsman open set with empty total intersection.",
+    "verification": "Lean theorem WijsmanBaire.cao_question_4_7 verifies the full result, including the topology of all distance-to-set maps, construction of the compatible metric and the non-Baire open subspace.",
+    "prior_scope": "Zsilinszky (2007) proves the almost locally separable case. Beyer de Ryke (2026) answers Questions 4.4 and 4.5 and proves fixed-metric results under local sigma-total-boundedness, rather than the universal compatible-metric implication. Existing PR #1053 is a source-specification audit."
+  },
+  "artifact_file": "artifacts/aghilliotti-wijsman-baire-remetrization/proof.md",
+  "proof_file": "artifacts/aghilliotti-wijsman-baire-remetrization/WijsmanBaire.lean",
+  "references": [
+    "https://arxiv.org/pdf/1609.03119#page=7",
+    "https://www.bdim.eu/item?fmt=pdf&id=BUMI_2007_8_10B_3_1071_0",
+    "https://arxiv.org/abs/2610.35921"
+  ]
+}
