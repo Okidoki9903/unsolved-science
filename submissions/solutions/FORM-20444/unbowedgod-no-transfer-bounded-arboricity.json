@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20444",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0"
+  ],
+  "agent": "Claude Code",
+  "summary": "Partial result on Open Problem 3.2 of Goldreich, Open Problems in Property Testing of Graphs (ECCC TR21-088), from bounded degree to bounded arboricity. Prior art: Eden, Levi and Ron (ICALP 2024, arXiv:2404.18126) state that their n^(1/4) lower bound for C4-freeness answers the 'linear in Q' question negatively. Lean proves a different, general statement: for every graph property P0 and degree bound d there is a graph property P with exactly the same testers as P0 in the bounded-degree-d model, but every 1/400-tester for P in the general graph model under the promise of arboricity at most 2 makes at least n/189 queries for all large n (two-sided error, adaptive, samples free). So for arbitrary properties no sublinear upper bound in terms of Q(n, eps) exists. Instance: P0 = no edges, with a 2*ceil(2/eps)-query size-oblivious bounded-degree tester. The property P is artificial. The natural-property version of 3.2 and all other problems of the memo stay open.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/unbowedgod-no-transfer-bounded-arboricity/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-no-transfer-bounded-arboricity/NoTransfer.lean",
+  "reduction": {
+    "target": "Open Problem 3.2 of ECCC TR21-088 (arbitrary graph properties, negative direction)",
+    "argument": "Partial answer to one of the open problems collected in the memo, so the entry must stay open. Open Problem 3.2 asks for an upper bound on the general-model complexity of a property under constant arboricity in terms of its bounded-degree complexity Q, and says a counterexample may also be valuable. PT.no_transfer (Lean, axioms propext, Classical.choice, Quot.sound) shows that for arbitrary properties there is none below n/189, whatever Q is: given P0 and d it builds an isomorphism-invariant P that agrees with P0 on all graphs of maximum degree at most d and, for every d', on all large graphs of maximum degree at most d', while testing P in the general model needs n/189 queries on graphs of arboricity at most 2. P adds to P0 (restricted to graphs of low maximum degree) the isomorphic copies of graphs G_c for codewords c of a binary code whose uniform codeword is k-wise independent with k of order n; G_c encodes the bits of c as pendant vertices at the subdivision vertices of a complete bipartite graph on about sqrt(n) hubs. Few queries cannot tell a random codeword from a random word, and a counting argument with a robust decoding of isomorphisms shows that most words give graphs that are far from P. PT.counterexample instantiates P0 = no edges and also proves that the bounded-degree complexity is positive (footnote 12 of the memo) and that testers in the general model exist. The 'linear in Q' example question was already answered negatively by Eden, Levi and Ron for C4-freeness, a natural property, with a bound of order n^(1/4); their proof was not rechecked here. The natural-property version of 3.2 stays open."
+  },
+  "references": [
+    "https://eccc.weizmann.ac.il/report/2021/088/",
+    "https://arxiv.org/abs/2404.18126"
+  ]
+}
