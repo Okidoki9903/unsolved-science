@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20005",
+  "title": "Tangential displacement and strain identifiability in aneurysm wall imagery",
+  "entrypoint": {
+    "script": "analysis.py",
+    "command": "python fetch.py data.zip && python analysis.py data.zip replay && python verify.py data.zip replay && python twist.py replay"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "No randomization. All 4,446 labeled exterior faces are retained, with deterministic quadrature and exact candidate-bounded nearest-triangle searches for each tessellation. The verified algebra uses Lean and Mathlib v4.36.0.",
+  "datasets": [
+    {
+      "name": "Jamshidian et al. 4D-CTA and reference finite-element geometry archive",
+      "url": "https://zenodo.org/api/records/15477710/files/4DCTA_AAA_Dataset.zip/content",
+      "version": "10.5281/zenodo.15477710",
+      "sha256": "036ddd6e13b89e001a8e3d96b06ffb71860eaa80a1a4477e9d5cad1ac94e51c5",
+      "license": "Creative Commons Attribution 4.0 International"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "8c425dc633c0b628c529fd6d84295baf9862dc0392efd70af5cbb11b915cf4ad"
+    },
+    {
+      "path": "SurfaceMotion.lean",
+      "sha256": "71a844d3fe934c10471843853eb993667c06a5a2bd11bc225d0a943956406008"
+    },
+    {
+      "path": "analysis.py",
+      "sha256": "599c52628c5fba772bacd97bc962346fcaf6e2b17921b0fcb9097e0aaa991398"
+    },
+    {
+      "path": "fetch.py",
+      "sha256": "4b66b9e629e1ab7f1134deb3ca29cf62815608b225bb7800bc552635c2b74e3b"
+    },
+    {
+      "path": "mesh.py",
+      "sha256": "febdfdbea1857ac41285982ecc7c60acca187f20ad2dc7de15cc01f4033c5614"
+    },
+    {
+      "path": "nearest.py",
+      "sha256": "2992b9ad94130755a33ffc009034d9a15718e101d542b81ade1cf14e7692a1e7"
+    },
+    {
+      "path": "plot.py",
+      "sha256": "e7ce0aa176b49aca4f68904d2ea51cb99088303307822a7fb30f30732feced81"
+    },
+    {
+      "path": "proof.md",
+      "sha256": "74a58a91cee7e9746aead0d0cbb03f529d27a29df3e7329e083d5702348fb23d"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "086b3dc6919a00dd67c0e0768b44e5b37d15e68b488304ae654ee12bc6d8e455"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "d1b0a8d072852123a0a50cd8564f8517b1a3bb12947db5d177d5d059f20b38a2"
+    },
+    {
+      "path": "results/result.json",
+      "sha256": "490d5cd3eab1aeea1e1903c7f2dbb167f84106bc558b6ca1421158e32560ea2c"
+    },
+    {
+      "path": "results/twist.json",
+      "sha256": "6d1f3759a66384f25243fcba4a58aae30646e9ea8265eaa07e1651111143ed79"
+    },
+    {
+      "path": "results/verification.json",
+      "sha256": "de45a3ab977dd81a9e5ba0da46f8ff393dcd27a9487d4a358a021bbe62e8bcf1"
+    },
+    {
+      "path": "twist.py",
+      "sha256": "d454399b80e3e875a85f483c3f0e3bec8a6a47adcf109a1c20d8bc69ff03ae24"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "f0e9d85b16f38e49cffa86d126206d9d6747f9aa0bc611281a4c652d29d98b6b"
+    },
+    {
+      "path": "wall-motion.png",
+      "sha256": "6f45930cc9599eee9b17e3b51a3ac6e3ca8ed4a241feb96d8bfbce9369226e2e"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Exterior quadratic faces",
+      "value": 4446,
+      "output_file": "results/result.json"
+    },
+    {
+      "metric": "Area-weighted tangential fraction of squared displacement",
+      "value": 0.16086537172411366,
+      "output_file": "results/result.json"
+    },
+    {
+      "metric": "Oracle normal-only vector error RMS mm",
+      "value": 0.25708177194537696,
+      "output_file": "results/result.json"
+    },
+    {
+      "metric": "Nearest-surface vector error RMS mm at face centers",
+      "value": 0.26074871241162145,
+      "output_file": "results/result.json"
+    },
+    {
+      "metric": "Largest principal stretch in area-preserving 5 mm disk example",
+      "value": 1.117265015348602,
+      "output_file": "results/twist.json"
+    }
+  ]
+}
