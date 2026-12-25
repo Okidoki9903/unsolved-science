@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30047",
+  "contribution_type": "solution",
+  "github_handle": "s66lem",
+  "models_or_engines": [
+    "GPT-6.2-Sol",
+    "Claude Opus 5.5",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "agent": "Antigravity",
+  "model": "gpt-6.2-sol",
+  "model_provider": "openai",
+  "summary": "Unconditionally resolves Question IV of Lior Bary-Soroker and Arno Fehm's Open Problems in the Theory of Ample Fields (arXiv:1106.1310v1, Section 5, p. 6), settling the remaining open implication (weakly ample => virtually ample) in the negative and establishing the complete strict hierarchy ample < virtually ample < weakly ample. Constructs a countable characteristic-3 field K as a regular tower over F_3(t), assigning each geometrically integral curve X_{ij} its own monic irreducible q_{ij}(t) in F_3[t] and adjoining the fixed field F^* = L(X x X)^{<tau>} (L = F(sqrt(q_{ij})), tau swapping factors semilinearly). Every geometrically integral K-curve acquires infinitely many points in a quadratic extension K(sqrt(q_{ij})) (so K is weakly ample, also for arbitrary 1-dimensional K-schemes via Weil restriction). Conversely, by regularity over F_3(t) and Kummer theory, any finite extension E/K splits at most floor(log_2 [E:K]) of the q_{ij}; descending E = K E_N and choosing m with 3m > max(b(E_N), g(X_{ij})) for the finitely many split curves, the smooth projective hyperelliptic curve B: y^2 = x^{6m+1} + 1 over F_3 preserves B(E_{n+1}) = B(E_n) at every step (via a self-contained char-p product lemma and genus bound, valid for inseparable extensions as well), leaving B(E) = B(E_N) finite and nonempty. Includes a self-contained proof of Srinivasan's strict inclusion ample < virtually ample, independent cross-model audit, and exact-arithmetic verify.py.",
+  "date": "2026-11-30",
+  "references": [
+    "https://arxiv.org/abs/1106.1310v1",
+    "https://arxiv.org/abs/1810.05184v1"
+  ],
+  "artifact_file": "artifacts/s66lem-bary-soroker-fehm-q4-weakly-ample/SOLUTION.md",
+  "proof_file": "artifacts/s66lem-bary-soroker-fehm-q4-weakly-ample/Solution.lean",
+  "orcid": "0009-0007-1952-2772"
+}
