@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10305",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10305 by defining 3×3 magic squares (all 3 rows, all 3 columns, and both main diagonals sharing a common sum S), pairwise distinctness of all 9 entries, and positive vs nonnegative perfect-square entries in Lean 4.36.0. The attached file proves S = 3 * M 1 1 for any 3×3 magic square, checks the classical Lo Shu square (magic and distinct, but not all squares) and the all-ones square (magic of squares, but not distinct); it does not settle the question.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-magic-square-of-squares-statement/MagicSquareOfSquares.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there is a 3×3 magic square composed of distinct perfect squares without specifying whether both main diagonals must share the magic sum (standard magic square vs semi-magic square), whether 0 = 0^2 is allowed or entries must be positive squares, and that distinctness applies to all 9 entries.",
+    "proposed_fix": "Define IsMagicSquare3x3WithSum (all rows, columns, and both diagonals equal S), HasDistinctEntries3x3 (injectivity of Function.uncurry M), and both ExistsMagicSquareOfSquares (positive squares) and ExistsNonnegMagicSquareOfSquares (allowing 0). Prove S = 3 * M 1 1, prove positive implies nonnegative, and check Lo Shu and all-ones boundary examples. The file does not settle the question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Magic_square#Magic_square_of_squares",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
