@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21610",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Resolves Unsolved Problem 34, Case (12) (and corrects Case 5 by proving x = 2 is a third solution for y = 2) of Florentin Smarandache, Thirty-Six Unsolved Problems in Number Theory (arXiv:math/0010143, pp. 30-33; strictly disjoint from open PR #3772 on Problem 27). Classifies all real solutions x in R of x^(m/n) - floor(x) = m/n for every reduced rational exponent y = m/n in Q\\Z (n >= 2, m != 0, gcd(|m|, n) = 1), covering all positive and negative regimes, exact initial-segment floor characterizations for 1 < y < 2 and odd-denominator odd-numerator 0 < y < 1, unboundedness as y -> 1+- , 4-way phase transition for odd-denominator even-numerator y > 0, and existence/emptiness witnesses for negative exponents. Formalized from scratch (exact Q, Cauchy reals R, floor, positive k-th roots) in standalone Init-only Lean 4 v4.36.0 (SmarandacheP34.lean, 3,509 lines, 21 main theorems, standard axioms only) and verified across 758 rational exponents via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-smarandache-p34-rational/SmarandacheP34.lean",
+  "artifact_file": "artifacts/sntnthb-smarandache-p34-rational/README.md",
+  "references": [
+    "https://github.com/sntntHb/smarandache-p34-rational-lean4",
+    "https://arxiv.org/abs/math/0010143"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Smarandache arXiv:math/0010143 verbatim PDF pp. 30-33",
+      "Okidoki9903/unsolved-science PR #3772 (Problem 27 only)",
+      "arXiv, OEIS, and web search through Dec 2026"
+    ],
+    "claim_delta": "Smarandache (arXiv:math/0010143, p. 33) explicitly left Unsolved Problem 34 Case (12) (y = m/n in Q\\Z, m != 1) open and omitted x = 2 in Case (5); this submission classifies all real solutions for all reduced rational exponents y in Q\\Z from scratch in standalone Lean 4, strictly disjoint from PR #3772 on Problem 27."
+  },
+  "impact": {
+    "what": "Classifies all real solutions to x^y - floor(x) = y for all non-integer rational exponents y = m/n in Q\\Z (Unsolved Problem 34, Case 12 of arXiv:math/0010143) and corrects Case 5, formalized from scratch in pure Lean 4.",
+    "why_it_matters": "Resolves the rational-exponent floor equation across every parity and sign regime, revealing sharp phase transitions, finite initial-segment floor spectra, and unbounded solution counts near y = 1.",
+    "honest_size": "brick",
+    "honest_size_reason": "Resolves Unsolved Problem 34 Case (12) and corrects Case (5) out of the 36 problems in arXiv:math/0010143 in pure Lean 4, while other problems in the collection remain open or addressed separately.",
+    "if_scaled": "If extended to irrational exponents y in R\\Q, these exact floor-interval monotonicity and root-uniqueness arguments could characterize the full real-exponent spectrum of x^y - floor(x) = y.",
+    "limits": "Resolves Problem 34 Case (12) and corrects Case (5) for all rational exponents y in Q\\Z; irrational exponents and other problems in arXiv:math/0010143 are not addressed here."
+  },
+  "payload": {
+    "problem_id": "FORM-21610",
+    "paper": "F. Smarandache, Thirty-Six Unsolved Problems in Number Theory, arXiv:math/0010143",
+    "resolved_problem": "Unsolved Problem 34, Case (12) (all reduced rational exponents y = m/n in Q\\Z) + correction to Case (5) (y = 2, x = 2); strictly disjoint from PR #3772 (Problem 27)",
+    "lean4_formal_verification": {
+      "file": "SmarandacheP34.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "SmarandacheP34.zero_not_sol",
+        "SmarandacheP34.sol_pos_gt_two",
+        "SmarandacheP34.sol_pos_between_one_and_two",
+        "SmarandacheP34.sol_pos_between_one_and_two_initial_segment",
+        "SmarandacheP34.sol_pos_unbounded",
+        "SmarandacheP34.sol_pos_between_zero_and_one",
+        "SmarandacheP34.sol_pos_neg_exp",
+        "SmarandacheP34.sol_neg_even_den",
+        "SmarandacheP34.sol_neg_neg_exp_odd",
+        "SmarandacheP34.sol_neg_pos_even_gt_three",
+        "SmarandacheP34.sol_neg_pos_odd_zero_one",
+        "SmarandacheP34.sol_neg_unbounded",
+        "SmarandacheP34.case5_missing_solution_two"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-smarandache-p34-rational/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/smarandache-p34-rational-lean4"
+  }
+}
