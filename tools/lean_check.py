@@ -618,6 +618,15 @@ def main(argv: list[str] | None = None) -> int:
         for p in paths:
             print("  " + (p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else str(p)))
         return 0
+    if a.expect_fail:
+        if not paths:
+            print("Self-test failed: no Lean self-test fixtures selected.", file=sys.stderr)
+            return 1
+        missing = [p for p in paths if not p.is_file()]
+        if missing:
+            for path in missing:
+                print(f"Self-test failed: fixture is missing or not a regular file: {path}", file=sys.stderr)
+            return 1
     if not paths:
         print("No .lean files to check.")
         return 0
