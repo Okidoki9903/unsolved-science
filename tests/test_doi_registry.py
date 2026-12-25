@@ -72,6 +72,21 @@ class RegistryUnitTests(unittest.TestCase):
             self.assertEqual(loaded["entries"]["CS-0001"]["doi_url"], "https://zenodo.org/record/999")
             self.assertTrue(path.read_text(encoding="utf-8").endswith("\n"))
 
+    def test_unreadable_registry_fails_closed(self) -> None:
+        for invalid_encoding in (False, True):
+            with self.subTest(invalid_encoding=invalid_encoding), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                path = dois.doi_registry_path(root)
+                path.parent.mkdir(parents=True)
+                self.assertEqual(dois.load_doi_registry(root), dois.empty_registry())
+                if invalid_encoding:
+                    path.write_bytes(b"\xff")
+                else:
+                    path.mkdir()
+                with self.assertRaisesRegex(dois.DoiRegistryError, "Cannot read DOI registry") as error:
+                    dois.load_doi_registry(root)
+                self.assertIn(str(path), str(error.exception))
+
     def test_patch_verified_feed_is_idempotent(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
