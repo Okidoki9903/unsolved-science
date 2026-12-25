@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20156",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Disproves Conjecture 8.6 (Section 8.2, p. 20) from Yakov Pesin and Vaughn Climenhaga, 'Open problems in the theory of non-uniform hyperbolicity', Discrete and Continuous Dynamical Systems 27(2) (2010), 589-607 (DOI: 10.3934/dcds.2010.27.589). Proves that conditions (1) and (2) of Conjecture 8.6 are mutually contradictory for every C^1 diffeomorphism f : M -> M of a compact Riemannian manifold M and every nonempty trapping region U (cl(f(U)) subset U) with partially hyperbolic attractor Lambda = cap_{n >= 0} f^n(U). Every orbit in U uniformly enters any open neighborhood V supset Lambda in bounded time N (trapping_enters_neighborhood). If dim E^u >= 1, a forward-invariant norm-expanding unstable cone field on V pulls back via (Df^N_x)^{-1} to yield a nonzero vector v in T_x M with chi^+(x, v) >= (log 2)/k > 0 at every x in U (disproof_conjecture_8_6_unstable). Dually, if dim E^s >= 1, a backward-invariant contracting stable cone field and compactness of the unit sphere fiber yield a nonzero v in T_x M with chi^+(x, v) <= -(log 2)/k < 0 at every x in U (disproof_conjecture_8_6_stable). Formalized in standalone Init-only Lean 4 v4.36.0 (DisproofConjecture86.lean, 2,319 lines, standard axioms only) and verified via stdlib-only verify_all.py.",
+  "date": "2026-12-10",
+  "proof_file": "artifacts/sntnthb-pesin-climenhaga-conjecture86/DisproofConjecture86.lean",
+  "artifact_file": "artifacts/sntnthb-pesin-climenhaga-conjecture86/README.md",
+  "references": [
+    "https://github.com/sntntHb/pesin-climenhaga-conjecture86-lean4",
+    "https://doi.org/10.3934/dcds.2010.27.589",
+    "https://yakovpesin.com/surveys/open-problems.pdf"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Pesin & Climenhaga DCDS 2010 open-problems.pdf p. 20",
+      "OpenAlex W1966780936 all 28 citing works",
+      "arXiv and web search through Dec 2026"
+    ],
+    "claim_delta": "Pesin & Climenhaga (2010, Conjecture 8.6) conjectured the existence of a diffeomorphism and trapping region U with a partially hyperbolic attractor Lambda where chi^+(x, v) = 0 for Leb-a.e. x in U and all v in T_x M; this submission disproves Conjecture 8.6 by proving that partial hyperbolicity of Lambda forces a nonzero Lyapunov exponent at every x in U, formalized in standalone Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Conjecture 8.6 of Pesin & Climenhaga (DCDS 2010) by proving that any partially hyperbolic attractor Lambda in a nonempty trapping region U forces a nonzero Lyapunov exponent at every x in U (both E^u and E^s cases), formalized in Init-only Lean 4.",
+    "why_it_matters": "Establishes that uniform partial hyperbolicity on an attractor Lambda is incompatible with vanishing upper Lyapunov exponents on the surrounding trapping region U, resolving Conjecture 8.6 negatively.",
+    "honest_size": "wall",
+    "honest_size_reason": "Resolves Conjecture 8.6 of Pesin & Climenhaga (2010) negatively for all C^1 diffeomorphisms of compact Riemannian manifolds in both the unstable (dim E^u >= 1) and stable (dim E^s >= 1) subbundle cases in pure Init-only Lean 4.",
+    "if_scaled": "If applied to other trapping-region dynamical conjectures with dominated splittings, this cone-field pullback and fiber-compactness argument could rule out zero-exponent behavior on basins of partially hyperbolic attractors.",
+    "limits": "Resolves Conjecture 8.6 of Pesin & Climenhaga (2010); the remaining 9 open problems and conjectures in the survey remain open."
+  },
+  "payload": {
+    "problem_id": "FORM-20156",
+    "paper": "Y. Pesin and V. Climenhaga, Open problems in the theory of non-uniform hyperbolicity, Discrete and Continuous Dynamical Systems 27(2) (2010), 589-607 (Conjecture 8.6, p. 20)",
+    "resolved_problem": "Conjecture 8.6: Disproof showing conditions (1) and (2) are mutually contradictory for every C^1 diffeomorphism and nonempty trapping region U",
+    "lean4_formal_verification": {
+      "file": "DisproofConjecture86.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports (Init-only)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "PesinClimenhaga2010.trapping_enters_neighborhood",
+        "PesinClimenhaga2010.SmoothDiffeo.disproof_conjecture_8_6_unstable",
+        "PesinClimenhaga2010.SmoothDiffeo.disproof_conjecture_8_6_stable"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-pesin-climenhaga-conjecture86/verify_all.py",
+    "standalone_repo": "https://github.com/sntntHb/pesin-climenhaga-conjecture86-lean4"
+  }
+}
