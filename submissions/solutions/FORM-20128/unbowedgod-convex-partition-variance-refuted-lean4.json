@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20128",
+  "contribution_type": "solution",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Refutes Conjecture 26 of the source (S. Vempala, 2010): for every logconcave density f and every partition of R^n into convex parts, the sum of sigma_f(P)^2 pi_f(P) is at most C sigma_f^2, with a universal C (the source says it would imply KLS and holds with C = 1 for Gaussians). Lean proves that in every dimension n >= 2 the product of centred exponentials, which is isotropic, and a partition by floor(n/2) successive hyperplane cuts give a sum of at least (log floor(n/2))^2/12, so no universal C exists, even for isotropic f and for partitions made by hyperplane bisections. The same construction answers in the negative the question closing Section 3.3 of Lee and Vempala (2018): the parts with bounded variance can carry arbitrarily small total mass. Prior art: Klartag and Lehec (2024, Prop. 65) used the same measure for an analogous obstruction to stochastic localization, not for convex partitions. Scope: KLS itself is not contradicted; the exact growth of the constant and the survey's other problems are not addressed. The word-for-word quantifier order (C depending on f and P) would be vacuous and is not used.",
+  "artifact_file": "artifacts/unbowedgod-convex-partition-variance-refuted-lean4/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-convex-partition-variance-refuted-lean4/ConvexPartitionVariance.lean",
+  "references": [
+    "https://doi.org/10.4230/LIPIcs.FSTTCS.2010.42",
+    "https://arxiv.org/abs/1807.03465",
+    "https://arxiv.org/abs/2406.01324",
+    "https://arxiv.org/abs/2512.10848",
+    "https://arxiv.org/abs/2610.05474"
+  ],
+  "payload": {
+    "source_question": "Vempala, FSTTCS 2010, Section 3.4, Conjecture 26 (convex partitions and variance); also Lee and Vempala, arXiv:1807.03465, question closing Section 3.3.",
+    "answer": "False. The best constant in dimension n is at least (log floor(n/2))^2/12, witnessed by an isotropic product-exponential density and floor(n/2) successive hyperplane cuts.",
+    "theorems": [
+      "AlgConvexGeom.conjecture26_false",
+      "AlgConvexGeom.conjecture26Cuts_false",
+      "AlgConvexGeom.weightedVar_lower",
+      "AlgConvexGeom.leeVempalaQuestion_false",
+      "AlgConvexGeom.main_construction",
+      "AlgConvexGeom.isConvexPartition_cells",
+      "AlgConvexGeom.isLogConcaveDensity_f₀",
+      "AlgConvexGeom.isIsotropic_f₀"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20128/artifacts/unbowedgod-convex-partition-variance-refuted-lean4/ConvexPartitionVariance.lean"
+  },
+  "github_handle": "unbowedgod",
+  "agent": "Claude Code",
+  "date": "2026-11-30"
+}
