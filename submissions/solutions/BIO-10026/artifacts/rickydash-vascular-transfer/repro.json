@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10026",
+  "title": "Transferred dilation and electrically conducted voltage in two arteriolar preparations",
+  "entrypoint": {
+    "script": "analyze.py",
+    "command": "python source_check.py article-cache && python analyze.py rerun",
+    "expected_runtime_minutes": 1
+  },
+  "environment": {
+    "python": "3.13.12",
+    "requirements": "requirements.txt",
+    "hardware": "CPU"
+  },
+  "random_seed": 0,
+  "deterministic_notes": "Exact rational impedances, deterministic numerical solves, a fixed correlation grid and exhaustive rounding endpoints. Source measurements are separately re-extracted from two public articles.",
+  "datasets": [
+    {
+      "name": "Numeric transcription of Liu et al. Figure 8 and Yamamoto et al. Figures 6/9 and Table 1",
+      "url": "https://raw.githubusercontent.com/RickyDash/unsolved-science/23d81c2babfcf8c114b80261023976a803c753e5/submissions/solutions/BIO-10026/artifacts/rickydash-vascular-transfer/observations.json",
+      "sha256": "c5e946ba1de4e46b632f201263f5b522342c9fd33504bf9158769e84efbf422f",
+      "license": "CC BY 4.0 for this numerical compilation. Source articles retain their own terms."
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "f80e0c17bcdc02080e3e44033594b9fcb99bde08dd2edf7cb5ba1830dc2b552e"
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "3c8ea080204df8b7140ecca5e418795f818b24706e4bcde605d4e5295ff244f5"
+    },
+    {
+      "path": "observations.json",
+      "sha256": "c5e946ba1de4e46b632f201263f5b522342c9fd33504bf9158769e84efbf422f"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "7f25d6435e8b664fe179e4cc57ec7c36b61c9f32ad9c7285a1723e3612b4cd2d"
+    },
+    {
+      "path": "results.json",
+      "sha256": "75d603213ec57223032a01ccc166d9da71b2b7dc97abc23a15c0b7807cf1c59e"
+    },
+    {
+      "path": "source_check.py",
+      "sha256": "d8d4dc4a62c8824fc1540347caa45fbbf268a87d6b2493b7d2ca766db8fbc393"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "human coronary dilation difference in percentage points",
+      "value": 16.3,
+      "tolerance": 1e-08,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "residual fraction of control group mean",
+      "value": 0.48417721518987344,
+      "tolerance": 1e-08,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "normalized endothelial-to-muscle versus reverse voltage ratio",
+      "value": 12,
+      "tolerance": 1e-08,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "muscle-to-endothelial input-resistance ratio from independent table means",
+      "value": 21.608695652173914,
+      "tolerance": 1e-08,
+      "output_file": "results.json"
+    }
+  ]
+}
