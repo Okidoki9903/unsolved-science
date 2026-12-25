@@ -8,6 +8,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from unittest import mock
 
@@ -23,6 +24,38 @@ ISO_UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 
 
 class SiteRegenPipelineTests(unittest.TestCase):
+    def test_end_to_end_restores_old_and_missing_outputs_on_error(self):
+        import e2e_submission_pipeline as e2e
+        with tempfile.TemporaryDirectory() as td:
+            before = pathlib.Path(td) / "original.json"
+            absent = pathlib.Path(td) / "deploy-only.json"
+            before.write_bytes(b"{}\r\n")
+
+            def interrupt():
+                before.write_bytes(b"changed")
+                absent.write_bytes(b"generated")
+                raise RuntimeError("simulated interrupted build")
+
+            with (mock.patch.object(e2e, "FEEDS", [before, absent]),
+                  mock.patch.object(e2e, "exercise", side_effect=interrupt)):
+                with self.assertRaisesRegex(RuntimeError, "interrupted build"):
+                    e2e.main()
+            self.assertEqual(before.read_bytes(), b"{}\r\n")
+            self.assertFalse(absent.exists())
+
+    def test_pinned_export_timestamps_and_lf_bytes(self):
+        stamp = "2026-12-10T02:30:00Z"
+        with mock.patch.dict(os.environ, {"UNSOLVED_BUILD_TIMESTAMP": stamp}):
+            self.assertEqual(bc._utc_today_iso(), stamp[:10])
+            self.assertEqual(bc.catalog_notes()["generated_at"], stamp)
+            self.assertEqual(bc.wetlab_export([])["generated_at"], stamp)
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "data.json"
+            path.write_bytes(b"{}\r\n")
+            self.assertTrue(bc.write_if_changed(path, {}))
+            self.assertEqual(path.read_bytes(), b"{}\n")
+            self.assertFalse(bc.write_if_changed(path, {}))
+
     def test_verified_showcase_emits_fresh_generated_at_and_keeps_key_cards_consistent(self) -> None:
         clean_env = {k: v for k, v in os.environ.items() if k != "UNSOLVED_BUILD_TIMESTAMP"}
         with mock.patch.dict(os.environ, clean_env, clear=True):

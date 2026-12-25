@@ -393,7 +393,7 @@ def main() -> None:
         "libraries": LIBRARIES,
         "domain_notes": DOMAIN_NOTES,
     }
-    OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {OUT.relative_to(ROOT)} ({len(LIBRARIES)} libraries)")
 
 
