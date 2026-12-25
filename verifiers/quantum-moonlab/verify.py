@@ -257,7 +257,11 @@ def simulate_moonlab(n: int, circuit: list[dict[str, Any]], qs_cls: Any = None) 
             st.cnot(q[2], q[1]); st.toffoli(q[0], q[1], q[2]); st.cnot(q[2], q[1])
     vec = [complex(a) for a in st.get_statevector()]
     phase = _moonlab_global_phase(circuit)
-    return [a * phase for a in vec] if phase != 1 else vec
+    if phase != 1:
+        vec = [a * phase for a in vec]
+    if any(not cmath.isfinite(a) for a in vec):
+        raise BackendUnavailable("Moonlab returned a non-finite amplitude")
+    return vec
 
 
 def _moonlab_global_phase(circuit: list[dict[str, Any]]) -> complex:
