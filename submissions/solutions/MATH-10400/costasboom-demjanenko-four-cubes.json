@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10400",
+  "contribution_type": "reduction",
+  "github_handle": "costasboom",
+  "models_or_engines": [
+    "Lean 4.36.0"
+  ],
+  "summary": "Lean formalization of Demjanenko’s four-cubes theorem and the reduction to 9k+4",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "proof_file": "artifacts/costasboom-demjanenko-four-cubes/FourCubes.lean",
+  "reduction": {
+    "target": "Four signed integer cubes for every integer of the form 9k+4",
+    "argument": "The Lean file constructs signed four-cube representations for every integer outside residues 4 and 5 modulo 9. Polynomial identities cover the initial progressions and the multiples of 83 in the hard subprogression 108k+38. Pell units supply exact witnesses for the other 82 residue classes of k modulo 83, with the finite coverage certificate evaluated by the Lean kernel. Negating the witnesses for 9k+4 handles residue 5. The final theorem gives an equivalence with the full conjecture. This formalizes the existing theorem of Demjanenko using Cohen’s presentation."
+  },
+  "references": [
+    "https://swc-math.github.io/aws/2006/06CohenExtract.pdf#page=44",
+    "https://www.mathnet.ru/ivm2756",
+    "https://www.e-periodica.ch/cntmng?bot=1&pid=ens-001%3A1983%3A29%3A%3A83"
+  ]
+}
