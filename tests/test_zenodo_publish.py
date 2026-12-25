@@ -5,8 +5,10 @@ from __future__ import annotations
 import io
 import json
 import os
+import subprocess
 import sys
 import tempfile
+import textwrap
 import unittest
 import zipfile
 from pathlib import Path
@@ -96,6 +98,38 @@ def _build_phys(output_dir: Path, sha: str = FIXED_SHA) -> dict:
         release_tag=None,
         output_dir=output_dir,
     )
+
+
+class WorkflowTests(unittest.TestCase):
+    def test_refresh_follows_a_committed_production_registry_update(self) -> None:
+        workflow = (ROOT / ".github/workflows/zenodo-publish.yml").read_text(encoding="utf-8")
+        refresh = workflow.split("      - name: Refresh the live /verified page\n", 1)[1]
+        script = textwrap.dedent(refresh.split("        run: |\n", 1)[1])
+        stub = 'gh() { printf "dispatch %s\\n" "$*"; }\n'
+        dispatch = "dispatch workflow run Rebuild & deploy site --ref main"
+        cases = (
+            ({"environment": "production", "committed": True}, True),
+            ({"environment": "production", "committed": False}, False),
+            ({"environment": "sandbox", "committed": True}, False),
+            ({"environment": "production", "dry_run": True}, False),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            report = Path(tmp) / "zenodo-result.json"
+            for result, expected in cases:
+                with self.subTest(result=result):
+                    report.write_text(json.dumps(result), encoding="utf-8")
+                    run = subprocess.run(
+                        ["bash", "-c", stub + script],
+                        cwd=tmp,
+                        env={**os.environ, "ZENODO_RESULT_PATH": str(report)},
+                        capture_output=True,
+                        text=True,
+                    )
+                    self.assertEqual(run.returncode, 0, run.stderr)
+                    self.assertEqual(dispatch in run.stdout, expected, run.stdout)
+
+        condition = refresh.split("        run:", 1)[0]
+        self.assertNotIn("github.event_name", condition)
 
 
 class BundleTests(unittest.TestCase):

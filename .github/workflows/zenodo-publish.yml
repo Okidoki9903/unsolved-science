@@ -171,13 +171,24 @@ jobs:
           if-no-files-found: warn
 
       - name: Refresh the live /verified page
-        if: steps.gate.outputs.skip != 'true' && github.event_name == 'push'
+        if: steps.deposit.outputs.output_dir != ''
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ZENODO_RESULT_PATH: ${{ steps.deposit.outputs.output_dir }}/zenodo-result.json
         run: |
           set -euo pipefail
-          if git log -1 --pretty=%s | grep -q '\[skip zenodo\]'; then
+          REGISTRY_COMMITTED=$(python - "$ZENODO_RESULT_PATH" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as report:
+              result = json.load(report)
+          if result.get("environment") == "production" and result.get("committed") is True:
+              print("true")
+          PY
+          )
+          if [ "$REGISTRY_COMMITTED" = "true" ]; then
             gh workflow run "Rebuild & deploy site" --ref main
             echo "Requested a site rebuild so new DOI badges appear on /verified."
           fi
