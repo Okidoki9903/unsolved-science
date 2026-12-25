@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10078",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "models_or_engines": ["OpenAI Codex", "Exact dynamic programming", "TetraDENSITY v2.6"],
+  "date": "2026-12-09",
+  "summary": "Across 7,420 protocol-matched four-year windows in TetraDENSITY from 184 references, the reversal rate for adjacent annual changes exceeds that for disjoint annual changes by 4.69 to 13.46 percentage points under every consistent selection of one recorded density per year. Under basic matching that pools the detailed protocol fields, the exact range is -7.32 to 30.53 points.",
+  "artifact_file": "artifacts/siddsg7-density-reversal-bounds/results.json",
+  "proof_file": "artifacts/siddsg7-density-reversal-bounds/README.md",
+  "reduction": {
+    "target": "Quantify the extra sign reversals associated with shared census years under alternative valid annual-record selections",
+    "argument": "Use consecutive four-year windows within matched sites and protocols. A dynamic program keeps the last density and two change signs so each annual choice is shared across overlapping windows. Aggregate exact extrema within references and verify by stream reversal and direct enumeration."
+  },
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Gives exact archive-wide bounds for the adjacent versus disjoint reversal contrast, including the effect of retaining all ambiguous annual values and varying the protocol keys.",
+    "searched": ["arxiv", "openalex", "Unsolved Science submissions", "TetraDENSITY and census error in density feedback"],
+    "prior_art": [
+      {"source": "other", "ref": "https://doi.org/10.1111/geb.13929", "relation": "related"},
+      {"source": "other", "ref": "https://doi.org/10.1111/j.1365-2656.2006.01121.x", "relation": "related"},
+      {"source": "other", "ref": "https://github.com/Okidoki9903/unsolved-science/pull/3892", "relation": "related"}
+    ]
+  },
+  "impact": {
+    "what": "Quantifies short-lag sign reversal sensitivity to a shared annual observation and matching conditions in a large public census archive.",
+    "why_it_matters": "Tests how much a simple apparent density-feedback signature depends on the comparison and data grouping.",
+    "honest_size": "ant",
+    "honest_size_reason": "An exact descriptive analysis of public records with no causal identification of a regulatory mechanism.",
+    "if_scaled": "The comparison could help diagnose apparent feedback in longitudinal data with independent repeated censuses and known error.",
+    "limits": "Adjacent and disjoint changes have different lags. The analysis cannot separate ecological dependence from shared observation noise or other sampling effects."
+  },
+  "references": [
+    "https://doi.org/10.1111/geb.13929",
+    "https://doi.org/10.1111/j.1365-2656.2006.01121.x",
+    "https://github.com/andrewzamp/TetraDENSITY/tree/cfa9c059009ca5433d863b1a74d67bd1db1c047d/data"
+  ]
+}
