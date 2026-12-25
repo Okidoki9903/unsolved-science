@@ -2,9 +2,14 @@
 """Tests for resolved_elsewhere catalog triage and new-claim guard (audit item 12)."""
 from __future__ import annotations
 
+import contextlib
+import io
+import json
 import pathlib
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -12,6 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_community as bc  # noqa: E402
 import submission_lib as sl  # noqa: E402
+import validate_problems as vp  # noqa: E402
 import verify_submissions as vs  # noqa: E402
 
 
@@ -27,6 +33,31 @@ class ResolvedElsewhereTests(unittest.TestCase):
             self.assertIsInstance(meta, dict, pid)
             for key in ("reason", "source", "marked_on"):
                 self.assertTrue(meta.get(key), f"{pid} missing resolved_elsewhere.{key}")
+
+    def test_catalog_validator_requires_nonblank_text_in_resolution_metadata(self) -> None:
+        problem = sl.catalog()["MATH-10488"]
+        with tempfile.TemporaryDirectory() as tmp:
+            web_dir = pathlib.Path(tmp)
+            manifest = web_dir / "catalog_manifest.json"
+            manifest.write_text(
+                json.dumps({"shards": [{"slug": "formal", "path": "formal.json"}]}),
+                encoding="utf-8",
+            )
+            shard = web_dir / "formal.json"
+            with patch.multiple(vp, WEB_DIR=web_dir, MANIFEST_PATH=manifest):
+                for field in ("reason", "source", "marked_on"):
+                    for value in (" \t", True):
+                        with self.subTest(field=field, value=value):
+                            metadata = {**problem["resolved_elsewhere"], field: value}
+                            shard.write_text(
+                                json.dumps([{**problem, "resolved_elsewhere": metadata}]),
+                                encoding="utf-8",
+                            )
+                            out = io.StringIO()
+                            with contextlib.redirect_stdout(out):
+                                result = vp.main()
+                            self.assertEqual(result, 1, out.getvalue())
+                            self.assertIn(f"[MATH-10488] resolved_elsewhere.{field}", out.getvalue())
 
     def test_known_proof_title_entries_marked_resolved_elsewhere(self) -> None:
         cat = sl.catalog()
