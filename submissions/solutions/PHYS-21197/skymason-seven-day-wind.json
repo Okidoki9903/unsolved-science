@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21197",
+  "contribution_type": "spec_audit",
+  "github_handle": "SkyMason",
+  "date": "2026-12-01",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "ECMAScript paired-hour analysis",
+    "Independent SQLite aggregation"
+  ],
+  "summary": "Across 36 station-months at three New York area ASOS stations, calibrating the nearest distinct donor with the first seven days of the month reduced pooled held-out mean absolute wind-speed error from 3.143752 to 3.083644 mph across 20,104 target-hours. Monthly error decreased in 27 folds. The average worsened slightly at JFK. An independent SQLite aggregation checks every monthly score.",
+  "artifact_file": "artifacts/skymason-seven-day-wind/README.md",
+  "spec_issue": {
+    "loophole": "A comparison between partially sampled and unsampled sites can confound access to target observations with donor choice, calendar span, or scoring on calibration observations. Also, paired directions between the same two airports are statistically dependent.",
+    "proposed_fix": "Choose a distinct donor using coordinates only. Freeze it for both methods. Fit a target-specific additive offset on UTC days 1–7, score identical matched hours on the remaining days, and publish station-specific results, coverage, and a filter sensitivity."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.enconman.2025.119555",
+    "https://github.com/tidyverse/nycflights13/blob/main/R/weather.R",
+    "https://mesonet.agron.iastate.edu/request/download.phtml",
+    "https://github.com/vincentarelbundock/Rdatasets/tree/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/nycflights13"
+  ],
+  "payload": {
+    "scoredHours": 20104,
+    "mae0": 3.143752,
+    "mae7": 3.083644,
+    "monthsImproved": 27,
+    "folds": 36
+  }
+}
