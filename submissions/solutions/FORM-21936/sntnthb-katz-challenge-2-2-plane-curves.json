@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21936",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-16",
+  "summary": "Disproof in odd characteristic p >= 5 of Challenge 2.2, Variant (2) (smooth plane curves Plane_d(F_q) -> SpW_g(F_q), d >= 6, g = (d-1)(d-2)/2) from Nicholas M. Katz, Some Open Questions about Curves and Abelian Varieties over Finite Fields (Vietnam J. Math. 51, 2023, DOI 10.1007/s10013-023-00612-8), strictly disjoint from PR #3385 (which addresses char 2 hyperelliptic curves on M_g and leaves the plane-curve variant untouched), formalized in standalone pure Lean 4 (v4.36.0, Init-only, 1745 lines, 14 main theorems, zero custom axioms). For every odd prime p >= 5, d = p + 1 >= 6, and g = p(p-1)/2 >= 10 (starting at the threshold d = 6, g = 10), the family C_a : Y^p Z + Y Z^p - X^(p+1) - a X^2 Z^(p-1) = 0 (a in F_{p^r}^*) consists of smooth projective plane curves with projective rigidity (a')^(p+1) = a^(p+1) (yielding >= (p^r - 1)/(p+1) distinct isomorphism classes) and a 5-value trace defect theorem (proved via radical dimension k <= 2 of the F_p-quadratic form Q_a(x) = Tr(theta(x^(p+1) + a x^2)) and Newton's identities, yielding <= 5^g distinct Weil polynomials). Hence some fiber has size >= ceil((p^r - 1)/((p+1) 5^g)), which exceeds (#Gal(F_{p^r}/F_p))*D = r*D for every constant D and large r. Odd degrees d >= 7 remain open.",
+  "proof_file": "artifacts/sntnthb-katz-challenge-2-2-plane-curves/KatzPlaneCurvesDisproof.lean",
+  "artifact_file": "artifacts/sntnthb-katz-challenge-2-2-plane-curves/verify_all.py",
+  "references": [
+    "https://doi.org/10.1007/s10013-023-00612-8",
+    "https://github.com/sntntHb/katz-challenge-2-2-plane-curves-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Katz 2023 Challenge 2.2 Variant 2 smooth plane curves",
+      "Plane_d F_q SpW_g Weil polynomial fiber bound",
+      "Y^p Z + Y Z^p X^{p+1} zeta function rigidity"
+    ],
+    "claim_delta": "Strictly disjoint from PR #3385 (char 2 hyperelliptic curves on M_g), we disprove Challenge 2.2 Variant (2) for smooth plane curves Plane_d(F_q) -> SpW_g(F_q) in odd characteristic p >= 5 for infinitely many degrees d = p + 1 >= 6 (starting at the threshold d = 6, g = 10) via the smooth rigid family Y^p Z + Y Z^p - X^(p+1) - a X^2 Z^(p-1) = 0 and a 5-value trace defect theorem formalized in Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Katz (2023) Challenge 2.2, Variant (2) for smooth plane curves Plane_{p+1}(F_{p^r}) -> SpW_g(F_{p^r}) for every odd prime p >= 5 (d = p+1 >= 6, starting at d = 6, g = 10) via exponential fiber growth in Init-only Lean 4.",
+    "why_it_matters": "Shows that even restricting from M_g to smooth plane curves of degree d >= 6 in odd characteristic does not prevent exponential zeta-function fiber collapse, starting right at Katz's threshold d = 6 (g = 10).",
+    "honest_size": "wall",
+    "honest_size_reason": "Disproves Katz Challenge 2.2 Variant (2) for infinitely many degrees d = p + 1 >= 6 in odd characteristic via 14 Init-only Lean 4 theorems (1,745 lines) and brute-force verification for p in {5, 7, 11}.",
+    "if_scaled": "If extended with analogous Artin-Schreier or Kummer plane-curve families of odd degree, this polar-rigidity and quadratic-form radical method could help test Variant (2) at odd degrees d >= 7 and Variant (1) in odd characteristic.",
+    "limits": "Disproves Variant (2) for d = p + 1 >= 6 (p >= 5 odd prime; disjoint from PR #3385); odd degrees d >= 7 remain open, and standard AG bridges (Max Noether, Grothendieck-Lefschetz trace formula) are background context."
+  }
+}
