@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30187",
+  "contribution_type": "reduction",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "summary": "Reduces the survey's open problem O3, for XOR-type PQC+QKD combiners, to robust one-time MACs, and settles the open problem this rests on. O3 asks which combiners keep the PQC guarantee when a KMS or relay is compromised. For XOR combiners with a key-hiding tag and per-delivery control of one component, Lean proves the best one-shot forgery probability p decides it: some single-attempt attacker has advantage (1-1/|S|)p, and none with Q attempts exceeds 2Qp. Whether a suitable unconditional two-key MAC exists is stated as open in the survey's reference [69] (Hövelmanns et al., arXiv:2509.12478, Sect. 3.1 and 6). It does: with (x,y) = k1+k2 the tag xy + x^(l+3) + Σ m_i x^(i+2) limits every unbounded attacker, with either key corrupted and Q adaptive classical verification queries, to (Q+1)(l+5)/|F|. Tagging transcript and session key under the XORed MAC keys gives a secure combiner, also jointly for n sessions of one compromised KMS, with an extra 2δ for δ-imperfect keys. Plain XOR and the three earlier MAC candidates fail with one attempt. Scope: filed as a reduction because the MAC question is stated in [69], not in the survey, and O3 is covered only for XOR-type combiners with an idealized honest component. Full CK+ protocols, superposition queries and quantum side information are not formalized. The combiner attacks need per-delivery key override and do not break XtM as a pure KEM combiner.",
+  "artifact_file": "artifacts/unbowedgod-robust-xor-mac-combiner-lean4/REDUCTION.md",
+  "proof_file": "artifacts/unbowedgod-robust-xor-mac-combiner-lean4/RobustXtM.lean",
+  "references": [
+    "https://arxiv.org/abs/2610.19039",
+    "https://arxiv.org/abs/2509.12478",
+    "https://www.douglas.stebila.ca/files/research/papers/EPRINT-BBFGS18.pdf",
+    "https://eprint.iacr.org/2018/903"
+  ],
+  "reduction": {
+    "target": "Existence of unconditional robust one-time strongly unforgeable two-key MACs (arXiv:2509.12478, Sect. 3.1 and 6), settled positively here",
+    "argument": "Model: the honest component supplies a uniform share s and MAC key h; the attacker chooses the other component's share s' and MAC key c afresh for every delivery, so the two endpoints may get different keys for one identifier (QKD-LEAK/OVERRIDE, compromised KMS or relay). An endpoint accepts if the tag verifies and then outputs K = s + s', which the attacker may learn unless it is excluded by the replay relation. (1) Necessity: a one-shot forgery strategy working for a fraction p of honest keys yields s, hence the challenge key, so a single attempt has real-or-random advantage exactly (1-1/|S|)p (adv_of_forgery). (2) Sufficiency: if the tag is independent of K, the real and random games are identical until a forgery, so Q adaptive attempts have advantage at most 2Qp (adv_le); n sessions of one compromised KMS cost a factor n by a hybrid in which the single-session attacker simulates the others (advK_le). So the question becomes whether one-shot forgery can be negligible with no assumption, i.e. the robust two-key MAC question. (3) It can: corrupting a key and changing it later is a chosen shift (d,e) of the unknown sum (x,y); for the tag xy + x^(l+3) + Σ m_i x^(i+2), multiplying the forgery equation by x and eliminating y leaves a polynomial of degree at most l+4 whose coefficient at x^(l+3) is (l+2)d, and which for d = 0 vanishes only for the trivial replay; so at most (l+5)|F| of |F|^2 keys allow a forgery (tag_count, xtag_robust). Including K among the tagged blocks keeps the tag independent of K (xtk_hiding) and gives the secure combiner xtk_secure, xtk_kms_secure. (4) Concatenated, XOR-aggregated and Carter-Wegman-with-added-keys tags have p = 1, as does any tag that ignores K when only exact deliveries are excluded. Key theorems: xtag_robust, exists_robust, concat_broken, xorAggregate_broken, carterWegman_broken, adv_le, adv_of_forgery, xtk_secure, xtk_kms_secure, xtk_imperfect_secure, tag_must_bind_key. Check: python tools/lean_check.py submissions/solutions/ARXC-30187/artifacts/unbowedgod-robust-xor-mac-combiner-lean4/RobustXtM.lean"
+  }
+}
