@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10309",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10309 by defining Pascal's triangle occurrences {(n, k) | k ≤ n ∧ n.choose k = a}, proving that every occurrence of a ≥ 2 satisfies n ≤ a (so the set is finite and matches a computable Finset), and stating Singmaster's conjecture in Lean 4.36.0. The attached file proves that a = 1 occurs infinitely often and checks pascalMultiplicity 2 = 1, pascalMultiplicity 6 = 3, and pascalMultiplicity 10 = 4; it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-singmaster-conjecture-statement/SingmasterConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there is a finite upper bound on the multiplicities of entries greater than 1 in Pascal's triangle without specifying the index domain k ≤ n (whereas Nat.choose n k = 0 for k > n), proving finiteness of each multiplicity for a ≥ 2, or fixing how multiplicity is counted.",
+    "proposed_fix": "Define pascalOccurrences a as {(n, k) | k ≤ n ∧ Nat.choose n k = a}, prove n ≤ a for all occurrences when 2 ≤ a, establish equality with the computable Finset pascalOccurrencesFinset a, and state SingmasterConjecture as ∃ C, ∀ a, 2 ≤ a → pascalMultiplicity a ≤ C. Prove a = 1 has infinite multiplicity and verify multiplicities of 2, 6, and 10. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Singmaster%27s_conjecture",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
