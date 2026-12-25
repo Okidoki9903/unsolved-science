@@ -138,6 +138,16 @@ class InvalidClaims(unittest.TestCase):
         self.assertFalse(run(payload(2, BELL, {"stabilizers": ["YY"]}))["all_claims_hold"])
         self.assertFalse(run(payload(2, BELL, {"entanglement_entropy": [{"subsystem": [0], "value": 0.0}]}))["all_claims_hold"])
 
+    def test_null_claim_lists_are_invalid_alongside_norm(self) -> None:
+        for claim in ("entanglement_entropy", "expectations", "stabilizers"):
+            with self.subTest(claim=claim):
+                with self.assertRaisesRegex(qv.PayloadError, rf"claims\.{claim} must be a list"):
+                    run(payload(2, BELL, {"norm": 1, claim: None}))
+
+                result = run(payload(2, BELL, {"norm": 1, claim: []}))
+                self.assertTrue(result["all_claims_hold"])
+                self.assertEqual([check["claim"] for check in result["checks"]], ["norm"])
+
     def test_malformed_payloads_rejected(self) -> None:
         bad = [
             payload(2, BELL, {}),
