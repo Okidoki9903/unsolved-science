@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked resolution of Open Problem 14 (Find an algorithm to compute imperfect duplets and triplets in the n-cyclic refined neutrosophic rings?) from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory, JNFS 3(2), 37-42 (2022), DOI 10.54216/jnfs.030204, strictly disjoint from PR #3749 (Open Problems 1-8, 11, 13, 15, 16) and Open Problems 10, 12, 17, 18, 19, 25, 28, 29, 30, 34, 35, and 39, extending far beyond prior n=2 real/rational formulas to ALL n >= 1 and arbitrary unital associative rings R. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,316 lines, 19 audited theorems, standard axioms [propext, Classical.choice, Quot.sound] only). Proves: (1) universal ring isomorphism R_n(I) ~= R x R[C_n], circulant annihilator algorithm (C(y_hat) - I_n) x_hat = 0 for imperfect duplets, automatic idempotency of y, uniqueness of z, and central-idempotent unit-lift reduction for imperfect triplets (ncRingIso, ncRing_duplet_circulant_iff, imperfectTriplet_central_iff_unit_lift); (2) complete Z_n(I) classification for all n >= 1: 1-step shear trace induction proves Z[C_n] has only trivial idempotents {0, 1}, so Z_n(I) has exactly 4 idempotents {0, I_n, 1-I_n, 1}, all imperfect triplets are classified by {+-1} x Z[C_n]^x, explicit infinite family in Z_5(I) via v = 1 - g - g^4, and explicit non-idempotent imperfect duplets for every n >= 2; (3) constructive split-field DFT algorithm yielding exact F_q counts 2^{n+1} idempotents, (2q-1)^{n+1} duplets, and q^{n+1} triplets; (4) modular char p | n local Artinian F[t]/(t^e) trivial idempotents and exact valuation-sum criterion v_t(x) + v_t(y - 1) >= e.",
+  "proof_file": "artifacts/sntnthb-neutrosophic-duplets-triplets-op14/CyclicNeutrosophicDupletsTriplets.lean",
+  "artifact_file": "artifacts/sntnthb-neutrosophic-duplets-triplets-op14/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-duplets-triplets-op14-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Basheer Ahmad Ali 2022 Open Problem 14 duplets triplets",
+      "imperfect duplets triplets n-cyclic refined neutrosophic",
+      "jnfs.030204 imperfect duplets triplets algorithm"
+    ],
+    "claim_delta": "Strictly disjoint from PR #3749 and Open Problems 10, 12, 17-19, 25, 28-30, 34-35, 39, resolves Open Problem 14 for all n >= 1 and arbitrary unital rings R (circulant duplets, central-idempotent unit-lift triplets, exact Z_n(I) 4-idempotent & Z_5(I) infinite classification, DFT counts, and modular valuation criterion) in 3,316 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Problem 14 of Basheer, Ahmad, and Ali (2022, DOI 10.54216/jnfs.030204) for all n >= 1: circulant/unit-lift algorithms for imperfect duplets and triplets in R_n(I), Z_n(I) 4-idempotent classification, split-field DFT counts, and modular valuation criteria.",
+    "why_it_matters": "Unifies imperfect duplets and triplets across arbitrary unital rings, integers, split fields, and modular fields beyond prior n=2 real formulas, proving via elementary trace bounds that Z_n(I) has exactly 4 idempotents while Z_5(I) has infinitely many imperfect triplets.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes R_n(I) ~= R x R[C_n], circulant duplets, unit-lift triplets, shear-trace idempotent rigidity in Z[C_n], Z_5(I) infinite triplets, DFT counts, and F[t]/(t^e) valuations across 19 theorems in 3,316 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to non-cyclic finite-group rings R[G] (Kaplansky idempotent conjecture settings), this trace-rigidity and central-idempotent unit-lift method could classify imperfect duplets and triplets across broader group rings.",
+    "limits": "Settles Open Problem 14 completely for all n >= 1 over arbitrary unital associative rings R, Z_n(I), split fields, and modular local factors; explicit generators of the full unit group Z[C_n]^x for large n remain classical cyclotomic unit theory."
+  }
+}
