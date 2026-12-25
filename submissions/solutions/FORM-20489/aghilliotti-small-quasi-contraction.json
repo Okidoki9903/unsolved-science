@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20489",
+  "contribution_type": "solution",
+  "github_handle": "aghilliotti",
+  "models_or_engines": [
+    "GPT-6.2 Sol (medium)",
+    "Z3 (discovery)",
+    "Python 3",
+    "Lean 4.36.0",
+    "Mathlib"
+  ],
+  "agent": "Codex",
+  "date": "2026-11-30",
+  "summary": "A complete six-point metric space admits a Hausdorff quasi-contraction with coefficient 4/5, two-element images and no fixed point, answering the question in Section 2 negatively.",
+  "proof_file": "artifacts/aghilliotti-small-quasi-contraction/QuasiCounterexample.lean",
+  "artifact_file": "artifacts/aghilliotti-small-quasi-contraction/verify.py",
+  "references": [
+    "https://doi.org/10.1002/mma.4729",
+    "https://doi.org/10.1016/j.aml.2011.04.033",
+    "https://doi.org/10.2298/FIL2219777L"
+  ],
+  "payload": {
+    "source_question": "Question after Theorem 2.3 in the catalog source, reproducing Amini-Harandi's Question 2.3 and Definition 2.1.",
+    "result": "A map with two-element values on a complete six-point metric space satisfies the five-term all-pairs inequality with coefficient 4/5. No point is in its image.",
+    "formal_scope": "MultivaluedQuasiContraction.published_question_negative proves the negation of the universal question using the actual Mathlib metric space, completeness, point-to-set and Hausdorff distances, and the fixed-point predicate.",
+    "written_proof": "artifacts/aghilliotti-small-quasi-contraction/SOLUTION.md"
+  }
+}
