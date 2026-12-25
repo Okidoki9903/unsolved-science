@@ -8,6 +8,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KIT_DIR = ROOT / "scripts" / "cellgemma"
@@ -66,6 +68,42 @@ class CellGemmaKitTests(unittest.TestCase):
         h2 = pu.sha256_bytes(FIXTURE_PATH.read_bytes())
         self.assertEqual(len(h1), 64)
         self.assertEqual(h1, h2)
+
+    def test_inference_bundle_records_runtime_versions(self) -> None:
+        runtime_modules = {
+            "torch": SimpleNamespace(__version__="2.15.0+cu130", version=SimpleNamespace(cuda="13.0")),
+            "transformers": SimpleNamespace(__version__="5.25.0"),
+            "accelerate": SimpleNamespace(__version__="1.16.0"),
+        }
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            genes = root / "genes.txt"
+            genes.write_text(" ".join(self.fx["baseline_genes"]) + "\n", encoding="utf-8")
+            output = root / "output"
+            with (
+                mock.patch.dict(sys.modules, runtime_modules),
+                mock.patch.object(rp, "compute_weight_hashes", return_value=[]),
+                mock.patch.object(rp, "run_local_inference", return_value="+GENE1 -GENE2"),
+            ):
+                rc = rp.main([
+                    "--drug-name", "Fixture",
+                    "--smiles", self.fx["small_molecule"]["smiles"],
+                    "--dose", "1 uM",
+                    "--baseline-genes-file", str(genes),
+                    "--mean-global-genes-file", str(genes),
+                    "--weights-dir", str(root),
+                    "--output-dir", str(output),
+                    "--seed", "42",
+                ])
+            self.assertEqual(rc, 0)
+            bundle = json.loads((output / "cell_response_prediction.json").read_text(encoding="utf-8"))
+            expected = {
+                "torch_version": "2.15.0+cu130",
+                "transformers_version": "5.25.0",
+                "accelerate_version": "1.16.0",
+                "cuda_version": "13.0",
+            }
+            self.assertEqual({key: bundle["environment"].get(key) for key in expected}, expected)
 
     def test_cli_help_prompt_only_and_refusal_without_weights(self) -> None:
         help_res = subprocess.run(
