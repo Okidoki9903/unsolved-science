@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -254,6 +255,28 @@ class StaticGate(unittest.TestCase):
 
 
 class SandboxAndKernelRecheck(unittest.TestCase):
+    def test_mathlib_environment_errors_are_reported(self) -> None:
+        path = pathlib.Path("Example.lean")
+        lake = "/toolchain/bin/lake"
+        command = [lake, "env", "printenv", "LEAN_PATH"]
+        failures = (
+            (subprocess.TimeoutExpired(command, 60), "timed out"),
+            (FileNotFoundError("Lake is unavailable"), "Lake is unavailable"),
+        )
+        for failure, message in failures:
+            with self.subTest(failure=failure):
+                result = lean_check.LeanResult(str(path))
+                with (
+                    patch.object(lean_check, "mathlib_ready", return_value=True),
+                    patch.object(lean_check, "lean_toolchain_prefix", return_value=pathlib.Path("/toolchain")),
+                    patch.object(lean_check.subprocess, "run", side_effect=failure) as run,
+                ):
+                    lean_check.compile_and_audit(path, "import Mathlib", result, lake)
+                self.assertEqual(run.call_args.args[0], command)
+                self.assertFalse(result.ok)
+                self.assertIn("could not resolve Mathlib LEAN_PATH", result.errors[0])
+                self.assertIn(message, result.errors[0])
+
     def test_docker_sandbox_cmd_is_network_isolated_readonly_and_secret_free(self) -> None:
         tc = pathlib.Path("/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0")
         wd = pathlib.Path("/tmp/unsolved-lean-abc")
