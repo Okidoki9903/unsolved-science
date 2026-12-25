@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20221",
+  "contribution_type": "solution",
+  "github_handle": "unbowedgod",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-12-01",
+  "summary": "Answers the open problem of the source paper (Afzal et al., Mathematics 12 (2024) 1238, Section 6): what are the best constants in the Hyers-Ulam theorem for two-dimensional (coordinated) approximate convexity? There are none: the best constant is +infinity. Lean proves that for all convex sets Ω1, Ω2 with at least two points each, in any real vector spaces (so for every rectangle [a,b] x [c,d] with a<b, c<d, and for R^n x R^m), for every ε > 0 and every K there is an ε-approximately coordinated convex function that is not within K of any coordinated convex function; on R^2 one single continuous function is at infinite distance from all of them. The function is an explicit pinwheel, 4[(1-x)^+(-y)^+ + (x-1)^+(1-y)^+ + x^+(y-1)^+ + (-x)^+y^+] - dist(x,[0,1]) - dist(y,[0,1]): every partial function is convex up to 1, but the cyclic T4 (Tartar square) configuration forces any coordinated convex approximant on [-N,1+N]^2 to have error at least N/2. Reading: the paper's displays interchange the letters of weights and points; we use the inequality it attributes to Dragomir (2.1) (its Remark 2), shown equivalent to convexity of all partial functions. Prior art: constants for ordinary ε-convexity in R^n (Hyers-Ulam, Green, Cholewa, Laczkovich, Dilworth-Howard-Roberts) and non-existence in infinite dimensions (Casini-Papini) do not cover coordinated convexity; searches on 2026-11-30 found no answer (the citing works were checked by title only). Scope: the question as posed, for real-valued functions; the paper's Proposition 2 concerns a two-sided inequality and is not affected.",
+  "artifact_file": "artifacts/unbowedgod-coordinated-hyers-ulam-constant/SOLUTION.md",
+  "proof_file": "artifacts/unbowedgod-coordinated-hyers-ulam-constant/CoordinatedHyersUlam.lean",
+  "references": [
+    "https://doi.org/10.3390/math12081238",
+    "https://doi.org/10.1090/S0002-9939-1952-0049962-5",
+    "https://arxiv.org/abs/math/9807107"
+  ],
+  "payload": {
+    "source_question": "Mathematics 12 (2024) 1238, Section 6: what are the best optimal constants P_n and Q_n for this two-dimensional approximate convexity?",
+    "answer": "No finite constant exists; the best constant is +infinity, on every non-degenerate rectangle and every product of non-degenerate convex sets.",
+    "extremal_function": "4*((1-x)^+ (-y)^+ + (x-1)^+ (1-y)^+ + x^+ (y-1)^+ + (-x)^+ y^+) - dist(x,[0,1]) - dist(y,[0,1])",
+    "theorems": [
+      "CoordHU.no_approximant",
+      "CoordHU.no_hyersUlamConst",
+      "CoordHU.bestConst_eq_top",
+      "CoordHU.bestConst_rectangle",
+      "CoordHU.bestConst_Rn",
+      "CoordHU.plane_no_approximant",
+      "CoordHU.coordConvex_iff"
+    ],
+    "reproduction": "python tools/lean_check.py submissions/solutions/FORM-20221/artifacts/unbowedgod-coordinated-hyers-ulam-constant/CoordinatedHyersUlam.lean"
+  }
+}
