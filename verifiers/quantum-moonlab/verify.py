@@ -485,8 +485,11 @@ def verify(payload: dict[str, Any], backend: str | None = None, qs_cls: Any = "l
     for item in _as_list(claims.get("expectations"), "expectations"):
         if not isinstance(item, dict) or not isinstance(item.get("pauli"), str) or "value" not in item:
             raise PayloadError("expectations items need 'pauli' (str) and 'value'")
+        claimed = _num(item["value"], "expectation")
+        if not -1 <= claimed <= 1:
+            raise PayloadError("expectation must be in [-1, 1]")
         v = expectation(state, item["pauli"], n)
-        add("expectation", item["pauli"], item["value"], v, abs(v - _num(item["value"], "expectation")) <= max(tol, 1e-9))
+        add("expectation", item["pauli"], item["value"], v, abs(v - claimed) <= max(tol, 1e-9))
     for s in _as_list(claims.get("stabilizers"), "stabilizers"):
         if not isinstance(s, str):
             raise PayloadError("stabilizers must be Pauli strings")
