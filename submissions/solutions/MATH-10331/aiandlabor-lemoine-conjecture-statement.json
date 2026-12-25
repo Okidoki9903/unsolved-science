@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10331",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10331 by defining even semiprimes (2 * q with q prime) and Lemoine's conjecture (every odd integer n > 5 is the sum of an odd prime and an even semiprime) in Lean 4.36.0. The attached file proves equivalence with dropping the explicit Odd p hypothesis (since n = p + 2 * q with n odd forces p odd), proves sharpness at n = 5, and verifies n = 7, 9, 11, 13, 15, 17, 19; it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-lemoine-conjecture-statement/LemoineConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog states that all odd integers greater than 5 can be represented as the sum of an odd prime and an even semiprime without defining even semiprime (2 * q for prime q, including 4 = 2 * 2) or clarifying whether restricting p to odd primes vs any prime alters the statement.",
+    "proposed_fix": "Define IsEvenSemiprime m as ∃ q, q.Prime ∧ m = 2 * q and LemoineConjecture as ∀ n, Odd n → 5 < n → ∃ p m, p.Prime ∧ Odd p ∧ IsEvenSemiprime m ∧ n = p + m. Prove equivalence with ∃ p q, p.Prime ∧ q.Prime ∧ n = p + 2 * q, prove n = 5 fails, and check odd integers 7 through 19. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Lemoine%27s_conjecture",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
