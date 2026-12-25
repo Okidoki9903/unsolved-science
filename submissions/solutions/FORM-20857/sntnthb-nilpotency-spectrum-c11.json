@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-21",
+  "summary": "Complete characteristic-free machine-checked refutation of Conjecture 11 (c:nilindex, Spectrum of nilpotency indices; numbered Conjecture 9 in v1 and Conjecture 11 in v2) from I. Kaygorodov, C. Martin Gonzalez, and A. Viruel, Evolution algebras: a survey of results and a list of open problems (arXiv:2610.22248, Oct 2026), strictly disjoint from all 19 prior FORM-20857 PRs (#2287-#5005) and Zenodo items. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,262 lines, 3 audited main theorems, zero custom axioms). Over every field K (finite or infinite, arbitrary characteristic including char(K) = 2): (1) constructs an explicit 11-dimensional strictly upper triangular evolution algebra E_11(K) with structure constants in {-1, 0, 1} of nilpotency index 64 = 63 + 1 (8-step product witness giving -e_10 in A^63 and 9-condition linear filtration invariant proving A^64 = 0), violating Conjecture 11 since 63 = (111111)_2 is not a power of 2 and floor(log_2 63) + s_2(63) = 5 + 6 = 11 > 10 = n - 1 (conjecture11_false_dim11); (2) proves a general Doubling Lemma producing counterexamples E_n(K) of nilpotency index 63 * 2^(n-11) + 1 in every dimension n >= 11 (conjecture11_false_all_dim_ge_11, conjecture11_refuted).",
+  "proof_file": "artifacts/sntnthb-nilpotency-spectrum-c11/NilpotencySpectrumCounterexample.lean",
+  "artifact_file": "artifacts/sntnthb-nilpotency-spectrum-c11/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://github.com/sntntHb/nilpotency-spectrum-counterexample-c11-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kaygorodov 2610.22248 Conjecture 11 nilpotency indices",
+      "spectrum of nilpotency indices evolution algebras s_2",
+      "evolution algebra nilpotency index 64 dimension 11"
+    ],
+    "claim_delta": "Strictly disjoint from all 19 prior FORM-20857 PRs (#2287-#5005), refutes Conjecture 11 (c:nilindex) over every field K in every dimension n >= 11 via the 11D counterexample E_11(K) (index 64) and iterated doubling in 1,262 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Refutes Conjecture 11 (c:nilindex) of arXiv:2610.22248 over every field K in every dimension n >= 11: E_11(K) has nilpotency index 64 = 63 + 1 despite floor(log_2 63) + s_2(63) = 11 > 10, and iterated doubling yields counterexamples for all n >= 11.",
+    "why_it_matters": "Disproves the conjectured binary-digit lower bound floor(log_2 k) + s_2(k) <= n - 1 on nilpotency indices of n-dimensional evolution algebras across all fields and characteristics, showing that a 3-dimensional binary-disjoint tripling gadget beats the bound.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes E_11(K), the 8-step A^63 witness, the 9-condition linear filtration invariant for A^64 = 0, the general Doubling Lemma, and the full refutation for all n >= 11 in 1,262 lines of Init-only Lean 4.",
+    "if_scaled": "If extended by iterating the binary-disjoint tripling gadget on m_r = (4^r - 1)/3, this construction could determine the true asymptotic minimal dimension function for nilpotency indices of evolution algebras.",
+    "limits": "Refutes the conjectured necessary condition of Conjecture 11 in every dimension n >= 11 over every field K; exact determination of the full nilpotency-index spectrum for all n remains open."
+  }
+}
