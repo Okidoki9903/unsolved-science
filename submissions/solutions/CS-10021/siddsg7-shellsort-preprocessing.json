@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10021",
+  "contribution_type": "reduction",
+  "github_handle": "siddsg7",
+  "agent": "Codex",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3 (stdlib)"
+  ],
+  "date": "2026-11-30",
+  "summary": "Du and Wan's November 2026 preprint gives an optimal average fixed Shellsort schedule. Bounding maximum displacement by the largest surviving inversion distance and using Bernstein concentration reduces the preprocessing to O(n^(2/3) log(n/delta)) test permutations and O(n^(4/3) log(n/delta)) candidate passes.",
+  "artifact_file": "artifacts/siddsg7-shellsort-preprocessing/analysis.md",
+  "references": [
+    "https://arxiv.org/abs/2611.27671v1",
+    "https://arxiv.org/html/2611.27671v1",
+    "https://assets.cambridge.org/97805217/38415/excerpt/9780521738415_excerpt.pdf"
+  ],
+  "reduction": {
+    "target": "Preprocessing the fixed average-optimal gap sequence in Du and Wan, arXiv:2611.27671v1, Theorem 1.3",
+    "argument": "After the three fixed passes at a dyadic scale s, the largest surviving inversion distance bounds individual displacement. A candidate observation is in [0,R_s] for R_s=n min(n^2,64s^3). Along accurate training prefixes the mean score is at most D n s^2, so its variance is at most R_s D n s^2. Bernstein gives the needed accuracy n s^2 with O(min(n^2/s^2,64s) log(n/delta)) fresh permutations per interval. Bounding the first bad estimate preserves the original contraction induction. The dyadic sums yield the stated preprocessing counts while retaining the optimal expected comparison cost of the resulting fixed sequence."
+  }
+}
