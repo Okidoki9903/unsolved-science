@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22028",
+  "contribution_type": "reduction",
+  "github_handle": "SkyMason",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "C++17 exact integer enumeration",
+    "Python standard library"
+  ],
+  "artifact_file": "artifacts/skymason-cubic-moment-counts/README.md",
+  "summary": "For the finite four-variable cubic moment, group four-element multisets by translation-invariant centered moments and integer translation class. Each primitive pair contributes a closed-form dilation and translation count. Two distinct exact programs agree for every bound from 1 through 256, including 857,901,312 ordered non-diagonal solutions at 256. A direct Python ordered-tuple enumeration also agrees through 16. These are finite counts.",
+  "reduction": {
+    "target": "Finite cubic mean value J(4,3;N) reduced to a weighted enumeration of primitive quartet pairs of width below N.",
+    "argument": "Subtract the minimum of each sorted quartet and write s, p2, p3 for its first three power sums. Two normalized shapes admit an integer translation that matches all three moments precisely when 4*p2-s^2, 8*p3-6*s*p2+s^3, and s modulo 4 agree. Align first sums, translate the common minimum to zero, and divide both quartets by their common gcd. Distinct equal-moment quartets are disjoint by Newton's identities, so exactly one side contains the common minimum. A primitive pair of width w admits N-d*w translations for each integer d from 1 to floor((N-1)/w). Multiply by the two multinomial permutation counts and by two for swapping sides. Add the equal-multiset count independently to obtain the full moment. The second program groups unshifted quartets directly by raw power sums and reproduces every finite total."
+  },
+  "payload": {
+    "domain": "1 <= N <= 256; integer coordinates 1 through N; ordered pairs of ordered quartets; repetitions allowed",
+    "verified_bounds": 256,
+    "max_bound": {
+      "N": 256,
+      "diagonal_ordered": 101876621056,
+      "non_diagonal_ordered": 857901312,
+      "symmetric_ordered": 610581312,
+      "asymmetric_ordered": 247320000,
+      "total_ordered": 102734522368,
+      "primitive_symmetric_to_N": 5015,
+      "primitive_asymmetric_to_N": 2246
+    },
+    "first_nontrivial_N": 8,
+    "first_nonzero_centered_third_N": 23,
+    "example_N23": [
+      [
+        1,
+        10,
+        12,
+        23
+      ],
+      [
+        3,
+        5,
+        16,
+        22
+      ]
+    ],
+    "matching_power_sums": [
+      46,
+      774,
+      14896
+    ]
+  },
+  "references": [
+    "https://doi.org/10.1016/j.aim.2016.02.033",
+    "https://arxiv.org/abs/1401.3150",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1868"
+  ]
+}
