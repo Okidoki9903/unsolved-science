@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10089",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10089 by defining C^1 vector fields on R^n with a global flow, global attractors (compact invariant sets attracting every bounded set in Hausdorff distance), finite-time Lyapunov exponents from the singular values of the derivative of the flow, the finite-time local Lyapunov dimension via the Kaplan-Yorke formula, the local Lyapunov dimension as its limsup as t tends to infinity, stationary points, and unstable periodic orbits (periodic orbits that are not Lyapunov stable), and stating EdensConjecture as the existence of a point of the global attractor that is stationary or on an unstable periodic orbit and attains the supremum of the local Lyapunov dimensions, in Lean 4.36.0. The attached file proves that the identity flow is the global flow of the zero vector field, that every point is stationary for it, and that it has no periodic points; it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-edens-conjecture-statement/EdensConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog states Eden's conjecture without formally defining the local Lyapunov dimension, the global attractor, or what makes a periodic orbit unstable.",
+    "proposed_fix": "Define the local Lyapunov dimension from the singular values of the linearized flow by the Kaplan-Yorke formula and a limsup in time, define global attractors as compact invariant sets attracting all bounded sets, and define unstable periodic orbits as periodic orbits that are not Lyapunov stable. State that for every such system the supremum of the local Lyapunov dimension on the global attractor is attained at a stationary point or on an unstable periodic orbit in the attractor. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Eden%27s_conjecture",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://arxiv.org/abs/1508.07498"
+  ]
+}
