@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10086",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the first question of PHYS-10086: does bounded-error quantum polynomial time (BQP) equal bounded-error probabilistic polynomial time (BPP)? BPP is defined using deterministic polynomial-time Turing machines with random bits, and BQP using polynomial-time uniform quantum circuits over Hadamard, T and CNOT gates. The file proves that an empty circuit never accepts, that a single Hadamard gate accepts with probability one half, and that deterministic polynomial-time decisions are in BPP; it does not settle the problem.",
+  "date": "2026-12-26",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-bqp-bpp-statement/BQPEqualsBPP.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry combines three distinct questions about BQP, BPP, NP and physical computation, and does not define the computational models or require uniform circuit families.",
+    "proposed_fix": "State the BQP versus BPP equality question for languages of binary strings, defining BPP by polynomial-time randomized Turing machines and BQP by polynomial-time uniform circuits over a fixed universal gate set."
+  },
+  "references": [
+    "https://doi.org/10.1137/S0097539796300921",
+    "https://en.wikipedia.org/wiki/BQP",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics#Quantum_computing_and_quantum_information",
+    "https://openquantumproblems.com/p/A1"
+  ]
+}
