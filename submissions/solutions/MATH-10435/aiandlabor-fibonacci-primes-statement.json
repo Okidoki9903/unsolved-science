@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10435",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "Cloudflare Workers AI"
+  ],
+  "summary": "Tightens MATH-10435 by defining Fibonacci primes via Mathlib's Nat.fib and InfinitelyManyFibonacciPrimes in Lean 4.36.0. The attached file proves Nat.fib is strictly increasing for n ≥ 2 (and hence injective on prime-producing indices, which satisfy n ≥ 3), proves equivalence between infinitely many Fibonacci primes and infinitely many indices n with (Nat.fib n).Prime, and checks F_3 = 2, F_4 = 3, F_5 = 5, F_7 = 13, F_11 = 89 and compositeness of F_6 = 8; it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-fibonacci-primes-statement/FibonacciPrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many Fibonacci primes without fixing the indexing convention for the Fibonacci sequence (where F_1 = F_2 = 1 creates a duplicate value) or clarifying equivalence between infinitely many prime values and infinitely many prime-producing indices.",
+    "proposed_fix": "Define IsFibonacciPrime p := p.Prime ∧ ∃ n, Nat.fib n = p and InfinitelyManyFibonacciPrimes := Set.Infinite {p | IsFibonacciPrime p}. Prove Nat.fib is strictly increasing on n ≥ 2 and prime-producing indices satisfy n ≥ 3, prove equivalence with Set.Infinite {n | (Nat.fib n).Prime}, and verify small examples. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Fibonacci_prime",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
