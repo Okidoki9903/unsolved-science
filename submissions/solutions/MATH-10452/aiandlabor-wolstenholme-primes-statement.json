@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10452",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10452 by defining IsWolstenholmePrime and InfinitelyManyWolstenholmePrimes in Lean 4.36.0. The attached file proves the divisibility characterization p^4 | choose(2p-1, p-1) - 1, proves equivalence with unboundedness, and checks p = 2, 3, 5, 7, 11; it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-wolstenholme-primes-statement/WolstenholmePrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many Wolstenholme primes without giving a formal definition of Wolstenholme primes (primes p > 3 satisfying choose(2p - 1, p - 1) ≡ 1 (mod p^4)).",
+    "proposed_fix": "Define IsWolstenholmePrime p := p.Prime ∧ 3 < p ∧ Nat.choose (2 * p - 1) (p - 1) ≡ 1 [MOD p ^ 4] and InfinitelyManyWolstenholmePrimes := Set.Infinite {p | IsWolstenholmePrime p}. Prove the divisibility characterization p ^ 4 ∣ Nat.choose (2 * p - 1) (p - 1) - 1, prove equivalence with unboundedness, and verify p = 2, 3, 5, 7, 11 are not Wolstenholme primes. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Wolstenholme_prime",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
