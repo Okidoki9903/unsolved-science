@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10282",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10282 by defining finite graphs, countable graphs on vertex set N, C-freeness (no member of the finite set C is contained as a subgraph), and HasStronglyUniversalMember C (existence of a countable C-free graph containing every countable C-free graph as an induced subgraph), following Cherlin-Shelah, in Lean 4.36.0. The problem asks for which finite sets C this predicate holds. The attached file proves that every graph is empty-free, that every graph is an induced subgraph of itself, and that strong universality passes to C-free graphs containing a strongly universal graph as an induced subgraph; it does not settle the problem.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-c-free-universality-statement/CFreeUniversality.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks for which finite sets C of graphs the class of C-free countable graphs has a universal member under strong embeddings, without formally defining C-free, strong embeddings, or universal members.",
+    "proposed_fix": "Define C-free as containing no member of C as a (not necessarily induced) subgraph, strong embeddings as induced embeddings, and HasStronglyUniversalMember C as the existence of a countable C-free graph into which every countable C-free graph embeds as an induced subgraph. The problem is to determine the finite sets C for which this predicate holds. The file does not settle the problem."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://arxiv.org/abs/math/0512218"
+  ]
+}
