@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10442",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10442 by defining the Pell sequence P_0 = 0, P_1 = 1, P_{n+2} = 2 P_{n+1} + P_n, IsPellPrime, and InfinitelyManyPellPrimes in Lean 4.36.0. The attached file proves pellNumber is strictly increasing, proves equivalence between infinitely many Pell primes and infinitely many indices n with (pellNumber n).Prime, and checks n = 0..6; it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-pell-primes-statement/PellPrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many Pell primes without giving a formal recursive definition of the Pell numbers or clarifying whether infinitude is quantified over prime values p or indices n.",
+    "proposed_fix": "Define pellNumber recursively (P_0 = 0, P_1 = 1, P_{n+2} = 2 * P_{n+1} + P_n), IsPellPrime p := p.Prime ∧ ∃ n, pellNumber n = p, and InfinitelyManyPellPrimes := Set.Infinite {p | IsPellPrime p}. Prove pellNumber is strictly increasing, prove equivalence with Set.Infinite {n | (pellNumber n).Prime}, and verify n = 0..6. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Pell_number",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
