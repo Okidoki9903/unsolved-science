@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21765",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the second question of Barak's Problem 11, suggested by Ryan O'Donnell, from FORM-21765: for every delta > 0, are there constants c and d such that, in every dimension l, degree-d sum of squares refutes the existence of two subsets of the hypercube {0,1}^l, each of density at least delta, with no pair of points at Hamming distance at most c * sqrt(l)? The file proves that Hamming distance to oneself is zero, that every square has a sum-of-squares certificate, and that the certificates are sound; it does not settle the problem.",
+  "date": "2026-12-26",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-hypercube-sos-statement/HypercubeSOS.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry only names Barak's lecture notes on sum of squares and does not specify a problem.",
+    "proposed_fix": "Define degree-bounded sum-of-squares certificates and state O'Donnell's question about constant-degree certificates for pairs of dense subsets of the hypercube."
+  },
+  "references": [
+    "https://openalex.org/W2187412414",
+    "https://www.boazbarak.org/sos"
+  ]
+}
