@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10155",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10155 by representing closed embedded hypersurfaces of the unit sphere S^(n+1) as regular level sets of smooth functions, defining the spherical gradient, the unit normal in the sphere, minimality through the vanishing of the spherical divergence of the unit normal, the gradient tangent to the hypersurface, surface measure as n-dimensional Hausdorff measure, and the first eigenvalue as the infimum of the Rayleigh quotient over smooth mean-zero functions, and stating YauFirstEigenvalueConjecture as firstEigenvalue g = n for every n >= 1 and every such minimal hypersurface, in Lean 4.36.0. The attached file proves that the equator is a regular level hypersurface, that the spherical gradient is tangent to the sphere, and that the zero function has Rayleigh quotient 0; it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-yau-first-eigenvalue-statement/YauFirstEigenvalue.lean",
+  "spec_issue": {
+    "loophole": "The catalog states that the first eigenvalue of the Laplace-Beltrami operator on an embedded minimal hypersurface of S^(n+1) is n without formally defining embedded minimal hypersurfaces or the first eigenvalue.",
+    "proposed_fix": "Represent closed embedded hypersurfaces of the sphere as regular level sets, define minimality by vanishing spherical divergence of the unit normal, and define the first eigenvalue as the infimum of the Rayleigh quotient of the tangential gradient over smooth mean-zero test functions with respect to Hausdorff measure. State that this value equals n for every n >= 1. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Yau%27s_conjecture_on_the_first_eigenvalue",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
