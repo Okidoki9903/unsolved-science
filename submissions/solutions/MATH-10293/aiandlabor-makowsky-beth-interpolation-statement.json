@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10293",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Makowsky's question from MATH-10293: is there a regular compact abstract logic over many-sorted structures that has the Beth definability property and Δ-interpolation but not Craig interpolation? The file proves that Craig interpolation implies Δ-interpolation, that elementary classes are projective in a regular logic, and that finite theories satisfy the compactness conclusion; it does not settle the problem.",
+  "date": "2026-12-26",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-makowsky-beth-interpolation-statement/MakowskyInterpolation.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry does not specify which abstract logics are considered or define the Beth, Δ-interpolation and Craig interpolation properties, leaving room for irregular or degenerate logics.",
+    "proposed_fix": "Restrict the question to regular abstract logics over many-sorted structures, following Makowsky and Shelah, and define compactness, Beth definability, projective classes, Δ-interpolation and Craig interpolation explicitly."
+  },
+  "references": [
+    "https://doi.org/10.1017/9781316717158.026",
+    "https://shelah.logic.at/files/95345/62.pdf",
+    "https://arxiv.org/abs/2507.19097",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Model_theory_and_formal_languages"
+  ]
+}
