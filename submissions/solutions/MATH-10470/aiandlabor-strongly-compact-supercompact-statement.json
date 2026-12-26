@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10470",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10470 by writing the language of set theory and the ZFC axioms as first-order sentences and schemas in Mathlib's first-order logic, defining consistency as satisfiability, and defining strongly compact and supercompact cardinals through kappa-complete fine (and, for supercompactness, normal) ultrafilters on P_k(lam), in Lean 4.36.0. The attached file states StronglyCompactConsistencyImpliesSupercompact and proves monotonicity of consistency; it does not settle the question.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-strongly-compact-supercompact-statement/StronglyCompactSupercompact.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether consistency of a strongly compact cardinal implies consistency of a supercompact cardinal without formally fixing the background theory, the notion of consistency, or the ultrafilter definitions of the two large cardinals.",
+    "proposed_fix": "Encode ZFC as a first-order theory in the language of membership, take consistency to be satisfiability, define strongly compact via kappa-complete fine ultrafilters on P_k(lam) for all lam >= k and supercompact by additionally requiring normality, and state the implication between the two consistency assertions over ZFC. The file does not settle the question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Strongly_compact_cardinal",
+    "https://en.wikipedia.org/wiki/Supercompact_cardinal",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
