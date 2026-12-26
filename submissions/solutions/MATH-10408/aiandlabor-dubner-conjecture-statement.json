@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10408",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10408 by defining HasTwinPrime (t-primes belonging to a twin prime pair) and DubnerConjecture in Lean 4.36.0. The attached file proves the 2 ≤ p guard is redundant, proves every t-prime is odd, proves equivalence with the 2 * k parameterization for k ≥ 2105, checks small primes, and verifies 4210 = 191 + 4019; it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-dubner-conjecture-statement/DubnerConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog states Dubner's conjecture in prose ('two primes which both have a twin') without formally defining twin-participating primes (t-primes), clarifying whether p = q is allowed, or pinning the strict lower bound 4208 < n.",
+    "proposed_fix": "Define HasTwinPrime p := p.Prime ∧ ((p + 2).Prime ∨ (2 ≤ p ∧ (p - 2).Prime)) and DubnerConjecture := ∀ n, Even n → 4208 < n → ∃ p q, HasTwinPrime p ∧ HasTwinPrime q ∧ p + q = n. Prove equivalence with the 2 * k parameterization (k ≥ 2105), prove oddness of t-primes, and verify small examples including 4210 = 191 + 4019. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Dubner%27s_conjecture",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
