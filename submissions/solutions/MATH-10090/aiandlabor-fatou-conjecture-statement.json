@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10090",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10090 by defining quadraticMap (z maps to z^2 + c), AttractingCycleOf, CriticalOrbitConvergesTo, CriticalOrbitEscapes, HyperbolicParam (critical orbit escapes or converges to an attracting cycle) and FatouConjecture := IsOpen hyperbolicSet and Dense hyperbolicSet in Lean 4.36.0. The attached file proves the statement splits into openness and density and verifies that c = 0 and c = -1 are hyperbolic parameters; it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-fatou-conjecture-statement/FatouConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog says the quadratic family is hyperbolic for an open dense set of parameters without formally defining hyperbolicity of a parameter or the topology on the parameter plane.",
+    "proposed_fix": "Define HyperbolicParam c via the critical orbit of z^2 + c: it escapes to infinity or converges to an attracting periodic cycle (multiplier of modulus < 1), and state FatouConjecture as IsOpen hyperbolicSet and Dense hyperbolicSet for the usual topology on C. Verify c = 0 and c = -1. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Mandelbrot_set"
+  ]
+}
