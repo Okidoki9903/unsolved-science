@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10094",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10094 by defining smooth finite-parameter families of tangent vector fields on the sphere S^2, solution curves, periodic orbits, limit cycles as isolated periodic orbits, uniform boundedness of the number of limit cycles over a compact parameter set, the weak C^infinity topology on families through an explicit metric, and residual sets of families, and stating HilbertArnoldProblem as: for every k and every compact K in R^k, the families whose limit cycles are uniformly bounded on K form a residual set, in Lean 4.36.0. The attached file proves that the zero family is smooth, that the zero vector field has no periodic orbit and no limit cycle; it does not settle the problem.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-hilbert-arnold-statement/HilbertArnold.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there is a uniform bound on limit cycles in generic finite-parameter families of vector fields on a sphere without formally defining limit cycles, generic families, or the topology in which genericity is measured.",
+    "proposed_fix": "Define a limit cycle as an isolated non-constant periodic orbit, define smooth k-parameter families of tangent vector fields on S^2, measure genericity by residual sets in the weak C^infinity topology, and state that for every k and compact parameter set K the set of families with uniformly bounded numbers of limit cycles on K is residual. The file does not settle the problem."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Hilbert%E2%80%93Arnold_problem",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
