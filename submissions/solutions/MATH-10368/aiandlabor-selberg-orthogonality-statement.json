@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10368",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10368 by defining the Selberg class through its four axioms (absolute convergence for Re s > 1, meromorphic continuation with the only possible pole at s = 1, the Ramanujan bound a_1 = 1 and a_n = O(n^eps), the gamma-factor functional equation, and the Euler product with b_(p^k) = O(p^(k theta)) for theta < 1/2), primitivity via Dirichlet convolution, and SelbergOrthogonalityConjecture as Selberg's Conjecture 1 (sum_(p <= x) |a_p|^2 / p = n_F log log x + O(1), with n_F = 1 for primitive F) together with Conjecture 2 (sum_(p <= x) a_p conj(a'_p) / p = O(1) for distinct primitive F, F'), in Lean 4.36.0. The attached file proves that the constant function 1 and the Riemann zeta function belong to the Selberg class and that 1 is not primitive; it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-selberg-orthogonality-statement/SelbergOrthogonality.lean",
+  "spec_issue": {
+    "loophole": "The catalog describes Selberg's orthogonality conjecture only as a generalization of Mertens' theorem for functions in the Selberg class, without stating the axioms of the class, the definition of primitivity, or the two asymptotic statements.",
+    "proposed_fix": "Define the Selberg class by Selberg's axioms, define primitive functions by factorization in the class, and state the orthogonality conjecture as Selberg's Conjectures 1 and 2: sum_(p <= x) |a_p|^2 / p = n_F log log x + O(1) with n_F = 1 when F is primitive, and sum_(p <= x) a_p conj(a'_p) / p = O(1) for distinct primitive F and F'. Verify that 1 and zeta are in the class. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Selberg_class",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
