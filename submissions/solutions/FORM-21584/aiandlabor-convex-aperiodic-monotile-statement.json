@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21584",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the remaining single-tile case of Problem C18 of Croft, Falconer and Guy, from FORM-21584: is there a convex polygon that tiles the plane by congruent copies, allowing reflections and without matching rules, such that no tiling by it is invariant under a nonzero translation? A December 2026 preprint reports an aperiodic set of two convex polygons. The file proves that congruence of copies is reflexive and transitive, that every tiling is invariant under the zero translation, and that a singleton is not a convex polygon; it does not settle the problem.",
+  "date": "2026-12-26",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-convex-aperiodic-monotile-statement/ConvexAperiodicMonotile.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry only names a review of Croft, Falconer and Guy's Unsolved Problems in Geometry and does not specify a problem.",
+    "proposed_fix": "State the single-polygon case of Problem C18, defining convex polygons as finite convex hulls with nonempty interior and defining tilings and translational symmetries explicitly."
+  },
+  "references": [
+    "https://doi.org/10.1137/1034073",
+    "https://arxiv.org/abs/2612.35182"
+  ]
+}
