@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10440",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10440 by defining nswSeq, nswNumber m := S_{2m+1}, IsNSWPrimeIndex, and InfinitelyManyNSWPrimes in Lean 4.36.0. The attached file proves the closed form ((1 + √2)^(2m+1) + (1 - √2)^(2m+1)) / 2 over ℝ, proves the odd-index recurrence and strict monotonicity, proves equivalence with value infinitude and unboundedness, and checks m = 0..4 (7, 41, 239 prime; 1, 1393 composite); it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-nsw-primes-statement/NSWPrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many Newman–Shanks–Williams primes without formally defining S_{2m+1} or clarifying that NSW primes restrict to odd-indexed terms of the companion Pell sequence rather than all terms S_n.",
+    "proposed_fix": "Define nswSeq (S_0 = 1, S_1 = 1, S_{n+2} = 2 S_{n+1} + S_n), nswNumber m := nswSeq (2 * m + 1), IsNSWPrimeIndex m := (nswNumber m).Prime, and InfinitelyManyNSWPrimes := Set.Infinite {m | IsNSWPrimeIndex m}. Prove the real closed form, odd-index recurrence, strict monotonicity, and equivalence with value infinitude and unboundedness, and check m = 0..4. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Newman%E2%80%93Shanks%E2%80%93Williams_prime",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
