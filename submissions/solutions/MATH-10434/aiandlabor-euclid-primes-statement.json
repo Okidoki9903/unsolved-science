@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10434",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10434 by defining primorialIdx, euclidNumber (p_n# + 1), IsEuclidPrimeIndex, and InfinitelyManyEuclidPrimes in Lean 4.36.0. The attached file proves strict monotonicity, proves equivalence between index infinitude, value infinitude, unboundedness, and invariance under including n = 0, and verifies n = 1..6 (E_1..E_5 prime, E_6 = 30031 composite); it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-euclid-primes-statement/EuclidPrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many Euclid primes without formally defining the n-th primorial p_n# + 1, clarifying whether n = 0 (E_0 = 2) is included, or distinguishing index infinitude from value infinitude.",
+    "proposed_fix": "Define primorialIdx n := ∏ i ∈ Finset.range n, Nat.nth Nat.Prime i, euclidNumber n := primorialIdx n + 1, IsEuclidPrimeIndex n := 1 ≤ n ∧ (euclidNumber n).Prime, and InfinitelyManyEuclidPrimes := Set.Infinite {n | IsEuclidPrimeIndex n}. Prove strict monotonicity, equivalence with value infinitude and unboundedness, invariance under n = 0, and check n = 1..6. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Euclid_number",
+    "https://en.wikipedia.org/wiki/Primorial_prime",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
