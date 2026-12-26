@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10444",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10444 by defining IsPrimeQuadruplet (p, p+2, p+6, p+8 all prime) and InfinitelyManyPrimeQuadruplets in Lean 4.36.0. The attached file proves equivalence with unboundedness, proves the classical congruence p % 30 = 11 for all prime quadruplets with p > 5, and checks p = 3, 5, 7, 11, 101; it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-prime-quadruplets-statement/PrimeQuadruplets.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many prime quadruplets without giving the formal constellation definition (p, p + 2, p + 6, p + 8 all prime).",
+    "proposed_fix": "Define IsPrimeQuadruplet p := p.Prime ∧ (p + 2).Prime ∧ (p + 6).Prime ∧ (p + 8).Prime and InfinitelyManyPrimeQuadruplets := Set.Infinite {p | IsPrimeQuadruplet p}. Prove equivalence with unboundedness, prove p % 30 = 11 for p > 5, and verify p = 3, 5, 7, 11, 101. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Prime_quadruplet",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
