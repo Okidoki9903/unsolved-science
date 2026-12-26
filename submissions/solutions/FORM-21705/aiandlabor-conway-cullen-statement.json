@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21705",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Conway's supposition from FORM-21705: is there a prime p such that the Cullen number p * 2^p + 1 is also prime? This differs from MATH-10433, which asks whether there are infinitely many Cullen primes. The file proves that C_1 is prime while 1 is not, that C_2 and C_3 are composite, and that every Cullen number with positive index is odd and greater than one; it does not settle the problem.",
+  "date": "2026-12-26",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-conway-cullen-statement/ConwayCullen.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry only names a paper on Cullen numbers and Conway's supposition and gives no mathematical statement.",
+    "proposed_fix": "Define the Cullen numbers and state Conway's supposition as the existence of a prime p for which p * 2^p + 1 is prime."
+  },
+  "references": [
+    "https://doi.org/10.9734/bjmcs/2016/27581",
+    "https://en.wikipedia.org/wiki/Cullen_number",
+    "https://oeis.org/A005849"
+  ]
+}
