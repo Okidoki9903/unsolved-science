@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10433",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "Cloudflare Workers AI"
+  ],
+  "summary": "Tightens MATH-10433 by defining Cullen numbers C_n = n * 2^n + 1, Cullen primes, and InfinitelyManyCullenPrimes in Lean 4.36.0. The attached file proves that cullenNumber is strictly increasing, proves equivalence between infinitely many Cullen primes and infinitely many indices n with (cullenNumber n).Prime, and checks n = 0, 1, 2, 3, 4, 5; it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-cullen-primes-statement/CullenPrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many Cullen primes without giving a formal definition of Cullen numbers (C_n = n * 2^n + 1 for n : ℕ) or clarifying whether infinitude is quantified over prime values p or indices n.",
+    "proposed_fix": "Define cullenNumber n := n * 2^n + 1, IsCullenPrime p := p.Prime ∧ ∃ n, cullenNumber n = p, and InfinitelyManyCullenPrimes := Set.Infinite {p | IsCullenPrime p}. Prove cullenNumber is strictly increasing, prove equivalence with Set.Infinite {n | (cullenNumber n).Prime}, and verify small indices n = 0..5. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Cullen_number",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
