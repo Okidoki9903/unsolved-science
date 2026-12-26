@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10449",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "Cloudflare Workers AI"
+  ],
+  "summary": "Tightens MATH-10449 by defining Wagstaff numbers (2^p + 1) / 3, Wagstaff primes (for odd prime p), and InfinitelyManyWagstaffPrimes in Lean 4.36.0. The attached file proves 3 ∣ 2^n + 1 for every odd n (so natural-number division is exact), proves wagstaffNumber is injective on odd numbers, proves equivalence with infinitely many odd prime exponents p whose Wagstaff number is prime, and verifies p = 3, 5, 7, 11, 13; it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-wagstaff-primes-statement/WagstaffPrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many Wagstaff primes without formally stating the formula (2^p + 1) / 3, requiring p to be an odd prime, or verifying that division by 3 is exact rather than truncating in natural-number arithmetic.",
+    "proposed_fix": "Define wagstaffNumber p := (2 ^ p + 1) / 3, IsWagstaffPrime q := q.Prime ∧ ∃ p, p.Prime ∧ Odd p ∧ wagstaffNumber p = q, and InfinitelyManyWagstaffPrimes := Set.Infinite {q | IsWagstaffPrime q}. Prove 3 * wagstaffNumber n = 2 ^ n + 1 for odd n, prove equivalence with Set.Infinite {p | p.Prime ∧ Odd p ∧ (wagstaffNumber p).Prime}, and verify q = 3, 11, 43, 683, 2731. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Wagstaff_prime",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
