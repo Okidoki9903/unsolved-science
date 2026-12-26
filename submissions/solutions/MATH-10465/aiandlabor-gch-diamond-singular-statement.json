@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10465",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10465 by defining GCH, SingularCardinal, the set E of ordinals delta < lambda+ with cf(delta) = cf(lambda), DiamondOn (a guessing sequence on S such that every subset of lambda+ is guessed on a stationary subset of S) and GCHEntailsDiamondOnSingularCofinality in Lean 4.36.0. The attached file proves omega is regular, the empty set is not stationary, and diamond on S implies S is stationary; it does not settle the question.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-gch-diamond-singular-statement/GCHDiamondSingular.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether GCH entails diamond on E^{lambda+}_{cf(lambda)} for every singular cardinal lambda without formally defining diamond on a stationary set or the cofinality set E.",
+    "proposed_fix": "Define E as the ordinals delta < lambda+ whose cofinality equals cf(lambda), and DiamondOn mu S as the existence of sets A_delta subset delta for delta in S such that for every X subset mu the set of delta in S with X ∩ delta = A_delta is stationary in the ordinals below mu. State the implication from GCH for every singular lambda. The file does not settle the question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://arxiv.org/abs/0711.3030"
+  ]
+}
