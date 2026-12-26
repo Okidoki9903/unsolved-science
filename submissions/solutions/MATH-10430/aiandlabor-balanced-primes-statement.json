@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10430",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10430 by defining IsBalancedPrime (prime equal to the arithmetic mean of its immediate prime predecessor and successor) and InfinitelyManyBalancedPrimes in Lean 4.36.0. The attached file proves equivalence with the Nat.nth Nat.Prime indexed formulation and with unboundedness, and checks p = 2, 3, 5, 7, 53; it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-balanced-primes-statement/BalancedPrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many balanced primes without formally specifying consecutive prime neighbors (ruling out non-adjacent primes equidistant from p) or clarifying equivalence with the indexed sequence p_n = (p_{n-1} + p_{n+1}) / 2.",
+    "proposed_fix": "Define IsBalancedPrime via immediate prime neighbors q < p < r with no intervening primes and q + r = 2 * p, and define InfinitelyManyBalancedPrimes := Set.Infinite {p | IsBalancedPrime p}. Prove equivalence with the Nat.nth Nat.Prime indexed definition and with unboundedness, and verify p = 2, 3, 5, 7, 53. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Balanced_prime",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
