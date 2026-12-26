@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21539",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Sárközy's Conjecture A from FORM-21539: for every 0 < eps < 1, let F be the positive integers n whose prime factors are all at most n^eps; no set of positive integers agreeing with F from some point onward is a sum A + B of two sets of positive integers with at least two elements each. The file proves that 1 is smooth, that the smooth sets grow with eps, that no prime is smooth for eps < 1, and that adding a singleton translates a set; it does not settle the problem.",
+  "date": "2026-12-26",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-sarkozy-smooth-statement/SarkozySmooth.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry only names Sárközy's 2001 collection of unsolved problems in number theory and does not specify a problem.",
+    "proposed_fix": "Select Sárközy's Conjecture A on binary additive decompositions of smooth numbers and define the smooth sets, eventual agreement, and nontrivial sumsets explicitly."
+  },
+  "references": [
+    "https://doi.org/10.1023/a:1015236305093",
+    "https://arxiv.org/abs/2006.15307",
+    "https://arxiv.org/abs/2011.13008"
+  ]
+}
