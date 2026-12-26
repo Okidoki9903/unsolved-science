@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20082",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the unconditional derandomization question of Problem 17 of Arvind and Torán, from FORM-20082: does graph non-isomorphism belong to NP, meaning that non-isomorphic pairs of finite graphs have polynomial-size certificates verifiable in deterministic polynomial time? The file proves that graph isomorphism is reflexive and symmetric, that the empty and complete graphs on two vertices are not isomorphic, and that the adjacency encoding has n^2 bits; it does not settle the problem.",
+  "date": "2026-12-26",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-graph-nonisomorphism-np-statement/GraphNonIsomorphismNP.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry only names Arvind and Torán's survey on isomorphism testing and does not specify a problem.",
+    "proposed_fix": "State the unconditional part of Problem 17 as membership of graph non-isomorphism in NP, which is the derandomization target discussed in the survey, using an explicit adjacency-matrix encoding and Mathlib's polynomial-time Turing machines."
+  },
+  "references": [
+    "https://openalex.org/W75766431",
+    "https://en.wikipedia.org/wiki/Graph_isomorphism_problem"
+  ]
+}
