@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10450",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "Cloudflare Workers AI"
+  ],
+  "summary": "Tightens MATH-10450 by defining Wieferich primes (primes p with p^2 ∣ 2^(p - 1) - 1) and InfinitelyManyWieferichPrimes in Lean 4.36.0. The attached file proves equivalence with the modular congruence 2^(p - 1) ≡ 1 [MOD p^2], rules out p = 2, 3, 5, 7, and formally verifies that 1093 is a Wieferich prime by repeated modular squaring with standard axioms only; it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-wieferich-primes-statement/WieferichPrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many Wieferich primes without fixing the base (base 2) or formalizing the defining divisibility condition p^2 ∣ 2^(p - 1) - 1 and its equivalence with 2^(p - 1) ≡ 1 [MOD p^2] under natural-number subtraction.",
+    "proposed_fix": "Define IsWieferichPrime p := p.Prime ∧ p ^ 2 ∣ 2 ^ (p - 1) - 1 and InfinitelyManyWieferichPrimes := Set.Infinite {p | IsWieferichPrime p}. Prove equivalence with p.Prime ∧ 2 ^ (p - 1) ≡ 1 [MOD p ^ 2], rule out p = 2, 3, 5, 7, and verify IsWieferichPrime 1093. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Wieferich_prime",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
