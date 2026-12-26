@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10027",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens CS-10027 by defining admissible value densities on [0, 1], pieces as finite lists of intervals, valid complete envy-free allocations, deterministic Robertson-Webb query trees, and envyFreeQueryComplexity n as the least worst-case number of queries of a protocol that always returns a valid complete envy-free allocation, in Lean 4.36.0. The attached file proves that one agent needs no queries and that the complexity is at most the worst-case cost of any solving protocol; it does not determine the complexity.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-envy-free-cake-cutting-statement/EnvyFreeCakeCutting.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks how many queries are required for envy-free cake cutting without formally specifying the query model, whether pieces may be disconnected, or how the query complexity is measured.",
+    "proposed_fix": "Use the Robertson-Webb model with Eval and Cut queries, allow pieces that are finite unions of intervals, require valid, complete and envy-free allocations (each agent values its own piece at least as much as any other agent's piece), and define the complexity for n agents as the minimum over deterministic protocols of the worst-case number of queries. The file does not determine the complexity."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Envy-free_cake-cutting",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science"
+  ]
+}
