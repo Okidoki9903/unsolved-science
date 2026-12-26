@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10443",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "Cloudflare Workers AI"
+  ],
+  "summary": "Tightens MATH-10443 by defining Pierpont primes (primes of the form 2^u * 3^v + 1 with u, v : ℕ) and InfinitelyManyPierpontPrimes in Lean 4.36.0. The attached file proves that every Fermat prime is a Pierpont prime, proves equivalence with the 3-smoothness characterization (every prime divisor of p - 1 is 2 or 3), verifies 2, 3, 5, 7, 13, 17, 19, 37, and rules out 11; it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-pierpont-primes-statement/PierpontPrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many Pierpont primes without formally specifying the representation p = 2^u * 3^v + 1 (u, v ≥ 0, including u = 0 or v = 0 so 2 and Fermat primes are included) or its equivalence with p - 1 being 3-smooth.",
+    "proposed_fix": "Define IsPierpontPrime p := p.Prime ∧ ∃ u v : ℕ, p = 2 ^ u * 3 ^ v + 1 and InfinitelyManyPierpontPrimes := Set.Infinite {p | IsPierpontPrime p}. Prove every Fermat prime is Pierpont, prove equivalence with p.Prime ∧ ∀ q, q.Prime → q ∣ p - 1 → q = 2 ∨ q = 3, and verify small primes plus ¬ IsPierpontPrime 11. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Pierpont_prime",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
