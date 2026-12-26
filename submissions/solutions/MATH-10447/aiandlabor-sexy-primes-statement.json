@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10447",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10447 by defining IsSexyPrimePair (p and p + 6 both prime) and InfinitelyManySexyPrimes in Lean 4.36.0. The attached file proves equivalence with unboundedness and with ordered prime pairs (p, q) satisfying q = p + 6, and checks p = 2, 3, 5, 7, 11, 13, 17; it does not settle the conjecture.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-sexy-primes-statement/SexyPrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many sexy primes without formally defining sexy prime pairs (p, p + 6) or clarifying whether infinitude is quantified over lower primes p or ordered pairs (p, q).",
+    "proposed_fix": "Define IsSexyPrimePair p := p.Prime ∧ (p + 6).Prime and InfinitelyManySexyPrimes := Set.Infinite {p | IsSexyPrimePair p}. Prove equivalence with unboundedness and with Set.Infinite {x : ℕ × ℕ | x.1.Prime ∧ x.2.Prime ∧ x.2 = x.1 + 6}, and verify p = 2, 3, 5, 7, 11, 13, 17. The file does not settle the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Sexy_prime",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
