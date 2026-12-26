@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-26T10:45:30Z",
+  "window_hours": 48,
+  "categories": [
+    "cs.DS",
+    "cs.LO",
+    "math.CO",
+    "quant-ph",
+    "q-bio.QM",
+    "cond-mat.mtrl-sci"
+  ],
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "max_candidates": 10,
+  "stats": {
+    "fetched": 100,
+    "signal_matched": 47,
+    "extracted": 25,
+    "deduplicated": 0,
+    "staged": 10
+  },
+  "candidates": [
+    {
+      "paper_id": "2612.41261",
+      "title": "Improved Worst-Case Comparison Bounds for Deterministic Median Selection",
+      "authors": [
+        "Chaoyang Qin",
+        "Xiaoming Sun"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "For odd $n$, let $M(n)$ denote the minimum worst-case number of comparisons required by a deterministic comparison-based algorithm to find the median of $n$ distinct keys.",
+      "implicit_invariant": "The stated bound, algorithm, worst-case, upper bound guarantee holds across all admissible inputs, tie-breaking rules, and carry-in/boundary states without unstated regularity assumptions.",
+      "suggested_verifier_plugin": "cs_algorithms",
+      "testable_edge_case_hint": "Search small finite instances (n <= 8, non-uniform weights, non-synchronous release / carry-in jobs, or adversarial tie-breaking) with a Python/SMT counterexample script and formalize any violation in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.41261",
+      "primary_category": "cs.DS",
+      "published": "2026-12-24T17:05:11Z",
+      "signal_score": 1.0,
+      "matched_signals": [
+        "bound",
+        "algorithm",
+        "worst-case",
+        "upper bound",
+        "lower bound",
+        "exact"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2657
+    },
+    {
+      "paper_id": "2612.40990",
+      "title": "Parameter degrees for binary forms and the minimal lists for octavics",
+      "authors": [
+        "Bing Han"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "We obtain the cubic bound by interpolating on labelled linear factors and prove quadratic lower bounds for the least threshold.",
+      "implicit_invariant": "The claimed bound, conjecture, invariant, lower bound theorem holds universally over all boundary parameters without hidden non-degeneracy, parity, or small-n exceptions.",
+      "suggested_verifier_plugin": "math_lean",
+      "testable_edge_case_hint": "Exhaustively test small boundary instances (n = 2..12, degenerate/disconnected graphs, extreme ratios) to hunt for edge-case counterexamples or missing hypotheses, then check in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.40990",
+      "primary_category": "math.AC",
+      "published": "2026-12-24T13:47:12Z",
+      "signal_score": 0.88,
+      "matched_signals": [
+        "bound",
+        "conjecture",
+        "invariant",
+        "lower bound",
+        "threshold"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2121
+    },
+    {
+      "paper_id": "2612.41226",
+      "title": "Two conjectures on perfect matchings in vertex-deleted subgraphs",
+      "authors": [
+        "Xiaoling He"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "We give a counterexample with $r=1$ and $t=3$, and prove the upper bound $112r^3\\binom{t}{3}$.",
+      "implicit_invariant": "The claimed bound, conjecture, counterexample, upper bound theorem holds universally over all boundary parameters without hidden non-degeneracy, parity, or small-n exceptions.",
+      "suggested_verifier_plugin": "math_lean",
+      "testable_edge_case_hint": "Exhaustively test small boundary instances (n = 2..12, degenerate/disconnected graphs, extreme ratios) to hunt for edge-case counterexamples or missing hypotheses, then check in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.41226",
+      "primary_category": "math.CO",
+      "published": "2026-12-24T16:37:03Z",
+      "signal_score": 0.88,
+      "matched_signals": [
+        "bound",
+        "conjecture",
+        "counterexample",
+        "upper bound",
+        "optimal"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2673
+    },
+    {
+      "paper_id": "2612.41299",
+      "title": "A Superquadratic Quantum Speedup in the Random Oracle Model",
+      "authors": [
+        "Andrew M. Childs",
+        "Amin Shiraz Gilani"
+      ],
+      "domain": "Physical Sciences",
+      "claim_or_lemma": "The same lower bound holds for evaluating a Boolean function with any fixed advantage over random guessing, even when the quantum algorithm succeeds with probability arbitrarily close to $1$.",
+      "implicit_invariant": "The claimed quantum bound, conjecture, algorithm, lower bound bound holds across non-commuting error channels, finite-size codes, and boundary stabilizer weights.",
+      "suggested_verifier_plugin": "physics_quantum",
+      "testable_edge_case_hint": "Test small qubit/code instances (n <= 16) under adversarial Pauli/correlated noise or degenerate Hamiltonians using exact statevector/GF(2) simulation.",
+      "arxiv_url": "https://arxiv.org/abs/2612.41299",
+      "primary_category": "quant-ph",
+      "published": "2026-12-24T17:31:44Z",
+      "signal_score": 0.88,
+      "matched_signals": [
+        "bound",
+        "conjecture",
+        "algorithm",
+        "lower bound",
+        "optimal"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2472
+    },
+    {
+      "paper_id": "2612.41356",
+      "title": "Linear-Time Projection onto the $\\ell_{1,\\infty}$ Norm Ball",
+      "authors": [
+        "Laurent Condat"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "For exact algorithms, that is, algorithms that return the projection after a finite number of steps, the best worst-case complexity bound known so far is $O(nm\\log(nm))$.",
+      "implicit_invariant": "The stated bound, algorithm, worst-case, exact guarantee holds across all admissible inputs, tie-breaking rules, and carry-in/boundary states without unstated regularity assumptions.",
+      "suggested_verifier_plugin": "cs_algorithms",
+      "testable_edge_case_hint": "Search small finite instances (n <= 8, non-uniform weights, non-synchronous release / carry-in jobs, or adversarial tie-breaking) with a Python/SMT counterexample script and formalize any violation in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.41356",
+      "primary_category": "math.OC",
+      "published": "2026-12-24T18:08:52Z",
+      "signal_score": 0.84,
+      "matched_signals": [
+        "bound",
+        "algorithm",
+        "worst-case",
+        "exact",
+        "optimal"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2747
+    },
+    {
+      "paper_id": "2612.41165",
+      "title": "Exact Bit-Level Trace-Repair Bandwidth on a Baer Subline, with Applications to Maximally Recoverable Grid Codes",
+      "authors": [
+        "James Kurz"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "We also prove closed-form anchor lower bounds for shortened Reed--Solomon codes ($35, 42, 56$ bits on $\\mathrm{RS}(14,10),(16,12),(20,16)/\\mathbb{F}_{256}$; $147, 315$ bits on $(32,28),(64,60)/\\mathbb{F}_{65536}$) and Baer-subline bounds ($84$ to $110$ bits) for $T_{3\\times 12}(0,1,2)/\\mathbb{F}_{256}$ MR-LRCs.",
+      "implicit_invariant": "The claimed lemma, bound, lower bound, exact theorem holds universally over all boundary parameters without hidden non-degeneracy, parity, or small-n exceptions.",
+      "suggested_verifier_plugin": "math_lean",
+      "testable_edge_case_hint": "Exhaustively test small boundary instances (n = 2..12, degenerate/disconnected graphs, extreme ratios) to hunt for edge-case counterexamples or missing hypotheses, then check in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.41165",
+      "primary_category": "cs.IT",
+      "published": "2026-12-24T15:54:54Z",
+      "signal_score": 0.8,
+      "matched_signals": [
+        "lemma",
+        "bound",
+        "lower bound",
+        "exact",
+        "optimal"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2261
+    },
+    {
+      "paper_id": "2612.41381",
+      "title": "A Linear Upper Bound in Paz's Length Conjecture",
+      "authors": [
+        "Igor Vorotnikov",
+        "Nikita Glebskii",
+        "Alina Shipova",
+        "Igor Afanasev"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "Counting extensions of normal words in its simple factors gives a lower bound for growth over an entire interval.",
+      "implicit_invariant": "The claimed bound, conjecture, upper bound, lower bound theorem holds universally over all boundary parameters without hidden non-degeneracy, parity, or small-n exceptions.",
+      "suggested_verifier_plugin": "math_lean",
+      "testable_edge_case_hint": "Exhaustively test small boundary instances (n = 2..12, degenerate/disconnected graphs, extreme ratios) to hunt for edge-case counterexamples or missing hypotheses, then check in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.41381",
+      "primary_category": "math.RA",
+      "published": "2026-12-24T18:29:45Z",
+      "signal_score": 0.76,
+      "matched_signals": [
+        "bound",
+        "conjecture",
+        "upper bound",
+        "lower bound"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.3371
+    },
+    {
+      "paper_id": "2612.40918",
+      "title": "Optimal Distributed Exact Sampling of Colorings of Trees",
+      "authors": [
+        "Varsha Dani",
+        "Florian Schager",
+        "Tijn de Vos"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "The runtime is asymptotically optimal due to the $Ω(\\log_q n)$-round lower bound by Feng, Sun and Yin (PODC'17) that holds even for approximate sampling in the stronger LOCAL model.",
+      "implicit_invariant": "The stated bound, algorithm, lower bound, exact guarantee holds across all admissible inputs, tie-breaking rules, and carry-in/boundary states without unstated regularity assumptions.",
+      "suggested_verifier_plugin": "cs_algorithms",
+      "testable_edge_case_hint": "Search small finite instances (n <= 8, non-uniform weights, non-synchronous release / carry-in jobs, or adversarial tie-breaking) with a Python/SMT counterexample script and formalize any violation in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.40918",
+      "primary_category": "cs.DS",
+      "published": "2026-12-24T12:42:00Z",
+      "signal_score": 0.72,
+      "matched_signals": [
+        "bound",
+        "algorithm",
+        "lower bound",
+        "exact",
+        "optimal"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.1751
+    },
+    {
+      "paper_id": "2612.40845",
+      "title": "Edge-Disjoint Stable Matchings in the Stable Roommates Problem: A Complexity Dichotomy",
+      "authors": [
+        "Dhanyamol Antony",
+        "Amber Rajesh Borse"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "This is tight, since a single stable matching can be found in polynomial time by Irving's algorithm.",
+      "implicit_invariant": "The stated algorithm, tight, approximation, hardness guarantee holds across all admissible inputs, tie-breaking rules, and carry-in/boundary states without unstated regularity assumptions.",
+      "suggested_verifier_plugin": "cs_algorithms",
+      "testable_edge_case_hint": "Search small finite instances (n <= 8, non-uniform weights, non-synchronous release / carry-in jobs, or adversarial tie-breaking) with a Python/SMT counterexample script and formalize any violation in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.40845",
+      "primary_category": "cs.DS",
+      "published": "2026-12-24T11:52:14Z",
+      "signal_score": 0.62,
+      "matched_signals": [
+        "algorithm",
+        "tight",
+        "approximation",
+        "hardness",
+        "stability"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.2965
+    },
+    {
+      "paper_id": "2612.40887",
+      "title": "Find more sparse subsets and balanced partitions in $K_3$-free graphs",
+      "authors": [
+        "Jiaao Li",
+        "Xinyuan Li",
+        "Yan Wang",
+        "Zhouningxin Wang"
+      ],
+      "domain": "Formal Sciences",
+      "claim_or_lemma": "Balogh, Clemen, and Lidický confimred this conjecture for $α> 0.579$ by using the flag algebra method.",
+      "implicit_invariant": "The claimed bound, conjecture, tight theorem holds universally over all boundary parameters without hidden non-degeneracy, parity, or small-n exceptions.",
+      "suggested_verifier_plugin": "math_lean",
+      "testable_edge_case_hint": "Exhaustively test small boundary instances (n = 2..12, degenerate/disconnected graphs, extreme ratios) to hunt for edge-case counterexamples or missing hypotheses, then check in Lean 4.",
+      "arxiv_url": "https://arxiv.org/abs/2612.40887",
+      "primary_category": "math.CO",
+      "published": "2026-12-24T12:23:14Z",
+      "signal_score": 0.62,
+      "matched_signals": [
+        "bound",
+        "conjecture",
+        "tight"
+      ],
+      "extraction_mode": "offline_heuristic",
+      "max_catalog_similarity": 0.281
+    }
+  ]
+}
