@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10429",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Tightens MATH-10429 by defining IsWieferichPrimeBase47 (p prime with 47^(p - 1) ≡ 1 [MOD p^2]) and ExistsWieferichPrimeBase47 in Lean 4.36.0. The attached file proves p ≠ 47 automatically, proves equivalence with the divisibility form p^2 ∣ 47^(p - 1) - 1, and checks small primes p = 2, 3, 5, 7, 11, 13, 17, 47; it does not settle the problem.",
+  "date": "2026-12-25",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-wieferich-base-47-statement/WieferichBase47.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are any Wieferich primes in base 47 without formally specifying the congruence 47^(p - 1) ≡ 1 (mod p^2) or whether p = 47 must be excluded explicitly.",
+    "proposed_fix": "Define IsWieferichPrimeBase47 p := p.Prime ∧ 47 ^ (p - 1) ≡ 1 [MOD p ^ 2] and ExistsWieferichPrimeBase47 := ∃ p, IsWieferichPrimeBase47 p. Prove p ≠ 47 is automatic, prove equivalence with p ^ 2 ∣ 47 ^ (p - 1) - 1, and verify small primes are not solutions. The file does not settle the problem."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Wieferich_prime",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ]
+}
