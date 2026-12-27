@@ -20,10 +20,12 @@ from __future__ import annotations
 
 import argparse
 import collections
+import copy
 import csv
 import json
 import pathlib
 import re
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -31,6 +33,12 @@ import xml.etree.ElementTree as ET
 from typing import Any
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+
+from catalog_integrity import DOMAIN_SLUGS, decode, plan_append, read_catalog  # noqa: E402
+from catalog_transaction import CatalogFiles  # noqa: E402
+
 SCINET_DATA = ROOT / "vendor" / "scinet" / "data"
 SEED_FILE = ROOT / "seed" / "curated_problems.json"
 SUBFIELDS_FILE = ROOT / "web" / "data" / "subfields.json"
@@ -39,15 +47,6 @@ MANIFEST_FILE = ROOT / "web" / "data" / "catalog_manifest.json"
 REPORT_FILE = ROOT / "web" / "data" / "ingestion_report.json"
 
 USER_AGENT = "UnsolvedScienceBot/0.3 (https://unsolvedscience.org; open science index)"
-
-DOMAIN_SLUGS = {
-    "Physical Sciences": "physical-sciences",
-    "Life Sciences": "life-sciences",
-    "Health Sciences": "health-sciences",
-    "Formal Sciences": "formal-sciences",
-    "Social Sciences": "social-sciences",
-    "Arts & Humanities": "arts-humanities",
-}
 
 DOMAIN_PREFIX = {
     "Physical Sciences": "PHYS",
@@ -110,6 +109,7 @@ def is_solution_announcing_title(title: str) -> bool:
 
 
 REJECTED_AS_RESULT: list[str] = []
+FETCH_ERRORS: list[str] = []
 
 
 def rejected_as_result(title: str) -> bool:
@@ -131,7 +131,7 @@ def title_key(title: str) -> str:
 
 def source_key(problem: dict[str, Any]) -> str | None:
     """Stable key of the source paper (DOI, OpenAlex work or arXiv id); None for Wikipedia bullets."""
-    url = str(((problem.get("sources") or [{}])[0] or {}).get("url") or "").strip().lower().split("?")[0].rstrip("/")
+    url = str(((problem.get("sources") or [{}])[0] or {}).get("url") or "").strip().lower().split("?")[0].split("#")[0].rstrip("/")
     if "doi.org/" in url:
         doi = url.split("doi.org/", 1)[1]
         m = re.match(r"10\.48550/arxiv\.(.+)", doi)
@@ -142,18 +142,23 @@ def source_key(problem: dict[str, Any]) -> str | None:
     return "arxiv:" + re.sub(r"v[0-9]+$", "", m.group(1)) if m else None
 
 
+def source_keys(problem: dict[str, Any]) -> set[str]:
+    return {key for ref in problem.get("sources") or []
+            if (key := source_key({"sources": [ref]}))}
+
+
 def new_records(existing: list[dict[str, Any]], fetched: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Fetched records whose title and source are not already in the catalog (or earlier in this run)."""
     titles = {title_key(p["title"]) for p in existing}
-    sources = {k for p in existing if (k := source_key(p))}
+    sources = {key for p in existing for key in source_keys(p)}
     out: list[dict[str, Any]] = []
     for p in fetched:
-        t, k = title_key(p["title"]), source_key(p)
-        if not t or t in titles or (k and k in sources):
+        t, keys = title_key(p["title"]), source_keys(p)
+        if not t or t in titles or (source_key(p) in sources):
             continue
         titles.add(t)
-        if k:
-            sources.add(k)
+        sources.update(keys)
+        p = copy.deepcopy(p)  # Never change caller data, including on dry run or rollback.
         if is_survey_title(p["title"]):
             p["tags"] = sorted(set(p.get("tags") or []) | {"survey"})
         out.append(p)
@@ -345,6 +350,7 @@ def fetch_wikipedia_all(
                 continue
             wikitext = pages[0]["revisions"][0]["slots"]["main"]["content"]
         except Exception as exc:
+            FETCH_ERRORS.append("Wiki")
             print(f"  [Wiki] Error {page_title}: {exc}")
             continue
 
@@ -440,6 +446,7 @@ def fetch_openalex_massive(
             try:
                 data = http_get_json(url, timeout=30)
             except Exception as exc:
+                FETCH_ERRORS.append("OpenAlex")
                 print(f"  [OpenAlex] Error {q} p{page_idx}: {exc}")
                 break
 
@@ -564,6 +571,7 @@ def fetch_arxiv_open_problems(
             raw = http_get(url, timeout=30, accept="application/atom+xml")
             root = ET.fromstring(raw)
         except Exception as exc:
+            FETCH_ERRORS.append("arXiv")
             print(f"  [arXiv] Error {prefix}: {exc}")
             continue
 
@@ -614,88 +622,80 @@ def fetch_arxiv_open_problems(
     return results
 
 
+def catalog_files() -> CatalogFiles:
+    return CatalogFiles(SHARDS_DIR, MANIFEST_FILE, REPORT_FILE, list(DOMAIN_SLUGS.values()))
+
+
+CATALOG_ERRORS = (KeyError, TypeError, AttributeError, OSError, ValueError, RuntimeError, OverflowError)
+
+
 def load_catalog() -> tuple[list[dict[str, Any]], dict[str, list[dict[str, Any]]]]:
-    """Current flagship shard and domain shards; empty on a first run (no manifest)."""
-    if not MANIFEST_FILE.exists():
-        if any(SHARDS_DIR.glob("*.json")):
-            raise SystemExit(f"{MANIFEST_FILE} is missing but {SHARDS_DIR} has shards. Restore the manifest before importing.")
-        return [], {}
-    manifest = json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
-    paths = {"": SHARDS_DIR / "flagship.json"} | {s["domain"]: SHARDS_DIR / f"{s['slug']}.json" for s in manifest["shards"]}
-    missing = [str(p) for p in paths.values() if not p.exists()]
-    if missing:
-        raise SystemExit(f"Catalog shards are missing: {', '.join(missing)}. Restore them before importing.")
-    loaded = {dom: json.loads(p.read_text(encoding="utf-8")) for dom, p in paths.items()}
-    return loaded.pop(""), loaded
+    """Validate the entire local catalog before contacting any provider."""
+    try:
+        files = catalog_files()
+        with files.lock():
+            _, flagship, groups = read_catalog(files, files.start(), allow_empty=True)
+            return flagship, groups
+    except CATALOG_ERRORS as exc:
+        raise SystemExit(f"Catalog preflight failed: {exc}") from exc
 
 
 def merge_and_write(seed: list[dict[str, Any]], fetched: list[dict[str, Any]], dry_run: bool = False) -> dict[str, Any]:
-    """Add new records to the catalog. Existing records, ids, statuses and audit fields are kept as they are."""
-    flagship, shards = load_catalog()
-    existing = flagship + [p for items in shards.values() for p in items]
-    used = {p["id"] for p in existing}
-    new_seed = [p for p in seed if p["id"] not in used]
-    titles_by_id = {p["id"]: title_key(p["title"]) for p in existing}
-    for p in seed:
-        if p["id"] in used and titles_by_id[p["id"]] != title_key(p["title"]):
-            print(f"Seed {p['id']} is a different problem from the catalog's {p['id']}: kept the catalog's")
-    added = new_records(existing + new_seed, fetched)
-    assign_ids(added, used | {p["id"] for p in new_seed})
-    flagship = flagship + new_seed
-    for p in new_seed + added:
-        shards.setdefault(p["domain"], []).append(p)
-
-    unknown = sorted(set(shards) - set(DOMAIN_SLUGS))
-    if unknown:
-        raise SystemExit(f"Domains not in DOMAIN_SLUGS, nothing written: {unknown}")
-    all_problems = [p for dom in DOMAIN_SLUGS for p in shards.get(dom, [])]
-    ids = [p["id"] for p in all_problems]
-    if len(ids) != len(set(ids)):
-        dupes = sorted({i for i in ids if ids.count(i) > 1})
-        raise SystemExit(f"Duplicate ids after merge, nothing written: {dupes[:10]}")
-    old = json.loads(MANIFEST_FILE.read_text(encoding="utf-8")) if MANIFEST_FILE.exists() else {}
-    manifest = {
-        **old,
-        "total_problems": len(all_problems),
-        "domains_covered": sum(1 for d in DOMAIN_SLUGS if shards.get(d)),
-        "fields_covered": len({(p["domain"], p["field"]) for p in all_problems}),
-        "subfields_covered": len({p["scinet_subfield_id"] for p in all_problems}),
-        "flagship_path": "./data/shards/flagship.json",
-        "by_domain": {d: len(shards.get(d, [])) for d in DOMAIN_SLUGS},
-        "by_tier": dict(collections.Counter(p["verification"]["tier"] for p in all_problems)),
-        "by_source": dict(collections.Counter(p.get("source_type", "unknown") for p in all_problems)),
-    }
-    by_source_added = dict(collections.Counter(p.get("source_type", "unknown") for p in added))
-    print(f"New records: {len(new_seed)} seed, {len(added)} fetched {by_source_added}, tagged survey: {sum(1 for p in added if 'survey' in p.get('tags', []))}")
-    print(f"Rejected as announcing a result (OpenAlex and arXiv): {len(REJECTED_AS_RESULT)}")
-    if dry_run:
-        for p in new_seed + added:
-            print(f"  + {p['id']}  {p['title'][:100]}")
-        for t in REJECTED_AS_RESULT:
-            print(f"  - {t[:100]}")
-        print("Dry run: nothing written")
-        return manifest
-
-    SHARDS_DIR.mkdir(parents=True, exist_ok=True)
-    (SHARDS_DIR / "flagship.json").write_text(json.dumps(flagship, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
-    shards_meta = []
-    for dom, slug in DOMAIN_SLUGS.items():
-        shard_path = SHARDS_DIR / f"{slug}.json"
-        dom_items = shards.get(dom, [])
-        shard_path.write_text(json.dumps(dom_items, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
-        shards_meta.append({"domain": dom, "slug": slug, "path": f"./data/shards/{slug}.json", "count": len(dom_items), "bytes": shard_path.stat().st_size})
-    manifest["shards"] = shards_meta
-    MANIFEST_FILE.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    REPORT_FILE.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
-    if new_seed or added:
-        print("Impact counts in the manifest are now stale: run scripts/classify_impact.py and scripts/impact_context.py")
-    return manifest
+    """Plan and validate the exact append under lock, even when just previewing."""
+    try:
+        files = catalog_files()
+        with files.lock():
+            before = files.start()
+            old, flagship, groups = read_catalog(files, before, allow_empty=True)
+            existing = [p for items in groups.values() for p in items]
+            by_id = {p["id"]: p for p in existing}
+            seed_ids = {p["id"] for p in seed}
+            if len(seed_ids) != len(seed):
+                raise ValueError("Duplicate seed ID")
+            for p in seed:
+                previous = by_id.get(p["id"])
+                if previous is not None and any(previous[k] != p[k] for k in (
+                        "title", "domain", "field", "subfield", "scinet_subfield_id", "source_type", "sources")):
+                    raise ValueError(f"Conflicting seed identity: {p['id']}")
+            new_seed = [p for p in seed if p["id"] not in by_id]
+            added = new_records(existing + new_seed, fetched)
+            assign_ids(added, set(by_id) | seed_ids)
+            manifest, after = plan_append(files, before, old, flagship, groups, new_seed, added)
+            by_source = dict(collections.Counter(p["source_type"] for p in added))
+            surveys = sum("survey" in p.get("tags", []) for p in added)
+            print(f"New records: {len(new_seed)} seed, {len(added)} fetched {by_source}, tagged survey: {surveys}")
+            print(f"Rejected as announcing a result (OpenAlex and arXiv): {len(REJECTED_AS_RESULT)}")
+            if dry_run:
+                for p in new_seed + added:
+                    print(f"  + {p['id']}  {p['title'][:100]}")
+                for title in REJECTED_AS_RESULT:
+                    print(f"  - {title[:100]}")
+                print("Dry run: nothing written")
+            else:
+                files.publish(before, after)
+            return manifest
+    except CATALOG_ERRORS as exc:
+        raise SystemExit(f"Catalog import aborted: {exc}") from exc
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Add newly found open problems to the catalog without touching existing records.")
-    ap.add_argument("--dry-run", action="store_true", help="fetch and list what would be added; write nothing")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--dry-run", action="store_true", help="fetch and validate proposed changes without writing")
+    mode.add_argument("--recover", action="store_true", help="restore an interrupted transaction without fetching")
     args = ap.parse_args()
+    if args.recover:
+        try:
+            restored = catalog_files().recover()
+        except CATALOG_ERRORS as exc:
+            raise SystemExit(f"Catalog recovery stopped: {exc}") from exc
+        print("Previous catalog restored." if restored else "No pending transaction.")
+        return
+    load_catalog()
+    REJECTED_AS_RESULT.clear()
+    FETCH_ERRORS.clear()
+    if not (SCINET_DATA / "openalex_topic_subfield_mapping.csv").is_file():
+        raise SystemExit("SciNet mapping missing: vendor/scinet/data/openalex_topic_subfield_mapping.csv")
     subfields = json.loads(SUBFIELDS_FILE.read_text(encoding="utf-8"))
     sf_by_id = {s["id"]: s for s in subfields}
     subfields_by_field: dict[tuple[str, str], list[dict[str, Any]]] = collections.defaultdict(list)
@@ -714,15 +714,13 @@ def main() -> None:
         for row in csv.DictReader(f):
             topic_to_sf[row["topic_id"]] = f"{slugify(row['field'])}__{slugify(row['subfield'])}"
 
-    # 1. Charger les 9 problèmes phares (déjà enrichis en 6 langues dans build_narratives.py)
-    flagship = json.loads(SEED_FILE.read_text(encoding="utf-8"))
+    # 1. Charger les problèmes phares (déjà enrichis en 6 langues dans build_narratives.py)
+    flagship = decode(SEED_FILE.read_bytes())
     # Importer les enrichissements 6 langues de build_narratives si dispo
     try:
-        import sys
-        sys.path.insert(0, str(ROOT / "scripts"))
         from build_narratives import FLAGSHIP_ENRICHMENTS
         for p in flagship:
-            p["spec_audit"] = "verified_spec"
+            # Enrich copy only. Never infer a verification decision for a new seed.
             if p["id"] in FLAGSHIP_ENRICHMENTS:
                 # Seed wins: the curated seed is the source of truth for flagship copy.
                 # Enrichments only fill languages that are still missing.
@@ -746,14 +744,11 @@ def main() -> None:
     print("[4/4] OpenAlex cursor pagination across all 6 domains...")
     oa = fetch_openalex_massive(sf_by_id, topic_to_sf)
 
+    if FETCH_ERRORS and not (wiki or arxiv or oa):
+        raise SystemExit("No records returned after provider failures. Catalog left unchanged.")
     manifest = merge_and_write(flagship, wiki + arxiv + oa, dry_run=args.dry_run)
     if args.dry_run:
         return
-
-    # Supprimer l'ancien gros problems.json monolithique s'il existe encore pour ne pas alourdir Cloudflare Pages
-    old_mono = ROOT / "web" / "data" / "problems.json"
-    if old_mono.exists():
-        old_mono.unlink()
 
     print("\n=== SHARDED MASSIVE INGESTION COMPLETE ===")
     print(json.dumps(manifest, indent=2, ensure_ascii=False))

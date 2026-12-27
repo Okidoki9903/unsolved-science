@@ -47,7 +47,19 @@ def is_template_statement(statement: str) -> bool:
 def main() -> int:
     subfields = json.loads(SUBFIELDS_PATH.read_text(encoding="utf-8"))
     sf_by_id = {s["id"]: s for s in subfields}
-    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    if str(ROOT / "scripts") not in sys.path:
+        sys.path.insert(0, str(ROOT / "scripts"))
+    from catalog_integrity import DOMAIN_SLUGS, read_catalog
+    from catalog_transaction import CatalogFiles
+
+    try:
+        files = CatalogFiles(MANIFEST_PATH.parent / "shards", MANIFEST_PATH,
+                             MANIFEST_PATH.parent / "ingestion_report.json", list(DOMAIN_SLUGS.values()))
+        with files.lock():
+            manifest, _, groups = read_catalog(files, files.start())
+    except (KeyError, TypeError, AttributeError, OSError, ValueError, RuntimeError, OverflowError) as exc:
+        print(f"Invalid catalog: {exc}", file=sys.stderr)
+        return 1
 
     errors: list[str] = []
     seen_ids: set[str] = set()
@@ -56,11 +68,7 @@ def main() -> int:
     missing_statements = 0
 
     for shard in manifest["shards"]:
-        shard_file = WEB_DIR / shard["path"].lstrip("./")
-        if not shard_file.exists():
-            errors.append(f"Shard manquant : {shard_file}")
-            continue
-        problems = json.loads(shard_file.read_text(encoding="utf-8"))
+        problems = groups[shard["domain"]]
         for idx, p in enumerate(problems):
             total_checked += 1
             pid = p.get("id", f"<{shard['slug']}:{idx}>")
