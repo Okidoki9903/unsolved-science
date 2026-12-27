@@ -299,7 +299,7 @@ class RerunTests(unittest.TestCase):
         self.assertEqual(self.disk(), before)
         self.assertFalse(im.catalog_files().pending.exists())
 
-    def interrupt(self) -> None:
+    def interrupt(self, *, during_recovery: bool = False) -> None:
         # Terminate a sandboxed subprocess only, just after the first shard replacement.
         snippet = """
 import json, os, pathlib, sys
@@ -312,15 +312,28 @@ def interrupted(src, dst):
     if pathlib.Path(dst).name == 'formal-sciences.json':
         os._exit(73)
 os.replace = interrupted
-im.merge_and_write([json.loads(sys.argv[5])], [])
+if sys.argv[6] == "recover":
+    im.catalog_files().recover()
+else:
+    im.merge_and_write([json.loads(sys.argv[5])], [])
 """
         result = subprocess.run([sys.executable, "-B", "-c", snippet, str(ROOT / "scripts"),
                                  str(im.SHARDS_DIR), str(im.MANIFEST_FILE), str(im.REPORT_FILE),
-                                 json.dumps(problem("NT-0003", "New seed question", "https://example.invalid/4"))],
+                                 json.dumps(problem("NT-0003", "New seed question", "https://example.invalid/4")),
+                                 "recover" if during_recovery else "publish"],
                                 capture_output=True, text=True, timeout=20)
         self.assertEqual(result.returncode, 73, result.stderr)
         self.assertTrue(im.catalog_files().pending.is_dir())
-        self.assertEqual(len(self.shard()), 3)
+        self.assertEqual(len(self.shard()), 2 if during_recovery else 3)
+
+    def test_restart_after_recovery_interruption_cleans_its_staging_area(self) -> None:
+        before = self.disk()
+        self.interrupt()
+        self.interrupt(during_recovery=True)
+        files = im.catalog_files()
+        self.assertTrue(files.recover())
+        self.assertEqual(self.disk(), before)
+        self.assertEqual(list(files.private.glob(".catalog-*")), [])
 
     def test_damaged_plan_is_rejected_before_any_restore(self) -> None:
         before = self.disk()

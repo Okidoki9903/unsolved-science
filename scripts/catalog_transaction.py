@@ -101,7 +101,7 @@ class CatalogFiles:
             os.replace(work, self.pending)
             raise
 
-    def _restore(self, work: Path) -> None:
+    def _restore(self) -> None:
         """Validate all backups and destinations before restoring any. Safe to retry."""
         if self.pending.is_symlink() or not self.pending.is_dir():
             raise ValueError("Invalid transaction directory")
@@ -133,24 +133,26 @@ class CatalogFiles:
             if content is None:
                 path.unlink()  # Only files created by this interrupted transaction.
             else:
-                staged = work / f"{i}.restore"
-                _write(staged, content)
-                staged.chmod(stat.S_IMODE((self.pending / f"{i}.old").stat().st_mode))
-                os.replace(staged, path)
+                # Keep even an interrupted restore inside the pending journal.
+                with tempfile.TemporaryDirectory(dir=self.pending, prefix=".undo-") as name:
+                    staged = Path(name) / f"{i}.restore"
+                    _write(staged, content)
+                    staged.chmod(stat.S_IMODE((self.pending / f"{i}.old").stat().st_mode))
+                    os.replace(staged, path)
             _sync_dir(path.parent)
         if not plan["had_shards_dir"] and self.shards.exists():
             self.shards.rmdir()
             _sync_dir(self.data)
         if self.snapshot() != original:
             raise RuntimeError("Incomplete restore. Retain the journal and run --recover.")
-        self._finish(work)
+        with tempfile.TemporaryDirectory(dir=self.private, prefix=".catalog-done-") as name:
+            self._finish(Path(name))
 
     def recover(self) -> bool:
         with self.lock():
             if not self.pending.exists() and not self.pending.is_symlink():
                 return False
-            with tempfile.TemporaryDirectory(dir=self.private, prefix=".catalog-recover-") as name:
-                self._restore(Path(name))
+            self._restore()
             return True
 
     def publish(self, before: Snapshot, after: Snapshot) -> None:
@@ -212,6 +214,5 @@ class CatalogFiles:
             except BaseException:
                 if not self.pending.exists():
                     raise
-                with tempfile.TemporaryDirectory(dir=self.private, prefix=".catalog-undo-") as undo:
-                    self._restore(Path(undo))
+                self._restore()
                 raise
