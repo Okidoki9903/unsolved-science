@@ -103,6 +103,12 @@ def main() -> int:
                 if not isinstance(re_meta, dict) or not all(re_meta.get(k) for k in ("reason", "source", "marked_on")):
                     errors.append(f"[{pid}] status=resolved_elsewhere exige resolved_elsewhere.reason/source/marked_on")
 
+            audits = p.get("spec_audits", [])
+            for a in audits if isinstance(audits, list) else [audits]:
+                ok = isinstance(a, dict) and all(isinstance(a.get(k), str) and a[k] for k in ("path", "by", "date"))
+                if not ok or not a["path"].startswith("submissions/solutions/") or ".." in a["path"] or not (ROOT / a["path"]).is_file():
+                    errors.append(f"[{pid}] spec_audits : entrée invalide ou fichier absent : {a!r}"[:300])
+
             domains_covered.add(p["domain"])
             if len(errors) >= 20:
                 break
