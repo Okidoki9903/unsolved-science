@@ -2,6 +2,13 @@
 
 All notable platform, verification, and catalog integrity changes are documented here.
 
+## [2026-12-02] - Importer re-run safety
+- `scripts/ingest_massive.py` adds new problems to the existing shards instead of rebuilding them:
+  existing records, ids, statuses and audit fields are kept, new ids continue after the highest id
+  in use, and duplicates are matched by title and by source (DOI, OpenAlex work, arXiv id).
+- The proof/solution title rule matches after a colon or dash and "and a proof of" as well as at
+  the start, and now also runs on arXiv entries; surveys and reviews are tagged `survey`.
+
 ## [2026-12-01] — Credibility Remediation Phases 1–4
 ### Security & Verification (Phase 1)
 - Sandboxed Lean 4 CI compilation (`--network=none --read-only --cap-drop=ALL`)
