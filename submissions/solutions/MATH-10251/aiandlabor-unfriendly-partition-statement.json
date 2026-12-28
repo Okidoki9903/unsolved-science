@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10251",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the unfriendly partition conjecture from MATH-10251: every countable graph has a partition of its vertices into two parts such that each vertex has at least as many neighbours, compared by cardinality, in the opposite part as in its own part. The file checks that an edgeless graph and the complete graph on two vertices have unfriendly partitions; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-unfriendly-partition-statement/MATH-10251_UnfriendlyPartitionConjecture.lean",
+  "spec_issue": {
+    "loophole": "A formalization that counts neighbours with finite cardinality, such as Set.ncard, reports 0 for every infinite neighbour set. That comparison is wrong precisely on the infinite countable graphs where the conjecture is open, so a finite-count encoding can look correct while missing the intended statement.",
+    "proposed_fix": "Compare neighbour counts by cardinality, using Cardinal.mk, and require the two parts to be disjoint and to cover the vertex set. Quantify over every countable graph, including the infinite ones. Use the attached Lean definitions IsUnfriendlyPartition and UnfriendlyPartitionConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Subgraphs"
+  ],
+  "acknowledges": [
+    "MATH-10251/jakeybakeypants-spec-audit-undefined-unfriendly-finite-cases-pass"
+  ]
+}
