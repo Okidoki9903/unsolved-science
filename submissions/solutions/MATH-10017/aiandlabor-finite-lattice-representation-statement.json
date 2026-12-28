@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10017",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the finite lattice representation problem from MATH-10017: whether every nonempty finite lattice is order-isomorphic to the congruence lattice of some finite algebra. The file proves that the two-element lattice is representable; it does not settle the problem.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-finite-lattice-representation-statement/MATH-10017_FiniteLatticeRepresentation.lean",
+  "spec_issue": {
+    "loophole": "The catalog question does not define finite algebras or congruences, and it leaves the empty lattice unspecified. Because the equality relation is always a congruence, a congruence lattice is never empty, so allowing an empty lattice would give a vacuous counterexample.",
+    "proposed_fix": "Define a finite algebra as a finite carrier with finitary operations, and define congruences as equivalence relations compatible with every operation, ordered by inclusion. Restrict the question to nonempty finite lattices. Use the attached Lean definitions FiniteAlgebra, Congruence, and FiniteLatticeRepresentationProblem."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ],
+  "acknowledges": []
+}
