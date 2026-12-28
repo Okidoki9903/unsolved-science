@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10202",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Brouwer's conjecture from MATH-10202: for a finite simple graph with m edges and Laplacian eigenvalues listed in decreasing order, twice the sum of the k largest eigenvalues is at most 2m + k(k+1), for every k up to the number of vertices. The file checks that the eigenvalues are listed in decreasing order and records the Laplacian of the edgeless graph; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-brouwer-statement/MATH-10202_BrouwerConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog names Brouwer's conjecture on sums of Laplacian eigenvalues but does not state the inequality, the ordering of the eigenvalues, or the range of k. A partial sum taken in an unspecified order would not be the sum of the largest eigenvalues.",
+    "proposed_fix": "List the Laplacian eigenvalues in decreasing order and state that for every k from 1 to the number of vertices, the sum of the first k eigenvalues is at most m + k(k+1)/2, where m is the number of edges. The attached Lean statement multiplies by 2 to avoid division, and uses eigenvalues0 for the decreasing order. Use the attached Lean definitions laplacianEigenvalues and BrouwerConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Algebraic_graph_theory"
+  ],
+  "acknowledges": [
+    "MATH-10202/k-sandhu-spec-audit-already-solved-brouwer"
+  ]
+}
