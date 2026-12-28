@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10458",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes MATH-10458: for every integer a > 0, there are infinitely many primes p such that a^(p−1) ≡ 1 (mod p²). The catalog text 'a'p − 1' and 'p2' is read as a^(p−1) and p². The file checks that 1093 and 3511 satisfy the condition for base 2, and that 11 (base 2) and 1093 (base 3) do not; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-wieferich-primes-base-a-statement/WieferichPrimesBaseA.lean",
+  "spec_issue": {
+    "loophole": "The catalog text is malformed ('a'p − 1' and 'mod p2'), so the congruence and its modulus are not stated unambiguously, and it does not say whether primes dividing a are excluded.",
+    "proposed_fix": "Read the congruence as a^(p−1) ≡ 1 (mod p²), as in the Wikipedia list, and state that for every integer a > 0 the set of primes p satisfying it is infinite. Use the attached Lean definitions IsWieferichPrimeToBase and InfinitelyManyWieferichPrimesEveryBase."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers",
+    "https://en.wikipedia.org/wiki/Wieferich_prime"
+  ]
+}
