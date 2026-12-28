@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10214",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the Gyarfas-Sumner conjecture from MATH-10214: for every finite tree T, the finite graphs with no induced copy of T are chi-bounded, meaning the chromatic number is bounded by a function of the clique number. The file checks that every graph has an induced copy of itself; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-gyarfas-sumner-statement/MATH-10214_GyarfasSumner.lean",
+  "spec_issue": {
+    "loophole": "The catalog says the conjecture concerns chi-boundedness of graphs with a forbidden induced tree, but it does not define induced containment or chi-boundedness. A forbidden subgraph that is not induced, or a bound that depends on the number of vertices rather than the clique number, would be a different statement.",
+    "proposed_fix": "Say that H occurs as an induced subgraph when an injective vertex map preserves and reflects adjacency. Say that a class is chi-bounded when there is a function f such that every graph in the class has chromatic number at most f of its clique number. State that for every finite tree T, the finite graphs with no induced copy of T are chi-bounded. Use the attached Lean definitions HasInducedCopy and GyarfasSumnerConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Graph_coloring_and_labeling"
+  ],
+  "acknowledges": [
+    "MATH-10214/jakeybakeypants-spec-audit-math-10214-finite-cutoff-false-certificate"
+  ]
+}
