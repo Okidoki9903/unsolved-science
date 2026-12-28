@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10403",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Artin's conjecture on primitive roots from MATH-10403: every integer a that is neither a perfect square nor −1 is a primitive root modulo infinitely many primes p. The file checks that 2 is a primitive root modulo 3 and 5 but not modulo 7, and that 2 is not a square; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-artin-primitive-roots-statement/ArtinPrimitiveRoots.lean",
+  "spec_issue": {
+    "loophole": "The catalog states that an integer that is neither a perfect square nor −1 is a primitive root modulo infinitely many primes, without defining 'primitive root modulo p' or specifying the range of the integer a.",
+    "proposed_fix": "Define 'a is a primitive root modulo p' as the multiplicative order of a modulo p being p − 1, quantify over all integers a, and state that the set of primes p for which a is a primitive root modulo p is infinite. Use the attached Lean definitions IsPrimitiveRootMod and ArtinsConjectureOnPrimitiveRoots."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers",
+    "https://en.wikipedia.org/wiki/Artin%27s_conjecture_on_primitive_roots"
+  ],
+  "acknowledges": [
+    "MATH-10403/davegoldblatt-artin-infinitude-lower-bound-not-density"
+  ]
+}
