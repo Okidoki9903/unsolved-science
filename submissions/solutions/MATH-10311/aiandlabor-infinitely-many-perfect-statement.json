@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10311",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes MATH-10311: are there infinitely many perfect natural numbers? The file proves that 6 and 28 are perfect and that 1 and 12 are not; it does not settle the infinitude question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-infinitely-many-perfect-statement/InfinitelyManyPerfectNumbers.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many perfect numbers without defining perfect numbers or specifying the domain. Perfect numbers are positive integers equal to the sum of their proper positive divisors.",
+    "proposed_fix": "Ask whether there are infinitely many positive integers n whose proper positive divisors sum to n. Use Mathlib's Nat.Perfect and the attached Lean definition InfinitelyManyPerfectNumbers."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#General",
+    "https://en.wikipedia.org/wiki/Perfect_number"
+  ],
+  "acknowledges": [
+    "MATH-10311/jakeybakeypants-spec-audit-finite-check-unbounded-claim"
+  ]
+}
