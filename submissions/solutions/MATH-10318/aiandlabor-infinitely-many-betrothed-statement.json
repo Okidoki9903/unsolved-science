@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10318",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes MATH-10318: there are infinitely many betrothed numbers, where positive integers m and n are betrothed when σ(m) = σ(n) = m + n + 1, and a betrothed number belongs to some betrothed pair. The file verifies the pairs (48, 75) and (140, 195) and shows that 1 is not betrothed; it does not settle the infinitude question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-infinitely-many-betrothed-statement/InfinitelyManyBetrothedNumbers.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many betrothed numbers without defining betrothed numbers or saying whether the count is of numbers or of pairs.",
+    "proposed_fix": "Define a betrothed pair by σ(m) = σ(n) = m + n + 1 with m, n > 0, define a betrothed number as a member of some betrothed pair, and state that the set of betrothed numbers is infinite. Use the attached Lean definitions IsBetrothedPair, IsBetrothedNumber and InfinitelyManyBetrothedNumbers."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#General",
+    "https://en.wikipedia.org/wiki/Betrothed_numbers"
+  ]
+}
