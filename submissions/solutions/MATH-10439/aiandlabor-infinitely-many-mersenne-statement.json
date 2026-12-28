@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10439",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes MATH-10439: are there infinitely many Mersenne primes, that is, primes of the form 2^n − 1? The file proves that 3, 7 and 31 are Mersenne primes and that 15 is not; it does not settle the infinitude question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-infinitely-many-mersenne-statement/InfinitelyManyMersennePrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are infinitely many Mersenne primes without defining Mersenne primes, and it places the qualitative infinitude question next to the name of the quantitative Lenstra–Pomerance–Wagstaff conjecture.",
+    "proposed_fix": "Define a Mersenne prime as a prime of the form 2^n − 1 for a natural number n, and ask whether the set of such primes is infinite, separating this question from asymptotic counting estimates. Use the attached Lean definitions IsMersennePrime and InfinitelyManyMersennePrimes."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers",
+    "https://en.wikipedia.org/wiki/Mersenne_prime"
+  ]
+}
