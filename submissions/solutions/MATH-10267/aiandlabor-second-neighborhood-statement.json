@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10267",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Seymour's second neighborhood conjecture from MATH-10267: every finite nonempty oriented graph has a vertex whose second out-neighborhood is at least as large as its first out-neighborhood. The file checks the directed path on three vertices; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-second-neighborhood-statement/SecondNeighborhood.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether every oriented graph contains a vertex with at least as many other vertices at distance two as at distance one, without restricting to finite nonempty graphs and without saying that distances are directed out-distances.",
+    "proposed_fix": "Restrict to finite nonempty oriented graphs (no loops and no two-cycles), define the first and second neighborhoods by directed out-distance, and state that some vertex has a second out-neighborhood at least as large as its first. Use the attached Lean definitions outNeighbors, secondOutNeighbors and SecondNeighborhoodConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Graph_theory",
+    "https://en.wikipedia.org/wiki/Second_neighborhood_problem"
+  ],
+  "acknowledges": [
+    "MATH-10267/jakeybakeypants-spec-audit-math-10267-missing-finiteness-and-directionality"
+  ]
+}
