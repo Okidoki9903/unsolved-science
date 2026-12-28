@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10459",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes MATH-10459: for every integer base b that is neither a perfect power nor of the form −4k⁴ for an integer k, are there infinitely many distinct positive primes among the repunits 1 + b + … + b^(n−1)? The file computes several repunits and proves that every length-one repunit is 1; it does not settle the problem.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-repunit-primes-statement/RepunitPrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog writes the excluded bases as '−4k4', losing the exponent of −4k⁴, and does not define repunits, perfect powers, or which repunits count as prime for negative bases.",
+    "proposed_fix": "Restore the exclusion −4k⁴. Define a perfect power as a^e for an integer a and an integer e ≥ 2, and define the length-n repunit as 1 + b + … + b^(n−1). Count distinct positive prime values. Use the attached Lean definitions IsPerfectPower, repunit and InfinitelyManyRepunitPrimes."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers",
+    "https://en.wikipedia.org/wiki/Repunit"
+  ]
+}
