@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10178",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Falconer's conjecture from MATH-10178: for every d ≥ 2 and every compact subset E of Euclidean d-space with Hausdorff dimension greater than d/2, the set of Euclidean distances between points of E has nonzero Lebesgue measure. The file computes the distance sets of singletons and of the empty set; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-falconer-statement/FalconerConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement does not restrict the dimension d or the sets under consideration. Falconer's conjecture is stated for compact sets in dimensions d ≥ 2. Without the dimension restriction, the literal statement includes d = 1, where a counterexample is described in #3533.",
+    "proposed_fix": "State that for every integer d ≥ 2 and every compact set E in Euclidean d-space with Hausdorff dimension strictly greater than d/2, the distance set of E has nonzero Lebesgue measure. Use the attached Lean definitions distanceSet and FalconerConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Euclidean_geometry",
+    "https://en.wikipedia.org/wiki/Falconer%27s_conjecture"
+  ]
+}
