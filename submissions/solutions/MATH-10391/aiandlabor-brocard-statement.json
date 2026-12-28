@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10391",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Brocard's problem from MATH-10391: are there natural numbers n and m with n! + 1 = m² other than (4, 5), (5, 11) and (7, 71)? The file proves that these three pairs are solutions and that there are no solutions for n = 0, 1, 2, 3; it does not settle the problem.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-brocard-statement/BrocardSProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there are integer solutions to n! + 1 = m² other than n = 4, 5, 7, but does not specify that n must be nonnegative, where the factorial is defined, or whether the signs of m distinguish solutions.",
+    "proposed_fix": "State the question for natural numbers n and m: does there exist a pair with n! + 1 = m² other than (4, 5), (5, 11) and (7, 71)? Negative integer values of m give the same squares. Use the attached Lean definition AreThereOtherBrocardSolutions."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Brocard%27s_problem",
+    "https://oeis.org/A085692"
+  ]
+}
