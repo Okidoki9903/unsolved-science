@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10215",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Hadwiger's conjecture from MATH-10215: for every t >= 1, a finite graph with no K_t minor is (t - 1)-colorable. A K_t minor is encoded by t nonempty, pairwise disjoint, connected branch sets with an edge between every two distinct branch sets. The file checks a K_1 minor and that the edgeless graph on two vertices has no K_2 minor; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-hadwiger-statement/MATH-10215_HadwigerConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog phrase 'relating coloring to clique minors' does not state the implication, the parameter t, or the definition of a minor. A topological minor, or a minor that is not complete, would not be the Hadwiger statement.",
+    "proposed_fix": "Define a K_t minor by t nonempty pairwise disjoint branch sets, each inducing a connected subgraph, with an edge of the graph between every two distinct branch sets. State that for every t >= 1, every finite graph with no K_t minor is (t - 1)-colorable. Use the attached Lean definitions HasCliqueMinor and HadwigerConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Graph_coloring_and_labeling"
+  ],
+  "acknowledges": [
+    "MATH-10215/k-sandhu-spec-audit-hadwiger-conjecture"
+  ]
+}
