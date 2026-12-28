@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10373",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes MATH-10373: is there a point in the real plane at a rational Euclidean distance from all four corners of a unit square? The file computes a side length and a diagonal and proves that the origin corner is not a solution; it does not settle the problem.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-rational-distance-unit-square-statement/RationalDistanceUnitSquare.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement ends with the stray text '{{citation', and it does not specify that the point may lie anywhere in the real plane or that distances are Euclidean.",
+    "proposed_fix": "Remove the stray text and ask whether there exists a point (x, y) in ℝ² whose Euclidean distances to (0, 0), (1, 0), (0, 1) and (1, 1) are all rational. Use the attached Lean definition ExistsPointRationalDistances."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Arithmetic_geometry",
+    "https://en.wikipedia.org/wiki/Unit_square#Rational_dense_problem"
+  ],
+  "acknowledges": [
+    "MATH-10373/jakeybakeypants-spec-audit-missing-planar-realizability-check"
+  ]
+}
