@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10241",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the Grünbaum–Nash-Williams conjecture from MATH-10241: every finite 4-vertex-connected simple graph that embeds on the torus has a Hamiltonian cycle. The file checks elementary facts about 4-vertex-connectivity; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-grunbaum-nash-williams-statement/MATH-10241_GrunbaumNashWilliamsConjecture.lean",
+  "spec_issue": {
+    "loophole": "An informal drawing condition can be read too loosely: an edge curve that passes through a third vertex, or two edge curves that meet away from a shared endpoint, is not a crossing-free embedding. The connectivity condition also needs a minimum number of vertices so that deleting vertices leaves a meaningful graph.",
+    "proposed_fix": "Use finite simple graphs with at least 5 vertices that remain connected after deleting fewer than 4 vertices. Draw vertices injectively on AddCircle 1 x AddCircle 1, draw edges as injective continuous curves that avoid non-endpoint vertices, and let distinct edges meet only at shared endpoints. Use the attached Lean definitions IsFourVertexConnected, IsToroidal, HasHamiltonianCycle, and GrunbaumNashWilliamsConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ],
+  "acknowledges": [
+    "MATH-10241/k-sandhu-spec-audit-grunbaum-nash-williams"
+  ]
+}
