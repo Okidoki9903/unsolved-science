@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10344",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the Kummer–Vandiver conjecture from MATH-10344: for every prime p, p does not divide the class number of the maximal real subfield of the p-th cyclotomic field. The file checks that the rational field has class number one; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-kummer-vandiver-statement/MATH-10344_KummerVandiverConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog sentence does not specify which class number is meant beyond naming the maximal real subfield. A checker could substitute the class number of the full cyclotomic field, or quantify over composite indices, either of which changes the conjecture.",
+    "proposed_fix": "Quantify over every prime p, take the maximal real subfield of CyclotomicField p over the rationals, and require that p does not divide the class number of that subfield. Use the attached Lean definitions maximalRealCyclotomic and KummerVandiverConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ],
+  "acknowledges": [
+    "MATH-10344/jakeybakeypants-spec-audit-exact-checks-lack-coverage"
+  ]
+}
