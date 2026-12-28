@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10410",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the Erdős–Mollin–Walsh conjecture from MATH-10410: no three consecutive positive integers are all powerful, where a positive integer is powerful if every prime dividing it has its square dividing it. The file checks several individual numbers and rules out the triples (1, 2, 3) and (7, 8, 9); it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-erdos-mollin-walsh-statement/ErdSMollinWalsh.lean",
+  "spec_issue": {
+    "loophole": "The catalog states that no three consecutive numbers are all powerful without defining powerful numbers or restricting the range to positive integers. Without a definition, different interpretations of powerful could be used.",
+    "proposed_fix": "Define a positive integer n as powerful when p² divides n for every prime p dividing n, and state that no positive integer n has n, n + 1 and n + 2 all powerful. Use the attached Lean definitions IsPowerful and ErdősMollinWalshConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Powerful_number",
+    "https://onlinelibrary.wiley.com/doi/10.1155/S0161171286000984"
+  ]
+}
