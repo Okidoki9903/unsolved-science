@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10101",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes MATH-10101: every positive integer generates a juggler sequence (even terms map to the floor of the square root, odd terms to the floor of the 3/2 power) that reaches 1. The file checks the sequence starting at 3, namely 3, 5, 11, 36, 6, 2, 1, and that 1 and 2 reach 1; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-juggler-termination-statement/EveryPositiveIntegerGenerate.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether every positive integer generates a juggler sequence terminating at 1, but does not define the juggler map or say what 'terminating' means.",
+    "proposed_fix": "Define the next term as the floor of the square root for even terms and the floor of n^(3/2) for odd terms, and state that for every n > 0 some iterate of this map equals 1. Use the attached Lean definitions jugglerStep, ReachesOne and AllJugglerSequencesTerminate."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Dynamical_systems"
+  ]
+}
