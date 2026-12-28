@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10077",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Frankl's union-closed sets conjecture from MATH-10077: every finite union-closed family of finite sets, other than the empty family and {∅}, has an element that belongs to at least half of its members. The file checks the families {∅, {0}} and the power set of {0, 1}; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-frankl-union-closed-statement/FranklUnionClosed.lean",
+  "spec_issue": {
+    "loophole": "The catalog says 'closed under sums' instead of 'closed under unions', ends with broken wiki markup, and does not restrict to finite families or exclude the empty family and {∅}, which have no element belonging to half of their members.",
+    "proposed_fix": "Read 'sums' as 'unions', quantify over finite union-closed families other than ∅ and {∅}, and state that some element belongs to at least half of the members. Use the attached Lean definitions IsUnionClosed, frequency and FranklUnionClosedConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Combinatorics",
+    "https://en.wikipedia.org/wiki/Union-closed_sets_conjecture"
+  ],
+  "acknowledges": [
+    "MATH-10077/k-sandhu-spec-audit-union-closed-loophole"
+  ]
+}
