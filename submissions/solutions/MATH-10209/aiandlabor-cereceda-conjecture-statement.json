@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10209",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Cereceda's conjecture from MATH-10209: for every d there is a constant C such that any two proper (d + 2)-colourings of a d-degenerate graph on n vertices are connected by at most C * n^2 single-vertex recolourings through proper colourings. The file checks basic facts about path graphs; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-cereceda-conjecture-statement/MATH-10209_CerecedaConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry names Cereceda's conjecture but does not state it. It does not specify the number of colours, which recolouring moves are allowed, whether intermediate colourings must be proper, or whether the hidden constant may depend on the graph.",
+    "proposed_fix": "Define d-degeneracy through induced subgraphs, allow only single-vertex recolourings between proper (d + 2)-colourings, and choose the constant C after d and before the graph. Use the attached Lean definitions IsDegenerate, RecolorReach, and CerecedaConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ],
+  "acknowledges": []
+}
