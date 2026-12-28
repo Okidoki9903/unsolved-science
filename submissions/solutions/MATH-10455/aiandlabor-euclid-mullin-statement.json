@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10455",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes MATH-10455: does every prime appear in the first Euclid–Mullin sequence, which starts at 2 and takes as each next term the least prime factor of one plus the product of all previous terms? The file computes the first four terms 2, 3, 7 and 43; it does not settle the problem.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-euclid-mullin-statement/EuclidMullinSequence.lean",
+  "spec_issue": {
+    "loophole": "The catalog refers to the Euclid–Mullin sequence without defining it. The first Euclid–Mullin sequence chooses the least prime factor, while the second chooses the greatest prime factor, and the two sequences have different completeness properties.",
+    "proposed_fix": "Specify the first Euclid–Mullin sequence: start with 2, and let each subsequent term be the least prime factor of one plus the product of all preceding terms. Ask whether every prime occurs in this sequence. Use the attached Lean definitions euclidMullin and EveryPrimeInEuclidMullin."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers",
+    "https://en.wikipedia.org/wiki/Euclid%E2%80%93Mullin_sequence"
+  ]
+}
