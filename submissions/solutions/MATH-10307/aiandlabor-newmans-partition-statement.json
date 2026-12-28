@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10307",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Newman's conjecture from MATH-10307: for every positive integer m and every residue r, there are infinitely many natural numbers n such that the number of partitions of n is congruent to r modulo m. The file computes the partition counts of 0 and 1 and proves that every partition count is positive; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-newmans-partition-statement/NewmansPartitionConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog says that the partition function satisfies any arbitrary congruence infinitely often, without defining the partition function or specifying the quantifiers, the allowed moduli, and the residues.",
+    "proposed_fix": "Define p(n) as the number of integer partitions of n and state that for every integer m ≥ 1 and every integer r with 0 ≤ r < m, there are infinitely many n with p(n) ≡ r (mod m). Use the attached Lean definitions partitionCount and NewmansConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#General",
+    "https://en.wikipedia.org/wiki/Partition_function_(number_theory)"
+  ],
+  "acknowledges": [
+    "MATH-10307/jakeybakeypants-spec-audit-finite-prefix-certificate-gap"
+  ]
+}
