@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10149",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Chern's conjecture from MATH-10149: every compact Hausdorff second-countable affine manifold of dimension n >= 1 has Euler characteristic zero, computed from rational singular homology. The file proves that translations are affine; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-chern-affine-manifold-statement/MATH-10149_ChernAffineManifold.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement omits the manifold conditions and the dimension range. A zero-dimensional point has Euler characteristic 1, and requiring chart transitions to agree with a single affine map on an entire overlap excludes standard affine manifolds such as the flat circle, whose overlaps can be disconnected.",
+    "proposed_fix": "Require n >= 1 and a compact, Hausdorff, second-countable manifold whose chart transitions are locally restrictions of invertible affine transformations. Define the Euler characteristic as the alternating sum of rational singular Betti numbers. Use the attached Lean definitions IsLocallyAffineOn, IsAffineManifold, eulerChar, and ChernAffineConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Differential_geometry"
+  ],
+  "acknowledges": [
+    "MATH-10149/jakeybakeypants-spec-audit-math-10149-exact-checks-lack-coverage"
+  ]
+}
