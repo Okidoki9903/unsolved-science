@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10079",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the quantity m(n) from MATH-10079 as the smallest number of sets in a finite n-uniform family without Property B. The file proves m(1) = 1 and m(2) = 3; it does not determine m(n) for n >= 5.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-property-b-minimum-statement/MATH-10079_PropertyBMinimum.lean",
+  "spec_issue": {
+    "loophole": "The catalog title does not define Property B or say that the collection is a finite family of n-element sets. A checker could accept a colouring in which some set is monochromatic, or count a family whose sets do not all have the same size.",
+    "proposed_fix": "Define Property B as the existence of a 2-colouring in which every member of the family contains both colours, and define m(n) as the infimum of the sizes of finite n-uniform families lacking this property. Use the attached Lean definitions HasPropertyB, noPropertyBSizes, and m."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ],
+  "acknowledges": [
+    "MATH-10079/davegoldblatt-two-middle-layers"
+  ]
+}
