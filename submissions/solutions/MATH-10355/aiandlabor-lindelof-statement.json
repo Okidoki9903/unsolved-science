@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10355",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the Lindelöf hypothesis from MATH-10355: for every real ε > 0, ζ(1/2 + it) = o(t^ε) as the real variable t tends to +∞. The file records the value ζ(0) = −1/2; it does not settle the hypothesis.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-lindelof-statement/LindelFHypothesisThat.lean",
+  "spec_issue": {
+    "loophole": "The catalog states the Lindelöf hypothesis as ζ(1/2 + it) = o(t^ε) for all ε > 0, but does not specify the domain of t or the limit in which the little-o estimate is taken.",
+    "proposed_fix": "State explicitly that for every real ε > 0, the ratio |ζ(1/2 + it)| / t^ε tends to 0 as t tends to +∞ through the real numbers. Use the attached Lean definition LindelofHypothesis."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Analytic_number_theory",
+    "https://en.wikipedia.org/wiki/Lindel%C3%B6f_hypothesis"
+  ]
+}
