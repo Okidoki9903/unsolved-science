@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10395",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the Fermat–Catalan conjecture from MATH-10395: there are only finitely many distinct triples (a^m, b^n, c^k) with a^m + b^n = c^k, where a, b, c are positive integers with gcd(a, b, c) = 1 and m, n, k are positive integers with 1/m + 1/n + 1/k < 1. The file checks the solutions 2^5 + 7^2 = 3^4, 7^3 + 13^2 = 2^9 and 1^7 + 2^3 = 3^2; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-fermat-catalan-statement/FermatCatalanConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog text cuts off the exponent inequality after '1/m + 1/n + 1/k', and it does not say whether 'distinct solutions' counts equations or distinct triples of powers, nor how 'positive coprime integers' is meant.",
+    "proposed_fix": "Restore the inequality 1/m + 1/n + 1/k < 1, read coprimality as gcd(a, b, c) = 1, and count distinct triples of values (a^m, b^n, c^k), stating that this set is finite. Use the attached Lean definitions IsFermatCatalanSolution, fermatCatalanTriples and FermatCatalanConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Diophantine_equations",
+    "https://en.wikipedia.org/wiki/Fermat%E2%80%93Catalan_conjecture"
+  ]
+}
