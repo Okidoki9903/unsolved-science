@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10122",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the planar Jacobian conjecture from MATH-10122: over a field of characteristic zero, every polynomial map of the plane with a nonzero constant Jacobian determinant has a two-sided polynomial inverse. The file proves that the identity map has Jacobian determinant 1 and that constant maps have Jacobian determinant 0; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-planar-jacobian-statement/PlanarJacobianConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether a two-dimensional polynomial mapping over a characteristic-0 field with constant nonzero Jacobian determinant has a regular inverse, but does not specify whether the inverse must be a left inverse, a right inverse, or both.",
+    "proposed_fix": "Define the Jacobian determinant explicitly and require a polynomial map that is both a left and a right inverse under polynomial substitution. Use the attached Lean definitions jacobianDeterminant and PlanarJacobianConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Algebraic_geometry",
+    "https://en.wikipedia.org/wiki/Jacobian_conjecture"
+  ]
+}
