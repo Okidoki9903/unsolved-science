@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10365",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Dirichlet's divisor problem from MATH-10365 using the classical number d(n) of positive divisors: for every epsilon > 0, the error D(x) - x log x - (2 gamma - 1) x is O(x^(1/4 + epsilon)). The file checks D at a few small values; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-dirichlet-divisor-statement/MATH-10365_DirichletDivisorProblem.lean",
+  "spec_issue": {
+    "loophole": "A formal statement of the divisor problem can weaken the target by allowing the implied constant to depend on x, by fixing a single value of epsilon, or by bounding only one side of the error. Any of these would make the resulting statement different from the classical conjecture.",
+    "proposed_fix": "Quantify first over every real epsilon > 0, then choose a positive constant C and a threshold x0 >= 1, and require the absolute value of the error to be at most C * x^(1/4 + epsilon) for every real x >= x0. Use the attached Lean definitions d, D, Delta, and DirichletDivisorConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ],
+  "acknowledges": [
+    "MATH-10365/jakeybakeypants-spec-audit-piltz-index-trivialization"
+  ]
+}
