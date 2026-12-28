@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10211",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the Erdos-Faber-Lovasz conjecture from MATH-10211: the union of n cliques, where any two distinct cliques share at most one vertex, is n-colorable. The file checks the adjacency rule of a clique union and the single-clique case; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-erdos-faber-lovasz-statement/MATH-10211_ErdosFaberLovasz.lean",
+  "spec_issue": {
+    "loophole": "The catalog says the conjecture is about coloring unions of cliques, but it does not say how the cliques may intersect or what bound is claimed for the chromatic number. Without the pairwise intersection condition, a union of cliques need not be n-colorable.",
+    "proposed_fix": "Define the union of n cliques as the graph whose edges join distinct vertices that lie together in some one of the cliques. Assume any two distinct cliques share at most one vertex, and conclude that the union is n-colorable. Use the attached Lean definitions cliqueUnion and ErdosFaberLovaszConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Graph_coloring_and_labeling"
+  ],
+  "acknowledges": [
+    "MATH-10211/k-sandhu-spec-audit-asymptotic-efl"
+  ]
+}
