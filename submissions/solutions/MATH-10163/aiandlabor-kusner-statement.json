@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10163",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Kusner's conjecture from MATH-10163: for every dimension d >= 1, every finite equilateral set in d-dimensional space with the L1 metric has at most 2d points. The file checks that sets with at most one point, and any two distinct points, are equilateral; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-kusner-statement/MATH-10163_KusnerConjecture.lean",
+  "spec_issue": {
+    "loophole": "The fragment 'at most 2d points can be equidistant' does not say that the common distance must be positive, nor that the ambient space is finite-dimensional R^d with the L1 distance. In dimension 0 a single point is equilateral and the bound 2d = 0 fails, so the dimension range has to be stated.",
+    "proposed_fix": "Define the L1 distance as the sum of absolute coordinate differences, and define a finite set to be equilateral when some positive r is the distance between every pair of distinct points. State the bound for every dimension d >= 1. Use the attached Lean definitions l1Dist, IsL1Equilateral and KusnerConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Discrete_geometry"
+  ],
+  "acknowledges": [
+    "MATH-10163/k-sandhu-spec-audit-kusner-conjecture"
+  ]
+}
