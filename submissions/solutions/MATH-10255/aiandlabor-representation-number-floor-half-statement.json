@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10255",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the word-representability question from MATH-10255: whether some word-representable graph on n >= 4 vertices has representation number greater than floor(n / 2). The file checks small examples on two vertices; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-representation-number-floor-half-statement/MATH-10255_RepresentationNumberFloorHalf.lean",
+  "spec_issue": {
+    "loophole": "The catalog does not define word representation. If k = 0 were allowed, the empty word would count as a representation of an edgeless graph. In Lean, the infimum of an empty set of natural numbers is also 0, so graphs that are not word-representable must be excluded explicitly.",
+    "proposed_fix": "Require k >= 1 for a k-representation, require every vertex to occur exactly k times, and require two distinct vertices to alternate exactly when they are adjacent. Restrict the existence question to word-representable graphs on n >= 4 vertices. Use the attached Lean definitions IsKRepresentable, representationNumber, and ExistsGraphRepresentationAboveHalf."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ],
+  "acknowledges": [
+    "MATH-10255/jakeybakeypants-spec-audit-math-10255-missing-minimum-graph-order"
+  ]
+}
