@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10383",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the Littlewood conjecture from MATH-10383: for any two real numbers α and β, liminf n·‖nα‖·‖nβ‖ = 0 as n → ∞, where ‖x‖ is the distance from x to the nearest integer. The file checks that this distance is 0 at integers and 1/2 at ±1/2, and that it is nonnegative; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-littlewood-conjecture-statement/LittlewoodConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog states the liminf without specifying that n ranges over the natural numbers tending to infinity, and the distance to the nearest integer is not defined.",
+    "proposed_fix": "Define ‖x‖ as the minimum of the fractional part of x and one minus that fractional part, let n run over the natural numbers, and state that the liminf of n·‖nα‖·‖nβ‖ as n → ∞ equals 0 for all real α and β. Use the attached Lean definitions distNearestInt and LittlewoodConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Diophantine_approximation_and_transcendental_number_theory",
+    "https://en.wikipedia.org/wiki/Littlewood_conjecture"
+  ],
+  "acknowledges": [
+    "MATH-10383/jakeybakeypants-spec-audit-math-10383-rational-grid-verification-gap"
+  ]
+}
