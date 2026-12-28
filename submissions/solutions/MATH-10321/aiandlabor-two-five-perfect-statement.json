@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10321",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes MATH-10321: does there exist a positive natural number n such that σ(σ(n)) = 5n, where σ is the sum-of-divisors function? The file proves that none of n = 1, 2, 3, 4 is (2, 5)-perfect; it does not settle the existence question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-two-five-perfect-statement/PerfectNumbersExist.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks only whether any (2, 5)-perfect numbers exist and does not define (m, k)-perfect numbers. The earlier merged reduction MATH-10321/ihatesas-reduction-two-five-perfect-smallest-instance used 2σ(n) = 5n and found n = 24. Under the standard definition, an (m, k)-perfect number satisfies σ^m(n) = kn, where σ^m is the m-fold iterate of σ, so (2, 5)-perfect means σ(σ(n)) = 5n.",
+    "proposed_fix": "Ask whether there exists a positive integer n with σ(σ(n)) = 5n, where σ(n) is the sum of the positive divisors of n. Use the attached Lean definitions IsTwoFivePerfect and ExistsTwoFivePerfect."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Superperfect_number#Generalizations",
+    "https://doi.org/10.1080/10586458.1996.10504580"
+  ]
+}
