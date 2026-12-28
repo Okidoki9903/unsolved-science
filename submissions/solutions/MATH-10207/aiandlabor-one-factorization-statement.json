@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10207",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the 1-factorization conjecture from MATH-10207: if n is odd and k >= n, or n is even and k >= n - 1, then a k-regular simple graph on 2n vertices is 1-factorable, meaning its edges split into pairwise disjoint perfect matchings. The file checks small facts about perfect matchings and that the edgeless graph is 1-factorable; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-one-factorization-statement/MATH-10207_OneFactorizationConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog sentence leaves the meaning of 1-factorable implicit and does not say that the edge set must be partitioned into perfect matchings. A checker could accept a decomposition into matchings that are not perfect, or allow the same edge to appear in two factors.",
+    "proposed_fix": "Define a 1-factor as a perfect matching, and define 1-factorable as an edge partition into pairwise disjoint perfect matchings. Keep the parity split: n odd and k >= n, or n even and k >= n - 1, for a k-regular simple graph on 2n vertices. Use the attached Lean definitions IsOneFactorable and OneFactorizationConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Graph_coloring_and_labeling"
+  ],
+  "acknowledges": [
+    "MATH-10207/k-sandhu-spec-audit-asymptotic-1-factorization"
+  ]
+}
