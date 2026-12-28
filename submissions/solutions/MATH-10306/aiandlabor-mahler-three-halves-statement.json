@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10306",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Mahler's 3/2 problem from MATH-10306: no positive real number x has the property that the fractional part of x·(3/2)^n is less than 1/2 for every positive integer n. The file proves that 1 and 1/2 are not Z-numbers; it does not settle the problem.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-mahler-three-halves-statement/MahlerThreeHalves.lean",
+  "spec_issue": {
+    "loophole": "The catalog says no real number x has the stated property, without restricting x to be positive; x = 0 and negative x have to be handled separately, and the range of n is only described as positive integers.",
+    "proposed_fix": "Define a Z-number as a positive real x such that the fractional part of x·(3/2)^n is less than 1/2 for every integer n ≥ 1, and state that no Z-number exists. Use the attached Lean definitions IsZNumber and MahlerConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#General",
+    "https://en.wikipedia.org/wiki/Mahler%27s_3/2_problem"
+  ],
+  "acknowledges": [
+    "MATH-10306/davegoldblatt-positive-z-intervals"
+  ]
+}
