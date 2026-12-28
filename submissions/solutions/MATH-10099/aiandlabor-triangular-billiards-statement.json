@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10099",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the triangular billiards question from MATH-10099: every triangle has a periodic billiard path. A path is a cyclic sequence of bounces on side interiors, with each segment inside the triangle and each bounce obeying the reflection law. The file checks that reflection fixes the zero direction and directions parallel to the side; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-triangular-billiards-statement/MATH-10099_TriangularBilliards.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether every triangle has a periodic billiards path without defining a bounce, the reflection law, or periodicity. A path that hits a vertex, or that leaves the triangle between bounces, could otherwise be counted as a periodic billiard path.",
+    "proposed_fix": "Take a triangle to be three non-collinear points. Require bounce points to lie in the interiors of the sides, require each segment between consecutive bounces to stay inside the triangle, and require the outgoing direction to be the reflection of the incoming direction across the side. Call the path periodic when it returns to its starting point and direction after finitely many bounces. Use the attached Lean definitions HasPeriodicBilliard and TriangularBilliardsPeriodic."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Dynamical_systems"
+  ],
+  "acknowledges": [
+    "MATH-10099/k-sandhu-spec-audit-triangular-billiards"
+  ]
+}
