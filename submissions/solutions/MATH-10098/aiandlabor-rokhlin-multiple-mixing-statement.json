@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10098",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Rokhlin's multiple mixing problem from MATH-10098: whether every strongly mixing measure-preserving transformation of a probability space is strongly 3-mixing. The file checks the one-point probability space; it does not settle the problem.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-rokhlin-multiple-mixing-statement/MATH-10098_RokhlinMultipleMixing.lean",
+  "spec_issue": {
+    "loophole": "The catalog question does not specify the space, the maps, or how the time parameters tend to infinity. A checker could test only sequences in which the two time gaps are tied together, which is weaker than requiring the limit as both gaps tend to infinity independently.",
+    "proposed_fix": "State the problem for measure-preserving maps of probability spaces and measurable sets. Require the two time gaps in the 3-mixing condition to tend to infinity independently, using the product filter atTop x atTop. Use the attached Lean definitions IsStronglyMixing, IsStrongly3Mixing, and RokhlinMultipleMixingProblem."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ],
+  "acknowledges": []
+}
