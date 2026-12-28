@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10205",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Meyniel's conjecture from MATH-10205: there is a constant C such that every finite connected graph on n vertices has cop number at most C times the square root of n. The cop number is the least number of cops with a winning strategy in cops and robbers. The file checks that one cop catches the robber on a complete graph; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-meyniel-statement/MATH-10205_MeynielConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog says the cop number is O(sqrt n) without defining the cop number or the rules of cops and robbers, including who moves first and whether a player may stay put. Different move conventions can change the cop number.",
+    "proposed_fix": "Define cops and robbers on a finite connected undirected graph: cops choose starts, then the robber chooses a start, then the cops move first; each player may move to an adjacent vertex or stay; the cops win when a cop occupies the robber's vertex. Define the cop number as the least number of cops with a winning strategy, and state that it is bounded by C sqrt(n) for one constant C and every finite connected graph. Use the attached Lean definitions copNumber and MeynielConjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Games_on_graphs"
+  ],
+  "acknowledges": [
+    "MATH-10205/k-sandhu-spec-audit-meyniel-connected-loophole"
+  ]
+}
