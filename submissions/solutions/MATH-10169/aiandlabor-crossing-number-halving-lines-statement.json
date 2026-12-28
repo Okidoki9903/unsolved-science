@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10169",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the question from MATH-10169: whether every finite planar point set in general position that minimizes the rectilinear crossing number maximizes the number of halving lines among point sets of the same size. The file checks small orientation facts; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-crossing-number-halving-lines-statement/MATH-10169_CrossingNumberHalvingLines.lean",
+  "spec_issue": {
+    "loophole": "The catalog sentence ends in broken citation markup and does not define rectilinear crossing number, halving lines, or general position. Without these definitions a checker could count each halving line twice as an ordered pair, or compare configurations with different numbers of points.",
+    "proposed_fix": "Restrict to finite point sets with no three collinear. Count rectilinear crossings as 4-subsets in convex position, define halving lines by balanced open half-planes, and count each unordered pair once. Compare only sets of equal size. Use the attached Lean definitions rectilinearCrossingNumber, halvingLineCount, and CrossingMinimizersMaximizeHalvingLines."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics"
+  ],
+  "acknowledges": [
+    "MATH-10169/aghilliotti-crossing-halving-witnesses",
+    "MATH-10169/aghilliotti-halving-line-thresholds"
+  ]
+}
