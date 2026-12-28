@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10370",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the Erdős–Ulam problem from MATH-10370: is there a dense subset of the real plane such that the Euclidean distance between every pair of its points is rational? The file computes two example distances and proves that rational points on the x-axis are at rational distances; it does not settle the problem.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-erdos-ulam-statement/ErdosUlamProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks whether there is a dense set of points in the plane all at rational distances from one another, without specifying the plane, the metric, or whether density refers to the whole plane.",
+    "proposed_fix": "Ask whether there exists a subset of ℝ² that is dense in all of ℝ² and whose points are pairwise at rational Euclidean distances. Use the attached Lean definitions euclideanDist and ErdosUlamProblem."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Arithmetic_geometry",
+    "https://mathworld.wolfram.com/Erdos-UlamProblem.html"
+  ],
+  "acknowledges": [
+    "MATH-10370/jakeybakeypants-spec-audit-finite-density-certificate-gap"
+  ]
+}
