@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10303",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes Hall's conjecture from MATH-10303: for every ε > 0 there is a constant c > 0 such that |y² − x³| > c · x^(1/2 − ε) for all integers x, y with y² ≠ x³. The file verifies several small cases and proves the bound for 1 ≤ x ≤ 5; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-hall-conjecture-statement/HallSConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement of Hall's conjecture does not specify the domains of x and y or require the constant c(ε) to be positive. A nonpositive constant would make the inequality trivial.",
+    "proposed_fix": "State explicitly that ε is a positive real number, c(ε) is a positive real constant, and x and y are integers, with the classical reading restricted to positive x. Use the attached Lean definition HallsConjecture as a formal reference."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#General",
+    "https://en.wikipedia.org/wiki/Hall%27s_conjecture"
+  ]
+}
