@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10326",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the Erdős conjecture on arithmetic progressions MATH-10326: every set of positive integers whose reciprocals sum to a divergent series contains, for every k, a k-term arithmetic progression with positive common difference. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-erdos-arithmetic-progressions-statement/MATH-10326_ErdosArithmeticProgressionConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement does not require a nonzero common difference, so under a literal reading constant progressions would make the conclusion true for every nonempty set. The formalization requires a positive common difference.",
+    "proposed_fix": "Use the attached Lean definition ErdosArithmeticProgressionConjecture. Formalizes the Erdős conjecture on arithmetic progressions MATH-10326: every set of positive integers whose reciprocals sum to a divergent series contains, for every k, a k-term arithmetic progression with positive common difference."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Additive_number_theory"
+  ],
+  "acknowledges": [
+    "MATH-10326/davegoldblatt-erdos-ap-via-stretched-exponential-rk-bound",
+    "MATH-10326/jakeybakeypants-spec-audit-math-10326-zero-difference-ap-loophole"
+  ]
+}
