@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10159",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "cf:@cf/openai/gpt-oss-120b"
+  ],
+  "summary": "Formalizes the happy ending problem MATH-10159 as the Erdős–Szekeres conjecture: for every n ≥ 3, every set of at least 2^(n−2)+1 planar points with no three collinear contains n vertices of a convex polygon, and some set of 2^(n−2) such points does not. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-erdos-szekeres-convex-polygon-statement/MATH-10159_ErdosSzekeresConvexPolygon.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks only for a solution to the happy ending problem for arbitrary n. Without a formal target, a submission proving any finite bound, which is already known, could be presented as a solution instead of establishing the conjectured exact value.",
+    "proposed_fix": "Use the attached Lean definition ErdosSzekeresConvexPolygon. Formalizes the happy ending problem MATH-10159 as the Erdős–Szekeres conjecture: for every n ≥ 3, every set of at least 2^(n−2)+1 planar points with no three collinear contains n vertices of a convex polygon, and some set of 2^(n−2) such points does not."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Happy_ending_problem"
+  ],
+  "acknowledges": [
+    "MATH-10159/k-sandhu-spec-audit-happy-ending-loophole"
+  ]
+}
