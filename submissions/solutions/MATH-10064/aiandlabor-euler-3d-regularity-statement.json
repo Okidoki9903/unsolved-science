@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10064",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the global regularity question for the 3D incompressible Euler equations from MATH-10064: every smooth, compactly supported, divergence-free initial velocity on R^3 is the initial value of a solution (velocity and pressure) of the incompressible Euler equations that is smooth jointly in time and space for all t >= 0. The file checks that the zero flow is a smooth, compactly supported, divergence-free solution; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-euler-3d-regularity-statement/MATH-10064_Euler3DRegularity.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry is only the title 'Regularity of solutions of Euler equations'. It does not say which dimension, whether the flow is incompressible, which initial data are allowed, or whether regularity means global smoothness in time. A checker could accept the two-dimensional case, which is known, or a local-in-time existence statement.",
+    "proposed_fix": "State the open three-dimensional question: for the incompressible Euler equations on R^3, every smooth, compactly supported, divergence-free initial velocity extends to a solution that is smooth for all t >= 0. Use the attached Lean definition Euler3DGlobalRegularity, with the Euler equations, divergence and joint smoothness defined explicitly."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Analysis"
+  ]
+}
