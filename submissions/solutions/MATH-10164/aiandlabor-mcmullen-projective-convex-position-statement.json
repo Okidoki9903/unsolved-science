@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10164",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the McMullen problem MATH-10164: for d ≥ 2, ν(d) is the largest n such that every set of n points in general position in ℝ^d can be mapped by an admissible projective transformation into convex position. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-29",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-mcmullen-projective-convex-position-statement/MATH-10164_McMullenProjectiveConvexProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog omitted the general-position hypothesis and did not define admissible projective transformations. Without general position, collinear points cannot be made convex. This file requires general position and excludes projective transformations that send any of the points to infinity.",
+    "proposed_fix": "Use the attached Lean definition McMullenProjectiveConvexProblem. Formalizes the McMullen problem MATH-10164: for d ≥ 2, ν(d) is the largest n such that every set of n points in general position in ℝ^d can be mapped by an admissible projective transformation into convex position."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/McMullen_problem"
+  ],
+  "acknowledges": [
+    "MATH-10164/k-sandhu-spec-audit-mcmullen-problem"
+  ]
+}
