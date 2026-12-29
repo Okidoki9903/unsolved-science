@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10245",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes MATH-10245 by defining the pathwidth of a finite simple graph through path decompositions and the maximum of that pathwidth over simple cubic graphs on n vertices, for even n ≥ 4. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-29",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-cubic-graph-pathwidth-statement/MATH-10245_CubicGraphPathwidthProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog omitted the variable n and did not specify whether graphs are simple or connected. This file uses simple undirected cubic graphs, allows disconnected ones, and records the exact maximum pathwidth as a function of even n ≥ 4.",
+    "proposed_fix": "Use the attached Lean definition CubicGraphPathwidthProblem. Formalizes MATH-10245 by defining the pathwidth of a finite simple graph through path decompositions and the maximum of that pathwidth over simple cubic graphs on n vertices, for even n ≥ 4."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Pathwidth"
+  ],
+  "acknowledges": [
+    "MATH-10245/k-sandhu-spec-audit-cubic-pathwidth"
+  ]
+}
