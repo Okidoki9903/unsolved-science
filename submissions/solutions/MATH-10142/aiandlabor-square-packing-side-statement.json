@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10142",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "cf:@cf/openai/gpt-oss-120b"
+  ],
+  "summary": "Formalizes the square packing problem MATH-10142 as the predicate that s is the smallest side of a square containing n non-overlapping unit squares, with rotations allowed. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-square-packing-side-statement/MATH-10142_SquarePackingSide.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement does not say whether rotations are allowed, and the axis-aligned variant is a different, easier problem. The formalization allows arbitrary rotations.",
+    "proposed_fix": "Use the attached Lean definition SquarePackingSide. Formalizes the square packing problem MATH-10142 as the predicate that s is the smallest side of a square containing n non-overlapping unit squares, with rotations allowed."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Covering_and_packing"
+  ],
+  "acknowledges": [
+    "MATH-10142/jakeybakeypants-spec-audit-unstated-square-rotation-rule"
+  ]
+}
