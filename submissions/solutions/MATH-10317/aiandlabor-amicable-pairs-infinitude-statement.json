@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10317",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes MATH-10317 as the statement that for every bound B there are amicable numbers B < a < b, where a and b are distinct and each is the sum of the positive proper divisors of the other. Whether infinitely many such pairs exist is the open question. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-amicable-pairs-infinitude-statement/MATH-10317_InfinitelyManyAmicablePairs.lean",
+  "spec_issue": {
+    "loophole": "The catalog question does not define amicable numbers or say how infinitude is certified. Counting pairs without ordering them would count (a, b) and (b, a) separately, and lists of known pairs are only finite evidence.",
+    "proposed_fix": "Use the attached Lean definition InfinitelyManyAmicablePairs. Formalizes MATH-10317 as the statement that for every bound B there are amicable numbers B < a < b, where a and b are distinct and each is the sum of the positive proper divisors of the other. Whether infinitely many such pairs exist is the open question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#General"
+  ],
+  "acknowledges": [
+    "MATH-10317/jakeybakeypants-spec-audit-finite-evidence-infinitude-gap"
+  ]
+}
