@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10187",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes MATH-10187: the infimum of the areas of planar sets that contain a rotated and translated copy of every curve of length one. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-29",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-moser-worm-statement/MATH-10187_MoserWormProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry leaves the motion and the class of covering shapes unspecified. This file distinguishes unrestricted measurable covers from convex covers and uses orientation-preserving rigid motions.",
+    "proposed_fix": "Use the attached Lean definition MoserWormProblem. Formalizes MATH-10187: the infimum of the areas of planar sets that contain a rotated and translated copy of every curve of length one."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Moser%27s_worm_problem"
+  ],
+  "acknowledges": [
+    "MATH-10187/k-sandhu-spec-audit-moser-worm"
+  ]
+}
