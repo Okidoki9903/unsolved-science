@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10413",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "cf:@cf/openai/gpt-oss-120b"
+  ],
+  "summary": "Formalizes the Gaussian moat problem MATH-10413 as the statement that there is a bound B and an infinite sequence of distinct Gaussian primes in which consecutive terms are at distance at most B. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-gaussian-moat-statement/MATH-10413_GaussianMoatConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement does not specify the distance or whether the sequence may revisit primes. The formalization uses Euclidean distance and requires distinct terms.",
+    "proposed_fix": "Use the attached Lean definition GaussianMoatConjecture. Formalizes the Gaussian moat problem MATH-10413 as the statement that there is a bound B and an infinite sequence of distinct Gaussian primes in which consecutive terms are at distance at most B."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers"
+  ],
+  "acknowledges": [
+    "MATH-10413/davegoldblatt-reported-uniform-bound"
+  ]
+}
