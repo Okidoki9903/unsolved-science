@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10299",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the Catalan–Dickson conjecture MATH-10299. Starting from any positive integer, iterating the sum of proper divisors either reaches 0 or eventually repeats a value. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-catalan-dickson-statement/MATH-10299_CatalanDicksonConjecture.lean",
+  "spec_issue": {
+    "loophole": "The entry uses the informal phrase 'infinite but non-repeating' and does not define the aliquot sum. Counting the number itself as a divisor, or failing to treat termination at zero separately, changes which sequences satisfy the statement.",
+    "proposed_fix": "Use the attached Lean definition CatalanDicksonConjecture. Formalizes the Catalan–Dickson conjecture MATH-10299. Starting from any positive integer, iterating the sum of proper divisors either reaches 0 or eventually repeats a value."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Aliquot_sequence"
+  ],
+  "acknowledges": [
+    "MATH-10299/davegoldblatt-bounded-aliquot-components"
+  ]
+}
