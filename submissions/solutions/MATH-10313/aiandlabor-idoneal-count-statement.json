@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10313",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "cf:@cf/openai/gpt-oss-120b"
+  ],
+  "summary": "Formalizes MATH-10313 by defining idoneal numbers through the characterization that a positive integer D is idoneal iff it cannot be written as xy + yz + zx with positive integers x < y < z, and defining IdonealCount k as the statement that exactly k positive integers are idoneal. Determining that count is the open problem. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-idoneal-count-statement/MATH-10313_IdonealCount.lean",
+  "spec_issue": {
+    "loophole": "The catalog question 'Are there 65, 66, or 67 idoneal numbers?' can be read as a disjunction that known results already imply. The formalization instead defines the exact count predicate, so a solution must determine the count, and it fixes the definition of idoneal via the Euler sum characterization.",
+    "proposed_fix": "Use the attached Lean definition IdonealCount. Formalizes MATH-10313 by defining idoneal numbers through the characterization that a positive integer D is idoneal iff it cannot be written as xy + yz + zx with positive integers x < y < z, and defining IdonealCount k as the statement that exactly k positive integers are idoneal. Determining that count is the open problem."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Idoneal_number"
+  ],
+  "acknowledges": [
+    "MATH-10313/jakeybakeypants-spec-audit-disjunction-without-count-selection"
+  ]
+}
