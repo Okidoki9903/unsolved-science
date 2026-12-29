@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10375",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the n conjecture MATH-10375: for each n ≥ 3 and ε > 0 there is C > 0 such that every tuple of n nonzero integers with gcd 1, sum zero and no nonempty proper subsum zero satisfies max |aᵢ| ≤ C · rad(|∏ aᵢ|)^(2n−5+ε). The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-n-conjecture-statement/MATH-10375_NConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement omits the condition that no nonempty proper subsum vanishes. Without it, primitive zero sums with bounded radical and unbounded height exist, so the statement would be false.",
+    "proposed_fix": "Use the attached Lean definition NConjecture. Formalizes the n conjecture MATH-10375: for each n ≥ 3 and ε > 0 there is C > 0 such that every tuple of n nonzero integers with gcd 1, sum zero and no nonempty proper subsum zero satisfies max |aᵢ| ≤ C · rad(|∏ aᵢ|)^(2n−5+ε)."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/N_conjecture"
+  ],
+  "acknowledges": [
+    "MATH-10375/jakeybakeypants-spec-audit-vanishing-subsum-counterexample"
+  ]
+}
