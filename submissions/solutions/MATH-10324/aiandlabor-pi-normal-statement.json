@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10324",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "cf:@cf/openai/gpt-oss-120b"
+  ],
+  "summary": "Formalizes MATH-10324: whether π is normal in base 10, meaning that for every block length k ≥ 1, every block of k decimal digits occurs with limiting frequency 1/10^k. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-pi-normal-statement/MATH-10324_PiNormalDecimal.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry does not fix how overlapping blocks of decimal digits are counted. Counting only disjoint blocks, or only blocks of length one, gives a different condition from decimal normality.",
+    "proposed_fix": "Use the attached Lean definition PiNormalDecimal. Formalizes MATH-10324: whether π is normal in base 10, meaning that for every block length k ≥ 1, every block of k decimal digits occurs with limiting frequency 1/10^k."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Normal_number"
+  ],
+  "acknowledges": [
+    "MATH-10324/davegoldblatt-block-frequency-witnesses"
+  ]
+}
