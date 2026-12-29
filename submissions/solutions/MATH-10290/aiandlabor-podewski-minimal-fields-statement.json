@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10290",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "cf:@cf/openai/gpt-oss-120b"
+  ],
+  "summary": "Formalizes MATH-10290 as Podewski's conjecture in characteristic zero: every infinite field of characteristic zero whose subsets definable with parameters in the language of rings are finite or cofinite is algebraically closed. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-29",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-podewski-minimal-fields-statement/MATH-10290_PodewskiMinimalFieldConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog does not specify the language or whether definability allows parameters. This file uses the standard model-theoretic meaning: first-order definability with parameters in the language of rings.",
+    "proposed_fix": "Use the attached Lean definition PodewskiMinimalFieldConjecture. Formalizes MATH-10290 as Podewski's conjecture in characteristic zero: every infinite field of characteristic zero whose subsets definable with parameters in the language of rings are finite or cofinite is algebraically closed."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Strongly_minimal_theory"
+  ],
+  "acknowledges": [
+    "MATH-10290/ihatesas-minimal-field-two-readings"
+  ]
+}
