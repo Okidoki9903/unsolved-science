@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10144",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the Tammes problem MATH-10144 as the predicate that d is the largest possible value, over configurations of n points with n > 14 and n ≠ 24 on the unit sphere in ℝ³, of the minimum Euclidean distance between distinct points. Maximizing chord distance is equivalent to maximizing angular distance. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-tammes-statement/MATH-10144_TammesOptimalDistance.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry does not say whether the separation is Euclidean chord distance or spherical arc distance, nor the radius of the sphere, and it excludes only 24 among the remaining values although more cases have since been settled. Allowing points inside the ball rather than only on the sphere would also change the optimum.",
+    "proposed_fix": "Use the attached Lean definition TammesOptimalDistance. Formalizes the Tammes problem MATH-10144 as the predicate that d is the largest possible value, over configurations of n points with n > 14 and n ≠ 24 on the unit sphere in ℝ³, of the minimum Euclidean distance between distinct points. Maximizing chord distance is equivalent to maximizing angular distance."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Tammes_problem"
+  ],
+  "acknowledges": [
+    "MATH-10144/ihatesas-tammes-fragment-merges-two-targets"
+  ]
+}
