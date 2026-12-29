@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10046",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the inverse Galois problem MATH-10046: whether every finite group is isomorphic to the Galois group of some Galois extension of the rational numbers. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-inverse-galois-statement/MATH-10046_InverseGaloisProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry gives no formal predicate. Requiring only an embedding of the group into a Galois group, or allowing extensions of an arbitrary base field, weakens the question.",
+    "proposed_fix": "Use the attached Lean definition InverseGaloisProblem. Formalizes the inverse Galois problem MATH-10046: whether every finite group is isomorphic to the Galois group of some Galois extension of the rational numbers."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Inverse_Galois_problem"
+  ],
+  "acknowledges": [
+    "MATH-10046/jakeybakeypants-spec-audit-subgroup-certificate-misses-surjectivity"
+  ]
+}
