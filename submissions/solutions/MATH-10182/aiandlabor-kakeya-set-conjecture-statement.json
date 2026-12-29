@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10182",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the open part of the Kakeya set conjecture MATH-10182: for every n ≥ 4, every subset of ℝⁿ containing a unit line segment in every direction has Hausdorff dimension n. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-29",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-kakeya-set-conjecture-statement/MATH-10182_KakeyaSetConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks about n-dimensional sets without separating solved dimensions (n = 2 Davies 1971, n = 3 Wang–Zahl 2025), so the open statement is restricted to n ≥ 4. The catalog also mentions Minkowski dimension; this file records the Hausdorff-dimension statement.",
+    "proposed_fix": "Use the attached Lean definition KakeyaSetConjecture. Formalizes the open part of the Kakeya set conjecture MATH-10182: for every n ≥ 4, every subset of ℝⁿ containing a unit line segment in every direction has Hausdorff dimension n."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Kakeya_set"
+  ],
+  "acknowledges": [
+    "MATH-10182/k-sandhu-spec-audit-kakeya-n3-solved"
+  ]
+}
