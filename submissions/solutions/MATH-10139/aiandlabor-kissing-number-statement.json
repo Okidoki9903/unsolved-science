@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10139",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the kissing number problem MATH-10139 as the predicate that k is the largest number of points on the sphere of radius 2 in ℝ^d whose pairwise distances are at least 2, for d ≥ 1. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-kissing-number-statement/MATH-10139_KissingNumberValue.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry is only a title with a list of solved dimensions. The formalization fixes the equivalent point-configuration definition and states the maximum for each dimension.",
+    "proposed_fix": "Use the attached Lean definition KissingNumberValue. Formalizes the kissing number problem MATH-10139 as the predicate that k is the largest number of points on the sphere of radius 2 in ℝ^d whose pairwise distances are at least 2, for d ≥ 1."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Covering_and_packing"
+  ]
+}
