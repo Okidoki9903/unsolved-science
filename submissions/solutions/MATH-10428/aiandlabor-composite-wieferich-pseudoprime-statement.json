@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10428",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "cf:@cf/openai/gpt-oss-120b"
+  ],
+  "summary": "Formalizes the intended question of MATH-10428: whether there exists a composite natural number c such that c² divides 2^c − 2, equivalently 2^c − 1 ≡ 1 (mod c²). The exponent is restored as noted in the earlier audit. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-composite-wieferich-pseudoprime-statement/MATH-10428_ExistsCompositeWieferichPseudoprime.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry does not say that the composite number must differ from the separate totient variant, and there is no formal predicate describing composite solutions. A formal proof could also silently restrict c to odd square-free composites.",
+    "proposed_fix": "Use the attached Lean definition ExistsCompositeWieferichPseudoprime. Formalizes the intended question of MATH-10428: whether there exists a composite natural number c such that c² divides 2^c − 2, equivalently 2^c − 1 ≡ 1 (mod c²). The exponent is restored as noted in the earlier audit."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Wieferich_prime"
+  ],
+  "acknowledges": [
+    "MATH-10428/ihatesas-wieferich-pseudoprime-formula"
+  ]
+}
