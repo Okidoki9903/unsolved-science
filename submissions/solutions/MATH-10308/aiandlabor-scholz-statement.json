@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10308",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the Scholz conjecture MATH-10308: for every n ≥ 1, the minimal length of an addition chain for 2^n − 1 is at most n − 1 plus the minimal length of an addition chain for n. Chains are general addition chains starting at 1. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-scholz-statement/MATH-10308_ScholzConjecture.lean",
+  "spec_issue": {
+    "loophole": "The entry does not define an addition chain or the length of one. Restricting the chains to star chains, where each step adds the immediately preceding term, changes the minimization and would give a different statement.",
+    "proposed_fix": "Use the attached Lean definition ScholzConjecture. Formalizes the Scholz conjecture MATH-10308: for every n ≥ 1, the minimal length of an addition chain for 2^n − 1 is at most n − 1 plus the minimal length of an addition chain for n. Chains are general addition chains starting at 1."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Addition_chain"
+  ],
+  "acknowledges": [
+    "MATH-10308/davegoldblatt-star-chain-lift"
+  ]
+}
