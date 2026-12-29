@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10151",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes MATH-10151: the Efimov–Fenchel problem of characterizing periodic curvature and torsion functions that determine closed space curves. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-29",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-closed-curve-problem-statement/MATH-10151_ClosedCurveProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry omits the differential geometry context. This file defines closure through the Frenet–Serret equations and requires both the curve and its frame to return after one period.",
+    "proposed_fix": "Use the attached Lean definition ClosedCurveProblem. Formalizes MATH-10151: the Efimov–Fenchel problem of characterizing periodic curvature and torsion functions that determine closed space curves."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Frenet%E2%80%93Serret_formulas"
+  ],
+  "acknowledges": [
+    "MATH-10151/k-sandhu-spec-audit-closed-curve-problem"
+  ]
+}
