@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10185",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes Mahler's conjecture MATH-10185: for every centrally symmetric convex body K in ℝⁿ, the product of the volume of K and the volume of its polar body is at least 4ⁿ / n!. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-mahler-volume-product-statement/MATH-10185_MahlerVolumeProductConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry is a descriptive stub that does not define the polar body or the bound. The conjecture applies to origin-symmetric convex bodies, and the polar must be defined by the inner-product inequality.",
+    "proposed_fix": "Use the attached Lean definition MahlerVolumeProductConjecture. Formalizes Mahler's conjecture MATH-10185: for every centrally symmetric convex body K in ℝⁿ, the product of the volume of K and the volume of its polar body is at least 4ⁿ / n!."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Mahler_conjecture"
+  ],
+  "acknowledges": [
+    "MATH-10185/k-sandhu-spec-audit-mahler-conjecture"
+  ]
+}
