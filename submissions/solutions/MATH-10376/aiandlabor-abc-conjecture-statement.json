@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10376",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the abc conjecture MATH-10376: for every ε > 0 there are only finitely many triples of positive integers a, b, c with a + b = c, gcd(a, b) = 1 and c > rad(abc)^(1+ε), where rad is the product of the distinct prime factors. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-abc-conjecture-statement/MATH-10376_AbcConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement drops the inequality and the coprimality condition. Without coprimality the claim is false, for example a = b = 2^m, c = 2^(m+1).",
+    "proposed_fix": "Use the attached Lean definition AbcConjecture. Formalizes the abc conjecture MATH-10376: for every ε > 0 there are only finitely many triples of positive integers a, b, c with a + b = c, gcd(a, b) = 1 and c > rad(abc)^(1+ε), where rad is the product of the distinct prime factors."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Arithmetic_geometry"
+  ],
+  "acknowledges": [
+    "MATH-10376/0jz-spec-audit-abc-statement-garbled"
+  ]
+}
