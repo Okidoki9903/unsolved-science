@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10466",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes MATH-10466 as the implication from the generalized continuum hypothesis to the existence of a tree of height ℵ₂ in which every chain and every antichain has cardinality less than ℵ₂. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-29",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-gch-aleph-two-suslin-tree-statement/MATH-10466_GCHImpliesAlephTwoSuslinTree.lean",
+  "spec_issue": {
+    "loophole": "The catalog does not define a tree or its height levels. This file defines the tree order, its height function, and both global chain and antichain conditions explicitly. It records the direct implication; independence arguments concern the metatheory.",
+    "proposed_fix": "Use the attached Lean definition GCHImpliesAlephTwoSuslinTree. Formalizes MATH-10466 as the implication from the generalized continuum hypothesis to the existence of a tree of height ℵ₂ in which every chain and every antichain has cardinality less than ℵ₂."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Suslin_tree"
+  ],
+  "acknowledges": [
+    "MATH-10466/jakeybakeypants-spec-audit-math-10466-bounded-prefix-suslin-check"
+  ]
+}
