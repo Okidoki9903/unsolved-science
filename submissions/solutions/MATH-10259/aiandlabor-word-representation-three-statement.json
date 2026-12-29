@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10259",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "cf:@cf/openai/gpt-oss-120b"
+  ],
+  "summary": "Formalizes MATH-10259 by defining the finite graphs with word representation number 3: those represented by a word containing each vertex three times, in which two distinct letters alternate exactly when they are adjacent, but by no such word containing each vertex twice. Classifying these graphs is the open problem. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-word-representation-three-statement/MATH-10259_WordRepresentationNumberThree.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry names representation number but does not define alternating letters. Using a definition based only on adjacent positions of the whole word, or allowing different letters to occur different numbers of times without requiring uniformity, changes which graphs are classified.",
+    "proposed_fix": "Use the attached Lean definition WordRepresentationNumberThree. Formalizes MATH-10259 by defining the finite graphs with word representation number 3: those represented by a word containing each vertex three times, in which two distinct letters alternate exactly when they are adjacent, but by no such word containing each vertex twice. Classifying these graphs is the open problem."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Word-representable_graph"
+  ],
+  "acknowledges": [
+    "MATH-10259/jakeybakeypants-spec-audit-math-10259-finite-check-scope-gap"
+  ]
+}
