@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10166",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the orchard-planting problem MATH-10166 as the predicate that k is the maximum number of lines containing exactly three points of an n-point set in the Euclidean plane. Determining these maxima is the open problem. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-orchard-planting-statement/MATH-10166_OrchardThreePointLines.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement does not say whether lines with more than three points count. The standard orchard problem counts lines containing exactly three of the points, and counting triples instead of lines would overcount lines with four or more points.",
+    "proposed_fix": "Use the attached Lean definition OrchardThreePointLines. Formalizes the orchard-planting problem MATH-10166 as the predicate that k is the maximum number of lines containing exactly three points of an n-point set in the Euclidean plane. Determining these maxima is the open problem."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Orchard-planting_problem"
+  ],
+  "acknowledges": [
+    "MATH-10166/k-sandhu-spec-audit-orchard-planting"
+  ]
+}
