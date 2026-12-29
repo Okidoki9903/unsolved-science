@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10067",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the question of MATH-10067, whether there are infinitely many Lehmer pairs of zeros of the Riemann zeta function, using the precise definition of Tao (2018) cited by Wikipedia: adjacent positive ordinates a < b form a Lehmer pair when 1/(b-a)^2 >= C times the sum of 1/(t-a)^2 + 1/(t-b)^2 over the other positive ordinates, for some C > 5/4. The statement is conditional on the Riemann hypothesis and simplicity of the zeros, the setting in which that definition is given, and both hypotheses are explicit. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-lehmer-pairs-statement/MATH-10067_InfinitelyManyLehmerPairs.lean",
+  "spec_issue": {
+    "loophole": "The catalog text \"Are there infinitely many Lehmer pairs?{{citation\" is cut off inside a citation template and never defines a Lehmer pair. A checker could accept a statement about consecutive integers n, n+1 with equal sums of divisors, or about Lehmer's totient or Mahler-measure problems, none of which is the question. Without the threshold C > 5/4 and the sum over the other ordinates, any close pair could count.",
+    "proposed_fix": "Define a Lehmer pair as Wikipedia and its cited source (Tao 2018) do: adjacent positive ordinates of zeros of zeta on the critical line satisfying the inverse-square inequality for some constant C > 5/4, and ask whether the set of such pairs is infinite. Record the Riemann hypothesis and simplicity of zeros as explicit hypotheses. Use the attached definitions IsLehmerPair and InfinitelyManyLehmerPairs."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Lehmer_pair",
+    "https://terrytao.wordpress.com/2018/01/20/lehmer-pairs-and-gue/"
+  ],
+  "acknowledges": [
+    "MATH-10067/0jz-spec-audit-lehmer-pairs-cite-template-leak"
+  ]
+}
