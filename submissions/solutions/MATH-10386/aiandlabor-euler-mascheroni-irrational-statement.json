@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10386",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the irrationality question for Euler's constant in MATH-10386 as the proposition that Real.eulerMascheroniConstant is irrational. The same catalog entry also asks transcendence questions, which this file does not formalize. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-euler-mascheroni-irrational-statement/MATH-10386_EulerMascheroniIrrational.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry bundles several questions (irrationality and transcendence of gamma and Catalan's constant, transcendence of zeta(3)). A single file should state exactly which question it records; this file records irrationality of Euler's constant only.",
+    "proposed_fix": "Use the attached Lean definition EulerMascheroniIrrational. Formalizes the irrationality question for Euler's constant in MATH-10386 as the proposition that Real.eulerMascheroniConstant is irrational. The same catalog entry also asks transcendence questions, which this file does not formalize."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Euler%27s_constant"
+  ],
+  "acknowledges": [
+    "MATH-10386/davegoldblatt-catalan-irrational-gamma-zeta3-open"
+  ]
+}
