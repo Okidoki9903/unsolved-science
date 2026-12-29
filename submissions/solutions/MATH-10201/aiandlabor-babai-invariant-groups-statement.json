@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10201",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes MATH-10201: the classification of finite Babai invariant groups, whose isomorphic Cayley graphs have identical sets of irreducible character sums. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-29",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-babai-invariant-groups-statement/MATH-10201_BabaiInvariantClassification.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry omits the definition of Babai invariant groups. This file uses the definition of Abdollahi and Zallaghi for finite groups and inverse-closed connection sets excluding the identity.",
+    "proposed_fix": "Use the attached Lean definition BabaiInvariantClassification. Formalizes MATH-10201: the classification of finite Babai invariant groups, whose isomorphic Cayley graphs have identical sets of irreducible character sums."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Babai%27s_problem"
+  ],
+  "acknowledges": [
+    "MATH-10201/k-sandhu-spec-audit-duplicate-underspecified-babai"
+  ]
+}
