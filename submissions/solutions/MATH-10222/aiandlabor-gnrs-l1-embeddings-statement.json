@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10222",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the GNRS conjecture MATH-10222: for every minor-closed family of finite graphs that does not contain every finite graph, there is a constant D such that every positively weighted graph in the family embeds into a finite-dimensional ℓ₁ space with distortion at most D. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-29",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-gnrs-l1-embeddings-statement/MATH-10222_GNRSConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry is truncated and does not specify weights or the exclusion of the family of all graphs. This file uses positive edge weights, defines graph minors by connected branch sets, excludes the family of all finite graphs, and treats disconnected graphs componentwise, since distances between different components are infinite.",
+    "proposed_fix": "Use the attached Lean definition GNRSConjecture. Formalizes the GNRS conjecture MATH-10222: for every minor-closed family of finite graphs that does not contain every finite graph, there is a constant D such that every positively weighted graph in the family embeds into a finite-dimensional ℓ₁ space with distortion at most D."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/GNRS_conjecture"
+  ],
+  "acknowledges": [
+    "MATH-10222/davegoldblatt-gnrs-planar-case-only",
+    "MATH-10222/jakeybakeypants-spec-audit-math-10222-gnrs-finite-certificate-mismatch"
+  ]
+}
