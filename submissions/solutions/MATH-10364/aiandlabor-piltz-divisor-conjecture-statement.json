@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10364",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the Piltz divisor problem MATH-10364 as Titchmarsh's conjecture: for every k ≥ 2, the order α_k of the error Δ_k(x) in the summatory function of the k-fold divisor function equals (k − 1)/(2k). The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-29",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-piltz-divisor-conjecture-statement/MATH-10364_PiltzDivisorConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry does not define the divisor function, the main-term polynomial, or the exponent being sought. This file defines the main term as the residue of ζ(s)^k x^s / s at s = 1 and records Titchmarsh's conjecture, which is stronger than the bound α_k ≤ 1/2 that follows from the Lindelöf hypothesis.",
+    "proposed_fix": "Use the attached Lean definition PiltzDivisorConjecture. Formalizes the Piltz divisor problem MATH-10364 as Titchmarsh's conjecture: for every k ≥ 2, the order α_k of the error Δ_k(x) in the summatory function of the k-fold divisor function equals (k − 1)/(2k)."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Divisor_problem"
+  ],
+  "acknowledges": [
+    "MATH-10364/0jz-reduction-piltz-lindelof"
+  ]
+}
