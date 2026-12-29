@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10246",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "cf:@cf/openai/gpt-oss-120b"
+  ],
+  "summary": "Formalizes the reconstruction conjecture MATH-10246 for undirected graphs: any two finite simple graphs on n ≥ 3 vertices whose decks of vertex-deleted subgraphs agree up to a bijection of vertices are isomorphic. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-reconstruction-conjecture-statement/MATH-10246_ReconstructionConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry conflates the undirected reconstruction conjecture with the digraph versions, and omits |V| ≥ 3. For n = 2, K₂ and the empty graph on 2 vertices have identical decks, so dropping n ≥ 3 makes the statement false.",
+    "proposed_fix": "Use the attached Lean definition ReconstructionConjecture. Formalizes the reconstruction conjecture MATH-10246 for undirected graphs: any two finite simple graphs on n ≥ 3 vertices whose decks of vertex-deleted subgraphs agree up to a bijection of vertices are isomorphic."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Reconstruction_conjecture"
+  ],
+  "acknowledges": [
+    "MATH-10246/k-sandhu-spec-audit-reconstruction-conjecture"
+  ]
+}
