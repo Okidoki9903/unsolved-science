@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10138",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the disk covering problem MATH-10138 as the predicate that r is the least radius for which n closed Euclidean disks of radius r cover the closed unit disk in the plane, for n ≥ 1. Finding these radii is the open problem. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-disk-covering-statement/MATH-10138_DiskCoveringRadius.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry does not specify the distance metric or say whether the covering disks and the covered disk are closed. Using a non-Euclidean distance, such as the maximum norm on ℝ × ℝ, gives different covering radii.",
+    "proposed_fix": "Use the attached Lean definition DiskCoveringRadius. Formalizes the disk covering problem MATH-10138 as the predicate that r is the least radius for which n closed Euclidean disks of radius r cover the closed unit disk in the plane, for n ≥ 1. Finding these radii is the open problem."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Covering_and_packing"
+  ],
+  "acknowledges": [
+    "MATH-10138/ihatesas-disk-covering-has-no-bound-or-target"
+  ]
+}
