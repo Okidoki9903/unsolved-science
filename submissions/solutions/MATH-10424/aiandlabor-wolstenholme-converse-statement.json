@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10424",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes Jones' conjecture for MATH-10424, the converse of Wolstenholme's theorem: every natural number n ≥ 2 satisfying C(2n−1, n−1) ≡ 1 (mod n³) is prime. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-wolstenholme-converse-statement/MATH-10424_WolstenholmeConverse.lean",
+  "spec_issue": {
+    "loophole": "No Lean statement previously fixed the binomial index convention together with the range n ≥ 2. Using the usual central binomial coefficient C(2n, n) instead of C(2n-1, n-1) changes the congruence being tested.",
+    "proposed_fix": "Use the attached Lean definition WolstenholmeConverse. Formalizes Jones' conjecture for MATH-10424, the converse of Wolstenholme's theorem: every natural number n ≥ 2 satisfying C(2n−1, n−1) ≡ 1 (mod n³) is prime."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Wolstenholme%27s_theorem"
+  ],
+  "acknowledges": [
+    "MATH-10424/devtechedge-jones-conjecture-spec-audit"
+  ]
+}
