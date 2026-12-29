@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10231",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "cf:@cf/openai/gpt-oss-120b"
+  ],
+  "summary": "Formalizes the degree–diameter problem MATH-10231 as the predicate that n is the largest number of vertices of a finite simple undirected graph with maximum degree at most d and diameter at most k, for d, k ≥ 1. Finding these values is the open problem. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-degree-diameter-statement/MATH-10231_DegreeDiameterValue.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry understates whether the degree and diameter limits are exact or upper bounds. Requiring maximum degree exactly d or diameter exactly k changes the maximum, and Mathlib's natural-number graph distance returns 0 for disconnected vertices, so using it without a connectivity condition would admit disconnected graphs.",
+    "proposed_fix": "Use the attached Lean definition DegreeDiameterValue. Formalizes the degree–diameter problem MATH-10231 as the predicate that n is the largest number of vertices of a finite simple undirected graph with maximum degree at most d and diameter at most k, for d, k ≥ 1. Finding these values is the open problem."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Degree_diameter_problem"
+  ],
+  "acknowledges": [
+    "MATH-10231/davegoldblatt-moore-degree-discriminant"
+  ]
+}
