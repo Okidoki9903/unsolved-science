@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10356",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the density hypothesis of MATH-10356: for every epsilon > 0, N(sigma, T) <= C T^(2(1-sigma)+epsilon) for a constant C depending only on epsilon, uniformly for 1/2 <= sigma <= 1 and T >= 2, where N(sigma, T) counts the zeros rho of the Riemann zeta function with re rho >= sigma and |im rho| <= T with multiplicity. The file checks that N(sigma, T) = 0 for sigma > 1; it does not settle the hypothesis.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-density-hypothesis-statement/MATH-10356_DensityHypothesis.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry only names \"the density hypothesis for zeroes of the Riemann zeta function\" and gives no bound. A checker could substitute a weaker known zero-density estimate, such as Ingham's or Huxley's bound, or drop the uniformity in sigma, and still claim the entry.",
+    "proposed_fix": "Count the zeros with re rho >= sigma and |im rho| <= T with multiplicity, and require N(sigma, T) <= C T^(2(1-sigma)+epsilon) for every epsilon > 0 with C independent of sigma and T, for all 1/2 <= sigma <= 1. Use the attached definitions zeroCount and DensityHypothesis."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Analytic_number_theory",
+    "https://en.wikipedia.org/wiki/Lindel%C3%B6f_hypothesis#The_density_hypothesis"
+  ],
+  "acknowledges": [
+    "MATH-10356/0jz-reduction-density-hypothesis-from-rh"
+  ]
+}
