@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10177",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes Ehrhart's volume conjecture MATH-10177: a compact convex body in ℝⁿ with nonempty interior whose center of mass is a lattice point in its interior, and whose interior contains no other lattice point, has volume at most (n+1)ⁿ/n!. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-ehrhart-volume-statement/MATH-10177_EhrhartVolumeConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement does not define the center of mass or say that it lies in the interior. The formalization defines the barycenter by the integral and requires it to be an interior lattice point that is the only lattice point of the interior.",
+    "proposed_fix": "Use the attached Lean definition EhrhartVolumeConjecture. Formalizes Ehrhart's volume conjecture MATH-10177: a compact convex body in ℝⁿ with nonempty interior whose center of mass is a lattice point in its interior, and whose interior contains no other lattice point, has volume at most (n+1)ⁿ/n!."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Euclidean_geometry"
+  ],
+  "acknowledges": [
+    "MATH-10177/k-sandhu-spec-audit-ehrhart-volume-conjecture"
+  ]
+}
