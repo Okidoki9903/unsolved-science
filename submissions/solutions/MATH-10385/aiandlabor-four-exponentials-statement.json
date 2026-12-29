@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10385",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the four exponentials conjecture MATH-10385: if x₁, x₂ and y₁, y₂ are two pairs of complex numbers, each linearly independent over ℚ, then at least one of exp(x₁y₁), exp(x₁y₂), exp(x₂y₁), exp(x₂y₂) is transcendental. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-four-exponentials-statement/MATH-10385_FourExponentialsConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement is a short phrase. The formalization must state linear independence over the rationals for both pairs and transcendence over ℚ of at least one of the four exponentials.",
+    "proposed_fix": "Use the attached Lean definition FourExponentialsConjecture. Formalizes the four exponentials conjecture MATH-10385: if x₁, x₂ and y₁, y₂ are two pairs of complex numbers, each linearly independent over ℚ, then at least one of exp(x₁y₁), exp(x₁y₂), exp(x₂y₁), exp(x₂y₂) is transcendental."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Four_exponentials_conjecture"
+  ]
+}
