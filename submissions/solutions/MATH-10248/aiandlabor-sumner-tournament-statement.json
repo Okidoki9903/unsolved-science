@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10248",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes Sumner's conjecture MATH-10248: for every n ≥ 2, every tournament on 2n − 2 vertices contains every orientation of every tree on n vertices as a subgraph. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-sumner-tournament-statement/MATH-10248_SumnerUniversalTournamentConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement does not give the range of n or define tournament and oriented tree. The underlying undirected graph of the oriented tree must be a tree, and the embedding must preserve arc directions.",
+    "proposed_fix": "Use the attached Lean definition SumnerUniversalTournamentConjecture. Formalizes Sumner's conjecture MATH-10248: for every n ≥ 2, every tournament on 2n − 2 vertices contains every orientation of every tree on n vertices as a subgraph."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Sumner%27s_conjecture"
+  ],
+  "acknowledges": [
+    "MATH-10248/k-sandhu-spec-audit-sumner-conjecture"
+  ]
+}
