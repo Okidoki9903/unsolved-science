@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10301",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "cf:@cf/qwen/qwen2.5-coder-32b-instruct"
+  ],
+  "summary": "Formalizes the standard conjectured bound for the Gauss circle problem MATH-10301: if N(r) counts integer lattice points in the closed disk a² + b² ≤ r², then for every ε > 0, |N(r) − πr²| = O(r^(1/2+ε)). The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-gauss-circle-statement/MATH-10301_GaussCircleConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks an open-ended question about the distance between the lattice-point count and the area, without specifying a radius convention, the error exponent, or whether boundary points count. A checker could accept Gauss's known linear error bound.",
+    "proposed_fix": "Use the attached Lean definition GaussCircleConjecture. Formalizes the standard conjectured bound for the Gauss circle problem MATH-10301: if N(r) counts integer lattice points in the closed disk a² + b² ≤ r², then for every ε > 0, |N(r) − πr²| = O(r^(1/2+ε))."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Gauss_circle_problem"
+  ],
+  "acknowledges": [
+    "MATH-10301/davegoldblatt-circle-quotient-intervals"
+  ]
+}
