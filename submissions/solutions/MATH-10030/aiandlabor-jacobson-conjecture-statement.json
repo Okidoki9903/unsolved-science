@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10030",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes Jacobson's conjecture MATH-10030: in a ring that is both left and right Noetherian, the intersection of all powers of the Jacobson radical is the zero ideal. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-29",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-jacobson-conjecture-statement/MATH-10030_JacobsonConjecture.lean",
+  "spec_issue": {
+    "loophole": "The original question of Jacobson concerned right Noetherian rings, which Herstein answered negatively in 1965; the open modern form needs both left and right Noetherian hypotheses. Also, finite checks of radical powers cannot settle the universally quantified statement.",
+    "proposed_fix": "Use the attached Lean definition JacobsonConjecture. Formalizes Jacobson's conjecture MATH-10030: in a ring that is both left and right Noetherian, the intersection of all powers of the Jacobson radical is the zero ideal."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Jacobson%27s_conjecture"
+  ],
+  "acknowledges": [
+    "MATH-10030/jakeybakeypants-spec-audit-exact-finite-shadow-gap"
+  ]
+}
