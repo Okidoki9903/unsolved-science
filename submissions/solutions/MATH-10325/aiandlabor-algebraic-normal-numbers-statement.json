@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10325",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes MATH-10325 as the statement that every irrational algebraic real number is normal in every integer base b ≥ 2, with normality defined by the limiting frequency of every finite digit block in the base-b expansion. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-algebraic-normal-numbers-statement/MATH-10325_AlgebraicIrrationalNormalConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog question does not say in which base normality is meant, and finite digit checks cannot decide an asymptotic property. The formalization requires normality in every base b ≥ 2 and defines it by limits of block frequencies.",
+    "proposed_fix": "Use the attached Lean definition AlgebraicIrrationalNormalConjecture. Formalizes MATH-10325 as the statement that every irrational algebraic real number is normal in every integer base b ≥ 2, with normality defined by the limiting frequency of every finite digit block in the base-b expansion."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#General"
+  ],
+  "acknowledges": [
+    "MATH-10325/jakeybakeypants-spec-audit-finite-prefix-verifier-vacuous"
+  ]
+}
