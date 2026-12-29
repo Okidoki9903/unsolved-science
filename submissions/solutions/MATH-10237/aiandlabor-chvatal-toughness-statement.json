@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10237",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes Chvátal's toughness conjecture MATH-10237: there exists a real t > 0 such that every finite simple t-tough graph on at least 3 vertices is Hamiltonian, where t-tough means that every vertex cut S leaves at most |S|/t connected components. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-chvatal-toughness-statement/MATH-10237_ChvatalToughnessConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement lost the variable t ('every -tough graph') and does not define toughness. Without the condition that S is a cut (the graph minus S is disconnected), or without requiring at least 3 vertices, the statement changes meaning.",
+    "proposed_fix": "Use the attached Lean definition ChvatalToughnessConjecture. Formalizes Chvátal's toughness conjecture MATH-10237: there exists a real t > 0 such that every finite simple t-tough graph on at least 3 vertices is Hamiltonian, where t-tough means that every vertex cut S leaves at most |S|/t connected components."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Toughness_(graph_theory)"
+  ],
+  "acknowledges": [
+    "MATH-10237/k-sandhu-spec-audit-chvatal-toughness"
+  ]
+}
