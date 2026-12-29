@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10338",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the class number problem MATH-10338 as the statement that there are infinitely many square-free integers d > 1 for which the real quadratic field ℚ[X]/(X² − d) has class number 1; distinct square-free d give non-isomorphic fields. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-real-quadratic-class-number-one-statement/MATH-10338_InfinitelyManyRealQuadraticClassNumberOne.lean",
+  "spec_issue": {
+    "loophole": "The question counts distinct fields, but different radicands can present the same field, for example d = 2m². The formalization counts square-free radicands d > 1, which present distinct real quadratic fields, and uses the class number of ℚ[X]/(X² − d).",
+    "proposed_fix": "Use the attached Lean definition InfinitelyManyRealQuadraticClassNumberOne. Formalizes the class number problem MATH-10338 as the statement that there are infinitely many square-free integers d > 1 for which the real quadratic field ℚ[X]/(X² − d) has class number 1; distinct square-free d give non-isomorphic fields."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Algebraic_number_theory"
+  ],
+  "acknowledges": [
+    "MATH-10338/jakeybakeypants-spec-audit-exact-count-field-aliasing"
+  ]
+}
