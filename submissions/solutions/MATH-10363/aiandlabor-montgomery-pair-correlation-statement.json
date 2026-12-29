@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10363",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "cf:@cf/openai/gpt-oss-120b"
+  ],
+  "summary": "Formalizes Montgomery's pair correlation conjecture MATH-10363 in test-function form, assuming the Riemann hypothesis: the normalized pair correlation of the ordinates of zeta zeros on the critical line, with self-pairs excluded, tends to the GUE kernel 1 - (sinc(πu))². The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-29",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-montgomery-pair-correlation-statement/MATH-10363_MontgomeryPairCorrelationConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement leaves the pair index set and the normalization unspecified. Including self-pairs adds a unit atom at gap zero that does not match the GUE kernel, so self-pairs must be excluded; the statement is also conditional on the Riemann hypothesis.",
+    "proposed_fix": "Use the attached Lean definition MontgomeryPairCorrelationConjecture. Formalizes Montgomery's pair correlation conjecture MATH-10363 in test-function form, assuming the Riemann hypothesis: the normalized pair correlation of the ordinates of zeta zeros on the critical line, with self-pairs excluded, tends to the GUE kernel 1 - (sinc(πu))²."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Montgomery%27s_pair_correlation_conjecture"
+  ],
+  "acknowledges": [
+    "MATH-10363/jakeybakeypants-spec-audit-math-10363-unexcluded-diagonal-mass"
+  ]
+}
