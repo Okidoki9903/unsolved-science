@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10135",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes MATH-10135: the least number of smaller-diameter subsets needed to cover every bounded set in n-dimensional Euclidean space. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-29",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-borsuk-number-statement/MATH-10135_BorsukNumberProblem.lean",
+  "spec_issue": {
+    "loophole": "The original Borsuk conjecture, that n + 1 smaller-diameter pieces suffice, is false. This file instead records the least number of pieces that suffices for every bounded set in dimension n; determining that function and sharp bounds for it is the remaining problem.",
+    "proposed_fix": "Use the attached Lean definition BorsukNumberProblem. Formalizes MATH-10135: the least number of smaller-diameter subsets needed to cover every bounded set in n-dimensional Euclidean space."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Borsuk%27s_conjecture"
+  ],
+  "acknowledges": [
+    "MATH-10135/davegoldblatt-borsuk-dimension-nine-rank-one-projectors"
+  ]
+}
