@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10004",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib"
+  ],
+  "summary": "Formalizes the Birch and Swinnerton-Dyer conjecture over number fields from MATH-10004: for every elliptic curve over a number field, the Mordell-Weil rank equals the order of vanishing at s = 1 of the Hasse-Weil L-function. The file checks small facts about orders of vanishing; it does not settle the conjecture.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-bsd-number-fields-statement/MATH-10004_BSDNumberFields.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry says the conjecture can be formulated for elliptic curves over any number field, but does not define the rank or the analytic rank, and Mathlib has the Hasse-Weil L-series but not its analytic continuation. A checker could accept a statement only over Q, or one that reads the order of vanishing off the L-series outside its half-plane of convergence.",
+    "proposed_fix": "Define the Mordell-Weil rank as the Q-dimension of Q tensor E(K), and define the analytic rank as the order of vanishing at s = 1 of an entire function that agrees with the Hasse-Weil L-series for re s > 3/2. State that the two ranks agree for every elliptic curve over a number field and every such entire continuation. Use the attached Lean definition BirchSwinnertonDyerNumberField."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Millennium_Prize_Problems"
+  ],
+  "acknowledges": [
+    "MATH-10004/0jz-reduction-bsd-any-number-field-to-math10001"
+  ]
+}
