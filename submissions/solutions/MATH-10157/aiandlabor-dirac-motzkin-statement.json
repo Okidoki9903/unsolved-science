@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10157",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the Dirac–Motzkin conjecture MATH-10157: every finite set of n points in the Euclidean plane that is not contained in a single line determines at least n/2 ordinary lines, where an ordinary line passes through exactly two of the points. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-dirac-motzkin-statement/MATH-10157_DiracMotzkinConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry is only a title. Without the hypothesis that the points are not all collinear the claim fails (collinear points determine no ordinary line), and counting ordered pairs would double the number of ordinary lines.",
+    "proposed_fix": "Use the attached Lean definition DiracMotzkinConjecture. Formalizes the Dirac–Motzkin conjecture MATH-10157: every finite set of n points in the Euclidean plane that is not contained in a single line determines at least n/2 ordinary lines, where an ordinary line passes through exactly two of the points."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Ordinary_line"
+  ]
+}
