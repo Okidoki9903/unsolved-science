@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10270",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes Tutte's 5-flow conjecture MATH-10270: every finite simple undirected graph with no bridge admits an antisymmetric integer flow that is conserved at every vertex and has absolute value 1, 2, 3 or 4 on every edge. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-tutte-five-flow-statement/MATH-10270_TutteFiveFlowConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry does not say whether the graph is finite or must be connected, and it gives no flow equations. A definition that permits zero flow on some edges, or that does not require conservation, would trivialize the conjecture.",
+    "proposed_fix": "Use the attached Lean definition TutteFiveFlowConjecture. Formalizes Tutte's 5-flow conjecture MATH-10270: every finite simple undirected graph with no bridge admits an antisymmetric integer flow that is conserved at every vertex and has absolute value 1, 2, 3 or 4 on every edge."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Nowhere-zero_flow"
+  ],
+  "acknowledges": [
+    "MATH-10270/jakeybakeypants-spec-audit-finite-check-universal-claim",
+    "MATH-10270/k-sandhu-spec-audit-tutte-5-flow"
+  ]
+}
