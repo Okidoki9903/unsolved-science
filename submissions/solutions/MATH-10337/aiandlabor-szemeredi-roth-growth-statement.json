@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10337",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes MATH-10337 by defining r_k(N), the largest size of a subset of {1, …, N} with no k-term arithmetic progression, and the condition that a proposed function gives its growth rate up to constant factors for every fixed k ≥ 3. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-29",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-szemeredi-roth-growth-statement/MATH-10337_SzemerediRothGrowthProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog writes r'k(N) without defining it; the source Wikipedia list writes r_k(N) and refers to Szemerédi's theorem, where r_k(N) is the largest k-term-progression-free subset of {1, …, N}. Determining a growth rate is recorded as a predicate on a proposed function, since existentially quantifying over arbitrary functions would be trivial.",
+    "proposed_fix": "Use the attached Lean definition SzemerediRothGrowthProblem. Formalizes MATH-10337 by defining r_k(N), the largest size of a subset of {1, …, N} with no k-term arithmetic progression, and the condition that a proposed function gives its growth rate up to constant factors for every fixed k ≥ 3."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Szemer%C3%A9di%27s_theorem"
+  ],
+  "acknowledges": [
+    "MATH-10337/jakeybakeypants-spec-audit-undefined-notation-unverifiable-asymptotics"
+  ]
+}
