@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10175",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes Danzer's problem MATH-10175: for every dimension d ≥ 2, does there exist a Danzer set in ℝ^d (a set meeting every convex body of volume 1) that has bounded density or bounded separation? The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-29",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-danzer-problem-statement/MATH-10175_DanzerProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog question is informal and defines neither Danzer sets, bounded density nor bounded separation. The formalization states the definitions explicitly and asks for a Danzer set with bounded density or bounded separation in each dimension d ≥ 2.",
+    "proposed_fix": "Use the attached Lean definition DanzerProblem. Formalizes Danzer's problem MATH-10175: for every dimension d ≥ 2, does there exist a Danzer set in ℝ^d (a set meeting every convex body of volume 1) that has bounded density or bounded separation?"
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Danzer_set"
+  ],
+  "acknowledges": [
+    "MATH-10175/k-sandhu-spec-audit-danzer-problem"
+  ]
+}
