@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10247",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the snake-in-the-box problem MATH-10247 as the predicate that L is the largest number of edges in an induced path of the n-dimensional hypercube, for each dimension n. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-snake-in-the-box-statement/MATH-10247_SnakeInTheBoxLength.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement fixes no dimension and no success condition. The formalization defines, for each n, the maximum length of an induced path, counted in edges, with the induced condition stated explicitly.",
+    "proposed_fix": "Use the attached Lean definition SnakeInTheBoxLength. Formalizes the snake-in-the-box problem MATH-10247 as the predicate that L is the largest number of edges in an induced path of the n-dimensional hypercube, for each dimension n."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Subgraphs"
+  ],
+  "acknowledges": [
+    "MATH-10247/borisalmonacid-spec-audit-measurable-targets"
+  ]
+}
