@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10335",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes Waring's problem MATH-10335 through g(k), the least number of k-th powers of natural numbers needed to represent every natural number, and G(k), the least number needed for every sufficiently large natural number, for k ≥ 2. Determining these values is the open problem. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-waring-function-values-statement/MATH-10335_WaringFunctionValues.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry is only a title. Without a fixed range for the bases, a formalization could allow negative bases or restrict the number of summands to an exact count, giving different functions from the standard g(k) and G(k).",
+    "proposed_fix": "Use the attached Lean definition WaringFunctionValues. Formalizes Waring's problem MATH-10335 through g(k), the least number of k-th powers of natural numbers needed to represent every natural number, and G(k), the least number needed for every sufficiently large natural number, for k ≥ 2. Determining these values is the open problem."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Waring%27s_problem"
+  ],
+  "acknowledges": [
+    "MATH-10335/jakeybakeypants-spec-audit-waring-unbounded-claim-finite-check"
+  ]
+}
