@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10172",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes MATH-10172: the infimum of the lengths of predetermined paths that guarantee escape from a compact convex forest, from any starting position and in any orientation. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-29",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-bellman-lost-forest-statement/MATH-10172_BellmanLostForestProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry does not specify whether the escape path is adaptive or which forests are considered. This file records predetermined escape paths in compact convex forests with unknown starting position and orientation.",
+    "proposed_fix": "Use the attached Lean definition BellmanLostForestProblem. Formalizes MATH-10172: the infimum of the lengths of predetermined paths that guarantee escape from a compact convex forest, from any starting position and in any orientation."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Bellman%27s_lost-in-a-forest_problem"
+  ],
+  "acknowledges": [
+    "MATH-10172/k-sandhu-spec-audit-lost-in-forest"
+  ]
+}
