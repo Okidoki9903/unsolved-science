@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10091",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes Furstenberg's conjecture MATH-10091: every Borel probability measure on ℝ/ℤ that is invariant under x ↦ 2x and x ↦ 3x and ergodic for the semigroup they generate is either Haar measure or supported on a finite set. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-furstenberg-two-three-statement/MATH-10091_FurstenbergTwoThreeConjecture.lean",
+  "spec_issue": {
+    "loophole": "A formalization that requires the measure to be ergodic separately for each of the two maps, rather than for the joint action, restricts the measures covered. Mathlib's Ergodic applies to a single map, so the joint condition must be written explicitly.",
+    "proposed_fix": "Use the attached Lean definition FurstenbergTwoThreeConjecture. Formalizes Furstenberg's conjecture MATH-10091: every Borel probability measure on ℝ/ℤ that is invariant under x ↦ 2x and x ↦ 3x and ergodic for the semigroup they generate is either Haar measure or supported on a finite set."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Dynamical_systems"
+  ],
+  "acknowledges": [
+    "MATH-10091/ihatesas-furstenberg-raw-latex-and-quantifier"
+  ]
+}
