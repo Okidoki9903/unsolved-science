@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10216",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the Hadwiger–Nelson problem MATH-10216 as a predicate giving the chromatic number of the plane: k colors suffice to color ℝ² so that points at Euclidean distance 1 differ, and no fewer colors suffice. The open problem is to determine which k satisfies this predicate. Arbitrary colorings are allowed. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-hadwiger-nelson-statement/MATH-10216_HadwigerNelsonChromaticNumber.lean",
+  "spec_issue": {
+    "loophole": "The entry does not specify which ambient space or which colorings are allowed. Requiring colorings to be measurable changes the chromatic number under consideration.",
+    "proposed_fix": "Use the attached Lean definition HadwigerNelsonChromaticNumber. Formalizes the Hadwiger–Nelson problem MATH-10216 as a predicate giving the chromatic number of the plane: k colors suffice to color ℝ² so that points at Euclidean distance 1 differ, and no fewer colors suffice. The open problem is to determine which k satisfies this predicate. Arbitrary colorings are allowed."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Hadwiger%E2%80%93Nelson_problem"
+  ],
+  "acknowledges": [
+    "MATH-10216/k-sandhu-spec-audit-hadwiger-nelson"
+  ]
+}
