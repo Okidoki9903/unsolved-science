@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10240",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the Erdős–Hajnal conjecture MATH-10240: for every finite graph H there is c > 0 such that every finite graph with no induced subgraph isomorphic to H has a clique or an independent set of size at least n^c. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-erdos-hajnal-statement/MATH-10240_ErdosHajnalConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement is truncated and gives no quantifiers or constant. The formalization states the standard conjecture with an induced-subgraph condition and a positive exponent c depending only on H.",
+    "proposed_fix": "Use the attached Lean definition ErdosHajnalConjecture. Formalizes the Erdős–Hajnal conjecture MATH-10240: for every finite graph H there is c > 0 such that every finite graph with no induced subgraph isomorphic to H has a clique or an independent set of size at least n^c."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Subgraphs"
+  ],
+  "acknowledges": [
+    "MATH-10240/k-sandhu-spec-audit-erdos-hajnal"
+  ]
+}
