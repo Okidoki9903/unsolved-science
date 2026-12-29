@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10336",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes MATH-10336: whether the Ulam sequence, starting with 1 and 2 and including each later integer that is uniquely a sum of two distinct earlier terms, has a positive natural density, in the sense that its counting ratio converges to a positive limit. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-ulam-density-statement/MATH-10336_UlamPositiveDensity.lean",
+  "spec_issue": {
+    "loophole": "The entry names the Ulam numbers without defining them. Allowing a Ulam number to be twice an earlier Ulam number, or counting ordered pairs as distinct representations, changes the sequence and its density.",
+    "proposed_fix": "Use the attached Lean definition UlamPositiveDensity. Formalizes MATH-10336: whether the Ulam sequence, starting with 1 and 2 and including each later integer that is uniquely a sum of two distinct earlier terms, has a positive natural density, in the sense that its counting ratio converges to a positive limit."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Ulam_number"
+  ],
+  "acknowledges": [
+    "MATH-10336/jakeybakeypants-spec-audit-exact-prefix-density-gap"
+  ]
+}
