@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10392",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes the congruent number problem MATH-10392 by defining a positive integer n to be congruent when it is the area of a right triangle with three rational side lengths. Deciding exactly which n are congruent is the open problem. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-congruent-numbers-statement/MATH-10392_IsCongruentNumber.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement 'determine precisely what rational numbers are congruent numbers' does not define congruent numbers. The definition must require rational (not necessarily integer) sides and positive area.",
+    "proposed_fix": "Use the attached Lean definition IsCongruentNumber. Formalizes the congruent number problem MATH-10392 by defining a positive integer n to be congruent when it is the area of a right triangle with three rational side lengths. Deciding exactly which n are congruent is the open problem."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Congruent_number"
+  ],
+  "acknowledges": [
+    "MATH-10392/0jz-reduction-tunnell-bsd"
+  ]
+}
