@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10176",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": "Formalizes Hadwiger's orthoscheme conjecture MATH-10176: every d-simplex (d ≥ 1) can be dissected into finitely many orthoschemes, simplices whose successive path edges are pairwise orthogonal, with pieces meeting only at their boundaries. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-29",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-hadwiger-orthoscheme-dissection-statement/MATH-10176_HadwigerOrthoschemeConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog question is informal and does not define an orthoscheme or a dissection. The formalization must define orthoschemes by pairwise orthogonal path edges and require the pieces to cover the simplex with pairwise disjoint interiors.",
+    "proposed_fix": "Use the attached Lean definition HadwigerOrthoschemeConjecture. Formalizes Hadwiger's orthoscheme conjecture MATH-10176: every d-simplex (d ≥ 1) can be dissected into finitely many orthoschemes, simplices whose successive path edges are pairwise orthogonal, with pieces meeting only at their boundaries."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Orthoscheme"
+  ],
+  "acknowledges": [
+    "MATH-10176/k-sandhu-spec-audit-orthoschemes"
+  ]
+}
