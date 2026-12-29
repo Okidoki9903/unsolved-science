@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10114",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "cf:@cf/openai/gpt-oss-120b"
+  ],
+  "summary": "Formalizes the Bass–Quillen conjecture MATH-10114 in its equivalent local form: for every regular local ring A and every n, every finitely generated projective module over the polynomial ring A[t₁, …, tₙ] is free. The global form, extending finitely generated projective modules over regular rings, is equivalent to this. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-bass-quillen-statement/MATH-10114_BassQuillenConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog entry describes vector bundles without specifying the ring or module conditions. Allowing arbitrary commutative rings, or concluding only that the module becomes free after localization, changes the conjecture.",
+    "proposed_fix": "Use the attached Lean definition BassQuillenConjecture. Formalizes the Bass–Quillen conjecture MATH-10114 in its equivalent local form: for every regular local ring A and every n, every finitely generated projective module over the polynomial ring A[t₁, …, tₙ] is free. The global form, extending finitely generated projective modules over regular rings, is equivalent to this."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Bass%E2%80%93Quillen_conjecture"
+  ],
+  "acknowledges": [
+    "MATH-10114/jakeybakeypants-spec-audit-math-10114-preselected-extension-witnesses"
+  ]
+}
