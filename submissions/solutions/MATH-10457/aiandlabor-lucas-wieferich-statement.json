@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10457",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "cf:@cf/openai/gpt-oss-120b"
+  ],
+  "summary": "Formalizes MATH-10457: for every integer a > 0, there are infinitely many primes p not dividing 2(a² + 4) such that p² divides the Lucas number U_(p − (D/p))(a, −1), with D = a² + 4 and (D/p) the Legendre symbol. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-28",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-lucas-wieferich-statement/MATH-10457_InfinitelyManyLucasWieferichPrimes.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement does not define Lucas–Wieferich primes. The definition needs the Lucas sequence for (P, Q) = (a, −1), the discriminant D = a² + 4, the exclusion of primes dividing 2D, and divisibility by p² rather than p.",
+    "proposed_fix": "Use the attached Lean definition InfinitelyManyLucasWieferichPrimes. Formalizes MATH-10457: for every integer a > 0, there are infinitely many primes p not dividing 2(a² + 4) such that p² divides the Lucas number U_(p − (D/p))(a, −1), with D = a² + 4 and (D/p) the Legendre symbol."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Wieferich_prime"
+  ]
+}
