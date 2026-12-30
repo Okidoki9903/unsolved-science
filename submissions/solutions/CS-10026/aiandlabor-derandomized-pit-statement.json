@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10026",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes CS-10026: whether deterministic polynomial-time Turing machines can decide if an arithmetic circuit with integer constants computes the zero polynomial. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-derandomized-pit-statement/CS-10026_DerandomizedPITProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog does not specify the representation of the polynomial or the ground ring. This file uses explicitly given arithmetic circuits over the integers and formal equality of multivariate polynomials.",
+    "proposed_fix": "Use the attached Lean definition DerandomizedPITProblem. Formalizes CS-10026: whether deterministic polynomial-time Turing machines can decide if an arithmetic circuit with integer constants computes the zero polynomial."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science",
+    "https://en.wikipedia.org/wiki/Polynomial_identity_testing"
+  ],
+  "acknowledges": [
+    "CS-10026/skymason-quadratic-hitting-set"
+  ]
+}
