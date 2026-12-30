@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10014",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes CS-10014: whether a deterministic Turing machine can compare two finite sums of square roots of natural numbers in time polynomial in the binary input length. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-square-root-sum-statement/CS-10014_SquareRootSumProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog does not specify the input encoding or the comparison. This file uses binary inputs over a finite alphabet, Mathlib polynomial-time Turing machines, and the exact comparison of real square roots.",
+    "proposed_fix": "Use the attached Lean definition SquareRootSumProblem. Formalizes CS-10014: whether a deterministic Turing machine can compare two finite sums of square roots of natural numbers in time polynomial in the binary input length."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science",
+    "https://en.wikipedia.org/wiki/Sum_of_square_roots_problem"
+  ],
+  "acknowledges": [
+    "CS-10014/jakeybakeypants-spec-audit-square-root-sum"
+  ]
+}
