@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21037",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "Cloudflare Workers AI (@cf/openai/gpt-oss-120b, second-opinion review)",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes FORM-21037: whether the center column of Rule 30, started from a single black cell, has limiting black-cell density 1/2. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-rule30-center-half-density-statement/FORM-21037_Rule30CenterHalfDensity.lean",
+  "spec_issue": {
+    "loophole": "The catalog does not distinguish Wolfram's original Rule 30 questions from conditional weighted statements. This file records Rule 30 Prize Problem 2 for the ordinary frequency in the center column.",
+    "proposed_fix": "Use the attached Lean definition Rule30CenterHalfDensity. Formalizes FORM-21037: whether the center column of Rule 30, started from a single black cell, has limiting black-cell density 1/2."
+  },
+  "references": [
+    "https://doi.org/10.13140/rg.2.2.12615.15528",
+    "https://writings.stephenwolfram.com/2019/10/announcing-the-rule-30-prizes/"
+  ],
+  "acknowledges": [
+    "FORM-21037/unbowedgod-spec-audit-rule30-frequency-target"
+  ]
+}
