@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10292",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "Cloudflare Workers AI (@cf/openai/gpt-oss-120b, second-opinion review)",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes MATH-10292: whether, for every prime p, the first-order theory of the field of Laurent series over the finite field with p elements is decidable. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-laurent-series-decidability-statement/MATH-10292_LaurentSeriesDecidabilityProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog does not distinguish the p-adic integers from the finite field with p elements, and Laurent series over the p-adic integers do not form a field. This file uses the finite-field interpretation, for which the first-order decidability problem is open, and specifies the language of rings and the coding of sentences.",
+    "proposed_fix": "Use the attached Lean definition LaurentSeriesDecidabilityProblem. Formalizes MATH-10292: whether, for every prime p, the first-order theory of the field of Laurent series over the finite field with p elements is decidable."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Formal_Laurent_series"
+  ],
+  "acknowledges": [
+    "MATH-10292/jakeybakeypants-spec-audit-math-10292-laurent-coefficient-ring-ambiguity"
+  ]
+}
