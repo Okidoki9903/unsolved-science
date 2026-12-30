@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10008",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes CS-10008: whether computing canonical forms of finite simple undirected graphs is equivalent to deciding graph isomorphism under deterministic polynomial-time Turing reductions. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-graph-canonization-equivalence-statement/CS-10008_GraphCanonizationEquivalenceProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog does not define canonical forms or the type of reduction. This file defines canonical forms through graph isomorphism and defines adaptive polynomial-time oracle reductions.",
+    "proposed_fix": "Use the attached Lean definition GraphCanonizationEquivalenceProblem. Formalizes CS-10008: whether computing canonical forms of finite simple undirected graphs is equivalent to deciding graph isomorphism under deterministic polynomial-time Turing reductions."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science",
+    "https://en.wikipedia.org/wiki/Graph_canonization"
+  ],
+  "acknowledges": [
+    "CS-10008/0jz-reduction-canonization-implies-gi"
+  ]
+}
