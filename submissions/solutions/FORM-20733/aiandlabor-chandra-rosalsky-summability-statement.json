@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20733",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "Cloudflare Workers AI (@cf/openai/gpt-oss-120b, second-opinion review)",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes FORM-20733: the Chandra–Rosalsky summability implication for events at fixed lags m ≥ 3. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-chandra-rosalsky-summability-statement/FORM-20733_ChandraRosalskyLargeLags.lean",
+  "spec_issue": {
+    "loophole": "The catalog does not distinguish the solved lags 1 and 2 from the remaining lags. This file records the implication only for m ≥ 3.",
+    "proposed_fix": "Use the attached Lean definition ChandraRosalskyLargeLags. Formalizes FORM-20733: the Chandra–Rosalsky summability implication for events at fixed lags m ≥ 3."
+  },
+  "references": [
+    "https://doi.org/10.1080/07362994.2019.1585262",
+    "https://en.wikipedia.org/wiki/Borel%E2%80%93Cantelli_lemma"
+  ],
+  "acknowledges": [
+    "FORM-20733/phase-shift-lab-spec-audit-form-20733"
+  ]
+}
