@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10171",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "Cloudflare Workers AI (@cf/openai/gpt-oss-120b, second-opinion review)",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes MATH-10171: the Atiyah conjecture on the linear independence of the polynomials associated with configurations of points in three-dimensional space. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-atiyah-configurations-statement/MATH-10171_AtiyahConfigurationConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog refers to an unspecified matrix depending on n points in three-dimensional space. This file defines the equivalent linear-independence problem explicitly by assigning complex linear forms to the directions between points.",
+    "proposed_fix": "Use the attached Lean definition AtiyahConfigurationConjecture. Formalizes MATH-10171: the Atiyah conjecture on the linear independence of the polynomials associated with configurations of points in three-dimensional space."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Atiyah_conjecture_on_configurations"
+  ]
+}
