@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21556",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "Cloudflare Workers AI (@cf/openai/gpt-oss-120b, second-opinion review)",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes FORM-21556: whether every factorization of the order of a finite group into two positive integers is realized by two subsets whose products cover the group. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-two-subset-group-factorization-statement/FORM-21556_TwoSubsetGroupFactorizationConjecture.lean",
+  "spec_issue": {
+    "loophole": "The original question for an arbitrary number of factors is false for three or more factors. This file records the remaining case of two factors, for all finite groups.",
+    "proposed_fix": "Use the attached Lean definition TwoSubsetGroupFactorizationConjecture. Formalizes FORM-21556: whether every factorization of the order of a finite group into two positive integers is realized by two subsets whose products cover the group."
+  },
+  "references": [
+    "https://doi.org/10.1080/00927872.2021.1884254",
+    "https://arxiv.org/abs/2607.20569"
+  ],
+  "acknowledges": [
+    "FORM-21556/phase-shift-lab-spec-audit-form-21556"
+  ]
+}
