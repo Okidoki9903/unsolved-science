@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30049",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "Cloudflare Workers AI (@cf/openai/gpt-oss-120b, second-opinion review)",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes ARXM-30049: Frantzikinakis's Problem 21 on polynomial multiple recurrence for arbitrary invertible measure-preserving transformations. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-noncommuting-polynomial-recurrence-statement/ARXM-30049_NoncommutingPolynomialRecurrence.lean",
+  "spec_issue": {
+    "loophole": "The source surveys many recurrence and convergence problems, some of which have been solved. This file selects Problem 21, uses integer polynomials with zero constant term, and requires positive m and n to exclude the trivial case m = n = 0.",
+    "proposed_fix": "Use the attached Lean definition NoncommutingPolynomialRecurrence. Formalizes ARXM-30049: Frantzikinakis's Problem 21 on polynomial multiple recurrence for arbitrary invertible measure-preserving transformations."
+  },
+  "references": [
+    "http://arxiv.org/abs/1103.3808v3",
+    "https://arxiv.org/abs/1302.5571"
+  ],
+  "acknowledges": [
+    "ARXM-30049/unbowedgod-spec-audit-ergodic-survey-resolved-problems-and-p35-typo"
+  ]
+}
