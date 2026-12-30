@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20125",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "Cloudflare Workers AI (@cf/openai/gpt-oss-120b, second-opinion review)",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes FORM-20125: whether, for every k > 1, almost every orbit of the standard map has unbounded momentum. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-standard-map-unbounded-orbits-statement/FORM-20125_StandardMapAlmostAllUnbounded.lean",
+  "spec_issue": {
+    "loophole": "The source contains many independent problems. This file selects Question 2.12 and uses the normalized standard map identified by the earlier audit, with the angular coordinate periodic and boundedness measured by the momentum.",
+    "proposed_fix": "Use the attached Lean definition StandardMapAlmostAllUnbounded. Formalizes FORM-20125: whether, for every k > 1, almost every orbit of the standard map has unbounded momentum."
+  },
+  "references": [
+    "https://doi.org/10.5565/publmat_45201_11",
+    "https://en.wikipedia.org/wiki/Standard_map"
+  ],
+  "acknowledges": [
+    "FORM-20125/jakeybakeypants-spec-audit-complex-dynamics-54-problems"
+  ]
+}
