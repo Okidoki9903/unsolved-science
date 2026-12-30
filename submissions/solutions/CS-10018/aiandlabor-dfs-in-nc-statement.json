@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10018",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "Cloudflare Workers AI (@cf/openai/gpt-oss-120b, second-opinion review)",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes CS-10018: whether a logspace-uniform NC circuit family can construct a depth-first search tree in every connected finite undirected graph from any root. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-dfs-in-nc-statement/CS-10018_DFSInNCProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog does not specify the graph class, the freedom to choose among depth-first search trees, or circuit uniformity. This file uses connected undirected graphs, arbitrary depth-first search trees, and logspace-uniform bounded-fan-in circuits.",
+    "proposed_fix": "Use the attached Lean definition DFSInNCProblem. Formalizes CS-10018: whether a logspace-uniform NC circuit family can construct a depth-first search tree in every connected finite undirected graph from any root."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science#Other_algorithmic_problems",
+    "https://en.wikipedia.org/wiki/Depth-first_search"
+  ],
+  "acknowledges": [
+    "CS-10018/jakeybakeypants-spec-audit-dfs-in-nc"
+  ]
+}
