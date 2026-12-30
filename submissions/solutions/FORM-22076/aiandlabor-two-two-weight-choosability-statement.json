@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22076",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "Cloudflare Workers AI (@cf/openai/gpt-oss-120b, second-opinion review)",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes FORM-22076: the Wong–Zhu conjecture that every finite simple graph is (2, 2)-weight choosable. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-two-two-weight-choosability-statement/FORM-22076_TwoTwoWeightChoosabilityConjecture.lean",
+  "spec_issue": {
+    "loophole": "The original 1-2-3 conjecture from this survey has since been proved. This file selects the list version stated as the first part of Wong and Zhu's Conjecture 5.5, for finite simple graphs and lists of real weights.",
+    "proposed_fix": "Use the attached Lean definition TwoTwoWeightChoosabilityConjecture. Formalizes FORM-22076: the Wong–Zhu conjecture that every finite simple graph is (2, 2)-weight choosable."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.1211.5122",
+    "https://arxiv.org/abs/2506.14253"
+  ],
+  "acknowledges": [
+    "FORM-22076/phase-shift-lab-spec-audit-form-22076"
+  ]
+}
