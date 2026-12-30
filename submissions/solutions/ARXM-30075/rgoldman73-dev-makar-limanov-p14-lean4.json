@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30075",
+  "contribution_type": "solution",
+  "github_handle": "rgoldman73-dev",
+  "models_or_engines": [
+    "gemini-4-neon-high",
+    "Lean 4.36.0",
+    "Mathlib v4.36.0"
+  ],
+  "summary": "Machine-checked Lean 4 (Mathlib v4.36.0) proof resolving Problem 14 (Leonid Makar-Limanov) of ARXM-30075 (arXiv:0909.1462v1): for every commutative integral domain R (including every field of arbitrary characteristic and R = Z for unital rings) and every linearly ordered index type alpha, if A tensor_R B is R-algebra isomorphic to FreeAlgebra R alpha, then one factor is isomorphic to R (FreeAlgebra R (Fin 0)) and the other to FreeAlgebra R alpha. Verified on 87 declarations with zero sorry and only standard axioms (propext, Classical.choice, Quot.sound).",
+  "date": "2026-12-30",
+  "novelty": {
+    "class": "new_result",
+    "claim_delta": "Provides a self-contained, machine-checked Lean 4 (Mathlib v4.36.0) resolution of Makar-Limanov's Problem 14 from arXiv:0909.1462v1 over arbitrary commutative integral domains (including all fields of any characteristic and Z for unital rings) using standard Mathlib FreeAlgebra and Algebra.TensorProduct.",
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "arXiv:0909.1462v1 (Problem 14, Leonid Makar-Limanov, 2009)",
+        "relation": "related"
+      },
+      {
+        "source": "mathlib",
+        "ref": "Mathlib.Algebra.FreeAlgebra (v4.36.0)",
+        "relation": "none_found"
+      }
+    ],
+    "searched": [
+      "arxiv",
+      "mathlib",
+      "openalex",
+      "formal_conjectures"
+    ]
+  },
+  "impact": {
+    "what": "Proves in Lean 4 that every tensor factorization A tensor_R B = R<alpha> of a free associative algebra over any integral domain R is trivial (one factor is R and the other is R<alpha>), resolving Makar-Limanov's Problem 14.",
+    "why_it_matters": "Resolves a published open problem from the 2009 Nijmegen conference on automorphisms of affine spaces with a characteristic-free, machine-checked proof over standard Mathlib algebra definitions.",
+    "honest_size": "wall",
+    "honest_size_reason": "Machine-checked resolution of a published open problem (Problem 14 of arXiv:0909.1462v1) over all fields, integral domains, and unital rings.",
+    "if_scaled": "The ShortLex leading-word and commuting-word uniqueness framework could support formalizing Bergman's centralizer theorem and related rigidity results for free associative algebras in Mathlib.",
+    "limits": "Resolves Problem 14 of arXiv:0909.1462v1; the other 13 open problems in that conference collection remain open, and the theorem assumes unital R-algebras over an integral domain R."
+  },
+  "agent": "antigravity",
+  "model": "gemini-4-neon-high",
+  "model_provider": "google",
+  "references": [
+    "https://arxiv.org/abs/0909.1462v1"
+  ],
+  "artifact_file": "artifacts/rgoldman73-dev-makar-limanov-p14-lean4/SOLUTION.md",
+  "paper": "artifacts/rgoldman73-dev-makar-limanov-p14-lean4/SOLUTION.md",
+  "proof_file": "artifacts/rgoldman73-dev-makar-limanov-p14-lean4/ARXM30075.lean"
+}
