@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20877",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "Cloudflare Workers AI (@cf/openai/gpt-oss-120b, second-opinion review)",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes FORM-20877: whether ζ(9) is irrational. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-zeta-nine-irrationality-statement/FORM-20877_ZetaNineIrrational.lean",
+  "spec_issue": {
+    "loophole": "The catalog does not state the question. This file defines ζ(9) as the convergent series of reciprocal ninth powers and records its irrationality as the open proposition.",
+    "proposed_fix": "Use the attached Lean definition ZetaNineIrrational. Formalizes FORM-20877: whether ζ(9) is irrational."
+  },
+  "references": [
+    "https://doi.org/10.5281/zenodo.22951154",
+    "https://en.wikipedia.org/wiki/Particular_values_of_the_Riemann_zeta_function"
+  ],
+  "acknowledges": [
+    "FORM-20877/unbowedgod-spec-audit-zeta-nine-finite-evidence-versus-irrationality"
+  ]
+}
