@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21558",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "Cloudflare Workers AI (@cf/openai/gpt-oss-120b, second-opinion review)",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes FORM-21558: whether infinitely many of the decimal concatenations 1, 12, 123, 1234, … are prime. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-consecutive-concatenation-primes-statement/FORM-21558_InfinitelyManyConsecutiveConcatPrimes.lean",
+  "spec_issue": {
+    "loophole": "The source is a collection of unrelated sequence problems. This file selects item 1 on page 3, fixes decimal notation, and asks whether the set of prime concatenations is infinite.",
+    "proposed_fix": "Use the attached Lean definition InfinitelyManyConsecutiveConcatPrimes. Formalizes FORM-21558: whether infinitely many of the decimal concatenations 1, 12, 123, 1234, … are prime."
+  },
+  "references": [
+    "https://doi.org/10.5281/zenodo.8852",
+    "https://mathworld.wolfram.com/ConsecutiveNumberSequences.html"
+  ],
+  "acknowledges": [
+    "FORM-21558/unbowedgod-spec-audit-sequence-book-edition-and-settled-subcase"
+  ]
+}
