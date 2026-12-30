@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20833",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes FORM-20833: whether the aliquot sequence starting at 31612 is unbounded. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-aliquot-31612-statement/FORM-20833_Aliquot31612Unbounded.lean",
+  "spec_issue": {
+    "loophole": "The catalog has no statement, and the title can be read as asserting that the sequence is unbounded. This file records unboundedness as an open proposition about the iterated sum of proper divisors.",
+    "proposed_fix": "Use the attached Lean definition Aliquot31612Unbounded. Formalizes FORM-20833: whether the aliquot sequence starting at 31612 is unbounded."
+  },
+  "references": [
+    "https://doi.org/10.5281/zenodo.23980392",
+    "https://en.wikipedia.org/wiki/Aliquot_sequence"
+  ],
+  "acknowledges": [
+    "FORM-20833/unbowedgod-spec-audit-aliquot-prefix-versus-unboundedness"
+  ]
+}
