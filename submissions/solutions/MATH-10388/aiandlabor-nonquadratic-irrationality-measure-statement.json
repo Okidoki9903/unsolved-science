@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10388",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization"
+  ],
+  "summary": "Formalizes MATH-10388: how well non-quadratic irrational numbers can be approximated, through their irrationality measures, including the irrationality measure of π. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-nonquadratic-irrationality-measure-statement/MATH-10388_NonquadraticApproximationProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog asks how well non-quadratic irrationals can be approximated without defining the measure of approximation quality. This file defines the irrationality measure as the infimum of exponents μ for which only finitely many rationals approximate x within 1/q^μ, and states the problem as determining this measure for irrational numbers that are not quadratic.",
+    "proposed_fix": "Use the attached Lean definition NonquadraticApproximationProblem. Formalizes MATH-10388: how well non-quadratic irrational numbers can be approximated, through their irrationality measures, including the irrationality measure of π."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Irrationality_measure"
+  ],
+  "acknowledges": [
+    "MATH-10388/ihatesas-errata-pi-bound-and-gamma",
+    "MATH-10388/ihatesas-irrationality-measure-generic-answer-and-known-bounds"
+  ]
+}
