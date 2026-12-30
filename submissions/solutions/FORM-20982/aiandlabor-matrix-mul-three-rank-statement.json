@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20982",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "Cloudflare Workers AI (@cf/openai/gpt-oss-120b, second-opinion review)",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes FORM-20982: whether the 3 × 3 matrix multiplication tensor has a decomposition into at most 22 rank-one tensors over the rational numbers. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-matrix-mul-three-rank-statement/FORM-20982_MatrixMulThreeRankAtMost22.lean",
+  "spec_issue": {
+    "loophole": "The source report mixes coefficient domains. This file fixes the rational numbers and exact tensor decomposition, excluding border rank.",
+    "proposed_fix": "Use the attached Lean definition MatrixMulThreeRankAtMost22. Formalizes FORM-20982: whether the 3 × 3 matrix multiplication tensor has a decomposition into at most 22 rank-one tensors over the rational numbers."
+  },
+  "references": [
+    "https://doi.org/10.5281/zenodo.18364904",
+    "https://en.wikipedia.org/wiki/Computational_complexity_of_matrix_multiplication"
+  ],
+  "acknowledges": [
+    "FORM-20982/unbowedgod-spec-audit-rank-field-and-local-search-scope"
+  ]
+}
