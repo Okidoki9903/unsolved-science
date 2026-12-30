@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10168",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization"
+  ],
+  "summary": "Formalizes MATH-10168: finding matching upper and lower bounds for the maximum number of k-sets of n points in the plane. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-k-sets-halving-lines-statement/MATH-10168_KSetProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog statement is a short stub ending in raw wikitext and does not define a k-set. This file defines a k-set as a k-point subset cut off by an open half-plane and states the problem as determining the maximum number of k-sets over all n-point planar sets.",
+    "proposed_fix": "Use the attached Lean definition KSetProblem. Formalizes MATH-10168: finding matching upper and lower bounds for the maximum number of k-sets of n points in the plane."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/K-set_(geometry)"
+  ],
+  "acknowledges": [
+    "MATH-10168/k-sandhu-spec-audit-k-sets-halving-lines"
+  ]
+}
