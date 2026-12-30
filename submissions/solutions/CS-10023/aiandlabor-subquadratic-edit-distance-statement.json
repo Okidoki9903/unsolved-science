@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10023",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes CS-10023: whether deterministic Turing machines can compute the exact Levenshtein distance of two equal-length binary strings in time O(n^(2 - ε)) for some fixed ε > 0. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-subquadratic-edit-distance-statement/CS-10023_SubquadraticEditDistanceProblem.lean",
+  "spec_issue": {
+    "loophole": "The catalog text is truncated and does not specify the alphabet or the edit operations. This file fixes binary strings, unit-cost insertions, deletions and substitutions, and the existence of a fixed positive improvement in the exponent.",
+    "proposed_fix": "Use the attached Lean definition SubquadraticEditDistanceProblem. Formalizes CS-10023: whether deterministic Turing machines can compute the exact Levenshtein distance of two equal-length binary strings in time O(n^(2 - ε)) for some fixed ε > 0."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science",
+    "https://en.wikipedia.org/wiki/Edit_distance"
+  ],
+  "acknowledges": [
+    "CS-10023/ihatesas-truncated-and-seth-conditional"
+  ]
+}
