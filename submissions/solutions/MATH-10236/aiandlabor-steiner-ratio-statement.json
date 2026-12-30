@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10236",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization"
+  ],
+  "summary": "Formalizes MATH-10236: the Gilbert–Pollak conjecture that the Steiner ratio of the Euclidean plane is √3 / 2. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-steiner-ratio-statement/MATH-10236_GilbertPollakConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog says the Steiner ratio \"is √3 / 2\" without defining the ratio, and CS-10029 states the reciprocal constant 2/√3. This file defines the ratio as the infimum of the Steiner tree length divided by the minimum spanning tree length over finite planar point sets, so the constant is fixed as √3 / 2.",
+    "proposed_fix": "Use the attached Lean definition GilbertPollakConjecture. Formalizes MATH-10236: the Gilbert–Pollak conjecture that the Steiner ratio of the Euclidean plane is √3 / 2."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://en.wikipedia.org/wiki/Steiner_tree_problem"
+  ],
+  "acknowledges": [
+    "MATH-10236/0jz-spec-audit-steiner-ratio-constant"
+  ]
+}
