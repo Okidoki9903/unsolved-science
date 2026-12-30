@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21905",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes FORM-21905: whether the aggregate generating function of the freezing process is nonincreasing over time at θ = √2 − 1 on every finite connected graph. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-freezing-critical-monotonicity-statement/FORM-21905_FreezingCriticalMonotonicity.lean",
+  "spec_issue": {
+    "loophole": "Monotonicity fails for other parameter values on some graphs. This file selects only the critical parameter θ = √2 − 1, following the earlier audit.",
+    "proposed_fix": "Use the attached Lean definition FreezingCriticalMonotonicity. Formalizes FORM-21905: whether the aggregate generating function of the freezing process is nonincreasing over time at θ = √2 − 1 on every finite connected graph."
+  },
+  "references": [
+    "https://doi.org/10.5281/zenodo.22986584",
+    "https://doi.org/10.5281/zenodo.22986585"
+  ],
+  "acknowledges": [
+    "FORM-21905/unbowedgod-spec-audit-freezing-monotonicity-endpoint"
+  ]
+}
