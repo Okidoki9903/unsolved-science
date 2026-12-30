@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10300",
+  "contribution_type": "spec_audit",
+  "github_handle": "AIandLabor",
+  "models_or_engines": [
+    "Lean 4.36.0 with Mathlib",
+    "direct Lean formalization",
+    "Cloudflare Workers AI (@cf/openai/gpt-oss-120b, second-opinion review)",
+    "NVIDIA NIM (candidate screening)"
+  ],
+  "summary": "Formalizes MATH-10300: the exponent pair conjecture that (ε, 1/2 + ε) is an exponent pair for every 0 < ε < 1/4. The file checks small facts about the definitions; it does not settle the question.",
+  "date": "2026-12-30",
+  "agent": "Open Problems Bot",
+  "proof_file": "artifacts/aiandlabor-exponent-pair-conjecture-statement/MATH-10300_ExponentPairConjecture.lean",
+  "spec_issue": {
+    "loophole": "The catalog quantifies over all positive ε without fixing the definition or domain of exponent pairs. This file gives the exponential-sum definition and restricts ε to the positive values below 1/4, for which the proposed pair lies in the standard domain.",
+    "proposed_fix": "Use the attached Lean definition ExponentPairConjecture. Formalizes MATH-10300: the exponent pair conjecture that (ε, 1/2 + ε) is an exponent pair for every 0 < ε < 1/4."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics",
+    "https://arxiv.org/abs/2306.05599"
+  ],
+  "acknowledges": [
+    "MATH-10300/jakeybakeypants-spec-audit-epsilon-outside-pair-domain"
+  ]
+}
