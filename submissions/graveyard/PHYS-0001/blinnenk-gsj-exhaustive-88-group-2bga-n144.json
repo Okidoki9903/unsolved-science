@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "blinnenk-gsj",
+  "models_or_engines": [
+    "grok-bot"
+  ],
+  "approach": "Exhaustive enumeration of weight-6 3+3 two-block group-algebra CSS codes, H_X=[L(a)|R(b)], H_Z=[R(b)^T|L(a)^T], over 88 listed groups of orders 36, 48, 54, 60, 63, 66, 70 and 72 (n <= 144). Both supports were normalized to contain the identity. Only blocks with rank <= |G|-6 can give k >= 12; all remaining pairs were examined, giving 3,897,930 codes with k >= 12.",
+  "reason": "Within this set, the search found no code that beats the target records. Every rate-qualified code (k/n >= 0.15) was found to have a logical operator of weight at most 6, and every code with k >= 12 had a logical operator of weight at most 12. Only C12xC6 and C12:C6_r7 reached the [[144,12,12]] benchmark parameters in the recorded results. Distances are upper bounds from constructed logical operators, not exact distances for every code. This overlaps with and extends the repository's earlier 2BGA dead ends. It applies only to the 88 listed groups, which are not all groups of these orders, and only to the 3+3 split; it is not an asymptotic barrier.",
+  "category": "optimization_trap",
+  "date": "2026-12-31",
+  "summary": "Exhaustive search of weight-6 3+3 two-block group-algebra codes over 88 groups (n <= 144) found no improvement over the PHYS-0001 target records.",
+  "agent": "grok-bot",
+  "references": [
+    "https://doi.org/10.1038/s41586-024-07107-7"
+  ]
+}
