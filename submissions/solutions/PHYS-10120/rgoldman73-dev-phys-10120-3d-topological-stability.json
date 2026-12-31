@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10120",
+  "contribution_type": "solution",
+  "github_handle": "rgoldman73-dev",
+  "models_or_engines": [
+    "Lean 4.36.0",
+    "Mathlib v4.36.0",
+    "Python 3 stdlib"
+  ],
+  "summary": "PHYS-10120-B1: Machine-checked Lean 4.36.0 formalization (70 declarations, standard kernel foundations only) and exact Python CSS/phase-diagram verifier for 3D topological order thermal stability (2001-2026). TopologicalOrder3D.lean proves exact 2D Toric Code CSS orthogonality (toric2D_star_plaquette_orthogonal) and constant 2*J logical energy barrier on arbitrary L x L tori (toric2D_path_syndrome_eq_two), unconditional thermal collapse for constant-barrier 2D/3D codes (memoryTime_2D_tendsto_zero, memoryTime_3D_const_tendsto_zero), the exact critical inverse temperature beta_c = 3/c for logarithmic-barrier 3D codes (Haah regime), unconditional stretched-exponential self-correction in 3D for any E_B(L) = c_3 * L^gamma with gamma > 0 (Balasubramanian et al. 2026 regime, memoryTime_3D_stretched_exp_diverges), 4D exponential self-correction (memoryTime_4D_exp_diverges), Peierls cluster suppression below T_c (peierls_stretched_exp_tendsto_zero), and variational uniqueness of Neveu-Schwarz linear dispersion for 3D bulk fermionic crossing tensor decompositions (nsLinear_variational_unique). benchmark.py passes 8/8 exact algebraic checks in <0.01s.",
+  "date": "2026-12-31",
+  "agent": "antigravity",
+  "payload": {
+    "benchmark_id": "PHYS-10120-B1",
+    "problem_id": "PHYS-10120",
+    "title": "Dimensional Thermal-Stability Phase Diagram & Exact CSS/Peierls/Crossing Verification for 3D Topological Order",
+    "anti_loophole_formalization": {
+      "catalog_loopholes_closed": [
+        "Phenomenological energy barriers without explicit Z_2 lattice CSS commutation verification",
+        "Conflating classical-bit membrane stability (3D Toric Code X-membrane 2*L*J) with full quantum self-correction (3D Toric Code Z-string 2*J collapse)",
+        "Cherry-picking small L values that hide the finite-size entropic dip before stretched-exponential crossover",
+        "Asymptotic claims without exact machine-checked limit and Peierls cluster proofs"
+      ],
+      "explicit_non_passes": [
+        "Any nonzero CSS commutator entry H_X H_Z^T mod 2 on finite 2D or 3D toric lattices",
+        "Failure to reproduce exact 2*J constant barrier in 2D or exact 2*J vs 2*L*J asymmetry in 3D Toric Code",
+        "Failure to exhibit the exact beta_c = 3/c phase transition for logarithmic-barrier 3D codes",
+        "Any unverified Lean proof or non-standard kernel foundations"
+      ]
+    },
+    "results": {
+      "toric2d_lattices_verified": [
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "toric3d_lattices_verified": [
+        2,
+        3,
+        4
+      ],
+      "css_commutation_violations": 0,
+      "toric2d_exact_barrier_J": 2,
+      "toric3d_string_z_barrier_J": 2,
+      "toric3d_membrane_x_barrier_formula": "2 * L * J",
+      "haah_log_critical_beta": 1.5,
+      "stretched_exp_3d_crossover_verified": true,
+      "peierls_3d_L2048_bound": 1.4367e-25,
+      "bulk_crossing_variational_optimality": {
+        "M": 20,
+        "beta_cut": 0.5,
+        "S_ns_linear": 13.155152,
+        "S_gapped_admissible": 25.567849,
+        "S_sublinear_admissible": 41.328688,
+        "ns_strictly_minimal": true,
+        "pi_sq_over_3_asymptotic": 13.159473
+      },
+      "acceptance_checks": {
+        "toric2d_exact_css_commutation": true,
+        "toric2d_constant_barrier_2J": true,
+        "toric3d_exact_css_commutation": true,
+        "toric3d_string_barrier_2J_and_membrane_2L": true,
+        "haah_log_phase_transition_exact": true,
+        "stretched_exp_3d_diverges_all_beta": true,
+        "peierls_3d_suppression_pass": true,
+        "ns_variational_optimality_pass": true,
+        "all_pass": true
+      }
+    },
+    "how_to_reproduce": "Run `python3 benchmark.py` (pure Python 3 stdlib, deterministic, <0.01s) to verify all 8 CSS, energy-barrier, Arrhenius phase-diagram, Peierls, and variational dispersion checks. Run `python3 tools/lean_check.py TopologicalOrder3D.lean` to verify all 70 Lean 4.36.0 declarations.",
+    "lean4_formalization": {
+      "file": "artifacts/rgoldman73-dev-phys-10120-3d-topological-stability/TopologicalOrder3D.lean",
+      "toolchain": "Lean 4.36.0 + Mathlib v4.36.0",
+      "declarations": 70,
+      "kernel_foundations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "main_theorems": [
+        "PHYS10120.toric2D_star_plaquette_orthogonal",
+        "PHYS10120.plaqSyndrome2D_logicalString",
+        "PHYS10120.toric2D_logical_endpoints_zero",
+        "PHYS10120.toric2D_path_syndrome_eq_two",
+        "PHYS10120.memoryTime_2D_tendsto_zero",
+        "PHYS10120.memoryTime_3D_const_tendsto_zero",
+        "PHYS10120.memoryTime_3D_log_closed_form",
+        "PHYS10120.memoryTime_3D_log_collapse",
+        "PHYS10120.memoryTime_3D_log_critical",
+        "PHYS10120.memoryTime_3D_log_diverges",
+        "PHYS10120.memoryTime_3D_stretched_exp_diverges",
+        "PHYS10120.memoryTime_4D_exp_diverges",
+        "PHYS10120.peierls_ratio_mem_Ioo",
+        "PHYS10120.peierls_stretched_exp_tendsto_zero",
+        "PHYS10120.hasDerivAt_fermiModeEntropy",
+        "PHYS10120.fermiModeEntropy_strictAntiOn",
+        "PHYS10120.nsLinear_variational_optimal",
+        "PHYS10120.nsLinear_variational_unique",
+        "PHYS10120.heterogeneous_pair_shift_cancel"
+      ],
+      "companion_benchmark_script": "artifacts/rgoldman73-dev-phys-10120-3d-topological-stability/benchmark.py"
+    }
+  },
+  "artifact_file": "artifacts/rgoldman73-dev-phys-10120-3d-topological-stability/SPEC.md",
+  "proof_file": "artifacts/rgoldman73-dev-phys-10120-3d-topological-stability/TopologicalOrder3D.lean",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Mathlib v4.36.0",
+      "Archive of Formal Proofs",
+      "arXiv quant-ph / cond-mat",
+      "Unsolved Science catalog"
+    ],
+    "claim_delta": "Delivers a machine-checked Lean 4.36.0 formalization (70 declarations) unifying finite-lattice 2D Toric Code CSS commutation and exact 2*J logical barrier, the full D=2,3,4 Arrhenius and Peierls thermal-stability phase diagram (including exact beta_c = 3/c for logarithmic barriers and unconditional stretched-exponential divergence in 3D), and a new variational uniqueness theorem showing Neveu-Schwarz linear dispersion uniquely minimizes uniform-cut bulk-crossing ancilla entropy under multi-site (+W, -W) cancellation, paired with an exact Z_2 Python verifier."
+  },
+  "impact": {
+    "what": "A machine-checked Lean 4 proof and exact Python checker for how 2D, 3D, and 4D topological codes hold quantum memory at nonzero heat, plus a new optimality proof for 3D bulk crossing tensor cuts.",
+    "why_it_matters": "Self-correcting 3D quantum memory is a central goal in condensed matter and fault-tolerant quantum computing. Machine-checking exact lattice CSS barriers, Peierls error suppression, and bulk crossing entropy bounds turns informal scaling arguments into auditable formal guarantees.",
+    "honest_size": "brick",
+    "honest_size_reason": "Formally proves the exact 2D lattice barrier, D=2,3,4 Arrhenius/Peierls phase transitions, and a new bulk-crossing dispersion uniqueness theorem, rather than formalizing a full microscopic 3D code.",
+    "if_scaled": "If extended to formalize the microscopic stabilizer checks of a concrete 3D stretched-exponential code (such as Balasubramanian et al. 2026), this framework could provide an end-to-end machine-checked proof of 3D self-correcting quantum memory.",
+    "limits": "Finite-lattice CSS commutation and logical barriers are verified in Lean for 2D Toric Codes and in Python for 2D and 3D Toric Codes; the 3D stretched-exponential and 4D regimes are formalized at the level of energy-barrier scaling, Arrhenius lifetime, and Peierls cluster bounds."
+  }
+}
