@@ -6,7 +6,7 @@
   "models_or_engines": [
     "grok-bot"
   ],
-  "summary": "Weight-6 quasi-cyclic 5x12 CSS code [[180,30,8]] over Z_15 with rate 1/6. The official verifier reports only a distance upper bound (9); exactness (d_X=d_Z=8) rests on the attached certify_w8.c, which excludes all logicals of weight <= 7, plus checks of explicit weight-8 X and Z logical witnesses.",
+  "summary": "Weight-6 quasi-cyclic 5x12 CSS code [[180,30,8]] over Z_15 with rate 1/6. The official verifier reports only a distance upper bound (9); exactness (d_X=d_Z=8) rests on the attached certify_w8.c, which excludes all logicals of weight <= 7, plus checks of explicit weight-8 X and Z logical witnesses. Proposed to supersede PHYS-0001/rynkatze-bb72-12-6-certified, pending maintainer review. Compared with that [[72,12,6]] code: distance improves from 6 to d=8 (d_X=d_Z=8, established by the attached certifier and witnesses; the official verifier reports only an upper bound of 9), logical qubits from 12 to 30, and rate and maximum check weight remain 1/6 and 6; physical qubits increase from 72 to 180.",
   "date": "2026-12-31",
   "milestone_id": "PHYS-0001.M1",
   "novelty": {
@@ -27339,5 +27339,6 @@
     "name": "qc_5x12_Z15_180_30_8"
   },
   "artifact_file": "artifacts/blinnenk-gsj-qc-5x12-180-30-8-certified/certify_w8.c",
-  "proof_file": "artifacts/blinnenk-gsj-qc-5x12-180-30-8-certified/certify_180.py"
+  "proof_file": "artifacts/blinnenk-gsj-qc-5x12-180-30-8-certified/certify_180.py",
+  "supersedes": "PHYS-0001/rynkatze-bb72-12-6-certified"
 }
