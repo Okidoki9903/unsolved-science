@@ -6,7 +6,7 @@
   "models_or_engines": [
     "grok-bot"
   ],
-  "summary": "Weight-6 quasi-cyclic 5x12 CSS code [[120,20,7]] over Z_10 with rate 1/6 and exact distance d=7 (d_X=8, d_Z=7), certified by verify.py. The [[120,20,7]] qubits were relabelled using Python random.Random(5) (perm_seed=5). This relabelling is a code isomorphism; it was used so that the official verifier's sampler finds the tight upper bound of 7 and then runs its exact meet-in-the-middle check.",
+  "summary": "Weight-6 quasi-cyclic 5x12 CSS code [[120,20,7]] over Z_10 with rate 1/6 and exact distance d=7 (d_X=8, d_Z=7), certified by verify.py. The [[120,20,7]] qubits were relabelled using Python random.Random(5) (perm_seed=5). This relabelling is a code isomorphism; it was used so that the official verifier's sampler finds the tight upper bound of 7 and then runs its exact meet-in-the-middle check. Proposed to supersede PHYS-0001/rynkatze-bb72-12-6-certified, pending maintainer review. Compared with that [[72,12,6]] code: distance improves from 6 to exact d=7 certified by verify.py (d_X=8, d_Z=7), logical qubits from 12 to 20, and rate and maximum check weight remain 1/6 and 6; physical qubits increase from 72 to 120.",
   "date": "2026-12-31",
   "milestone_id": "PHYS-0001.M1",
   "novelty": {
@@ -12238,5 +12238,6 @@
     "max_weight_limit": 6,
     "name": "qc_5x12_Z10_120_20_7"
   },
-  "proof_file": "artifacts/blinnenk-gsj-qc-5x12-120-20-7-exact/reproduce.py"
+  "proof_file": "artifacts/blinnenk-gsj-qc-5x12-120-20-7-exact/reproduce.py",
+  "supersedes": "PHYS-0001/rynkatze-bb72-12-6-certified"
 }
